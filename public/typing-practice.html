@@ -495,8 +495,8 @@
                 }, i * 1200);
               });
             }
-          }).catch(() => {});
-        }).catch(() => {});
+          }).catch(reportSaveError('typing badges lookup'));
+        }).catch(reportSaveError('typing progress lookup'));
 
       // Update lastReadDate so inactivity decay stays accurate
       (function() {
