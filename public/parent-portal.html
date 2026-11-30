@@ -317,6 +317,13 @@
 
   <div class="page">
 
+    <!-- Sync issues banner -->
+    <div id="sync-issues-banner" style="display:none;background:#fef3c7;color:#78350f;border:2px solid #f59e0b;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span style="font-size:1.2rem;">⚠️</span>
+      <span id="sync-issues-text" style="flex:1;min-width:200px;"></span>
+      <button id="sync-issues-dismiss" style="background:#f59e0b;color:#78350f;border:none;border-radius:8px;padding:6px 12px;font-weight:700;font-size:0.8rem;cursor:pointer;">Dismiss</button>
+    </div>
+
     <!-- Children section -->
     <div class="section-heading">👦 Your Children</div>
     <div id="children-area">
@@ -858,6 +865,27 @@
         document.getElementById('rn-overlay').classList.remove('show');
     });
 
+    // ── Sync issues banner — surfaces saves that failed on THIS device (app-errors.js) ──
+    (function () {
+      let log;
+      try { log = JSON.parse(localStorage.getItem('saveErrors') || '[]'); } catch (e) { log = []; }
+      const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const recent = log.filter(e => e.t > weekAgo);
+      if (!recent.length) return;
+      const banner = document.getElementById('sync-issues-banner');
+      const text = document.getElementById('sync-issues-text');
+      const last = recent[recent.length - 1];
+      const lastWhen = new Date(last.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      text.textContent = recent.length === 1
+        ? `A save didn't go through on this device (${last.ctx}, ${lastWhen}). Progress may be missing — check the connection and have your child try again.`
+        : `${recent.length} saves didn't go through on this device in the last week (most recently: ${last.ctx}, ${lastWhen}). Some progress may be missing.`;
+      banner.style.display = 'flex';
+      document.getElementById('sync-issues-dismiss').addEventListener('click', () => {
+        localStorage.removeItem('saveErrors');
+        banner.style.display = 'none';
+      });
+    })();
+
     function injectAdminLink(email) {
       if (email !== 'celeste1311@gmail.com') return;
       const link = document.createElement('a');
@@ -973,7 +1001,7 @@
     function showPinUnavailable() {
       const el = document.createElement('div');
       el.style.cssText = 'position:fixed;inset:0;background:#f5f3ff;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9999;';
-      el.innerHTML = '<div style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;font-family:inherit;">'
+      el.innerHTML = '<div class="card" style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;font-family:inherit;">'
         + '<div style="font-size:2rem;margin-bottom:10px;">&#128274;</div>'
         + '<h2 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">Couldn\'t verify your PIN</h2>'
         + '<p style="font-size:0.88rem;color:#6b7280;margin-bottom:20px;">Check your internet connection and try again.</p>'
@@ -999,7 +1027,7 @@
 
       const noPin = !storedPin;
       screen.innerHTML = `
-        <div style="background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(124,58,237,0.12);padding:36px 32px;width:100%;max-width:340px;text-align:center;">
+        <div class="card" style="background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(124,58,237,0.12);padding:36px 32px;width:100%;max-width:340px;text-align:center;">
           <div style="font-size:2.4rem;margin-bottom:10px;">🔒</div>
           <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;">${noPin ? 'Set a Parent PIN' : 'Parent Portal PIN'}</h2>
           <p style="font-size:0.88rem;color:#6b7280;margin-bottom:20px;">${noPin ? 'Choose a 4-digit PIN to protect parent settings' : 'Enter your 4-digit PIN to continue'}</p>
@@ -1027,7 +1055,7 @@
         forgotBtn.addEventListener('click', () => {
           document.removeEventListener('keydown', ppHandleKey);
           screen.innerHTML = `
-            <div style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;">
+            <div class="card" style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;">
               <div style="font-size:2rem;margin-bottom:10px;">🔐</div>
               <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:6px;">Verify it's you</h2>
               <p style="font-size:0.85rem;color:#6b7280;margin-bottom:20px;">Enter your account password to reset the PIN.</p>
@@ -1593,7 +1621,7 @@
       const overlay = document.createElement('div');
       overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;';
       overlay.innerHTML = `
-        <div style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,0.2);">
+        <div class="card" style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,0.2);">
           <div style="font-size:2rem;margin-bottom:8px;">💬</div>
           <div style="font-size:1.1rem;font-weight:800;margin-bottom:4px;">Message to ${escHtml(childName)}</div>
           <div style="font-size:0.84rem;color:#6b7280;margin-bottom:16px;">Your child sees this as a notification when they open the app. Great for encouragement!</div>

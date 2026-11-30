@@ -358,7 +358,7 @@
     function showPinUnavailable() {
       const el = document.createElement('div');
       el.style.cssText = 'position:fixed;inset:0;background:#f5f3ff;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9999;';
-      el.innerHTML = '<div style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;font-family:inherit;">'
+      el.innerHTML = '<div class="card" style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;font-family:inherit;">'
         + '<div style="font-size:2rem;margin-bottom:10px;">&#128274;</div>'
         + '<h2 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">Couldn\'t verify your PIN</h2>'
         + '<p style="font-size:0.88rem;color:#6b7280;margin-bottom:20px;">Check your internet connection and try again.</p>'
@@ -448,7 +448,7 @@
       const screen = document.createElement('div');
       screen.style.cssText = 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;';
       screen.innerHTML = `
-        <div style="background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(124,58,237,0.12);padding:36px 32px;width:100%;max-width:340px;text-align:center;">
+        <div class="card" style="background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(124,58,237,0.12);padding:36px 32px;width:100%;max-width:340px;text-align:center;">
           <div style="font-size:2.4rem;margin-bottom:10px;">🔒</div>
           <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;">${noPin ? 'Set a Parent PIN' : 'Parent View'}</h2>
           <p style="font-size:0.88rem;color:#6b7280;margin-bottom:20px;">${noPin ? 'Choose a 4-digit PIN to protect parent settings' : 'Enter your 4-digit Parent Portal PIN'}</p>
@@ -540,24 +540,24 @@
           const streakEmoji = currentStreak >= 14 ? '🌙🔥' : currentStreak >= 7 ? '⚡🔥' : currentStreak >= 3 ? '🔥' : '📅';
           weeklySummaryEl.innerHTML = `
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:16px;">
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div class="stat-card" style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#7c3aed;">${storiesThisWeek}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Stories This Week</div>
               </div>
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div class="stat-card" style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#2563eb;">${mathThisWeek}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Math Quizzes</div>
               </div>
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div class="stat-card" style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#10b981;">${streakEmoji} ${currentStreak}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Day Streak</div>
               </div>
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div class="stat-card" style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#f59e0b;">🏅 ${badges.length}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Badges Earned</div>
               </div>
             </div>
-            <div style="background:#f3f4f6;border-radius:12px;padding:14px 16px;">
+            <div class="setting-row" style="background:#f3f4f6;border-radius:12px;padding:14px 16px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <span style="font-size:0.82rem;font-weight:800;color:#7c3aed;">📅 Weekly Goal</span>
                 <span style="font-size:0.82rem;font-weight:700;color:#6b7280;">${storiesThisWeek} / ${weeklyGoal} stories</span>
@@ -596,7 +596,7 @@
             const stars = a.starsEarned || 0;
             let starsStr = '';
             for (let i = 0; i < Math.min(stars, 8); i++) starsStr += '⭐';
-            return `<div style="background:#fff;border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
+            return `<div class="activity-row" style="background:#fff;border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
               <div style="font-size:1.6rem;flex-shrink:0;">${icon}</div>
               <div style="flex:1;min-width:0;">
                 <div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title || a.storyId || a.setId || 'Activity'}</div>
