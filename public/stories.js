@@ -24847,6 +24847,1046 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     ]
   },
 
+  // ── NEW ── lemonade-stand-mix-up
+  {
+    "id": "lemonade-stand-mix-up",
+    "title": "The Lemonade Stand Mix-Up",
+    "topic": "fiction",
+    "coverEmoji": "🍋",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 283,
+    "readTimeMin": 1,
+    "text": "Priya and her cousin Dev set up a lemonade stand on the corner of Palm Street. They had a pitcher, a stack of paper cups, and a sign that said LEMONADE 50¢. By noon the sun was blazing, and the line was long.\n\n\"This is going to make us rich!\" Dev said, counting the coins in the jar.\n\nPriya poured a cup for a woman in a green hat. The woman handed her a five-dollar bill. Priya gave her four dollars and fifty cents in **change**. Then she looked in the cash box and gasped. Under the bills was a **crumpled** ten-dollar bill. It had not come from any of their customers. It was folded small, as if someone had dropped it by accident.\n\n\"Finders keepers,\" Dev whispered. \"We earned it.\"\n\nPriya frowned. A few minutes earlier she had seen a man in a blue cap who looked **frantic**. He had been patting his pockets and staring at the ground. \"I don't think it's ours,\" she said. \"That man looked really upset.\"\n\n\"He's gone now,\" said Dev.\n\n\"Then we'll watch for him,\" Priya said. She wrote a new line on the sign: LOST SOMETHING? ASK US.\n\nTwenty minutes later, the man in the blue cap came hurrying back, out of breath. \"I dropped my lunch money,\" he said. Priya asked how much it was and what kind of bill. When he answered correctly, she handed over the ten dollars.\n\nThe man smiled so widely that his eyes crinkled. \"Thank you. You two are **honest**. I'll take three lemonades, and you keep the change.\"\n\nDev looked at the coins in his hand and grinned **sheepishly**. \"Okay,\" he admitted. \"That felt better than finders keepers.\"",
+    "vocabulary": [
+      {
+        "word": "change",
+        "definition": "The coins and small bills a seller gives back when you pay with more money than something costs.",
+        "example": "She got two dollars in change after paying with a five-dollar bill."
+      },
+      {
+        "word": "crumpled",
+        "definition": "Squeezed or folded into wrinkles.",
+        "example": "He found a crumpled note at the bottom of his backpack."
+      },
+      {
+        "word": "frantic",
+        "definition": "Very worried and rushing around because something is wrong.",
+        "example": "The frantic girl searched everywhere for her lost puppy."
+      },
+      {
+        "word": "honest",
+        "definition": "Telling the truth and doing the right thing, even when no one is watching.",
+        "example": "The honest boy returned the wallet he found."
+      },
+      {
+        "word": "sheepishly",
+        "definition": "In an embarrassed way because you know you did something wrong.",
+        "example": "He sheepishly admitted that he had eaten the last cookie."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the best theme of this story?",
+        "options": [
+          "Lemonade is the best way to earn money.",
+          "Cousins should always agree.",
+          "Being honest is the right choice, even when no one would know.",
+          "It is important to count your money carefully."
+        ],
+        "correctIndex": 2,
+        "explanation": "Priya returns the money even though she could have kept it, and Dev learns that being honest feels better. That lesson is the theme."
+      },
+      {
+        "question": "Why did Priya think the ten-dollar bill belonged to the man in the blue cap?",
+        "options": [
+          "He told her he had lost it before he left.",
+          "She remembered him searching his pockets and looking worried.",
+          "It was in his lemonade cup.",
+          "Dev told her it was his."
+        ],
+        "correctIndex": 1,
+        "explanation": "Priya had seen him patting his pockets and staring at the ground, which made her think he had lost something."
+      },
+      {
+        "question": "In the story, what does the word \"frantic\" mean?",
+        "options": [
+          "very worried and in a hurry",
+          "calm and happy",
+          "sleepy and slow",
+          "angry at a friend"
+        ],
+        "correctIndex": 0,
+        "explanation": "He was patting his pockets and staring at the ground. Those clues show he was very worried and rushing."
+      },
+      {
+        "question": "How does Dev change from the beginning to the end of the story?",
+        "options": [
+          "He stops wanting to sell lemonade.",
+          "He goes from wanting to keep the money to feeling good about giving it back.",
+          "He becomes angry at Priya.",
+          "He decides to count the coins again."
+        ],
+        "correctIndex": 1,
+        "explanation": "At first Dev says \"Finders keepers\", but at the end he admits that returning the money \"felt better\"."
+      },
+      {
+        "question": "Why did Priya add a new line to the sign?",
+        "options": [
+          "So customers would buy more lemonade.",
+          "So the man who lost the money would know to ask them.",
+          "So Dev would stop arguing.",
+          "To list a lower price."
+        ],
+        "correctIndex": 1,
+        "explanation": "The sign \"LOST SOMETHING? ASK US\" helped the man who lost the money find out that they had it."
+      }
+    ]
+  },
+
+  // ── NEW ── nico-and-the-kayak
+  {
+    "id": "nico-and-the-kayak",
+    "title": "Nico and the Kayak",
+    "topic": "fiction",
+    "coverEmoji": "🛶",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 297,
+    "readTimeMin": 1,
+    "text": "Nico paddled his kayak into the **mangrove** tunnel just after lunch. Overhead, tangled roots arched like the ribs of a giant whale, and green light **flickered** on the water. Dad had paddled this trail many times. Today he was waiting at the dock with a book, and Nico was proud to be exploring on his own for the first time.\n\nHe spotted a little blue heron, then a school of silver minnows, then a crab climbing a root. He lost track of time. When he finally turned back, the water seemed lower. His paddle scraped bottom. The kayak slid to a stop in the mud.\n\n\"The tide,\" Nico whispered. That morning Dad had explained that the **tide** goes in and out about twice a day. Right now it was going out, and the tunnel was draining like a bathtub.\n\nNico's heart pounded. He could try to push the kayak, but the mud was deep and sticky. He could shout, but Dad was too far away. Then he remembered Dad's other rule: When you are not sure, stop and think.\n\nNico took a deep breath and **studied** the roots. They were wet up to a dark line about knee-high. That line showed how far the water had risen at high tide. The water had been that high before, and it would come back. All he had to do was wait safely and be ready.\n\nHe tied the kayak to a thick root, sat still, and counted the minutes. About an hour later, the water crept in around the **hull**, whispering through the roots. The kayak lifted free. Nico paddled back toward the sunlight, where Dad was waving from the dock.\n\n\"What took you so long?\" Dad laughed.\n\n\"I learned how the tide works,\" Nico said. \"The hard way.\"",
+    "vocabulary": [
+      {
+        "word": "mangrove",
+        "definition": "A tree that grows in salty water along the coast and has tangled roots above the water.",
+        "example": "Small fish hide in the roots of the mangrove."
+      },
+      {
+        "word": "flickered",
+        "definition": "Shone with an unsteady light that went on and off quickly.",
+        "example": "The candle flickered in the breeze."
+      },
+      {
+        "word": "tide",
+        "definition": "The rising and falling of the ocean water along the shore.",
+        "example": "At low tide, the beach was covered with shells."
+      },
+      {
+        "word": "hull",
+        "definition": "The main body of a boat that sits in the water.",
+        "example": "Water slapped against the hull of the boat."
+      },
+      {
+        "word": "studied",
+        "definition": "Looked at something carefully to understand it.",
+        "example": "She studied the map before choosing a path."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What problem does Nico face in the story?",
+        "options": [
+          "He drops his paddle in the water.",
+          "His kayak gets stuck in mud when the tide goes out.",
+          "He cannot find the dock.",
+          "A heron chases him."
+        ],
+        "correctIndex": 1,
+        "explanation": "The tide went out, the water got shallow, and the kayak \"slid to a stop in the mud\"."
+      },
+      {
+        "question": "What does the dark line on the roots tell Nico?",
+        "options": [
+          "The roots are very old.",
+          "The tide will never come back.",
+          "The water had reached that high before, so it would rise again.",
+          "A crab lives there."
+        ],
+        "correctIndex": 2,
+        "explanation": "The line showed how high the water went at high tide, so Nico figured the tide would return."
+      },
+      {
+        "question": "Which sentence best states the theme of the story?",
+        "options": [
+          "Staying calm and thinking carefully can solve a problem.",
+          "Kayaks are dangerous.",
+          "Kids should never paddle alone.",
+          "Mangroves are the best place to explore."
+        ],
+        "correctIndex": 0,
+        "explanation": "Nico does not panic. He stops, thinks, and uses what he knows to get out of trouble."
+      },
+      {
+        "question": "In the story, what does \"flickered\" mean?",
+        "options": [
+          "stayed completely still",
+          "shone and moved with an unsteady light",
+          "turned dark",
+          "made a loud noise"
+        ],
+        "correctIndex": 1,
+        "explanation": "Light coming through leaves moves and changes. Flickered tells how the light looked on the water."
+      },
+      {
+        "question": "Which detail best shows that Nico is proud at the start?",
+        "options": [
+          "He saw a heron and some minnows.",
+          "He paddled into the tunnel just after lunch.",
+          "He was proud to be exploring on his own for the first time.",
+          "His dad was reading a book."
+        ],
+        "correctIndex": 2,
+        "explanation": "The narrator tells us directly that Nico felt proud to explore alone."
+      }
+    ]
+  },
+
+  // ── NEW ── night-the-power-went-out
+  {
+    "id": "night-the-power-went-out",
+    "title": "The Night the Power Went Out",
+    "topic": "character",
+    "coverEmoji": "🔦",
+    "coverColor": "#fde68a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 240,
+    "readTimeMin": 1,
+    "text": "When the storm knocked out the power, Marcus **groaned**. His tablet screen went black. The television clicked off. Even the refrigerator stopped humming.\n\n\"This is the worst night ever,\" he said.\n\nMom set a battery lantern in the middle of the living room floor. Grandma Rosa pulled out a deck of cards. His little sister Lucia dragged blankets from the hall closet and built a fort between the couch and the chair.\n\n\"There's nothing to do,\" Marcus **muttered**. He crossed his arms.\n\nGrandma began **shuffling**. \"When I was your age, the lights went out all the time in my village. Do you know what we did? We told stories until we fell asleep.\"\n\n\"Tell one!\" Lucia begged, crawling into the fort.\n\nSo Grandma told about the day a goat wandered into her school and ate the teacher's hat. Lucia laughed so hard she got the hiccups. Mom told about her first time riding a bus alone. Even Marcus **chuckled**, though he tried to hide it. Then Grandma dealt the cards, and they played Go Fish by lantern light while rain tapped on the windows.\n\nHours passed before anyone noticed. At ten o'clock the lights flickered back on. The refrigerator hummed. The television **blared** a commercial. Marcus looked at the bright screen. For the first time all night, he wished it were off.\n\n\"Can we turn the lantern back on?\" he asked.\n\nHis family laughed, and Mom clicked off the lamp.",
+    "vocabulary": [
+      {
+        "word": "groaned",
+        "definition": "Made a low sound to show you are unhappy or annoyed.",
+        "example": "He groaned when he saw how much homework he had."
+      },
+      {
+        "word": "muttered",
+        "definition": "Said something quietly, usually in an unhappy way.",
+        "example": "She muttered under her breath about the rain."
+      },
+      {
+        "word": "chuckled",
+        "definition": "Laughed quietly.",
+        "example": "Grandpa chuckled at the funny cartoon."
+      },
+      {
+        "word": "blared",
+        "definition": "Made a very loud sound.",
+        "example": "The horn blared as the truck passed by."
+      },
+      {
+        "word": "shuffling",
+        "definition": "Mixing up playing cards by sliding them over one another.",
+        "example": "He kept shuffling the cards before each game."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the theme of this story?",
+        "options": [
+          "Storms are scary.",
+          "Spending time together can be better than using screens.",
+          "Grandmothers know many card games.",
+          "Lanterns work better than lamps."
+        ],
+        "correctIndex": 1,
+        "explanation": "Marcus starts out upset but has a great time with his family. At the end he wishes the screen were off. The lesson is that time together can matter more than screens."
+      },
+      {
+        "question": "How does Marcus feel at the beginning, and how does he feel at the end?",
+        "options": [
+          "happy at first, then bored",
+          "annoyed at first, then glad to be with his family",
+          "scared at first, then angry",
+          "sleepy at first, then excited about a game"
+        ],
+        "correctIndex": 1,
+        "explanation": "He groans and mutters at first, but by the end he does not want the lights back on."
+      },
+      {
+        "question": "In the story, what does the word \"muttered\" mean?",
+        "options": [
+          "shouted proudly",
+          "sang",
+          "said quietly in an unhappy way",
+          "whispered a secret"
+        ],
+        "correctIndex": 2,
+        "explanation": "Marcus crossed his arms and said \"There's nothing to do\". He was unhappy, so muttered means he spoke quietly and grumpily."
+      },
+      {
+        "question": "Which event is the turning point in the story?",
+        "options": [
+          "The storm knocks out the power.",
+          "Grandma Rosa begins telling stories.",
+          "Lucia builds a blanket fort.",
+          "The lights come back on."
+        ],
+        "correctIndex": 1,
+        "explanation": "Once Grandma begins telling stories, the family starts laughing and Marcus begins to enjoy the evening."
+      },
+      {
+        "question": "Why does Marcus wish the screen were off at the end?",
+        "options": [
+          "It was too bright and loud compared to the cozy evening he had enjoyed.",
+          "His tablet was broken.",
+          "He was too tired to watch TV.",
+          "He did not like commercials."
+        ],
+        "correctIndex": 0,
+        "explanation": "After a fun night together, the bright, noisy screen felt less special than the lantern and the stories."
+      }
+    ]
+  },
+
+  // ── NEW ── grandpas-fishing-rule
+  {
+    "id": "grandpas-fishing-rule",
+    "title": "Grandpa's Fishing Rule",
+    "topic": "character",
+    "coverEmoji": "🎣",
+    "coverColor": "#bae6fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 251,
+    "readTimeMin": 1,
+    "text": "Every Saturday morning, Grandpa and I fished off the old wooden pier. He had one **strict** rule, and he said it every single time: \"Take only what you need, and thank the water.\"\n\nI used to roll my eyes. Thank the water? That seemed silly. I just wanted to catch the biggest fish.\n\nOne Saturday, I hooked something heavy. I **reeled** and reeled until my arms burned. Up came a huge redfish, shining like a new copper penny. \"Look at it!\" I cried. \"I'll show everyone at school!\"\n\nGrandpa measured it against the ruler painted on the pier. His face went quiet. \"This one is over the **limit**,\" he said. \"Fish this big have to go back. They're the ones that lay the most eggs. If we keep too many of them, there won't be any more redfish.\"\n\nI felt my chest tighten. \"But it's my biggest ever.\"\n\n\"I know,\" Grandpa said gently. \"That's why it matters.\"\n\nI held the fish in the water until it kicked free and disappeared. For a moment I felt a sting of **disappointment**. Then I watched its copper tail flash in the green water, and something warm replaced the sting.\n\n\"Thank you,\" I whispered to the water.\n\nGrandpa smiled, squeezed my shoulder, and **baited** my hook again.\n\nThe next Saturday I did not catch anything. I did not mind. Grandpa had taught me that the best part of fishing is not the catch. It is being a good part of the place where you fish.",
+    "vocabulary": [
+      {
+        "word": "reeled",
+        "definition": "Pulled in a fishing line by turning the handle on a reel.",
+        "example": "She reeled in the line slowly."
+      },
+      {
+        "word": "limit",
+        "definition": "The most that is allowed.",
+        "example": "There is a limit of two cookies per person."
+      },
+      {
+        "word": "disappointment",
+        "definition": "A sad feeling when something you hoped for does not happen.",
+        "example": "His disappointment showed when the game was canceled."
+      },
+      {
+        "word": "baited",
+        "definition": "Put food on a hook to attract a fish.",
+        "example": "Dad baited the hook with a small shrimp."
+      },
+      {
+        "word": "strict",
+        "definition": "Very firm about rules that must be followed.",
+        "example": "The coach was strict about being on time."
+      }
+    ],
+    "questions": [
+      {
+        "question": "From whose point of view is this story told?",
+        "options": [
+          "Grandpa, in the first person",
+          "The narrator (a grandchild), in the first person",
+          "An outside narrator, in the third person",
+          "The redfish, in the first person"
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator uses \"I\" and \"my\" and tells about Grandpa. It is told by the grandchild in first person."
+      },
+      {
+        "question": "Why does Grandpa say the fish must go back?",
+        "options": [
+          "It is too small to eat.",
+          "It is over the size limit, and large fish lay the most eggs.",
+          "Grandpa does not like redfish.",
+          "The pier is closed."
+        ],
+        "correctIndex": 1,
+        "explanation": "Grandpa explains that big fish lay the most eggs, so returning them helps keep fish in the water."
+      },
+      {
+        "question": "How does the narrator feel after letting the fish go?",
+        "options": [
+          "only angry",
+          "a little disappointed at first, then warm and good inside",
+          "embarrassed",
+          "bored"
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator feels \"a sting of disappointment\" and then \"something warm\" replaces it."
+      },
+      {
+        "question": "Which sentence best states the theme?",
+        "options": [
+          "The biggest fish is always the best.",
+          "Doing the right thing for nature can matter more than winning.",
+          "Fishing is only for grandparents.",
+          "You should never go fishing on Saturdays."
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator gives up the biggest fish ever caught to protect the fish population. The lesson is about respecting nature."
+      },
+      {
+        "question": "What does the simile \"shining like a new copper penny\" describe?",
+        "options": [
+          "the sound of the fish",
+          "the color and shine of the fish",
+          "the weight of the fish",
+          "the price of the fish"
+        ],
+        "correctIndex": 1,
+        "explanation": "A new copper penny is shiny and orange-brown. The simile tells how the redfish looked in the sun."
+      }
+    ]
+  },
+
+  // ── NEW ── why-the-heron-stands-on-one-leg
+  {
+    "id": "why-the-heron-stands-on-one-leg",
+    "title": "Why the Heron Stands on One Leg",
+    "topic": "folktale",
+    "coverEmoji": "🦩",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 279,
+    "readTimeMin": 1,
+    "text": "Long ago, when the marsh was new, Heron was the proudest bird in the water. She had silver-blue feathers and legs as tall as cattails. \"No one is finer than I am,\" she told the other birds. She **strutted** past the frogs and turtles without saying hello. And whenever she hunted, she splashed and stomped and bragged, \"Watch how quickly I catch my fish!\"\n\nBut the fish were not fooled. They darted away from her **thrashing** legs and hid in the weeds. Every day Heron went hungry. Every day she told herself the fish were simply too slow to be caught.\n\nOne morning Old Turtle, who spent his days sunning quietly on a log, called out. \"Heron, I have watched you for many seasons. May I tell you something?\"\n\n\"What could a slow turtle teach me?\" Heron huffed.\n\n\"Only what I have learned by sitting still,\" said Turtle. \"Fish run from noise. They ignore what does not move.\"\n\nHeron wanted to scoff. But her belly ached with hunger. **Reluctantly**, she stood in the **shallows**. She lifted one leg and tucked it against her feathers. She did not splash. She did not brag. She only watched the water.\n\nMinutes passed. A minnow glided close. Then another. Quick as a blink, Heron's neck shot out, and she caught her first fish in many days.\n\n\"You were right,\" she said, bowing her head to Turtle. \"I thought being proud meant being loud. But the wise bird is the one who listens and waits.\"\n\nAnd that is why, to this very day, herons stand patiently on one leg in the shallows. They remember that **humility** and patience catch more than boasting ever could.",
+    "vocabulary": [
+      {
+        "word": "strutted",
+        "definition": "Walked in a proud way, showing off.",
+        "example": "The rooster strutted across the yard."
+      },
+      {
+        "word": "thrashing",
+        "definition": "Moving wildly and roughly.",
+        "example": "The thrashing fish splashed water everywhere."
+      },
+      {
+        "word": "reluctantly",
+        "definition": "Slowly and unwillingly, because you do not really want to.",
+        "example": "He reluctantly turned off the game and went to bed."
+      },
+      {
+        "word": "shallows",
+        "definition": "A part of a river, lake, or sea where the water is not deep.",
+        "example": "The children waded in the shallows."
+      },
+      {
+        "word": "humility",
+        "definition": "Not thinking you are better than others.",
+        "example": "The champion showed humility when she thanked her teammates."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the theme of this folktale?",
+        "options": [
+          "Fish are hard to catch.",
+          "Patience and humility are wiser than bragging.",
+          "Turtles are faster than herons.",
+          "Birds should not hunt."
+        ],
+        "correctIndex": 1,
+        "explanation": "Heron learns that being quiet, patient, and humble works better than being proud and loud."
+      },
+      {
+        "question": "Why did the fish swim away from Heron at first?",
+        "options": [
+          "They were hiding from Turtle.",
+          "She was splashing, stomping, and bragging.",
+          "She was too small to catch them.",
+          "They were sleeping."
+        ],
+        "correctIndex": 1,
+        "explanation": "Turtle says fish run from noise, and Heron was making a lot of it with her thrashing legs."
+      },
+      {
+        "question": "In the story, what does \"reluctantly\" mean?",
+        "options": [
+          "quickly and happily",
+          "angrily",
+          "slowly, because she did not really want to",
+          "quietly and sadly"
+        ],
+        "correctIndex": 2,
+        "explanation": "Heron wanted to scoff at Turtle but was hungry, so she did what he said without wanting to."
+      },
+      {
+        "question": "\"Quick as a blink\" is an example of which kind of figurative language?",
+        "options": [
+          "simile",
+          "metaphor",
+          "idiom",
+          "hyperbole"
+        ],
+        "correctIndex": 0,
+        "explanation": "It compares Heron's speed to a blink using the word \"as\". That is a simile."
+      },
+      {
+        "question": "This folktale explains why something is the way it is. What does it explain?",
+        "options": [
+          "why turtles sit on logs",
+          "why herons stand on one leg in the shallows",
+          "why fish live in marshes",
+          "why marshes dry up"
+        ],
+        "correctIndex": 1,
+        "explanation": "The last paragraph says \"that is why, to this very day, herons stand patiently on one leg\"."
+      }
+    ]
+  },
+
+  // ── NEW ── how-a-bill-becomes-a-law
+  {
+    "id": "how-a-bill-becomes-a-law",
+    "title": "How a Bill Becomes a Law",
+    "topic": "civics",
+    "coverEmoji": "🏛️",
+    "coverColor": "#e0e7ff",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 290,
+    "readTimeMin": 1,
+    "text": "Every law in the United States starts as an idea. Maybe someone thinks a school crosswalk needs a bright flashing light. How does that idea travel all the way to becoming a law? It follows a step-by-step path through Congress.\n\n**Step 1: The idea becomes a bill.** A member of Congress writes the idea down as a **bill** and introduces it. A bill is a written plan for a new law. Most bills can start in either the House of Representatives or the Senate. Together, these two groups are called **chambers** of Congress.\n\n**Step 2: The committee.** The bill is sent to a small **committee**, a group of members who study one topic. They may listen to experts, change the wording, and then vote. If the committee says no, the bill usually stops here. If it says yes, the bill moves on.\n\n**Step 3: The vote.** Next, the whole **chamber** debates the bill and votes. To pass, the bill needs a **majority**, which means more than half of the votes.\n\n**Step 4: The other chamber.** Now the bill goes to the other chamber, which repeats the same steps. If the second chamber changes the bill, both chambers must agree on one final version.\n\n**Step 5: The President.** When Congress passes the bill, it goes to the President. The President can sign it, and then it becomes law. Or the President can **veto** it, which means saying no. Even then, a bill still has a chance. If two-thirds of each chamber vote to pass it again, the veto is overridden and the bill becomes law anyway.\n\nNot many bills make it all the way. But the long path helps make sure many people look at a law before it affects everyone.",
+    "vocabulary": [
+      {
+        "word": "bill",
+        "definition": "A written plan for a new law that is suggested to Congress.",
+        "example": "The bill would add more bike lanes to the city."
+      },
+      {
+        "word": "chamber",
+        "definition": "One of the two groups that make up Congress, the House or the Senate.",
+        "example": "The Senate is one chamber of Congress."
+      },
+      {
+        "word": "committee",
+        "definition": "A small group of people chosen to study a topic and make recommendations.",
+        "example": "A committee studied the plan before the vote."
+      },
+      {
+        "word": "majority",
+        "definition": "More than half of a group.",
+        "example": "A majority of the class wanted pizza for the party."
+      },
+      {
+        "word": "veto",
+        "definition": "To refuse to approve a bill so it cannot become law.",
+        "example": "The President decided to veto the bill."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "The President is the most powerful person in government.",
+          "A bill follows a step-by-step path through Congress before it can become a law.",
+          "Every idea for a law becomes a law.",
+          "Committees write all of the laws."
+        ],
+        "correctIndex": 1,
+        "explanation": "The whole passage explains the steps a bill takes. That path is the central idea."
+      },
+      {
+        "question": "How is this passage mostly organized?",
+        "options": [
+          "by comparing two groups",
+          "in sequence, with steps in order",
+          "with a problem and a solution",
+          "as a list of opinions"
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer labels Step 1 through Step 5 and tells what happens in order."
+      },
+      {
+        "question": "What happens right after a committee votes yes on a bill?",
+        "options": [
+          "The President signs it.",
+          "The whole chamber debates and votes on it.",
+          "It becomes a law.",
+          "The bill goes back to the person who wrote it."
+        ],
+        "correctIndex": 1,
+        "explanation": "Step 3 follows the committee: the whole chamber debates and votes."
+      },
+      {
+        "question": "What does \"veto\" mean in this passage?",
+        "options": [
+          "to say no to a bill",
+          "to write a bill",
+          "to count votes",
+          "to join a committee"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says veto means saying no."
+      },
+      {
+        "question": "How can a bill become law even if the President vetoes it?",
+        "options": [
+          "The President changes his mind later.",
+          "Two-thirds of each chamber vote to pass it again.",
+          "The committee votes again.",
+          "It cannot become a law."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a veto can be overridden if two-thirds of each chamber vote to pass the bill again."
+      }
+    ]
+  },
+
+  // ── NEW ── why-do-we-have-seasons
+  {
+    "id": "why-do-we-have-seasons",
+    "title": "Why Do We Have Seasons?",
+    "topic": "science",
+    "coverEmoji": "🍂",
+    "coverColor": "#fed7aa",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 288,
+    "readTimeMin": 1,
+    "text": "Many people think summer happens because Earth is closer to the Sun, and winter happens because Earth is farther away. It sounds sensible, but it is not true. In fact, Earth is a little closer to the Sun in early January, when it is winter for people in Florida!\n\nThe real cause of the seasons is Earth's **tilt**. Earth does not spin straight up and down. It leans, like a spinning top that is a little crooked, by about 23.5 degrees. As Earth travels once around the Sun, a trip called its **orbit** that takes one year, the tilt stays pointed in the same direction in space.\n\nThis means that during part of the year, the Northern **Hemisphere** (the top half of Earth, where Florida is) leans toward the Sun. The Sun's rays hit it more **directly**, and the days are longer. More hours of strong sunlight make the weather warm. That is summer.\n\nSix months later, the Northern Hemisphere leans away from the Sun. The rays come in at a lower angle and spread out, and the days are shorter. Less sunlight means colder weather. That is winter. Spring and fall happen in between, when neither half leans very far toward or away from the Sun.\n\nThe tilt also means that the two halves of Earth have opposite seasons. When children in Florida are enjoying summer vacation, children in Australia, in the Southern Hemisphere, are wearing winter coats.\n\nNear the **equator**, the imaginary line around the middle of Earth, the Sun's rays are strong all year long. Places there stay warm and have little change between seasons.\n\nSo the next time the days grow shorter, remember: it is not distance but tilt that is changing your weather.",
+    "vocabulary": [
+      {
+        "word": "tilt",
+        "definition": "To lean or slant to one side.",
+        "example": "The globe has a tilt, just like Earth does."
+      },
+      {
+        "word": "orbit",
+        "definition": "The path one object takes as it moves around another, such as Earth around the Sun.",
+        "example": "The Moon's orbit takes about a month."
+      },
+      {
+        "word": "hemisphere",
+        "definition": "One half of Earth, such as the northern or southern half.",
+        "example": "Florida is in the Northern Hemisphere."
+      },
+      {
+        "word": "equator",
+        "definition": "The imaginary line around the middle of Earth, halfway between the North and South Poles.",
+        "example": "It is hot all year at the equator."
+      },
+      {
+        "word": "directly",
+        "definition": "In a straight line, without bending or turning.",
+        "example": "The sunlight shone directly on the desk."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the passage?",
+        "options": [
+          "Earth is closer to the Sun in summer.",
+          "Earth's tilt, not its distance from the Sun, causes the seasons.",
+          "Australia has the best weather.",
+          "The Sun gets hotter and colder through the year."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage first clears up the common mistake about distance and then explains that tilt is the real cause."
+      },
+      {
+        "question": "What does the passage say about a common idea?",
+        "options": [
+          "It is true because Earth is closer to the Sun in July.",
+          "It is not true because Earth is a little closer to the Sun in early January.",
+          "It is true for Australia only.",
+          "It was proven by Florida scientists."
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer says the idea sounds sensible but is not true, since Earth is closer to the Sun in January."
+      },
+      {
+        "question": "Why is it summer when the Northern Hemisphere leans toward the Sun?",
+        "options": [
+          "The Sun is bigger.",
+          "The Sun's rays hit more directly and days are longer.",
+          "Earth stops moving.",
+          "The Moon blocks the cold."
+        ],
+        "correctIndex": 1,
+        "explanation": "Leaning toward the Sun gives more direct light and longer days, so it gets warmer."
+      },
+      {
+        "question": "What is the season in Australia when it is summer in Florida?",
+        "options": [
+          "summer",
+          "spring",
+          "winter",
+          "fall"
+        ],
+        "correctIndex": 2,
+        "explanation": "The two hemispheres lean in opposite directions, so their seasons are opposite."
+      },
+      {
+        "question": "Why is there little change between seasons near the equator?",
+        "options": [
+          "The Sun's rays are strong there all year.",
+          "It is always winter there.",
+          "Earth does not tilt there.",
+          "The ocean cools the air."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says near the equator the Sun's rays are strong all year long, so places stay warm."
+      }
+    ]
+  },
+
+  // ── NEW ── honey-bee-or-wasp
+  {
+    "id": "honey-bee-or-wasp",
+    "title": "Honey Bee or Wasp? How to Tell Them Apart",
+    "topic": "science",
+    "coverEmoji": "🐝",
+    "coverColor": "#fef08a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 275,
+    "readTimeMin": 1,
+    "text": "A yellow-and-black insect buzzes near your picnic. Is it a honey bee or a wasp? Many people cannot tell, but the two insects are quite different. Learning how to tell them apart helps us understand why both matter.\n\n**What they share.** Honey bees and wasps are both insects. Each has six legs, four wings, and three body parts. Both can sting. Both live in groups called **colonies**, and both are often yellow and black.\n\n**How they look.** A honey bee is rounded and covered in tiny hairs, so it looks fuzzy. It is usually golden brown with dark stripes. A wasp has a smooth, shiny body and a very narrow \"waist\" between its middle and its back end. Its bright yellow and black stripes look sharp and clear.\n\n**What they eat.** Honey bees eat **nectar**, the sweet liquid inside flowers, and they carry pollen from flower to flower. This helps plants make seeds and fruit. We say that bees **pollinate** plants. Many wasps, on the other hand, are **predators**. They hunt caterpillars, flies, and other insects to feed their young. That helps keep garden **pests** under control.\n\n**How they sting.** A honey bee's stinger has tiny barbs, like the barbs on a fishhook. When it stings a person or another large animal, the stinger usually stays behind, and the bee dies. Most wasps have smooth stingers, so they can sting more than once.\n\n**Why it matters.** Neither insect is a villain. Bees give us honey and help grow much of our food. Wasps protect plants by eating pests. If you stay calm and do not swat at them, either one will usually leave you alone.",
+    "vocabulary": [
+      {
+        "word": "nectar",
+        "definition": "The sweet liquid made by flowers that bees and other insects drink.",
+        "example": "The hummingbird sipped nectar from the red flower."
+      },
+      {
+        "word": "pollinate",
+        "definition": "To carry pollen from one flower to another so plants can make seeds and fruit.",
+        "example": "Bees pollinate apple blossoms in the spring."
+      },
+      {
+        "word": "predators",
+        "definition": "Animals that hunt and eat other animals.",
+        "example": "Hawks and owls are predators."
+      },
+      {
+        "word": "pests",
+        "definition": "Insects or animals that harm crops or bother people.",
+        "example": "Ladybugs eat pests that harm garden plants."
+      },
+      {
+        "word": "colonies",
+        "definition": "Large groups of animals that live and work together.",
+        "example": "Ants live in colonies under the ground."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main purpose of this passage?",
+        "options": [
+          "to persuade readers to stay away from all insects",
+          "to explain how honey bees and wasps are alike and different",
+          "to tell a story about a picnic",
+          "to teach how to make honey"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains what bees and wasps share, how they differ, and why both matter."
+      },
+      {
+        "question": "Which text structure does the writer mainly use?",
+        "options": [
+          "sequence",
+          "problem and solution",
+          "compare and contrast",
+          "cause and effect"
+        ],
+        "correctIndex": 2,
+        "explanation": "The writer tells how the insects are alike (\"What they share\") and how they differ (looks, food, stings)."
+      },
+      {
+        "question": "Which detail would help you tell a honey bee from a wasp by sight?",
+        "options": [
+          "A honey bee is fuzzy and rounded; a wasp is smooth with a narrow waist.",
+          "Both have six legs.",
+          "Both live in colonies.",
+          "Both can sting."
+        ],
+        "correctIndex": 0,
+        "explanation": "Only differences help tell them apart. The passage says honey bees look fuzzy and wasps look smooth with a narrow waist."
+      },
+      {
+        "question": "In this passage, what does \"pollinate\" mean?",
+        "options": [
+          "to hunt other insects",
+          "to carry pollen between flowers so plants can make seeds and fruit",
+          "to make honey",
+          "to build a nest"
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer explains it right after the word: bees carry pollen from flower to flower and plants make seeds and fruit."
+      },
+      {
+        "question": "How are many wasps helpful to people?",
+        "options": [
+          "They make honey.",
+          "They pollinate every flower.",
+          "They eat pests that harm plants.",
+          "They scare other insects away with noise."
+        ],
+        "correctIndex": 2,
+        "explanation": "Many wasps are predators that hunt insects like caterpillars, which helps keep garden pests under control."
+      }
+    ]
+  },
+
+  // ── NEW ── how-we-hear
+  {
+    "id": "how-we-hear",
+    "title": "How We Hear: A Sound's Journey",
+    "topic": "science",
+    "coverEmoji": "👂",
+    "coverColor": "#fbcfe8",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 263,
+    "readTimeMin": 1,
+    "text": "A dog barks across the street. In less than a second, you know it is a dog, and you even know which way to look. How does a sound in the air become something your brain understands? The answer is a short journey through your ear.\n\nEvery sound starts with a **vibration**, a very fast back-and-forth movement. A barking dog's voice shakes the air, and the shaking spreads out in waves, like ripples on a pond.\n\n**The outer ear.** The part of your ear that you can see is shaped like a funnel. It collects sound waves and sends them into your ear canal.\n\n**The eardrum.** At the end of the canal is a thin, tight piece of skin called the **eardrum**. When sound waves reach it, it vibrates like the top of a drum.\n\n**The tiny bones.** The eardrum moves three tiny bones, the smallest in your whole body. They pass the vibrations along and make them stronger.\n\n**The cochlea.** The vibrations then reach the **cochlea**, a snail-shaped tube filled with fluid. Inside are thousands of tiny hair cells. As the fluid moves, the hair cells bend and turn the movement into electrical **signals**.\n\n**The nerve and the brain.** The signals race along a **nerve** to the brain. The brain sorts them out and tells you: \"That is a dog barking!\"\n\nIt is important to protect your ears. Very loud sounds can damage the hair cells in the cochlea, and the body does not grow new ones. That is why people wear ear protection near loud machines and turn the music down.",
+    "vocabulary": [
+      {
+        "word": "vibration",
+        "definition": "A very fast back-and-forth movement.",
+        "example": "You can feel the vibration of a guitar string when you touch it."
+      },
+      {
+        "word": "eardrum",
+        "definition": "A thin, tight piece of skin inside the ear that vibrates when sound hits it.",
+        "example": "Sound waves make your eardrum vibrate."
+      },
+      {
+        "word": "cochlea",
+        "definition": "A snail-shaped, fluid-filled tube in the inner ear that helps turn sound into signals for the brain.",
+        "example": "The cochlea contains thousands of tiny hair cells."
+      },
+      {
+        "word": "signals",
+        "definition": "Messages sent from one place to another, such as electrical messages to the brain.",
+        "example": "Nerves send signals to the brain."
+      },
+      {
+        "word": "nerve",
+        "definition": "A bundle of fibers that carries messages between the brain and the body.",
+        "example": "A nerve carries signals from the ear to the brain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the passage?",
+        "options": [
+          "Dogs bark very loudly.",
+          "Hearing happens when sound travels through parts of the ear and signals reach the brain.",
+          "The eardrum is the most important part of the body.",
+          "Loud music is good for the ears."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage follows a sound through the ear and to the brain."
+      },
+      {
+        "question": "What happens right after sound waves reach the eardrum?",
+        "options": [
+          "The brain tells you what the sound is.",
+          "The eardrum vibrates and moves three tiny bones.",
+          "The cochlea sends a signal.",
+          "The outer ear collects the sound."
+        ],
+        "correctIndex": 1,
+        "explanation": "The eardrum vibrates, and it moves the three tiny bones. The brain comes at the end."
+      },
+      {
+        "question": "What do the hair cells in the cochlea do?",
+        "options": [
+          "They keep the ear warm.",
+          "They turn movement into electrical signals.",
+          "They hold the eardrum in place.",
+          "They make sounds."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the hair cells bend and turn the movement into electrical signals."
+      },
+      {
+        "question": "In the passage, what is a \"vibration\"?",
+        "options": [
+          "a quiet sound",
+          "a fast back-and-forth movement",
+          "a part of the ear",
+          "a kind of nerve"
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer defines it right after the word as \"a very fast back-and-forth movement\"."
+      },
+      {
+        "question": "Why is it important to protect your ears from very loud sounds?",
+        "options": [
+          "Loud sounds can damage hair cells, and the body does not grow new ones.",
+          "Loud sounds make the eardrum thicker.",
+          "Loud sounds make the cochlea grow.",
+          "Loud sounds only matter to dogs."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says loud sounds can damage the hair cells and the body does not grow new ones."
+      }
+    ]
+  },
+
+  // ── NEW ── ben-franklin-problem-solver
+  {
+    "id": "ben-franklin-problem-solver",
+    "title": "Ben Franklin: Inventor and Problem Solver",
+    "topic": "biography",
+    "coverEmoji": "⚡",
+    "coverColor": "#fef3c7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 296,
+    "readTimeMin": 1,
+    "text": "Benjamin Franklin was born in Boston in 1706, one of seventeen children in a busy family. He loved to read, but his family could not afford to keep him in school past the age of ten. So he went to work, first in his father's candle shop and later as a printer. Whenever he could, he kept reading and learning on his own.\n\nFranklin had a special habit. When he noticed a problem, he asked, \"How could I fix this?\" That habit led to many useful ideas.\n\nWhen he grew up, Franklin wanted to read more books but could not afford them. In 1731, he and his friends started a library in Philadelphia where members shared their books. It is one of the first lending libraries in America and the idea spread to other towns.\n\nFranklin was also an **inventor**. He designed a stove that gave off more heat with less smoke. He noticed that his glasses were awkward because he needed one pair to read and another to see far away, so he **invented** glasses with two kinds of lenses in one frame, now called bifocals.\n\nHe was fascinated by lightning. In 1752, he studied how electricity behaves and suggested that a pointed metal rod on top of a building could safely guide lightning into the ground. This **lightning rod** protected homes from fires, and it is still used today.\n\nFranklin never **patented** his inventions. A patent would have given him the sole right to sell them. He believed that useful ideas should be shared so everyone could **benefit**.\n\nFranklin also helped write the Declaration of Independence and helped form the new country. He died in 1790 at the age of 84. People still remember him as a curious thinker who turned problems into solutions.",
+    "vocabulary": [
+      {
+        "word": "inventor",
+        "definition": "A person who thinks up and makes something new.",
+        "example": "The inventor built a machine that sorts mail."
+      },
+      {
+        "word": "invented",
+        "definition": "Made or thought up something for the first time.",
+        "example": "Franklin invented bifocal glasses."
+      },
+      {
+        "word": "lightning rod",
+        "definition": "A metal rod on top of a building that guides lightning safely into the ground.",
+        "example": "The lightning rod kept the barn safe during the storm."
+      },
+      {
+        "word": "patented",
+        "definition": "Got an official paper giving only you the right to make and sell your invention.",
+        "example": "She patented her new kind of toy."
+      },
+      {
+        "word": "benefit",
+        "definition": "To be helped or to gain something good.",
+        "example": "Everyone in town can benefit from a new library."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "Benjamin Franklin was the first printer in America.",
+          "Franklin was a curious problem solver whose ideas helped many people.",
+          "Lightning is dangerous.",
+          "Franklin did not like school."
+        ],
+        "correctIndex": 1,
+        "explanation": "Each paragraph shows Franklin noticing a problem and creating a solution that helped others."
+      },
+      {
+        "question": "Which invention solved the problem of needing two pairs of glasses?",
+        "options": [
+          "the lightning rod",
+          "the stove",
+          "bifocals",
+          "the library"
+        ],
+        "correctIndex": 2,
+        "explanation": "Franklin put two kinds of lenses in one frame to solve the problem of needing two pairs of glasses."
+      },
+      {
+        "question": "What does it mean that Franklin \"never patented his inventions\"?",
+        "options": [
+          "He did not invent anything.",
+          "He did not keep the sole right to sell them, so others could use them.",
+          "He forgot to write them down.",
+          "He sold them for high prices."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that a patent would have given him the sole right to sell the inventions, but he wanted ideas to be shared."
+      },
+      {
+        "question": "How did the library Franklin and his friends started work?",
+        "options": [
+          "Members shared their books.",
+          "Only the richest people could use it.",
+          "It only held Franklin's books.",
+          "It was open only on weekends."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says it was a library \"where members shared their books\"."
+      },
+      {
+        "question": "What is the author's perspective on Franklin?",
+        "options": [
+          "The author thinks he was lucky.",
+          "The author admires him as a curious thinker who solved problems.",
+          "The author thinks he was careless.",
+          "The author thinks his ideas were not useful."
+        ],
+        "correctIndex": 1,
+        "explanation": "Words like \"special habit\", \"useful ideas\", and \"curious thinker\" show the author admires Franklin."
+      }
+    ]
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
