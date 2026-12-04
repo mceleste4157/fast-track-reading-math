@@ -105,6 +105,7 @@
     .module-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
     .module-card.reading { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; }
     .module-card.typing  { background: linear-gradient(135deg, #0891b2, #0e7490); color: #fff; }
+    .module-card.skills  { background: linear-gradient(135deg, #db2777, #f97316); color: #fff; }
     .module-card.math-open { background: linear-gradient(135deg, #2563eb, #10b981); color: #fff; }
     .module-card.math-locked { background: #f3f4f6; color: #6b7280; cursor: default; }
     .module-card.math-locked:hover { transform: none; box-shadow: 0 4px 20px rgba(0,0,0,0.10); }
@@ -256,6 +257,14 @@
           <div class="mod-body">
             <div class="mod-title">Reading Library</div>
             <div class="mod-sub" id="reading-sub">30 stories • vocab warm-up • quizzes</div>
+          </div>
+          <div class="mod-badge">Go! →</div>
+        </a>
+        <a href="skills.html" class="module-card skills">
+          <div class="mod-icon">🧠</div>
+          <div class="mod-body">
+            <div class="mod-title">Reading Skills</div>
+            <div class="mod-sub">Short practice on FAST test skills</div>
           </div>
           <div class="mod-badge">Go! →</div>
         </a>
@@ -1291,14 +1300,14 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
         '/__/firebase/init.js',
         '/index.html','/login.html','/library.html','/read.html',
         '/quiz.html','/results.html','/progress.html',
-        '/math.html','/math-quiz.html','/math-results.html',
+        '/math.html','/math-quiz.html','/math-results.html','/skills.html','/skills-quiz.html',
         '/spelling.html','/vocab.html','/vocab-game.html',
         '/trivia.html','/typing.html','/typing-practice.html','/story-type.html',
         '/paired-read.html','/spelling-quiz.html','/flashcards.html',
@@ -1312,7 +1321,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v24'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v25'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

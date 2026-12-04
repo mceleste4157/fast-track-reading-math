@@ -59,6 +59,40 @@ try {
   Object.keys(owner).forEach(t => { if (!MATH.some(s => s.topic === t)) fail('math-topics', `math-topics.js lists topic "${t}" that no set uses`); });
 } catch (e) { fail('math-topics', 'could not load math-topics.js: ' + e.message); }
 
+// 2c. Reading Skills Coach: every skill needs a valid benchmark, and every question a real answer key,
+//     four distinct options and a "why". A bad key would teach a child the wrong thing.
+try {
+  const ctx = { window: {} }; ctx.window = ctx;
+  ['skills-data.js', 'skills-literary.js', 'skills-informational.js'].forEach(f => vm.runInNewContext(read(path.join(pub, f)), ctx, { filename: f }));
+  const SK = ctx.SKILLS, RD = ctx.SKILL_ROUNDS, CATS = ctx.SKILL_CATEGORIES.map(c => c.id);
+  const ids = new Set();
+  SK.forEach(s => {
+    if (ids.has(s.id)) fail('skills', `duplicate skill id ${s.id}`); ids.add(s.id);
+    if (!/^ELA\.4\.(R\.[123]\.[1-4]|V\.1\.[1-3])$/.test(s.code || '')) fail('skills', `${s.id}: bad benchmark code ${s.code}`);
+    if (!CATS.includes(s.cat)) fail('skills', `${s.id}: unknown category ${s.cat}`);
+    if (!s.title || !s.emoji || !s.kid || !Array.isArray(s.tips) || s.tips.length < 3) fail('skills', `${s.id}: needs title, emoji, kid text and 3+ tips`);
+    if (!['bank', 'passages'].includes(s.mode)) fail('skills', `${s.id}: mode must be bank or passages`);
+    const rounds = RD[s.id];
+    if (!Array.isArray(rounds) || !rounds.length) { fail('skills', `${s.id}: no rounds`); return; }
+    if (s.mode === 'bank' && (!rounds[0].bank || rounds[0].bank.length < (s.draw || 8) * 2)) fail('skills', `${s.id}: bank needs at least 2x draw (${(s.draw || 8) * 2}) questions so rounds differ`);
+    if (s.mode === 'passages' && rounds.length < 2) fail('skills', `${s.id}: needs at least 2 rounds`);
+    rounds.forEach((r, ri) => {
+      const where = `${s.id} round ${ri + 1}`;
+      const qs = s.mode === 'bank' ? r.bank : r.questions;
+      if (s.mode === 'passages' && (!Array.isArray(r.passages) || !r.passages.length || r.passages.some(p => !p.label || !p.text || p.text.length < (r.kind === 'poem' ? 20 : 80)))) fail('skills', `${where}: needs passages with label and text`);
+      if (!Array.isArray(qs) || !qs.length) { fail('skills', `${where}: no questions`); return; }
+      qs.forEach((q, qi) => {
+        const w = `${where} Q${qi + 1}`;
+        if (!q.q || !q.why || q.why.length < 15) fail('skills', `${w}: needs question text and a why`);
+        if (!Array.isArray(q.options) || q.options.length !== 4 || new Set(q.options).size !== 4) fail('skills', `${w}: needs 4 distinct options`);
+        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail('skills', `${w}: answer index out of range`);
+        if ((q.options || []).some(o => /all of the above|none of the above/i.test(o))) fail('skills', `${w}: no all/none of the above`);
+      });
+    });
+  });
+  Object.keys(RD).forEach(id => { if (!ids.has(id)) fail('skills', `rounds exist for unknown skill ${id}`); });
+} catch (e) { fail('skills', 'could not load skills files: ' + e.message); }
+
 // 3. Stories + the files derived from them.
 let STORIES = [];
 try { STORIES = evalIn(path.join(pub, 'stories.js'), 'STORIES'); } catch (e) { fail('stories', 'could not load stories.js: ' + e.message); }

@@ -288,6 +288,13 @@
         </div>
       </div>
 
+      <!-- Reading Skills -->
+      <div class="section">
+        <div class="section-title">Reading Skills Practice</div>
+        <div class="section-sub">Accuracy on the first try for each FAST reading skill. Weakest skills are listed first. Skills with no practice yet are at the bottom.</div>
+        <div id="skills-coverage"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Math Coverage -->
       <div class="section">
         <div class="section-title">Math Topic Coverage</div>
@@ -344,6 +351,7 @@
   <script src="stories-meta.js"></script>
   <script>const STORIES = STORIES_META; // summary data only (no story text) — see scripts/build-data.js</script>
   <script src="math-data.js"></script>
+  <script src="skills-data.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -581,6 +589,25 @@
           }
         }
 
+        // ── Reading skills practice (StudentStats.skillStats = { skillId: { c: first-try correct, t: attempted } }) ──
+        (function () {
+          const el = document.getElementById('skills-coverage');
+          if (!el || typeof SKILLS === 'undefined') return;
+          const st = sd.skillStats || {};
+          const rows = SKILLS.map((sk, i) => ({ sk, i, s: st[sk.id] || { c: 0, t: 0 } }));
+          rows.sort((a, b) => ((a.s.t ? 0 : 1) - (b.s.t ? 0 : 1)) || ((a.s.t ? a.s.c / a.s.t : 0) - (b.s.t ? b.s.c / b.s.t : 0)) || a.i - b.i);
+          const attempted = rows.filter(r => r.s.t).length;
+          el.innerHTML = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">' + attempted + ' of ' + SKILLS.length + ' skills practiced so far</div>' +
+            rows.map(r => {
+              const pct = r.s.t ? Math.round(r.s.c / r.s.t * 100) : 0;
+              const color = !r.s.t ? '#d1d5db' : pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444';
+              return '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
+                '<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.9rem;font-weight:700;"><span>' + r.sk.emoji + ' ' + r.sk.title + '</span>' +
+                '<span style="color:#6b7280;font-weight:600;white-space:nowrap;">' + (r.s.t ? pct + '% · ' + r.s.t + ' answered' : 'not started') + '</span></div>' +
+                '<div style="height:8px;background:#e5e7eb;border-radius:99px;margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:' + color + ';border-radius:99px;"></div></div></div>';
+            }).join('');
+        })();
+
         // ── Activity feed ─────────────────────────────────────────────────────
         const activityFeedEl = document.getElementById('activity-feed-inject');
         if (activityFeedEl && !activitySnap.empty) {
@@ -591,11 +618,12 @@
               return tb - ta;
             }).slice(0, 15);
           activityFeedEl.innerHTML = acts.map(a => {
-            const icon = a.type === 'story' ? '📖' : '📐';
+            const icon = a.type === 'story' ? '📖' : a.type === 'skills' ? '🧠' : '📐';
             const date = a.timestamp?.toDate ? a.timestamp.toDate().toLocaleDateString('en-US', { month:'short', day:'numeric' }) : a.date || '';
             const stars = a.starsEarned || 0;
             let starsStr = '';
             for (let i = 0; i < Math.min(stars, 8); i++) starsStr += '⭐';
+            if (a.type === 'skills') starsStr = stars + '/' + (a.quizTotal || '?') + ' right first try';
             return `<div style="background:#fff;border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
               <div style="font-size:1.6rem;flex-shrink:0;">${icon}</div>
               <div style="flex:1;min-width:0;">
@@ -685,7 +713,7 @@
           return tb - ta;
         });
 
-        const totalXp = readXp + mathXp;
+        const totalXp = readXp + mathXp + (sd.skillsXp || 0);   // skills practice XP is kept on StudentStats
         const level   = getLevel(totalXp);
         const totalQ  = q1st + q2nd + qMiss;
         const firstTryRate = totalQ > 0 ? Math.round((q1st / totalQ) * 100) : null;

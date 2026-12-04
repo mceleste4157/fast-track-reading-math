@@ -71,6 +71,11 @@
     }
     .math-banner-badge.locked-badge { background: #e5e7eb; color: #6b7280; }
 
+    .skills-banner { display: flex; align-items: center; gap: 18px; padding: 18px 24px; margin-bottom: 14px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #fce7f3, #ffedd5); box-shadow: 0 4px 20px rgba(219,39,119,0.14); text-decoration: none; color: inherit; transition: transform 0.15s; }
+    .skills-banner:hover { transform: translateY(-2px); }
+    .skills-banner .math-banner-badge { background: #db2777; }
+
     /* NOTICE TOAST */
     .notice-toast {
       position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
@@ -270,6 +275,14 @@
     </div>
 
     <!-- Math Zone Banner -->
+    <a href="skills.html" class="skills-banner">
+      <div class="math-banner-icon">🧠</div>
+      <div class="math-banner-body">
+        <div class="math-banner-title">Reading Skills</div>
+        <div class="math-banner-sub">Practice the skills on the FAST test: context clues, summarizing, text features &amp; more</div>
+      </div>
+      <div class="math-banner-badge">Open →</div>
+    </a>
     <div id="math-banner"></div>
 
     <!-- Surprise Me + Vocab Bank row -->

@@ -70,8 +70,14 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 | `MathProgress`    | Math quiz results |
 | `TypingProgress`  | Typing lesson results |
 | `StudentStats`    | Streak, badges, weekly counts |
-| `StudentActivity` | Activity log (story/math completions) |
+| `StudentActivity` | Activity log (story/math/skills completions) |
 | `Suggestions`     | Parent suggestions (admin-only read) |
+
+## Reading Skills Coach
+- `skills.html` (hub) + `skills-quiz.html` (rounds). Content: `skills-data.js` (13 FAST grade-4 skills + the three question banks),
+  `skills-literary.js` and `skills-informational.js` (passage rounds). All original text; `scripts/check.js` validates keys.
+- Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
+  results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal
