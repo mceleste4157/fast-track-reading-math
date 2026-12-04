@@ -479,6 +479,15 @@
             <option value="off">Off — no videos</option>
           </select>
         </div>
+
+        <div class="form-group">
+          <label for="f-easy-stories">Easier Foundation stories in the Library</label>
+          <select id="f-easy-stories" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+            <option value="off" selected>Off — only stories for their grade level</option>
+            <option value="on">On — also show the short, easy Foundation stories (grades 1–3)</option>
+          </select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;line-height:1.4;">Good for a child who is reading below grade level. The easier stories show up in a "Foundation" section of their Library.</div>
+        </div>
       </div>
 
       <!-- Screen Time & Schedule -->
@@ -643,7 +652,7 @@
     const RELEASE_NOTES = [
       { date: 'December 4, 2026', label: 'Latest Update', items: [
         { icon: '🧠', title: 'New: Reading Skills practice', text: 'A new "Reading Skills" card on the home screen (and in the Library) gives short practice rounds on the 13 grade-4 FAST reading skills: context clues, summarizing, comparing two accounts, text features and structure, figurative language, narrator and point of view, prefixes/suffixes/roots, claims and evidence, poetry, central idea, author\'s perspective, plot, and theme. Each round has a short original passage (with a "Read to me" button when read-aloud is on), a tip card, and questions that must be answered. A first wrong answer gets a strategy nudge, not the answer; a second wrong answer shows the answer and why. The skills that FAST scores kids on most (vocabulary and summarizing) come first in "Up next". Parent view → Reading Skills Practice shows first-try accuracy for each skill so you can see what to work on. Practice earns XP. The four skills that were hardest on the FAST report (summarizing, comparing accounts, text features, and claims and evidence) have an extra round each, and the vocabulary skills have bigger question banks.' },
-        { icon: '🌱', title: '12 new Foundation stories', text: 'Twelve new short, easy-to-read stories in the Foundation section of the Library (about 170 to 230 words, short sentences). Six are character stories about trying again, telling the truth, sharing, being brave, and making friends. Six are nonfiction: how birds build nests, how fish breathe, alligators vs. crocodiles, the life of a pumpkin, fireflies, and why we need sleep. Each has 5 vocabulary words and a 5-question quiz on main idea, details, vocabulary, and sequence.' },
+        { icon: '🌱', title: '12 new Foundation stories', text: 'Twelve new short, easy-to-read stories in the Foundation section of the Library (about 170 to 230 words, short sentences). Six are character stories about trying again, telling the truth, sharing, being brave, and making friends. Six are nonfiction: how birds build nests, how fish breathe, alligators vs. crocodiles, the life of a pumpkin, fireflies, and why we need sleep. Each has 5 vocabulary words and a 5-question quiz on main idea, details, vocabulary, and sequence. Foundation stories normally show only for 2nd and 3rd graders, so for a child reading below grade level there is a new setting: Parent Portal → Edit your child → "Easier Foundation stories in the Library". Turn it on and the Library adds a Foundation section for them.' },
         { icon: '📚', title: '10 new Grade 4 stories', text: 'Five new stories to enjoy (The Lemonade Stand Mix-Up, Nico and the Kayak, The Night the Power Went Out, Grandpa\'s Fishing Rule, and the folktale Why the Heron Stands on One Leg) and five new nonfiction reads (How a Bill Becomes a Law, Why Do We Have Seasons?, Honey Bee or Wasp?, How We Hear, and Ben Franklin: Inventor and Problem Solver). Each has vocabulary words and a 5-question quiz. The nonfiction ones are written to practice central idea, text structure, and vocabulary in context.' },
       ]},
       { date: 'November 9, 2026', items: [
@@ -1288,6 +1297,7 @@
               dailyReadMinutes:  kid.dailyReadMinutes  ?? 0,
               dailyMathMinutes:  kid.dailyMathMinutes  ?? 10,
               videosEnabled:     kid.videosEnabled !== false,
+              easierStories:     kid.easierStories === true,
               mathFocus:         kid.mathFocus || '',
               triviaMinStories:  kid.triviaMinStories  || '5',
               readAloudMode:     kid.readAloudMode || (kid.readAloudEnabled === false ? 'off' : 'on'),
@@ -1398,6 +1408,7 @@
       document.getElementById('f-read-mins').value    = child.dailyReadMinutes ?? 0;
       document.getElementById('f-math-mins').value    = child.dailyMathMinutes ?? 10;
       document.getElementById('f-help-videos').value  = child.videosEnabled === false ? 'off' : 'on';
+      document.getElementById('f-easy-stories').value = child.easierStories === true ? 'on' : 'off';
       document.getElementById('f-math-focus').value   = child.mathFocus || '';
       document.getElementById('f-trivia-min').value     = child.triviaMinStories || '5';
       document.getElementById('f-read-aloud').value     = child.readAloudMode || (child.readAloudEnabled === false ? 'off' : 'on');
@@ -1441,6 +1452,7 @@
       document.getElementById('f-read-mins').value     = '0';
       document.getElementById('f-math-mins').value     = '10';
       document.getElementById('f-help-videos').value   = 'on';
+      document.getElementById('f-easy-stories').value  = 'off';
       document.getElementById('f-math-focus').value    = '';
       document.getElementById('f-screen-mins').value   = '60';
       document.getElementById('f-message').value       = '';
@@ -1478,6 +1490,7 @@
       const dailyReadMinutes  = parseInt(document.getElementById('f-read-mins').value);
       const dailyMathMinutes  = parseInt(document.getElementById('f-math-mins').value);
       const videosEnabled     = document.getElementById('f-help-videos').value !== 'off';
+      const easierStories     = document.getElementById('f-easy-stories').value === 'on';
       const mathFocus         = document.getElementById('f-math-focus').value;
       const triviaMinStories = document.getElementById('f-trivia-min').value;
       const readAloudMode    = document.getElementById('f-read-aloud').value;
@@ -1505,6 +1518,7 @@
           dailyReadMinutes:  dailyReadMinutes,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
+          easierStories:     easierStories,
           mathFocus:         mathFocus,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
@@ -1538,6 +1552,7 @@
           dailyReadMinutes:  dailyReadMinutes,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
+          easierStories:     easierStories,
           mathFocus:         mathFocus,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
