@@ -63,7 +63,7 @@ try {
 //     four distinct options and a "why". A bad key would teach a child the wrong thing.
 try {
   const ctx = { window: {} }; ctx.window = ctx;
-  ['skills-data.js', 'skills-literary.js', 'skills-informational.js'].forEach(f => vm.runInNewContext(read(path.join(pub, f)), ctx, { filename: f }));
+  ['skills-data.js', 'skills-literary.js', 'skills-informational.js', 'skills-more.js'].forEach(f => vm.runInNewContext(read(path.join(pub, f)), ctx, { filename: f }));
   const SK = ctx.SKILLS, RD = ctx.SKILL_ROUNDS, CATS = ctx.SKILL_CATEGORIES.map(c => c.id);
   const ids = new Set();
   SK.forEach(s => {
