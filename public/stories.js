@@ -25887,6 +25887,1254 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     ]
   },
 
+  // ── NEW ── avas-big-bike
+  {
+    "id": "avas-big-bike",
+    "title": "Ava's Big Bike",
+    "topic": "character",
+    "coverEmoji": "🚲",
+    "coverColor": "#fecaca",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 169,
+    "readTimeMin": 1,
+    "text": "Ava got a new bike for her birthday. It was red and shiny. It had a little silver bell.\n\n\"Let's ride!\" said Dad.\n\nAva sat on the seat and put her feet on the **pedals**. She pushed. The bike **wobbled**. Then it tipped over. Ava fell on the soft grass.\n\n\"Ouch!\" she said. She felt like **quitting**.\n\n\"Falling is part of learning,\" said Dad. \"Try again.\"\n\nAva picked up the bike. She took a deep breath. She pushed again. This time she went two feet before she tipped over.\n\n\"That was better!\" said Dad.\n\nAva tried again. And again. Each time, she rode a little farther. After a while, her legs felt **steady**. The bike stopped wobbling.\n\n\"I'm doing it!\" Ava shouted. She rang her bell and rode all the way down the sidewalk.\n\nDad **cheered** and clapped. Ava smiled so big her cheeks hurt.\n\nThat night, Ava told her mom, \"I fell down a lot. But I did not give up.\"\n\n\"I am proud of you,\" said Mom.",
+    "vocabulary": [
+      {
+        "word": "pedals",
+        "definition": "The parts of a bike that you push with your feet to make it go.",
+        "example": "She pushed the pedals hard to go up the hill."
+      },
+      {
+        "word": "wobbled",
+        "definition": "Moved from side to side in a shaky way.",
+        "example": "The tall stack of blocks wobbled and fell."
+      },
+      {
+        "word": "steady",
+        "definition": "Not shaky; staying balanced.",
+        "example": "Hold the ladder steady while I climb."
+      },
+      {
+        "word": "cheered",
+        "definition": "Shouted happily to show you are glad.",
+        "example": "The crowd cheered when the team scored."
+      },
+      {
+        "word": "quitting",
+        "definition": "Stopping something before it is done.",
+        "example": "He thought about quitting the game, but he kept playing."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this story?",
+        "options": [
+          "Bikes are red and shiny.",
+          "Ava learns to ride her bike by trying again and again.",
+          "Dad likes to ride bikes.",
+          "Ava does not like her birthday."
+        ],
+        "correctIndex": 1,
+        "explanation": "Ava falls many times but keeps trying until she can ride. That is the main idea."
+      },
+      {
+        "question": "What did Ava do after she fell the first time?",
+        "options": [
+          "She went home.",
+          "She gave the bike to Dad.",
+          "She picked up the bike and tried again.",
+          "She rang the bell and cried."
+        ],
+        "correctIndex": 2,
+        "explanation": "The story says Ava picked up the bike and took a deep breath."
+      },
+      {
+        "question": "What does \"steady\" mean in this story?",
+        "options": [
+          "shaky",
+          "not wobbling",
+          "loud",
+          "very fast"
+        ],
+        "correctIndex": 1,
+        "explanation": "After her legs felt steady, the bike stopped wobbling. So steady means not shaky."
+      },
+      {
+        "question": "What happened right after Ava rang her bell?",
+        "options": [
+          "She fell on the grass.",
+          "She rode all the way down the sidewalk.",
+          "She told Mom about her day.",
+          "Dad gave her the bike."
+        ],
+        "correctIndex": 1,
+        "explanation": "She shouted \"I'm doing it!\", rang her bell, and rode down the sidewalk."
+      },
+      {
+        "question": "What lesson can you learn from this story?",
+        "options": [
+          "Do not try new things.",
+          "Only ride bikes on grass.",
+          "If you keep trying, you can get better.",
+          "Mom is always proud."
+        ],
+        "correctIndex": 2,
+        "explanation": "Ava did not give up, and she got better each time she tried."
+      }
+    ]
+  },
+
+  // ── NEW ── max-and-the-class-fish
+  {
+    "id": "max-and-the-class-fish",
+    "title": "Max and the Class Fish",
+    "topic": "character",
+    "coverEmoji": "🐠",
+    "coverColor": "#bae6fd",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 190,
+    "readTimeMin": 1,
+    "text": "Max loved the class fish. Its name was Bubbles. Bubbles was orange with a white spot on her tail.\n\nOn Friday, Ms. Lee said, \"Max, you get to take Bubbles home for the **weekend**. Remember, she needs food every day. Give her only a **pinch**.\"\n\nMax carried the bowl home very **carefully**. He set it on his desk.\n\nOn Saturday morning, Max was in a hurry. His friend Eli was coming over. He ran out to play and forgot about Bubbles.\n\nThat night, Max looked at the bowl. Bubbles was at the top of the water. She looked **hungry**.\n\n\"Oh no!\" said Max. \"I forgot!\"\n\nHe gave Bubbles a tiny pinch of food. She swam up and ate it. Max felt bad.\n\n\"I am sorry, Bubbles,\" he said. He made a sign and put it on the bowl. It said, \"FEED BUBBLES!\"\n\nOn Sunday, Max fed her in the morning and again at night. He did not forget.\n\nOn Monday, he told Ms. Lee what had happened. \"I forgot once,\" he said. \"But I fixed it.\"\n\nMs. Lee smiled. \"Thank you for telling the truth. That shows you are **responsible**.\"",
+    "vocabulary": [
+      {
+        "word": "carefully",
+        "definition": "In a slow way so nothing gets broken or hurt.",
+        "example": "She carried the full glass carefully."
+      },
+      {
+        "word": "hungry",
+        "definition": "Wanting food.",
+        "example": "The hungry puppy ate all of its dinner."
+      },
+      {
+        "word": "pinch",
+        "definition": "A very small amount you hold between two fingers.",
+        "example": "Add a pinch of salt."
+      },
+      {
+        "word": "responsible",
+        "definition": "Doing what you are supposed to do and taking care of things.",
+        "example": "A responsible boy feeds the dog every day."
+      },
+      {
+        "word": "weekend",
+        "definition": "Saturday and Sunday.",
+        "example": "We go to the park on the weekend."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Max forget to feed Bubbles on Saturday morning?",
+        "options": [
+          "He did not like fish.",
+          "He was in a hurry to go play with Eli.",
+          "Ms. Lee told him not to.",
+          "The fish was asleep."
+        ],
+        "correctIndex": 1,
+        "explanation": "Max was in a hurry because Eli was coming over, so he ran out to play."
+      },
+      {
+        "question": "What did Max do to make sure he did not forget again?",
+        "options": [
+          "He gave the fish to Eli.",
+          "He made a sign that said \"FEED BUBBLES!\"",
+          "He gave her a lot of food.",
+          "He took her back to school."
+        ],
+        "correctIndex": 1,
+        "explanation": "He put a sign on the bowl to remind himself."
+      },
+      {
+        "question": "What does \"responsible\" mean?",
+        "options": [
+          "taking care of things and doing your job",
+          "being very loud",
+          "being in a hurry",
+          "being afraid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Max fixed his mistake and took care of the fish, which shows he is responsible."
+      },
+      {
+        "question": "What did Max tell Ms. Lee on Monday?",
+        "options": [
+          "That he lost Bubbles.",
+          "That he forgot to feed Bubbles once but fixed it.",
+          "That the fish was sick.",
+          "That he wants a new pet."
+        ],
+        "correctIndex": 1,
+        "explanation": "Max told the truth about forgetting and said he fixed it."
+      },
+      {
+        "question": "Why did Ms. Lee thank Max?",
+        "options": [
+          "He told the truth.",
+          "He gave her a gift.",
+          "He painted the fish bowl.",
+          "He brought a new fish."
+        ],
+        "correctIndex": 0,
+        "explanation": "She said, \"Thank you for telling the truth.\""
+      }
+    ]
+  },
+
+  // ── NEW ── the-rainy-day-picnic
+  {
+    "id": "the-rainy-day-picnic",
+    "title": "The Rainy Day Picnic",
+    "topic": "character",
+    "coverEmoji": "🧺",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 169,
+    "readTimeMin": 1,
+    "text": "Nina and her brother Omar had a plan. They would have a **picnic** in the park on Saturday. Mom made sandwiches. Dad packed a red blanket. Nina packed a bag of grapes.\n\nOn Saturday morning, Nina looked out the window. Dark clouds filled the sky. Then rain began to fall. Drip, drip, drip.\n\n\"No!\" said Omar. \"Our picnic is **ruined**!\"\n\nNina felt sad too. She watched the rain for a long time. Then she had an idea.\n\n\"Wait,\" she said. \"We can still have a picnic. We can have it inside!\"\n\nOmar **frowned**. \"Inside?\"\n\n\"Why not?\" said Nina. \"We have the blanket. We have the food.\"\n\nThey **spread** the red blanket on the living room floor. They set out the sandwiches and the grapes. Dad turned on soft music. Mom brought lemonade.\n\nOutside, the rain tapped on the window. Inside, it was warm and **cozy**.\n\n\"This is even better than the park,\" said Omar. \"No ants!\"\n\nNina laughed. \"Sometimes plans change,\" she said. \"But we can still have fun.\"",
+    "vocabulary": [
+      {
+        "word": "picnic",
+        "definition": "A meal eaten outside, or on a blanket, instead of at a table.",
+        "example": "We ate our picnic under a big tree."
+      },
+      {
+        "word": "ruined",
+        "definition": "Spoiled so it cannot be what you wanted.",
+        "example": "The rain ruined our plans."
+      },
+      {
+        "word": "spread",
+        "definition": "Opened something out flat.",
+        "example": "He spread the map on the table."
+      },
+      {
+        "word": "cozy",
+        "definition": "Warm, soft, and comfortable.",
+        "example": "The cozy room had a warm fire."
+      },
+      {
+        "word": "frowned",
+        "definition": "Made an unhappy look by turning your mouth down.",
+        "example": "She frowned when she saw the broken toy."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did the picnic have to change?",
+        "options": [
+          "They forgot the food.",
+          "It started to rain.",
+          "Omar was sick.",
+          "The park was closed."
+        ],
+        "correctIndex": 1,
+        "explanation": "Dark clouds came and rain began to fall, so they could not go to the park."
+      },
+      {
+        "question": "What was Nina's idea?",
+        "options": [
+          "To go to the park anyway",
+          "To have the picnic inside",
+          "To cancel the picnic",
+          "To eat at a restaurant"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nina said, \"We can still have a picnic. We can have it inside!\""
+      },
+      {
+        "question": "What does \"ruined\" mean in this story?",
+        "options": [
+          "made better",
+          "spoiled",
+          "finished early",
+          "cleaned up"
+        ],
+        "correctIndex": 1,
+        "explanation": "Omar thought the rain spoiled their plan."
+      },
+      {
+        "question": "Why did Omar say this picnic was better than the park?",
+        "options": [
+          "There were no ants.",
+          "There was no food.",
+          "He did not like grapes.",
+          "The park was too far."
+        ],
+        "correctIndex": 0,
+        "explanation": "He joked \"No ants!\" because ants are often at outdoor picnics."
+      },
+      {
+        "question": "What is the lesson of this story?",
+        "options": [
+          "Never plan anything.",
+          "When plans change, you can still find a way to have fun.",
+          "Rain is bad.",
+          "Picnics are only for parks."
+        ],
+        "correctIndex": 1,
+        "explanation": "Nina says sometimes plans change but you can still have fun."
+      }
+    ]
+  },
+
+  // ── NEW ── the-red-crayon
+  {
+    "id": "the-red-crayon",
+    "title": "The Red Crayon",
+    "topic": "character",
+    "coverEmoji": "🖍️",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 194,
+    "readTimeMin": 1,
+    "text": "Tomás was drawing a big red fire truck. He needed the red crayon, but it was almost **gone**. It was just a tiny **stub**.\n\nThen he saw a new girl, Mei, at the next table. She was drawing a red apple. She had the other red crayon.\n\nTomás wanted it. He reached over and took it.\n\n\"Hey!\" said Mei. \"I was using that.\"\n\n\"I need it more,\" said Tomás. \"My fire truck is bigger.\"\n\nMei's lip **trembled**. She did not say anything. She looked down at her paper.\n\nTomás looked at the red crayon in his hand. He looked at Mei's apple. It was only half red. Suddenly his tummy felt funny. He had not been **fair**.\n\n\"I'm sorry,\" he said. \"That was not nice. Here.\"\n\nMei took the crayon. Then she smiled a little.\n\n\"We can **share**,\" she said. \"You take the tip. I'll take the bottom.\"\n\nThey broke the crayon in half. Tomás colored his truck. Mei colored her apple.\n\nWhen they were done, they put their drawings side by side. A red truck and a red apple. Tomás grinned.\n\n\"Do you want to be my friend?\" he asked.\n\n\"Yes!\" said Mei.",
+    "vocabulary": [
+      {
+        "word": "trembled",
+        "definition": "Shook a little because of a strong feeling.",
+        "example": "His hands trembled when he was nervous."
+      },
+      {
+        "word": "fair",
+        "definition": "Treating everyone the same way and playing by the rules.",
+        "example": "It is fair to take turns on the swing."
+      },
+      {
+        "word": "stub",
+        "definition": "A small piece that is left after the rest is used up.",
+        "example": "He wrote with a tiny pencil stub."
+      },
+      {
+        "word": "share",
+        "definition": "To let someone else use part of what you have.",
+        "example": "Please share your toys with your friend."
+      },
+      {
+        "word": "gone",
+        "definition": "Used up or not there anymore.",
+        "example": "The cookies were all gone."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Tomás take the red crayon from Mei?",
+        "options": [
+          "Because she gave it to him.",
+          "Because his crayon was almost gone and he wanted to finish his fire truck.",
+          "Because the teacher told him to.",
+          "Because it was his crayon."
+        ],
+        "correctIndex": 1,
+        "explanation": "His red crayon was just a stub, so he took Mei's."
+      },
+      {
+        "question": "How did Mei feel when Tomás took the crayon?",
+        "options": [
+          "happy",
+          "sad",
+          "sleepy",
+          "silly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Her lip trembled and she looked down at her paper. She felt sad."
+      },
+      {
+        "question": "What does \"trembled\" mean?",
+        "options": [
+          "shook a little",
+          "jumped high",
+          "smiled big",
+          "stood still"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her lip shook a little because she was sad."
+      },
+      {
+        "question": "How did Tomás fix the problem?",
+        "options": [
+          "He drew something else.",
+          "He said sorry and they shared the crayon.",
+          "He told the teacher.",
+          "He threw the crayon away."
+        ],
+        "correctIndex": 1,
+        "explanation": "He apologized, and they broke the crayon in half to share it."
+      },
+      {
+        "question": "What did Tomás and Mei become at the end?",
+        "options": [
+          "enemies",
+          "friends",
+          "teachers",
+          "neighbors"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tomás asked \"Do you want to be my friend?\" and Mei said yes."
+      }
+    ]
+  },
+
+  // ── NEW ── zoe-and-the-big-slide
+  {
+    "id": "zoe-and-the-big-slide",
+    "title": "Zoe and the Big Slide",
+    "topic": "character",
+    "coverEmoji": "🛝",
+    "coverColor": "#fde68a",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 175,
+    "readTimeMin": 1,
+    "text": "The park had a new slide. It was tall and blue and **twisty**. All the kids lined up to try it.\n\nZoe stood at the bottom and looked up. It was very, very high. Her tummy felt **fluttery**.\n\n\"Come on, Zoe!\" called her friend Ben from the top. \"It's so fun!\"\n\nZoe shook her head. \"Maybe later,\" she said.\n\nShe watched the other kids slide down. They laughed and **squealed**. Whoosh! They landed in the sand with big smiles.\n\n\"They look happy,\" Zoe thought.\n\nHer big sister Lena came over. \"Are you scared?\" she asked.\n\n\"A little,\" said Zoe.\n\n\"It's okay to be scared,\" said Lena. \"Let's do it together. I'll go first, and you can come right behind me.\"\n\nZoe took a breath. She climbed one step. Then another. At the top, she held the **rail** tight.\n\nLena slid down. \"Your turn!\" she called.\n\nZoe closed her eyes. She pushed off. Whoosh! The wind blew her hair. She landed in the sand.\n\n\"Again!\" she shouted.\n\nShe had been **brave**, even though she was scared.",
+    "vocabulary": [
+      {
+        "word": "fluttery",
+        "definition": "Shaky and jumpy, like butterflies moving inside you.",
+        "example": "Her tummy felt fluttery before the show."
+      },
+      {
+        "word": "squealed",
+        "definition": "Made a high, happy sound.",
+        "example": "The kids squealed with joy at the water park."
+      },
+      {
+        "word": "brave",
+        "definition": "Able to do something even when you feel afraid.",
+        "example": "The brave boy went to the dentist."
+      },
+      {
+        "word": "twisty",
+        "definition": "Full of turns and curves.",
+        "example": "We drove on a twisty road up the hill."
+      },
+      {
+        "word": "rail",
+        "definition": "A bar you can hold onto.",
+        "example": "Hold the rail when you go up the stairs."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Zoe say \"Maybe later\"?",
+        "options": [
+          "She did not like the park.",
+          "She was a little scared of the high slide.",
+          "She was too tired.",
+          "She wanted a snack."
+        ],
+        "correctIndex": 1,
+        "explanation": "Zoe looked up and her tummy felt fluttery. She was scared."
+      },
+      {
+        "question": "How did Lena help Zoe?",
+        "options": [
+          "She told her to go home.",
+          "She went first and let Zoe come right behind her.",
+          "She pushed Zoe down the slide.",
+          "She took a picture."
+        ],
+        "correctIndex": 1,
+        "explanation": "Lena said, \"I'll go first, and you can come right behind me.\""
+      },
+      {
+        "question": "What does \"squealed\" mean?",
+        "options": [
+          "made a happy, high sound",
+          "whispered",
+          "went to sleep",
+          "ran away"
+        ],
+        "correctIndex": 0,
+        "explanation": "The kids laughed and squealed because they were having fun."
+      },
+      {
+        "question": "What did Zoe say after she slid down?",
+        "options": [
+          "\"Never again!\"",
+          "\"Again!\"",
+          "\"I want to go home.\"",
+          "\"It is too cold.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Zoe loved it and shouted \"Again!\""
+      },
+      {
+        "question": "What does this story teach?",
+        "options": [
+          "Slides are dangerous.",
+          "Being brave means trying even when you feel scared.",
+          "Big sisters know everything.",
+          "Parks are loud."
+        ],
+        "correctIndex": 1,
+        "explanation": "The last line says Zoe was brave even though she was scared."
+      }
+    ]
+  },
+
+  // ── NEW ── jadas-new-school
+  {
+    "id": "jadas-new-school",
+    "title": "Jada's New School",
+    "topic": "character",
+    "coverEmoji": "🎒",
+    "coverColor": "#ddd6fe",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 198,
+    "readTimeMin": 1,
+    "text": "On Monday, Jada walked into her new school. Her heart was **thumping**. She did not know anyone.\n\nHer teacher, Mr. Park, showed her to a desk. \"Class, this is Jada,\" he said. \"Please say hello.\"\n\n\"Hello, Jada,\" said the class. Jada gave a tiny wave.\n\nAt lunch, Jada sat at the end of a long table. She **nibbled** her sandwich. Everyone around her was talking and laughing. She felt **lonely**.\n\nThen a girl with a purple backpack sat down. \"Hi. I'm Priya,\" she said. \"Do you like drawing?\"\n\nJada looked up. \"I love drawing,\" she said.\n\n\"Me too!\" said Priya. \"Want to draw at **recess**? I have extra paper.\"\n\nAt recess, they sat under a tree and drew animals. Priya drew a horse. Jada drew a dog with a floppy ear. They showed each other their pictures.\n\n\"You are really good!\" said Priya.\n\nBy the end of the day, Jada did not feel lonely anymore. She felt **hopeful**.\n\nWhen her mom picked her up, Jada said, \"School was scary at first. But I made a friend.\"\n\n\"I'm so happy,\" said Mom. \"What helped?\"\n\n\"Priya said hi first,\" said Jada. \"Tomorrow, I want to say hi to someone new.\"",
+    "vocabulary": [
+      {
+        "word": "nibbled",
+        "definition": "Ate in small, slow bites.",
+        "example": "The mouse nibbled a piece of cheese."
+      },
+      {
+        "word": "lonely",
+        "definition": "Feeling sad because you are alone or have no friends nearby.",
+        "example": "He felt lonely on the first day at camp."
+      },
+      {
+        "word": "hopeful",
+        "definition": "Feeling that good things might happen.",
+        "example": "She was hopeful that she would win."
+      },
+      {
+        "word": "thumping",
+        "definition": "Beating hard with a heavy sound.",
+        "example": "His heart was thumping after the race."
+      },
+      {
+        "word": "recess",
+        "definition": "A break from class when children can play.",
+        "example": "We play tag at recess."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did Jada feel at lunch?",
+        "options": [
+          "excited",
+          "lonely",
+          "angry",
+          "silly"
+        ],
+        "correctIndex": 1,
+        "explanation": "She sat alone while everyone talked. The story says she felt lonely."
+      },
+      {
+        "question": "How did Priya and Jada become friends?",
+        "options": [
+          "They had the same backpack.",
+          "Priya said hi and they both liked drawing.",
+          "Mr. Park told them to.",
+          "They sat next to each other in class."
+        ],
+        "correctIndex": 1,
+        "explanation": "Priya came over, said hi, and asked if Jada liked drawing."
+      },
+      {
+        "question": "What does \"nibbled\" mean?",
+        "options": [
+          "ate in small bites",
+          "threw away",
+          "dropped on the floor",
+          "shared"
+        ],
+        "correctIndex": 0,
+        "explanation": "Jada was nervous and sad, so she ate slowly in small bites."
+      },
+      {
+        "question": "How did Jada feel at the end of the day?",
+        "options": [
+          "lonely",
+          "hopeful",
+          "scared",
+          "bored"
+        ],
+        "correctIndex": 1,
+        "explanation": "The story says she did not feel lonely anymore and felt hopeful."
+      },
+      {
+        "question": "What does Jada plan to do tomorrow?",
+        "options": [
+          "Stay home",
+          "Say hi to someone new",
+          "Sit alone",
+          "Change schools"
+        ],
+        "correctIndex": 1,
+        "explanation": "She says, \"Tomorrow, I want to say hi to someone new.\""
+      }
+    ]
+  },
+
+  // ── NEW ── how-birds-build-nests
+  {
+    "id": "how-birds-build-nests",
+    "title": "How Birds Build Nests",
+    "topic": "science",
+    "coverEmoji": "🪺",
+    "coverColor": "#d9f99d",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 210,
+    "readTimeMin": 1,
+    "text": "A **nest** is a bird's home. It is a safe place for eggs and baby birds. But not all nests look the same. Birds build nests in many different ways.\n\nA robin builds a round nest shaped like a cup. First, it gathers grass and **twigs**. Then it uses mud to hold them together. Last, it **lines** the inside with soft grass. The mud dries hard, like glue.\n\nAn osprey builds a huge nest. It uses big sticks, and it builds high up in a tall tree or on a pole. The nest can be as wide as a bathtub! Ospreys come back to the same nest every year and add more sticks.\n\nA tiny hummingbird builds the smallest nest. It is only about as big as a walnut shell. The hummingbird uses spider **silk** to hold the nest together. Spider silk is sticky and stretchy. As the baby birds grow, the nest stretches too.\n\nSome birds do not build a nest at all. A killdeer lays its eggs right on the ground in a small dip with some pebbles.\n\nBirds do not learn to build nests from a teacher. They are born knowing how. Their parents work hard to keep the eggs warm and safe until the babies **hatch**.",
+    "vocabulary": [
+      {
+        "word": "nest",
+        "definition": "A home that a bird makes to lay eggs and raise babies.",
+        "example": "The bird built a nest in the tree."
+      },
+      {
+        "word": "twigs",
+        "definition": "Small, thin branches.",
+        "example": "We picked up twigs for the campfire."
+      },
+      {
+        "word": "silk",
+        "definition": "A thin, sticky thread made by a spider.",
+        "example": "The spider spun silk to make a web."
+      },
+      {
+        "word": "hatch",
+        "definition": "To break out of an egg.",
+        "example": "The chicks hatch after three weeks."
+      },
+      {
+        "word": "lines",
+        "definition": "Covers the inside of something with a layer.",
+        "example": "The bird lines its nest with soft feathers."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Robins are the best builders.",
+          "Birds build different kinds of nests in different ways.",
+          "Hummingbirds eat spiders.",
+          "Ospreys live in bathtubs."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage tells about robins, ospreys, hummingbirds, and killdeer, who each build nests in their own way."
+      },
+      {
+        "question": "What does a robin use to hold its nest together?",
+        "options": [
+          "spider silk",
+          "mud",
+          "glue from a store",
+          "feathers"
+        ],
+        "correctIndex": 1,
+        "explanation": "A robin uses mud, which dries hard like glue."
+      },
+      {
+        "question": "Why does a hummingbird's nest stretch?",
+        "options": [
+          "It is made with spider silk, which is stretchy.",
+          "It is made of rubber.",
+          "It is built on a pole.",
+          "It is very big."
+        ],
+        "correctIndex": 0,
+        "explanation": "Spider silk is sticky and stretchy, so the nest stretches as the babies grow."
+      },
+      {
+        "question": "Which bird does not build a nest?",
+        "options": [
+          "robin",
+          "osprey",
+          "hummingbird",
+          "killdeer"
+        ],
+        "correctIndex": 3,
+        "explanation": "A killdeer lays its eggs on the ground in a small dip."
+      },
+      {
+        "question": "How do birds learn to build nests?",
+        "options": [
+          "A teacher shows them.",
+          "They are born knowing how.",
+          "They read books.",
+          "They watch people build houses."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says they are born knowing how."
+      }
+    ]
+  },
+
+  // ── NEW ── how-fish-breathe
+  {
+    "id": "how-fish-breathe",
+    "title": "How Do Fish Breathe?",
+    "topic": "science",
+    "coverEmoji": "🐟",
+    "coverColor": "#a5f3fc",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 214,
+    "readTimeMin": 1,
+    "text": "You breathe air. When you take a breath, air goes into your **lungs**. Your body uses a gas in the air called **oxygen**. Every animal needs oxygen to live.\n\nBut fish live in water. They cannot breathe air the way we do. So how do they get oxygen?\n\nFish have special body parts called **gills**. Gills are on each side of a fish's head. If you look closely at a fish, you can see them. They look like thin, red **slits**.\n\nWater has a little bit of oxygen in it. A fish takes in water through its mouth. Then the fish pushes the water over its gills. The gills pull the oxygen out of the water and move it into the fish's **blood**. Then the fish pushes the water out the sides of its body.\n\nFish do this again and again, all day and all night. You can see a fish's mouth open and close when it is breathing.\n\nIf a fish is taken out of water, its gills cannot work well. The thin gills stick together in the air, and the fish cannot get enough oxygen. That is why a fish needs to stay in water.\n\nSome animals use gills their whole lives. Others, like baby frogs, use gills when they are young.",
+    "vocabulary": [
+      {
+        "word": "oxygen",
+        "definition": "A gas in air and water that animals need to breathe.",
+        "example": "We need oxygen to live."
+      },
+      {
+        "word": "gills",
+        "definition": "Body parts that let fish take oxygen from water.",
+        "example": "The fish breathes through its gills."
+      },
+      {
+        "word": "lungs",
+        "definition": "The body parts that take in air when you breathe.",
+        "example": "Your lungs fill with air when you breathe in."
+      },
+      {
+        "word": "slits",
+        "definition": "Long, thin cuts or openings.",
+        "example": "The cat looked through the slits in the fence."
+      },
+      {
+        "word": "blood",
+        "definition": "The red liquid that carries things around the body.",
+        "example": "Your blood carries oxygen to your body."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the passage?",
+        "options": [
+          "Fish are red.",
+          "Fish use gills to get oxygen from water.",
+          "Frogs live in the ocean.",
+          "People breathe through gills."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains how gills help fish breathe."
+      },
+      {
+        "question": "Where are a fish's gills?",
+        "options": [
+          "on its tail",
+          "on each side of its head",
+          "inside its mouth only",
+          "on its belly"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says gills are on each side of a fish's head."
+      },
+      {
+        "question": "What does a fish do first when it breathes?",
+        "options": [
+          "It takes in water through its mouth.",
+          "It swims to the top.",
+          "It closes its gills.",
+          "It pushes water out the sides."
+        ],
+        "correctIndex": 0,
+        "explanation": "A fish takes in water through its mouth, then pushes it over its gills, then out the sides."
+      },
+      {
+        "question": "Why can a fish not breathe well out of water?",
+        "options": [
+          "The air is too cold.",
+          "Its gills stick together and cannot get enough oxygen.",
+          "It is too sleepy.",
+          "It cannot see."
+        ],
+        "correctIndex": 1,
+        "explanation": "The gills stick together in the air, so the fish cannot get enough oxygen."
+      },
+      {
+        "question": "What does \"oxygen\" mean?",
+        "options": [
+          "a kind of fish",
+          "a gas that animals need to breathe",
+          "a part of the ocean",
+          "a type of food"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says oxygen is a gas in the air that every animal needs."
+      }
+    ]
+  },
+
+  // ── NEW ── alligator-or-crocodile
+  {
+    "id": "alligator-or-crocodile",
+    "title": "Alligator or Crocodile?",
+    "topic": "florida-nature",
+    "coverEmoji": "🐊",
+    "coverColor": "#86efac",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 204,
+    "readTimeMin": 1,
+    "text": "Florida is a special place. It is the only place in the United States where **alligators** and **crocodiles** both live. They look alike. But they are not the same.\n\nLook at the nose. An **alligator** has a wide, round nose, shaped like the letter U. A **crocodile** has a longer, pointy nose, shaped like the letter V.\n\nLook at the color. An alligator is dark, usually black or very dark gray. A crocodile is lighter, more tan or gray-green.\n\nLook at the teeth. When an alligator closes its mouth, you can mostly see its top teeth only. When a crocodile closes its mouth, you can see some teeth on the bottom, too.\n\nThink about where they live. Alligators live in **freshwater**, like lakes, rivers, and swamps. Crocodiles can live in salty water. In Florida, crocodiles live in the south, near the coast.\n\nAlligators are much more common in Florida. There are more than a million of them! There are only about two thousand American crocodiles. Crocodiles are shy and **rare**, and they are protected.\n\nBoth of these animals are **reptiles**. They both lay eggs, and they both are good swimmers. If you see one in the wild, stay far away and never feed it.",
+    "vocabulary": [
+      {
+        "word": "alligator",
+        "definition": "A large reptile with a wide, U-shaped nose that lives in fresh water.",
+        "example": "The alligator rested in the sun."
+      },
+      {
+        "word": "crocodile",
+        "definition": "A large reptile with a long, V-shaped nose that can live in salty water.",
+        "example": "The crocodile swam near the coast."
+      },
+      {
+        "word": "freshwater",
+        "definition": "Water that is not salty.",
+        "example": "Lakes are freshwater."
+      },
+      {
+        "word": "rare",
+        "definition": "Not found very often.",
+        "example": "A blue lobster is rare."
+      },
+      {
+        "word": "reptiles",
+        "definition": "Cold-blooded animals with scaly skin, such as snakes and lizards.",
+        "example": "Turtles and snakes are reptiles."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is special about Florida?",
+        "options": [
+          "It has no alligators.",
+          "It is the only place in the U.S. with both alligators and crocodiles.",
+          "It has only crocodiles.",
+          "It has no rivers."
+        ],
+        "correctIndex": 1,
+        "explanation": "The first paragraph says this."
+      },
+      {
+        "question": "Which nose shape does an alligator have?",
+        "options": [
+          "V-shaped",
+          "U-shaped",
+          "square",
+          "round like a ball"
+        ],
+        "correctIndex": 1,
+        "explanation": "An alligator has a wide, round nose shaped like a U."
+      },
+      {
+        "question": "Where do crocodiles in Florida live?",
+        "options": [
+          "in the north",
+          "in the south, near the coast",
+          "only in lakes",
+          "in the desert"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says crocodiles live in the south, near the coast."
+      },
+      {
+        "question": "Which is true?",
+        "options": [
+          "There are more crocodiles than alligators in Florida.",
+          "There are more alligators than crocodiles in Florida.",
+          "There are no crocodiles in Florida.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 1,
+        "explanation": "There are more than a million alligators and only about two thousand crocodiles."
+      },
+      {
+        "question": "What does \"rare\" mean?",
+        "options": [
+          "not found very often",
+          "very loud",
+          "very big",
+          "dangerous"
+        ],
+        "correctIndex": 0,
+        "explanation": "There are only a few hundred crocodiles, so they are rare."
+      }
+    ]
+  },
+
+  // ── NEW ── life-of-a-pumpkin
+  {
+    "id": "life-of-a-pumpkin",
+    "title": "The Life of a Pumpkin",
+    "topic": "science-life-cycles",
+    "coverEmoji": "🎃",
+    "coverColor": "#fdba74",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 189,
+    "readTimeMin": 1,
+    "text": "Every fall, pumpkins sit in fields, on porches, and in stores. But how does a pumpkin grow? A pumpkin has a **life cycle**. That means it goes through steps, again and again.\n\nIt begins with a seed. A farmer plants a pumpkin seed in the ground in late spring. The soil must be warm. The seed gets water from the rain.\n\nAfter a few days, the seed **sprouts**. A tiny green shoot pushes up through the soil. Roots grow down to drink water.\n\nNext, the plant grows long **vines**. A pumpkin vine can stretch across the ground like a long green snake. Big, bumpy leaves grow along the vine and catch sunlight.\n\nBy **midsummer**, yellow flowers open on the vine. Bees visit the flowers. They carry **pollen** from flower to flower. This helps the plant make pumpkins.\n\nAfter a flower dies, a small green pumpkin begins to grow where it was. It gets bigger and bigger all summer. In the fall, it turns orange and is ready to pick.\n\nInside the pumpkin are many seeds. If someone plants one of these seeds, the life cycle starts all over again.",
+    "vocabulary": [
+      {
+        "word": "life cycle",
+        "definition": "The steps a living thing goes through as it grows and makes new life.",
+        "example": "A butterfly has a life cycle with four stages."
+      },
+      {
+        "word": "sprouts",
+        "definition": "Begins to grow, with a small green shoot coming out of a seed.",
+        "example": "The bean sprouts in a few days."
+      },
+      {
+        "word": "vines",
+        "definition": "Long stems that grow along the ground or up a fence.",
+        "example": "The vines climbed the wall."
+      },
+      {
+        "word": "pollen",
+        "definition": "A yellow dust made by flowers that helps plants make seeds.",
+        "example": "Pollen covered the bee's legs."
+      },
+      {
+        "word": "midsummer",
+        "definition": "The middle of the summer.",
+        "example": "It is very hot in midsummer."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the first step in a pumpkin's life cycle?",
+        "options": [
+          "a flower opens",
+          "a seed is planted",
+          "the pumpkin turns orange",
+          "the vine grows"
+        ],
+        "correctIndex": 1,
+        "explanation": "The life cycle begins with a seed."
+      },
+      {
+        "question": "What happens right after the seed sprouts?",
+        "options": [
+          "Roots grow down and a green shoot comes up.",
+          "The pumpkin turns orange.",
+          "The farmer picks it.",
+          "Bees come to the flowers."
+        ],
+        "correctIndex": 0,
+        "explanation": "After the seed sprouts, a shoot pushes up and roots grow down."
+      },
+      {
+        "question": "How do bees help the pumpkin plant?",
+        "options": [
+          "They eat the leaves.",
+          "They carry pollen from flower to flower.",
+          "They water the plant.",
+          "They dig the soil."
+        ],
+        "correctIndex": 1,
+        "explanation": "Bees carry pollen, which helps the plant make pumpkins."
+      },
+      {
+        "question": "What does \"vines\" mean?",
+        "options": [
+          "long stems that grow along the ground",
+          "tiny seeds",
+          "orange flowers",
+          "big rocks"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says a pumpkin vine can stretch across the ground like a snake."
+      },
+      {
+        "question": "Why does the life cycle start over?",
+        "options": [
+          "Pumpkins have seeds inside that can be planted.",
+          "Farmers use new seeds from the store only.",
+          "Bees plant the seeds.",
+          "The vines turn into seeds."
+        ],
+        "correctIndex": 0,
+        "explanation": "Inside the pumpkin are many seeds that can grow into new plants."
+      }
+    ]
+  },
+
+  // ── NEW ── fireflies-bugs-that-glow
+  {
+    "id": "fireflies-bugs-that-glow",
+    "title": "Fireflies: Bugs That Glow",
+    "topic": "science",
+    "coverEmoji": "✨",
+    "coverColor": "#fef9c3",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 212,
+    "readTimeMin": 1,
+    "text": "On a warm summer night, tiny lights blink in the dark. They are fireflies! Fireflies are also called lightning bugs. But they are not flies, and they are not bugs. They are **beetles**.\n\nA firefly makes its own light. Inside its body, a firefly mixes a special **chemical** with oxygen. This makes light. The light is cool. It does not burn you. You can catch a firefly in your hand and feel no heat at all.\n\nWhy do fireflies glow? They use light to talk. Each kind of firefly has its own **pattern**. One kind may flash two quick flashes. Another may make one long, slow glow. A male firefly flies and flashes. A female firefly sits in the grass and flashes back. This is how they find each other.\n\nFireflies begin life as eggs. Then they hatch into **larvae**. Many firefly larvae glow, too. They are sometimes called glowworms. They live in the ground and eat small snails and worms. After a time, the larva turns into an adult firefly.\n\nAdult fireflies live only a few weeks. They come out in late spring and summer.\n\nSadly, there are fewer fireflies now. Bright lights at night make it hard for them to see each other's **signals**. Turning off outdoor lights can help.",
+    "vocabulary": [
+      {
+        "word": "beetles",
+        "definition": "Insects with hard wing covers.",
+        "example": "A ladybug is a kind of beetle."
+      },
+      {
+        "word": "larvae",
+        "definition": "Young insects that look like worms before they become adults.",
+        "example": "Butterfly larvae are called caterpillars."
+      },
+      {
+        "word": "pattern",
+        "definition": "Something that repeats in the same way.",
+        "example": "The shirt had a pattern of stripes."
+      },
+      {
+        "word": "chemical",
+        "definition": "A substance that can mix with other things to make something new.",
+        "example": "The chemical made the water change color."
+      },
+      {
+        "word": "signals",
+        "definition": "Messages sent by sound, light, or movement.",
+        "example": "Fireflies use light signals to find each other."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What are fireflies really?",
+        "options": [
+          "flies",
+          "beetles",
+          "bees",
+          "stars"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says they are not flies and not bugs. They are beetles."
+      },
+      {
+        "question": "Why do fireflies glow?",
+        "options": [
+          "to keep warm",
+          "to talk to each other and find each other",
+          "to scare people",
+          "to see in the water"
+        ],
+        "correctIndex": 1,
+        "explanation": "They use light patterns to find each other."
+      },
+      {
+        "question": "What is true about a firefly's light?",
+        "options": [
+          "It is hot.",
+          "It is cool and does not burn you.",
+          "It comes from the sun.",
+          "It only happens in winter."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the light is cool, so you feel no heat."
+      },
+      {
+        "question": "What does \"larvae\" mean?",
+        "options": [
+          "young insects that look like worms",
+          "adult fireflies",
+          "eggs",
+          "flowers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fireflies hatch from eggs as larvae and later become adults."
+      },
+      {
+        "question": "How can people help fireflies?",
+        "options": [
+          "Catch them in jars.",
+          "Turn off outdoor lights.",
+          "Feed them bread.",
+          "Make more noise."
+        ],
+        "correctIndex": 1,
+        "explanation": "Bright lights make it hard for fireflies to see each other's signals."
+      }
+    ]
+  },
+
+  // ── NEW ── why-we-need-sleep
+  {
+    "id": "why-we-need-sleep",
+    "title": "Why Do We Need Sleep?",
+    "topic": "human-body",
+    "coverEmoji": "😴",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 228,
+    "readTimeMin": 1,
+    "text": "Every night, you go to bed and close your eyes. Hours go by and you do not move much. Does your body just stop? No! While you sleep, your body and brain are busy.\n\nFirst, sleep gives your body a chance to **rest** and fix itself. Muscles that were tired from playing can **heal**. Your body also grows more while you are asleep. That is why kids need a lot of sleep.\n\nSecond, sleep helps your brain. When you are awake, your brain learns many new things. While you sleep, your brain **sorts** through what you learned. It helps you remember things, like the words on your spelling list or the rules of a game.\n\nThird, sleep helps you feel good. When you do not sleep enough, you may feel **cranky** or sad. It can be hard to pay **attention** at school. You may make more mistakes. When you sleep well, you feel happy and ready to learn.\n\nHow much sleep does a kid need? Most kids between 6 and 12 years old need 9 to 12 hours each night. Here are some ways to sleep well. Go to bed at the same time each night. Turn off screens an hour before bed. Keep your room dark and quiet.\n\nSo tonight, when you pull up your blanket, remember that your body and brain have important work to do.",
+    "vocabulary": [
+      {
+        "word": "rest",
+        "definition": "To stop working or playing so your body can get strength back.",
+        "example": "I need to rest after the long walk."
+      },
+      {
+        "word": "heal",
+        "definition": "To get better after being hurt or tired.",
+        "example": "The cut will heal in a few days."
+      },
+      {
+        "word": "cranky",
+        "definition": "In a bad mood and easily upset.",
+        "example": "The baby was cranky because she was tired."
+      },
+      {
+        "word": "sorts",
+        "definition": "Puts things into groups or in order.",
+        "example": "She sorts her socks by color."
+      },
+      {
+        "word": "attention",
+        "definition": "Careful watching or listening.",
+        "example": "Pay attention to the teacher."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Kids should never go to bed.",
+          "Sleep is important because it helps your body and brain.",
+          "Dreams are always happy.",
+          "Only adults need sleep."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage gives three reasons why sleep matters."
+      },
+      {
+        "question": "What does your brain do while you sleep?",
+        "options": [
+          "It turns off completely.",
+          "It sorts through what you learned.",
+          "It makes you hungry.",
+          "It makes you taller."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says your brain sorts through what you learned and helps you remember."
+      },
+      {
+        "question": "What can happen when you do not get enough sleep?",
+        "options": [
+          "You may feel cranky and find it hard to pay attention.",
+          "You will grow faster.",
+          "You will become stronger.",
+          "Nothing happens."
+        ],
+        "correctIndex": 0,
+        "explanation": "Not enough sleep can make you feel cranky or sad and make it hard to pay attention."
+      },
+      {
+        "question": "How much sleep do most kids ages 6 to 12 need?",
+        "options": [
+          "3 to 5 hours",
+          "6 to 8 hours",
+          "9 to 12 hours",
+          "14 to 16 hours"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says 9 to 12 hours each night."
+      },
+      {
+        "question": "Which is a way to sleep well?",
+        "options": [
+          "Watch a screen right before bed.",
+          "Go to bed at the same time every night.",
+          "Keep the room bright and loud.",
+          "Eat a big meal at midnight."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage suggests going to bed at the same time, turning off screens, and keeping the room dark and quiet."
+      }
+    ]
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
