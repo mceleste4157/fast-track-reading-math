@@ -221,6 +221,21 @@
         <div id="weekly-summary-inject" style="display:none;"></div>
       </div>
 
+      <!-- Weekly Summary (last 7 days) -->
+      <div class="section" style="margin-bottom:20px;" id="week-review-section">
+        <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <div class="section-title">📅 Week in Review</div>
+            <div class="section-sub">The last 7 days compared with the 7 days before</div>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;">
+            <button class="btn-sm" id="week-copy">📋 Copy summary</button>
+            <button class="btn-sm" onclick="window.print()">🖨️ Print</button>
+          </div>
+        </div>
+        <div id="week-review"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Recent Activity Feed -->
       <div class="section">
         <div class="section-title">Recent Activity</div>
@@ -360,6 +375,7 @@
   <script src="math-data.js"></script>
   <script src="skills-data.js"></script>
   <script src="word-tracker.js"></script>
+  <script src="weekly-summary.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -596,6 +612,35 @@
             trendEl.appendChild(trendDiv);
           }
         }
+
+        // ── Week in Review (see weekly-summary.js) ────────────────────────────
+        (function () {
+          const el = document.getElementById('week-review');
+          if (!el || typeof buildWeeklySummary !== 'function') return;
+          const W = buildWeeklySummary({
+            read: readSnap.docs.map(d => d.data()), math: mathSnap.docs.map(d => d.data()), acts: activitySnap.docs.map(d => d.data()),
+            stats: sd, skills: typeof SKILLS !== 'undefined' ? SKILLS : [], mathSets: MATH_SETS, goal: weeklyGoal, name: profileData.name || ''
+          });
+          const arrow = (n, p) => n > p ? '<span style="color:#10b981;">▲ ' + (n - p) + '</span>' : n < p ? '<span style="color:#ef4444;">▼ ' + (p - n) + '</span>' : '<span style="color:#9ca3af;">–</span>';
+          const tile = (label, big, sub) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,0.05);text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:#7c3aed;">' + big + '</div><div style="font-size:0.78rem;font-weight:700;margin-top:2px;">' + label + '</div><div style="font-size:0.75rem;color:#6b7280;margin-top:2px;">' + sub + '</div></div>';
+          const p = v => v === null ? '—' : v + '%';
+          el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0;">'
+            + tile('Active days', W.days + '/7', 'streak ' + W.streak)
+            + tile('Stories read', W.stories.n, arrow(W.stories.n, W.stories.prev) + ' · quiz avg ' + p(W.stories.pct))
+            + tile('Math sets', W.math.n, arrow(W.math.n, W.math.prev) + ' · avg ' + p(W.math.pct))
+            + tile('Skill rounds', W.skills.rounds, arrow(W.skills.rounds, W.skills.prevRounds) + ' · ' + p(W.skills.pct) + ' first try')
+            + tile('XP earned', W.xp, 'this week')
+            + tile('Spelling words', W.words.toLearn, 'to learn' + (W.words.learnedThisWeek ? ' · ' + W.words.learnedThisWeek + ' learned' : ''))
+            + '</div>'
+            + (W.skills.per.length ? '<div style="font-size:0.85rem;font-weight:800;margin:14px 0 6px;">Reading Skills this week (first-try accuracy)</div>' + W.skills.per.map(s =>
+                '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:0.85rem;"><span style="width:190px;font-weight:600;">' + s.emoji + ' ' + s.title + '</span><div style="flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + s.pct + '%;background:' + (s.pct >= 80 ? '#10b981' : s.pct >= 50 ? '#f59e0b' : '#ef4444') + ';"></div></div><span style="width:78px;text-align:right;color:#6b7280;">' + s.pct + '% (' + s.c + '/' + s.t + ')</span></div>').join('') : '')
+            + (W.tips.length ? '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Next steps</div><ul style="margin-left:20px;font-size:0.9rem;line-height:1.6;">' + W.tips.map(t => '<li>' + t.replace(/[<>&]/g, '') + '</li>').join('') + '</ul>' : '');
+          document.getElementById('week-copy').onclick = function () {
+            const b = this;
+            (navigator.clipboard ? navigator.clipboard.writeText(W.text) : Promise.reject()).then(() => { b.textContent = '✅ Copied'; }).catch(() => { prompt('Copy this summary:', W.text); });
+            setTimeout(() => { b.textContent = '📋 Copy summary'; }, 2000);
+          };
+        })();
 
         // ── Spelling list (StudentStats.wordStats = { word: { m: misses, s: right in a row, t: last date } }) ──
         (function () {

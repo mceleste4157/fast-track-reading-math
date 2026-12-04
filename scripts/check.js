@@ -110,6 +110,40 @@ try {
   if (T.norm('Life  Cycle!') !== 'life cycle') fail('word-tracker', 'norm() should lower-case and tidy words');
 } catch (e) { fail('word-tracker', 'could not test word-tracker.js: ' + e.message); }
 
+// 2e. The parent's weekly summary (weekly-summary.js): windows, accuracy maths and the advice must come out right.
+try {
+  const ctx = { window: {} }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'weekly-summary.js')), ctx, { filename: 'weekly-summary.js' });
+  const build = ctx.window.buildWeeklySummary;
+  const NOW = Date.UTC(2026, 11, 10, 15), DAY = 864e5, at = d => ({ toMillis: () => NOW - d * DAY });
+  const skills = [{ id: 'context-clues', title: 'Context Clues', emoji: 'x' }, { id: 'summarize', title: 'Summarizing', emoji: 'y' }];
+  const W = build({
+    now: NOW, goal: 3, name: 'Kid', skills, mathSets: [{ id: 'm1', title: 'Fractions' }],
+    read: [{ quizScore: 4, quizTotal: 5, xpEarned: 40, completedAt: at(1) }, { quizScore: 2, quizTotal: 5, xpEarned: 20, completedAt: at(2) }, { quizScore: 5, quizTotal: 5, xpEarned: 50, completedAt: at(9) }],
+    math: [{ setId: 'm1', quizScore: 3, quizTotal: 8, xpEarned: 30, completedAt: at(3) }],
+    acts: [
+      { type: 'skills', setId: 'context-clues', starsEarned: 2, quizTotal: 8, xpEarned: 20, timestamp: at(1) },
+      { type: 'skills', setId: 'summarize', starsEarned: 4, quizTotal: 4, xpEarned: 50, timestamp: at(4) },
+      { type: 'skills', setId: 'summarize', starsEarned: 1, quizTotal: 4, xpEarned: 10, timestamp: at(10) },
+      { type: 'story', setId: 'ignored', starsEarned: 5, quizTotal: 5, timestamp: at(1) }
+    ],
+    stats: { currentStreak: 2, wordStats: { persist: { m: 2, s: 1, t: '2026-12-09' }, wetland: { m: 1, s: 3, t: '2026-12-08' }, old: { m: 1, s: 3, t: '2026-11-01' } } }
+  });
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('weekly-summary', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  eq('stories this/last week', [W.stories.n, W.stories.prev], [2, 1]);
+  eq('stories average', W.stories.pct, 60);
+  eq('math weakest', W.math.weak, { title: 'Fractions', pct: 38 });
+  eq('skill rounds / accuracy', [W.skills.rounds, W.skills.pct, W.skills.prevPct], [2, 50, 25]);
+  eq('weakest skill', W.skills.weak && W.skills.weak.id, 'context-clues');
+  eq('active days', W.days, 4);
+  eq('xp (this week only)', W.xp, 40 + 20 + 30 + 20 + 50);
+  eq('spelling words', [W.words.toLearn, W.words.learnedThisWeek], [1, 1]);
+  if (!W.tips.some(t => /Context Clues/.test(t))) fail('weekly-summary', 'advice should name the weakest skill');
+  if (!W.tips.some(t => /goal is 3/.test(t))) fail('weekly-summary', 'advice should mention the unmet story goal');
+  const empty = build({ now: NOW, skills, mathSets: [], read: [], math: [], acts: [], stats: {} });
+  if (empty.days !== 0 || !/No practice/.test(empty.tips[0])) fail('weekly-summary', 'a week with no activity should say so');
+} catch (e) { fail('weekly-summary', 'could not test weekly-summary.js: ' + e.message); }
+
 // 3. Stories + the files derived from them.
 let STORIES = [];
 try { STORIES = evalIn(path.join(pub, 'stories.js'), 'STORIES'); } catch (e) { fail('stories', 'could not load stories.js: ' + e.message); }

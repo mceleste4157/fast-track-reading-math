@@ -84,6 +84,10 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
   Recorded from story quizzes (via results.html), spelling.html, spelling-quiz.html, fill-in-blank.html and vocab-game.html.
   A word is on the list while m > 0 and s < 3. `spelling-practice.html` drills the list; parent.html shows it. No rules change needed.
 
+## Weekly summary
+- `weekly-summary.js` (`buildWeeklySummary`) builds the parent's "Week in Review" card in parent.html from Progress, MathProgress,
+  StudentActivity (type 'skills') and StudentStats. Pure function; tested in scripts/check.js (section 2e).
+
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal
 - Can read `Suggestions` collection (enforced in Firestore rules)
