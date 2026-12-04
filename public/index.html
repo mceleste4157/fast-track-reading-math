@@ -1300,14 +1300,14 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/word-tracker.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
         '/__/firebase/init.js',
         '/index.html','/login.html','/library.html','/read.html',
         '/quiz.html','/results.html','/progress.html',
-        '/math.html','/math-quiz.html','/math-results.html','/skills.html','/skills-quiz.html',
+        '/math.html','/math-quiz.html','/math-results.html','/skills.html','/skills-quiz.html','/spelling-practice.html',
         '/spelling.html','/vocab.html','/vocab-game.html',
         '/trivia.html','/typing.html','/typing-practice.html','/story-type.html',
         '/paired-read.html','/spelling-quiz.html','/flashcards.html',
@@ -1321,7 +1321,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v29'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v30'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

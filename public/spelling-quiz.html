@@ -149,6 +149,7 @@
   <script src="/__/firebase/init.js"></script>
   <script src="app-errors.js"></script>
   <script src="auth-guard.js"></script>
+  <script src="word-tracker.js"></script>
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
     if (!profile) window.location.href = 'login.html';
@@ -222,6 +223,7 @@
 
       const correct = typed.toLowerCase() === w.word.toLowerCase();
       answers.push({ word: w.word, typed, correct });
+      WordTracker.record(profile.readerId, [{ word: w.word, correct }]);
 
       inp.disabled = true;
       inp.className = 'spell-input ' + (correct ? 'correct' : 'wrong');

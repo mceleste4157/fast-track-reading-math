@@ -79,6 +79,11 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
   results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 
+## Spelling list
+- `word-tracker.js` records vocabulary words a child misses into `StudentStats.wordStats` ({ word: {m: misses, s: right in a row, t: date} }).
+  Recorded from story quizzes (via results.html), spelling.html, spelling-quiz.html, fill-in-blank.html and vocab-game.html.
+  A word is on the list while m > 0 and s < 3. `spelling-practice.html` drills the list; parent.html shows it. No rules change needed.
+
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal
 - Can read `Suggestions` collection (enforced in Firestore rules)

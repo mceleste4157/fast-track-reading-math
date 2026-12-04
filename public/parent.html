@@ -295,6 +295,13 @@
         <div id="skills-coverage"><div class="loading">Loading…</div></div>
       </div>
 
+      <!-- Words to work on -->
+      <div class="section">
+        <div class="section-title">Spelling List: Words to Work On</div>
+        <div class="section-sub">Vocabulary words missed in story quizzes and spelling/vocab games. A word comes off the list after 3 correct spellings in a row.</div>
+        <div id="word-list"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Math Coverage -->
       <div class="section">
         <div class="section-title">Math Topic Coverage</div>
@@ -352,6 +359,7 @@
   <script>const STORIES = STORIES_META; // summary data only (no story text) — see scripts/build-data.js</script>
   <script src="math-data.js"></script>
   <script src="skills-data.js"></script>
+  <script src="word-tracker.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -588,6 +596,19 @@
             trendEl.appendChild(trendDiv);
           }
         }
+
+        // ── Spelling list (StudentStats.wordStats = { word: { m: misses, s: right in a row, t: last date } }) ──
+        (function () {
+          const el = document.getElementById('word-list');
+          if (!el) return;
+          const ws = sd.wordStats || {};
+          const todo = Object.keys(ws).filter(w => WordTracker.onList(ws[w])).sort((a, b) => ws[b].m - ws[a].m);
+          const done = Object.keys(ws).filter(w => ws[w].m > 0 && ws[w].s >= WordTracker.MASTER_STREAK).length;
+          if (!todo.length) { el.innerHTML = '<div style="color:#9ca3af;font-size:0.9rem;padding:8px 0;">' + (done ? 'No words to work on. ' + done + ' learned so far! 🎉' : 'No missed words yet. They show up here as your child misses vocabulary words.') + '</div>'; return; }
+          el.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
+            todo.slice(0, 30).map(w => '<span style="display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:99px;background:#fdf2f8;color:#831843;font-weight:700;font-size:0.9rem;">' + w.replace(/[<>&"]/g, '') + ' <span style="font-weight:600;opacity:0.7;">×' + ws[w].m + '</span></span>').join('') +
+            '</div><div style="font-size:0.8rem;color:#6b7280;margin-top:8px;">' + todo.length + ' to learn' + (done ? ' · ' + done + ' learned' : '') + '. Your child practices these in Spelling → My Spelling List.</div>';
+        })();
 
         // ── Reading skills practice (StudentStats.skillStats = { skillId: { c: first-try correct, t: attempted } }) ──
         (function () {

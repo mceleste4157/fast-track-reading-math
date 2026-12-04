@@ -93,6 +93,23 @@ try {
   Object.keys(RD).forEach(id => { if (!ids.has(id)) fail('skills', `rounds exist for unknown skill ${id}`); });
 } catch (e) { fail('skills', 'could not load skills files: ' + e.message); }
 
+// 2d. The spelling list's bookkeeping (word-tracker.js): a word comes off the list only after 3 right in a row,
+//     and vocabulary questions in real stories must be recognised so missed words reach the list.
+try {
+  const ctx = { window: { addEventListener() {} } }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'word-tracker.js')), ctx, { filename: 'word-tracker.js' });
+  const T = ctx.window.WordTracker;
+  let st = T.apply(null, false, 'd');
+  if (!(T.onList(st) && st.m === 1 && st.s === 0)) fail('word-tracker', 'a miss should put a word on the list');
+  st = T.apply(st, true, 'd'); st = T.apply(st, true, 'd');
+  if (!T.onList(st)) fail('word-tracker', 'two right in a row should not clear a word');
+  st = T.apply(st, true, 'd');
+  if (T.onList(st)) fail('word-tracker', 'three right in a row should clear a word');
+  st = T.apply(st, false, 'd');
+  if (!(T.onList(st) && st.m === 2 && st.s === 0)) fail('word-tracker', 'a miss after learning should put the word back and reset the streak');
+  if (T.norm('Life  Cycle!') !== 'life cycle') fail('word-tracker', 'norm() should lower-case and tidy words');
+} catch (e) { fail('word-tracker', 'could not test word-tracker.js: ' + e.message); }
+
 // 3. Stories + the files derived from them.
 let STORIES = [];
 try { STORIES = evalIn(path.join(pub, 'stories.js'), 'STORIES'); } catch (e) { fail('stories', 'could not load stories.js: ' + e.message); }

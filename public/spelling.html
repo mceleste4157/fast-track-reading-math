@@ -148,6 +148,7 @@
       </div>
     </div>
 
+    <a id="list-banner" href="spelling-practice.html" style="display:none;align-items:center;gap:12px;background:#fdf2f8;border:2px solid #fbcfe8;border-radius:14px;padding:14px 18px;margin-bottom:18px;text-decoration:none;color:#831843;font-weight:800;"><span style="font-size:1.6rem;">📋</span><span style="flex:1;" id="list-banner-text"></span><span>Practice →</span></a>
     <div id="main-content"><div class="spinner"></div></div>
   </div>
 
@@ -157,12 +158,21 @@
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
   <script src="/__/firebase/init.js"></script>
   <script src="auth-guard.js"></script>
+  <script src="word-tracker.js"></script>
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
     if (!profile) { window.location.href = 'index.html'; }
 
     const db = firebase.firestore();
     const content = document.getElementById('main-content');
+
+    // Words missed in stories and games go on a personal list with its own practice page.
+    WordTracker.load(profile.readerId).then(stats => {
+      const n = Object.keys(stats).filter(k => WordTracker.onList(stats[k])).length;
+      if (!n) return;
+      document.getElementById('list-banner-text').textContent = 'My Spelling List: ' + n + ' word' + (n === 1 ? '' : 's') + ' to learn';
+      document.getElementById('list-banner').style.display = 'flex';
+    });
 
     let words = [], idx = 0, score = 0, attempts = [];
 
@@ -258,6 +268,7 @@
         answered = true;
         attempts.push({ word: w.word, answer: input.value.trim(), correct, hint: hint > 0 });
         if (correct && hint === 0) score++;
+        if (!(correct && hint > 0)) WordTracker.record(profile.readerId, [{ word: w.word, correct }]);   // hinted answers don't count either way
 
         input.classList.add(correct ? 'correct' : 'wrong');
         input.classList.add('pop');
