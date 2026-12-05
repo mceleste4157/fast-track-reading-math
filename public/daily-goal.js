@@ -161,7 +161,15 @@
     try { var v = JSON.parse(localStorage.getItem('goalStories_' + readerId)); return v && v.date === today ? v.ids || [] : []; } catch (e) { return []; }
   }
 
+  // How well typed answers are being understood: stats.typedStats = { n: typed tries, unclear, ok, bad, fallback: "Show choices" taps }
+  // and stats.typedSamples = the last few answers the app could not place ({ q, a, d }).
+  function typedSummary(stats) {
+    var t = (stats && stats.typedStats) || {}, n = t.n || 0, un = t.unclear || 0;
+    return { tries: n, unclear: un, unclearPct: n ? Math.round(un / n * 100) : null, fallback: t.fallback || 0, samples: (stats && stats.typedSamples) || [] };
+  }
+
   window.DailyGoal = {
+    typedSummary: typedSummary,
     GOAL_XP: GOAL_XP, settings: settings, status: status, gradeTyped: gradeTyped, pickQuestions: pickQuestions,
     nextStreak: nextStreak, doneFields: doneFields, markDone: markDone, readSecsToday: readSecsToday, storiesReadToday: storiesReadToday
   };

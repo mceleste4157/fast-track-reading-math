@@ -100,6 +100,8 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
   `daily-test.html` asks questions from those stories (topped up from recently finished ones) and, on a pass, writes StudentStats
   `goalDoneDate/goalStreak/goalStreakDate/goalLastPct/goalHistory.<date>` (+30 XP once per day through skillsXp/totalXp). math.html stays locked until
   the reading minutes and the test are done. index.html shows the Daily Goal card; weekly-summary.js counts days met.
+- Typed-answer tracking: daily-test.html keeps `StudentStats.typedStats` {n, ok, bad, unclear, fallback} and the last 15 un-gradable answers in
+  `typedSamples`; parent.html shows the unclear rate (`DailyGoal.typedSummary`). Use it to decide whether the grader needs to be smarter.
 
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal

@@ -376,6 +376,7 @@
   <script src="skills-data.js"></script>
   <script src="word-tracker.js"></script>
   <script src="weekly-summary.js"></script>
+  <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -637,6 +638,14 @@
             + (W.skills.per.length ? '<div style="font-size:0.85rem;font-weight:800;margin:14px 0 6px;">Reading Skills this week (first-try accuracy)</div>' + W.skills.per.map(s =>
                 '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:0.85rem;"><span style="width:190px;font-weight:600;">' + s.emoji + ' ' + s.title + '</span><div style="flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + s.pct + '%;background:' + (s.pct >= 80 ? '#10b981' : s.pct >= 50 ? '#f59e0b' : '#ef4444') + ';"></div></div><span style="width:78px;text-align:right;color:#6b7280;">' + s.pct + '% (' + s.c + '/' + s.t + ')</span></div>').join('') : '')
             + (W.tips.length ? '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Next steps</div><ul style="margin-left:20px;font-size:0.9rem;line-height:1.6;">' + W.tips.map(t => '<li>' + t.replace(/[<>&]/g, '') + '</li>').join('') + '</ul>' : '');
+          // How well typed Daily Check answers are understood (so you can tell whether the grader needs to be smarter)
+          const T = typeof DailyGoal !== 'undefined' ? DailyGoal.typedSummary(sd) : null;
+          if (T && T.tries) {
+            el.innerHTML += '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Typed answers in the Daily Check</div>'
+              + '<div style="font-size:0.88rem;line-height:1.6;">' + T.tries + ' typed tries so far. The app couldn\'t tell what was meant <b>' + T.unclear + '</b> times (' + T.unclearPct + '%), and your child tapped "Show choices" ' + T.fallback + ' times.</div>'
+              + (T.samples.length ? '<details style="margin-top:6px;font-size:0.85rem;"><summary style="cursor:pointer;font-weight:700;color:#7c3aed;">See the last ' + T.samples.length + ' answers it couldn\'t place</summary><ul style="margin:6px 0 0 20px;line-height:1.5;">'
+                + T.samples.slice().reverse().map(x => '<li>' + String(x.q).replace(/[<>&]/g, '') + ' <b>→ "' + String(x.a).replace(/[<>&]/g, '') + '"</b></li>').join('') + '</ul></details>' : '');
+          }
           document.getElementById('week-copy').onclick = function () {
             const b = this;
             (navigator.clipboard ? navigator.clipboard.writeText(W.text) : Promise.reject()).then(() => { b.textContent = '✅ Copied'; }).catch(() => { prompt('Copy this summary:', W.text); });

@@ -236,6 +236,9 @@ try {
   eq('first completion pays the bonus', [d.firstTime, d.xp, d.fields.goalStreak, d.fields.goalLastPct], [true, G.GOAL_XP, 3, 90]);
   d = G.doneFields({ goalDoneDate: today, goalStreak: 3, goalStreakDate: today }, today, 100);
   eq('second completion pays nothing', [d.firstTime, d.xp, d.fields.goalStreak], [false, 0, 3]);
+  // typed-answer tracking summary (what the parent sees)
+  eq('no typed tries yet', G.typedSummary({}).unclearPct, null);
+  eq('unclear rate', [G.typedSummary({ typedStats: { n: 8, unclear: 2, ok: 5, bad: 1, fallback: 2 } }).unclearPct, G.typedSummary({ typedStats: { n: 8, unclear: 2, fallback: 2 } }).fallback], [25, 2]);
   // the parent's weekly summary counts the days the goal was met
   const wctx = { window: {} }; wctx.window.window = wctx.window;
   vm.runInNewContext(read(path.join(pub, 'weekly-summary.js')), wctx, { filename: 'weekly-summary.js' });

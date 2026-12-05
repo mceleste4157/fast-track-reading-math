@@ -214,14 +214,29 @@
       }
     }
 
+    // Keeps count of how well typed answers are understood (shown to the parent), plus the last 15 answers the app couldn't place.
+    function trackTyped(kind, q, text) {
+      try {
+        const FV = firebase.firestore.FieldValue, t = { n: FV.increment(kind === 'fallback' ? 0 : 1) };
+        if (kind !== 'fallback') t[kind] = FV.increment(1); else t.fallback = FV.increment(1);
+        const rec = { readerId: profile.readerId, typedStats: t };
+        if (kind === 'unclear') {
+          const list = (stats.typedSamples || []).concat([{ q: q.question.slice(0, 160), a: String(text || '').slice(0, 80), d: today }]).slice(-15);
+          stats.typedSamples = list; rec.typedSamples = list;
+        }
+        db.collection('StudentStats').doc(profile.readerId).set(rec, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
     function checkTyped(text) {
       if (locked) return;
       const q = qs[qi], fb = document.getElementById('fb');
       const g = DailyGoal.gradeTyped(text, q.options, q.correctIndex);
+      trackTyped(g === 'correct' ? 'ok' : g === 'wrong' ? 'bad' : 'unclear', q, text);
       if (g === 'unclear') {
         fb.innerHTML = '<div class="feedback nudge">🤔 I couldn\'t tell what you meant. Try again with a few more words from the story, or tap Show choices.</div>'
           + '<button class="linkish" id="show-choices">Show choices</button>';
-        document.getElementById('show-choices').addEventListener('click', () => { showChoices = true; fb.innerHTML = ''; drawAnswerArea(); });
+        document.getElementById('show-choices').addEventListener('click', () => { trackTyped('fallback', q); showChoices = true; fb.innerHTML = ''; drawAnswerArea(); });
         return;
       }
       finish(g === 'correct', null, text);
