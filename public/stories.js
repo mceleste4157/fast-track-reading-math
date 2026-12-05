@@ -27135,6 +27135,1046 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     ]
   },
 
+  // ── NEW ── coral-reefs-living-city
+  {
+    "id": "coral-reefs-living-city",
+    "title": "Coral Reefs: Cities Under the Sea",
+    "topic": "science-ocean",
+    "coverEmoji": "🪸",
+    "coverColor": "#fda4af",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 245,
+    "readTimeMin": 1,
+    "text": "A coral reef looks like a garden of rocks and colorful plants, but it is really a busy city under the sea. Coral reefs cover less than one percent of the ocean floor, yet about one quarter of all ocean animals depend on them.\n\nThe builders of a reef are tiny animals called coral **polyps**. Each polyp is smaller than a pea. It attaches itself to a rock and makes a hard **skeleton** of limestone around its body. When polyps die, their skeletons stay behind, and new polyps build on top of them. Over thousands of years, these layers grow into a huge reef.\n\nInside the polyps live even tinier living things called algae. The algae make food from sunlight and share it with the coral, and in return the coral gives the algae a safe home. This teamwork gives coral its bright colors.\n\nA reef is a perfect **habitat** for fish, crabs, turtles, and sea stars. Small fish hide in the nooks and crannies, and larger fish hunt along the edges.\n\nCoral reefs are also **fragile**. If the water becomes too warm, the polyps push out their algae and turn white. This is called coral **bleaching**. Pollution and careless boats can also harm a reef.\n\nFlorida has the only living coral barrier reef in the continental United States. It stretches along the Keys for about 350 miles. Divers, scientists, and volunteers work together to protect it so that this underwater city can keep growing.",
+    "vocabulary": [
+      {
+        "word": "polyps",
+        "definition": "Tiny soft-bodied animals that build coral reefs.",
+        "example": "Millions of polyps live together in one coral colony."
+      },
+      {
+        "word": "skeleton",
+        "definition": "A hard frame that supports or protects an animal’s body.",
+        "example": "A coral polyp makes a limestone skeleton around itself."
+      },
+      {
+        "word": "habitat",
+        "definition": "The natural place where a plant or animal lives.",
+        "example": "A pond is a good habitat for frogs."
+      },
+      {
+        "word": "fragile",
+        "definition": "Easy to break or harm.",
+        "example": "The fragile glass cracked when it fell."
+      },
+      {
+        "word": "bleaching",
+        "definition": "Losing color and turning white.",
+        "example": "The sun’s bleaching had turned the fence nearly white."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this article?",
+        "options": [
+          "Coral reefs are fragile habitats built by tiny animals that many sea creatures need.",
+          "Fish are the biggest animals in the ocean.",
+          "Divers should live underwater.",
+          "Algae are more important than coral."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article explains how reefs are built, who lives there, and why they need protection."
+      },
+      {
+        "question": "How are coral reefs built?",
+        "options": [
+          "Polyps make hard skeletons, and new polyps build on top of old ones.",
+          "Fish carry rocks to the same place.",
+          "Waves pile up sand over time.",
+          "Divers plant them."
+        ],
+        "correctIndex": 0,
+        "explanation": "The second paragraph says polyps make skeletons and new polyps grow on top of them."
+      },
+      {
+        "question": "What does the word fragile mean in the article?",
+        "options": [
+          "strong",
+          "easy to harm",
+          "colorful",
+          "very large"
+        ],
+        "correctIndex": 1,
+        "explanation": "The next sentences describe warm water and pollution harming the reef, so fragile means easy to harm."
+      },
+      {
+        "question": "What causes coral bleaching?",
+        "options": [
+          "Too much food",
+          "Water that becomes too warm",
+          "Cold currents",
+          "Too many fish"
+        ],
+        "correctIndex": 1,
+        "explanation": "The article says warm water makes polyps push out their algae and turn white."
+      },
+      {
+        "question": "How does the author mainly organize the information?",
+        "options": [
+          "By telling a story about one diver",
+          "By comparing two oceans",
+          "By explaining how a reef forms, who lives there, and what threatens it",
+          "By listing opinions about swimming"
+        ],
+        "correctIndex": 2,
+        "explanation": "Each paragraph gives a different piece of information about reefs."
+      }
+    ]
+  },
+
+  // ── NEW ── how-volcanoes-erupt
+  {
+    "id": "how-volcanoes-erupt",
+    "title": "How a Volcano Erupts",
+    "topic": "earth-science",
+    "coverEmoji": "🌋",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 240,
+    "readTimeMin": 1,
+    "text": "Under your feet, Earth is made of layers. The outer layer, the **crust**, is thin and rocky, like the skin of an apple. Beneath it lies a hot layer where rock is so heated that some of it melts. This melted rock is called **magma**.\n\nMagma is lighter than the solid rock around it, so it slowly rises. It collects in a huge chamber underground. Gas is trapped inside the magma, and pressure builds, just as it does inside a shaken bottle of soda.\n\nWhen the pressure becomes too great, the magma pushes up through a crack called a **vent** and bursts out of the volcano. This is an **eruption**. Once magma reaches the surface, we call it lava. Some lava flows slowly like thick syrup, and some explodes into the sky as ash and hot rock.\n\nNot all volcanoes are the same. Kilauea in Hawaii erupts gently, and lava streams slowly down its sides. Other volcanoes erupt with a mighty blast that can be heard for hundreds of miles.\n\nMany volcanoes sit along the edges of the huge plates that make up Earth's crust. A famous circle of volcanoes around the Pacific Ocean is known as the Ring of Fire.\n\nA volcano that has not erupted for a very long time is called **dormant**, which means \"sleeping.\" Scientists watch volcanoes closely with instruments that measure shaking and gas, so they can warn people if an eruption may be near.",
+    "vocabulary": [
+      {
+        "word": "crust",
+        "definition": "The thin, rocky outer layer of Earth.",
+        "example": "Mountains are part of Earth’s crust."
+      },
+      {
+        "word": "magma",
+        "definition": "Melted rock that is underground.",
+        "example": "Magma collected in a chamber beneath the volcano."
+      },
+      {
+        "word": "vent",
+        "definition": "An opening where something can escape.",
+        "example": "Smoke came out of the vent at the top."
+      },
+      {
+        "word": "eruption",
+        "definition": "A sudden bursting out, as of lava, ash, and gas from a volcano.",
+        "example": "The eruption sent ash high into the sky."
+      },
+      {
+        "word": "dormant",
+        "definition": "Quiet for now, but able to become active again.",
+        "example": "The dormant volcano has not erupted in 200 years."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Hawaii has the best beaches.",
+          "Volcanoes erupt when melted rock and gas build pressure and burst out.",
+          "Ash is the most dangerous part of an eruption.",
+          "Soda bottles can explode."
+        ],
+        "correctIndex": 1,
+        "explanation": "The article explains what causes eruptions and the different kinds of volcanoes."
+      },
+      {
+        "question": "Why does the author compare magma to a shaken bottle of soda?",
+        "options": [
+          "To show that pressure builds up inside until it bursts out",
+          "To describe the taste of lava",
+          "To tell how to open bottles",
+          "To show that volcanoes are fizzy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Both have gas trapped inside that builds pressure."
+      },
+      {
+        "question": "What is the difference between magma and lava?",
+        "options": [
+          "Magma is cold and lava is hot.",
+          "Magma is underground, and lava is magma that has reached the surface.",
+          "Lava is under the ground, and magma is on top.",
+          "There is no difference."
+        ],
+        "correctIndex": 1,
+        "explanation": "The article says that once magma reaches the surface we call it lava."
+      },
+      {
+        "question": "What does dormant mean in this article?",
+        "options": [
+          "Very large",
+          "Sleeping or not active right now",
+          "Dangerous",
+          "Underwater"
+        ],
+        "correctIndex": 1,
+        "explanation": "The author gives the meaning right after it: “sleeping.”"
+      },
+      {
+        "question": "Why do scientists watch volcanoes with instruments?",
+        "options": [
+          "To make eruptions happen",
+          "To warn people if an eruption may be near",
+          "To sell lava",
+          "To measure the ocean"
+        ],
+        "correctIndex": 1,
+        "explanation": "The last paragraph says they measure shaking and gas so they can warn people."
+      }
+    ]
+  },
+
+  // ── NEW ── harriet-tubman-courage
+  {
+    "id": "harriet-tubman-courage",
+    "title": "Harriet Tubman: A Brave Guide to Freedom",
+    "topic": "biography",
+    "coverEmoji": "🌟",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 251,
+    "readTimeMin": 1,
+    "text": "Harriet Tubman was born into slavery in Maryland around 1822. As a child, she worked long hours and was often treated cruelly. She dreamed of a life in which she could make her own choices.\n\nIn 1849, Harriet decided to escape. She traveled at night, following the North Star and hiding by day. After many days she reached Pennsylvania, a free state. She was free, but she could not forget the family she had left behind.\n\nHarriet joined a secret **network** of people who helped enslaved people escape to freedom. It was called the Underground Railroad. It was not a real railroad. The \"**conductors**\" were guides who led travelers along hidden paths, and the \"stations\" were safe homes where they could rest.\n\nHarriet became one of the most famous conductors. She returned to the South about thirteen times and led around seventy people to freedom, including members of her own family. The journeys were **dangerous**, and slaveholders offered rewards for her capture. But she was clever and careful. She traveled in winter, when nights were long, and she used songs as secret signals.\n\nDuring the Civil War, Harriet served the Union as a nurse, a scout, and a spy. In 1863 she helped lead a raid in South Carolina that freed more than 700 people.\n\nLater in her life, Harriet worked to help others, including women who wanted the right to vote. She lived until 1913. Today she is remembered for her **courage** and her **determination** to help others find freedom.",
+    "vocabulary": [
+      {
+        "word": "network",
+        "definition": "A group of people or things connected to work together.",
+        "example": "A network of neighbors helped after the storm."
+      },
+      {
+        "word": "conductors",
+        "definition": "People who guide or lead others, such as on a journey.",
+        "example": "The conductors led travelers along the hidden path."
+      },
+      {
+        "word": "dangerous",
+        "definition": "Likely to cause harm.",
+        "example": "Swimming in a storm is dangerous."
+      },
+      {
+        "word": "courage",
+        "definition": "The strength to do something brave even when you are afraid.",
+        "example": "It took courage to speak in front of the whole school."
+      },
+      {
+        "word": "determination",
+        "definition": "Not giving up, even when something is hard.",
+        "example": "Her determination helped her finish the race."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Harriet Tubman used courage and determination to find freedom and help others.",
+          "The North Star is the brightest star.",
+          "Maryland is a southern state.",
+          "The railroad was invented in 1849."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article tells how Harriet escaped, led others to freedom, and kept helping people."
+      },
+      {
+        "question": "What was the Underground Railroad?",
+        "options": [
+          "A train that ran under the ground",
+          "A secret network of people and safe places that helped enslaved people escape",
+          "A road across Maryland",
+          "A school for children"
+        ],
+        "correctIndex": 1,
+        "explanation": "The article says it was not a real railroad, but a network of guides and safe homes."
+      },
+      {
+        "question": "Which sentence from the article shows how Harriet kept herself safe on her trips?",
+        "options": [
+          "“She traveled in winter, when nights were long, and she used songs as secret signals.”",
+          "“Harriet Tubman was born into slavery in Maryland around 1822.”",
+          "“She lived until 1913.”",
+          "“Today she is remembered for her courage.”"
+        ],
+        "correctIndex": 0,
+        "explanation": "Long winter nights and secret songs were ways she avoided being caught."
+      },
+      {
+        "question": "What does the word network mean in paragraph 3?",
+        "options": [
+          "A fishing net",
+          "A group of connected people who work together",
+          "A very long road",
+          "A television show"
+        ],
+        "correctIndex": 1,
+        "explanation": "The paragraph describes many people working together as conductors and station keepers."
+      },
+      {
+        "question": "Which detail BEST shows that Harriet was brave?",
+        "options": [
+          "She went back into danger about thirteen times to help others.",
+          "She was born in Maryland.",
+          "She lived until 1913.",
+          "She followed the North Star."
+        ],
+        "correctIndex": 0,
+        "explanation": "Returning to dangerous places many times to rescue others is a clear sign of courage."
+      }
+    ]
+  },
+
+  // ── NEW ── rainforest-four-layers
+  {
+    "id": "rainforest-four-layers",
+    "title": "The Four Layers of the Rainforest",
+    "topic": "science-biomes",
+    "coverEmoji": "🌴",
+    "coverColor": "#86efac",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 240,
+    "readTimeMin": 1,
+    "text": "A tropical rainforest is warm and wet all year long. It rains almost every day, and the air feels like a steamy bathroom. About half of the world's kinds of plants and animals live in rainforests, even though they cover only a small part of Earth.\n\nScientists divide a rainforest into four layers, and each layer is its own world.\n\nAt the very top is the **emergent** layer. A few giant trees poke out above the rest, reaching more than 200 feet tall. Eagles and monkeys live here, where the sun is bright and the wind blows.\n\nBelow that is the **canopy**, a thick roof of leaves and branches. The canopy is so **dense** that it blocks most of the sunlight. Most rainforest animals, including toucans, sloths, and tree frogs, live in this layer. Some never come down to the ground.\n\nThe third layer is the understory. It is dim and **humid**. Small trees, vines, and large leaves grow here, searching for scraps of light. Jaguars sometimes rest on its branches.\n\nLast is the forest floor. Only about two percent of sunlight reaches it, so it is dark and quiet. Fallen leaves **decompose** quickly in the warm, damp air, and the nutrients go back into the soil. Insects, fungi, and large animals such as tapirs live here.\n\nEach layer depends on the others. If people cut down the tall trees, the animals and plants in every layer are in danger.",
+    "vocabulary": [
+      {
+        "word": "emergent",
+        "definition": "Rising up above the others; coming out into view.",
+        "example": "The emergent trees stood far above the rest of the forest."
+      },
+      {
+        "word": "canopy",
+        "definition": "The top layer of branches and leaves in a forest.",
+        "example": "Sunlight barely reached the ground through the canopy."
+      },
+      {
+        "word": "dense",
+        "definition": "Packed closely together; thick.",
+        "example": "The dense fog made it hard to see the road."
+      },
+      {
+        "word": "humid",
+        "definition": "Full of moisture; damp.",
+        "example": "The humid air made my hair curl."
+      },
+      {
+        "word": "decompose",
+        "definition": "To slowly break down and rot.",
+        "example": "Fallen leaves decompose and become part of the soil."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Toucans are the best flyers.",
+          "A rainforest has four layers, and each has its own plants and animals.",
+          "Rain is bad for plants.",
+          "Jaguars live in trees."
+        ],
+        "correctIndex": 1,
+        "explanation": "The article describes each of the four layers and what lives there."
+      },
+      {
+        "question": "Why is it so dark on the forest floor?",
+        "options": [
+          "There are no plants.",
+          "The dense canopy blocks most of the sunlight.",
+          "It is always night in the rainforest.",
+          "The soil is black."
+        ],
+        "correctIndex": 1,
+        "explanation": "The canopy is a thick roof of leaves that blocks most of the light."
+      },
+      {
+        "question": "Which layer is the tallest?",
+        "options": [
+          "The emergent layer",
+          "The canopy",
+          "The understory",
+          "The forest floor"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says a few giant trees poke out above the rest in the emergent layer."
+      },
+      {
+        "question": "What does dense mean in the article?",
+        "options": [
+          "Packed closely together",
+          "Very far apart",
+          "Very bright",
+          "Very dry"
+        ],
+        "correctIndex": 0,
+        "explanation": "A canopy that blocks most sunlight must be thick and packed together."
+      },
+      {
+        "question": "What is the text structure of this article?",
+        "options": [
+          "Problem and solution",
+          "Description of each part, one layer at a time",
+          "A story about one explorer",
+          "Cause and effect only"
+        ],
+        "correctIndex": 1,
+        "explanation": "The author takes each layer in turn from top to bottom and describes it."
+      }
+    ]
+  },
+
+  // ── NEW ── panama-canal-shortcut
+  {
+    "id": "panama-canal-shortcut",
+    "title": "The Panama Canal: A Giant Shortcut",
+    "topic": "history",
+    "coverEmoji": "🚢",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 261,
+    "readTimeMin": 1,
+    "text": "Imagine you are sailing from New York to San Francisco in the early 1900s. There is no direct water route across North America. Your ship must sail all the way around the southern tip of South America, a trip of about 13,000 miles that takes weeks.\n\nPeople dreamed of a **shortcut**. The land at Panama is only about 50 miles wide, and the Atlantic and Pacific Oceans are on either side of it. If a **canal**, a man-made waterway, could be dug through, ships could pass between the oceans in a day.\n\nWork on the Panama Canal began in 1904. It was one of the hardest building jobs ever tried. Workers had to cut through mountains, clear thick jungle, and deal with heavy rains. Many workers also became ill from diseases carried by mosquitoes. Doctors finally discovered how to protect workers by draining standing water where the mosquitoes bred.\n\nAnother problem was that the land is not flat. The middle of the canal is about 85 feet higher than the oceans. The **engineers** solved this with giant water-filled chambers called **locks**. A ship enters a lock, and the lock fills with water, lifting the ship like an elevator. Then it sails into the next section. At the other end, locks lower the ship back to sea level.\n\nThe canal opened in August 1914. It cut about 8,000 miles from the trip between the coasts, saving ships weeks of travel. Today, thousands of ships still cross Panama each year, and the canal remains a great example of human **ingenuity** and hard work.",
+    "vocabulary": [
+      {
+        "word": "shortcut",
+        "definition": "A quicker way to get somewhere.",
+        "example": "We took a shortcut across the field to get home faster."
+      },
+      {
+        "word": "canal",
+        "definition": "A waterway dug by people so boats can travel.",
+        "example": "The canal connects the two lakes."
+      },
+      {
+        "word": "engineers",
+        "definition": "People who plan and design buildings, machines, or roads.",
+        "example": "Engineers designed the bridge to hold heavy trucks."
+      },
+      {
+        "word": "locks",
+        "definition": "Chambers on a canal that fill and drain to raise or lower ships.",
+        "example": "The boat waited in the locks while the water rose."
+      },
+      {
+        "word": "ingenuity",
+        "definition": "Cleverness in solving problems.",
+        "example": "It took ingenuity to build a bridge in such a steep valley."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did people want to build the Panama Canal?",
+        "options": [
+          "To make a shortcut so ships could pass between oceans without sailing around South America",
+          "To make a new lake",
+          "To stop the rain",
+          "To build a city"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says ships had to sail about 13,000 miles around South America, so people wanted a shortcut."
+      },
+      {
+        "question": "What problem did the land’s height cause, and how did engineers solve it?",
+        "options": [
+          "The land was higher than the oceans, so they built locks that lift and lower ships.",
+          "The land was flat, so they dug it deeper.",
+          "The land was too narrow, so they widened it.",
+          "The land was frozen, so they melted it."
+        ],
+        "correctIndex": 0,
+        "explanation": "The middle is about 85 feet higher than the oceans, so locks raise and lower ships like an elevator."
+      },
+      {
+        "question": "Which sentence tells how workers were protected from disease?",
+        "options": [
+          "“Doctors finally discovered how to protect workers by draining standing water where the mosquitoes bred.”",
+          "“Work on the Panama Canal began in 1904.”",
+          "“The canal opened in August 1914.”",
+          "“Many workers also became ill.”"
+        ],
+        "correctIndex": 0,
+        "explanation": "Draining standing water stopped the mosquitoes from breeding."
+      },
+      {
+        "question": "What does the word ingenuity mean in the last paragraph?",
+        "options": [
+          "Great speed",
+          "Cleverness at solving problems",
+          "Lack of skill",
+          "A kind of boat"
+        ],
+        "correctIndex": 1,
+        "explanation": "The canal was built by clever solutions to hard problems like the height of the land."
+      },
+      {
+        "question": "How did the canal change travel between the coasts?",
+        "options": [
+          "It cut about 8,000 miles from the trip and saved weeks.",
+          "It made trips longer.",
+          "It closed the oceans.",
+          "It stopped all ships from crossing."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says the canal cut about 8,000 miles from the trip."
+      }
+    ]
+  },
+
+  // ── NEW ── edison-many-tries
+  {
+    "id": "edison-many-tries",
+    "title": "Thomas Edison and the Light Bulb",
+    "topic": "science-inventors",
+    "coverEmoji": "💡",
+    "coverColor": "#fde68a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 263,
+    "readTimeMin": 1,
+    "text": "Before the late 1800s, most homes were lit by candles or oil lamps. They were smoky, dim, and sometimes dangerous. Many inventors wanted to make a safe light that worked with **electricity**.\n\nOne of the most famous was Thomas Edison. As a boy, he loved to experiment. Later he opened a **laboratory** in Menlo Park, New Jersey, where he and a team of workers tested new ideas every day.\n\nThe key part of a light bulb is a thin thread inside called a **filament**. When electricity flows through the filament, it glows. The problem was that early filaments burned out in seconds. Edison needed a material that would glow for a long time without burning up.\n\nHe and his team tested thousands of materials, including cotton thread, paper, and even hair. Each time, they recorded what happened and tried something else. Some people told Edison he was wasting his time. He kept going. He believed that each failure showed him something that would not work, which brought him closer to something that would.\n\nIn 1879, a thread of carbonized cotton glowed for more than thirteen hours, a big step forward. Soon after, his team tried carbonized bamboo, which glowed for more than a thousand hours. Before long, Edison's light bulbs were being used in homes and offices.\n\nEdison was **persistent**. He was not the only person who worked on the light bulb, and he did not do it alone, but his hard work helped bring light to millions of people. In his lifetime he earned more than a thousand **patents** for his inventions.",
+    "vocabulary": [
+      {
+        "word": "electricity",
+        "definition": "A form of energy that powers lights and machines.",
+        "example": "Electricity flows through the wires in the walls."
+      },
+      {
+        "word": "filament",
+        "definition": "The thin wire inside a light bulb that glows.",
+        "example": "The filament burned out, so the bulb went dark."
+      },
+      {
+        "word": "laboratory",
+        "definition": "A room or building where scientists do experiments.",
+        "example": "The scientist worked in the laboratory all day."
+      },
+      {
+        "word": "persistent",
+        "definition": "Continuing to try even when it is hard.",
+        "example": "The persistent boy kept practicing until he could do it."
+      },
+      {
+        "word": "patents",
+        "definition": "Official papers that give an inventor the right to be the only one to make an invention.",
+        "example": "She received patents for her three inventions."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Edison’s hard work and many tries helped bring electric light to people.",
+          "Candles are better than light bulbs.",
+          "Hair makes the best filament.",
+          "New Jersey is the best state for inventing."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article is about how Edison kept trying until he made a lasting light bulb."
+      },
+      {
+        "question": "Why did early light bulbs fail?",
+        "options": [
+          "The filaments burned out in seconds.",
+          "No one had electricity.",
+          "The bulbs were too heavy.",
+          "People did not want light."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says early filaments burned out in seconds."
+      },
+      {
+        "question": "What does persistent mean?",
+        "options": [
+          "Keeps trying even when it is hard",
+          "Gives up easily",
+          "Very tall",
+          "Very young"
+        ],
+        "correctIndex": 0,
+        "explanation": "Edison kept testing materials even after many failures."
+      },
+      {
+        "question": "Why does the author say Edison was not the only person who worked on the light bulb?",
+        "options": [
+          "To be fair and show that many people helped invent it",
+          "To say Edison was not important",
+          "To make the story funnier",
+          "To describe New Jersey"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author wants to give an accurate picture. Many people helped."
+      },
+      {
+        "question": "Which detail BEST shows Edison’s attitude toward failure?",
+        "options": [
+          "He believed each failure showed him something that would not work.",
+          "He opened a laboratory in Menlo Park.",
+          "He earned more than a thousand patents.",
+          "Homes used candles and oil lamps."
+        ],
+        "correctIndex": 0,
+        "explanation": "He saw failures as helpful steps toward a solution."
+      }
+    ]
+  },
+
+  // ── NEW ── tornado-safety
+  {
+    "id": "tornado-safety",
+    "title": "Tornadoes: What They Are and How to Stay Safe",
+    "topic": "science-weather",
+    "coverEmoji": "🌪️",
+    "coverColor": "#cbd5e1",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 269,
+    "readTimeMin": 1,
+    "text": "A tornado is a spinning column of air that reaches from a storm cloud to the ground. Tornadoes can be only a few feet wide or more than a mile wide. Their winds can spin faster than 200 miles per hour, strong enough to lift cars and tear roofs off houses.\n\nMost tornadoes form during thunderstorms. When warm, moist air meets cool, dry air, the warm air rises quickly. If the winds at different heights blow in different directions, the rising air can begin to **rotate**. As it spins faster, a **funnel** shaped cloud can reach down toward the ground. It becomes a tornado when it touches the earth.\n\nTornadoes can happen almost anywhere, but they are most common in the middle of the United States, in an area nicknamed \"Tornado Alley.\" Florida has tornadoes, too, often during thunderstorms and hurricanes.\n\nScientists rate tornadoes on a scale from 0 to 5, based on the damage they cause. A weak tornado may break tree branches. A powerful one can destroy entire neighborhoods.\n\nBecause tornadoes are so dangerous, it is important to know what to do. A tornado **watch** means that a tornado could form, so you should be ready. A tornado **warning** means one has been seen or shown on radar, and you should take cover at once.\n\nGo to the lowest floor of a **sturdy** building, such as a basement. If there is no basement, go to a small inside room, like a bathroom or closet, away from windows. Cover your head and neck with your arms or a pillow. Having a plan ahead of time can save lives.",
+    "vocabulary": [
+      {
+        "word": "rotate",
+        "definition": "To spin around a center point.",
+        "example": "The Earth rotates once every day."
+      },
+      {
+        "word": "funnel",
+        "definition": "A shape that is wide at the top and narrow at the bottom.",
+        "example": "The funnel cloud was wide at the top and narrow near the ground."
+      },
+      {
+        "word": "watch",
+        "definition": "An alert that conditions are right for something dangerous to happen.",
+        "example": "A storm watch means a storm may be coming."
+      },
+      {
+        "word": "warning",
+        "definition": "A message that something dangerous is happening or about to happen.",
+        "example": "The warning told everyone to take cover."
+      },
+      {
+        "word": "sturdy",
+        "definition": "Strong and solidly built.",
+        "example": "The sturdy table did not wobble."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main purpose of this article?",
+        "options": [
+          "To explain what tornadoes are and how to stay safe",
+          "To tell a funny story about a storm",
+          "To persuade readers to move to Florida",
+          "To describe a trip to a beach"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article gives facts about tornadoes and then safety steps."
+      },
+      {
+        "question": "What is the difference between a tornado watch and a tornado warning?",
+        "options": [
+          "A watch means a tornado could form, and a warning means one has been seen or is shown on radar.",
+          "A watch means a tornado is over, and a warning means it is starting.",
+          "There is no difference.",
+          "A watch is for hurricanes only."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article explains that a watch is “could form” and a warning is “take cover at once.”"
+      },
+      {
+        "question": "Where is the safest place to take shelter during a tornado?",
+        "options": [
+          "Near a window",
+          "In a car",
+          "The lowest floor or a small inside room away from windows",
+          "On the roof"
+        ],
+        "correctIndex": 2,
+        "explanation": "The last paragraph tells readers to go to the lowest floor or an inside room without windows."
+      },
+      {
+        "question": "What does rotate mean in paragraph 2?",
+        "options": [
+          "Spin around",
+          "Fall down",
+          "Freeze",
+          "Disappear"
+        ],
+        "correctIndex": 0,
+        "explanation": "The air begins to spin, which is why a funnel shape forms."
+      },
+      {
+        "question": "How does the author organize the second paragraph?",
+        "options": [
+          "As a sequence of how a tornado forms",
+          "As a comparison of two storms",
+          "As a list of opinions",
+          "As a problem and solution"
+        ],
+        "correctIndex": 0,
+        "explanation": "It explains the steps that lead to a tornado, one after another."
+      }
+    ]
+  },
+
+  // ── NEW ── animal-camouflage
+  {
+    "id": "animal-camouflage",
+    "title": "Hide and Seek in the Wild: Camouflage",
+    "topic": "life-science",
+    "coverEmoji": "🦎",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 232,
+    "readTimeMin": 1,
+    "text": "In nature, hiding can mean the difference between life and death. Many animals have a special skill for it called **camouflage**. Camouflage is a color, shape, or pattern that helps an animal blend in with its **surroundings**.\n\nCamouflage helps in two ways. A **predator**, an animal that hunts other animals, uses it to sneak up on its meal without being seen. The animal being hunted, called the **prey**, uses it to hide.\n\nThe stick insect looks so much like a twig that birds fly right past it. A flounder, a flat fish, can change the color and pattern of its skin to match the sandy sea floor. When it settles down, you can hardly see it at all.\n\nSome animals change with the seasons. The Arctic hare has brown-gray fur in summer, when the ground is bare, and grows white fur in winter, so it is nearly invisible in the snow.\n\nChameleons are famous for changing colors, but most of the time they change because of mood, light, and temperature, not just to hide.\n\nCamouflage is an example of an **adaptation**, a feature that helps a living thing survive in its environment. Animals with better camouflage live longer and have more babies, and over many generations the skill becomes even stronger.\n\nThe next time you walk outdoors, look closely at the trees and the ground. Something might be looking back at you.",
+    "vocabulary": [
+      {
+        "word": "camouflage",
+        "definition": "Colors, shapes, or patterns that help something blend in with its surroundings.",
+        "example": "The frog’s green skin is perfect camouflage among the leaves."
+      },
+      {
+        "word": "predator",
+        "definition": "An animal that hunts other animals for food.",
+        "example": "The hawk is a predator that hunts mice."
+      },
+      {
+        "word": "prey",
+        "definition": "An animal that is hunted by another animal for food.",
+        "example": "The rabbit is prey for the fox."
+      },
+      {
+        "word": "adaptation",
+        "definition": "A feature or behavior that helps a living thing survive.",
+        "example": "Thick fur is an adaptation for living in the cold."
+      },
+      {
+        "word": "surroundings",
+        "definition": "Everything around a person, animal, or place.",
+        "example": "The chameleon matched its surroundings."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Camouflage helps animals survive by letting them blend in.",
+          "Chameleons are the only animals that hide.",
+          "Birds are good at finding insects.",
+          "Winter is the best season."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article gives several examples of animals that use camouflage to survive."
+      },
+      {
+        "question": "How does camouflage help a predator?",
+        "options": [
+          "It lets the predator sneak up on prey without being seen.",
+          "It makes the predator slower.",
+          "It makes the predator louder.",
+          "It scares prey away."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says predators use camouflage to approach without being seen."
+      },
+      {
+        "question": "Why does the Arctic hare change color?",
+        "options": [
+          "To match the snow in winter and the ground in summer",
+          "Because it is hungry",
+          "Because it is angry",
+          "To keep warm in summer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Its fur changes with the seasons to help it blend in."
+      },
+      {
+        "question": "What does the word adaptation mean?",
+        "options": [
+          "A feature that helps a living thing survive",
+          "A kind of weather",
+          "A hunting trip",
+          "A type of food"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article defines it right after the word."
+      },
+      {
+        "question": "What fact about chameleons does the author correct?",
+        "options": [
+          "That they change color mainly to hide",
+          "That they live in trees",
+          "That they eat insects",
+          "That they have long tongues"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author says chameleons mostly change color because of mood, light, and temperature."
+      }
+    ]
+  },
+
+  // ── NEW ── jackie-robinson-first
+  {
+    "id": "jackie-robinson-first",
+    "title": "Jackie Robinson: A Brave First",
+    "topic": "american-history",
+    "coverEmoji": "⚾",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 239,
+    "readTimeMin": 1,
+    "text": "For many years, baseball in America was **segregated**. Black players were not allowed to play in the major leagues with white players. They played in separate leagues, even though many were just as talented.\n\nIn 1947, that changed. Branch Rickey, the leader of the Brooklyn Dodgers, wanted to give a Black player a chance. He chose Jackie Robinson, a **gifted** athlete who had starred in four sports in college.\n\nRickey knew Jackie would face terrible **prejudice** from fans and even other players. He needed someone who was not only a great player but also strong enough to stay calm. Jackie agreed to promise that he would not fight back with angry words or fists. It was one of the hardest promises anyone could make.\n\nOn April 15, 1947, Jackie stepped onto the field for the Dodgers. Some people shouted cruel things at him. Some opposing players tried to hurt him. But Jackie kept his promise and let his playing speak for him.\n\nAnd he played brilliantly. He stole bases, hit well, and fielded superbly. At the end of the season, he was named **Rookie** of the Year. Slowly, fans and other players came to respect him, and other teams began signing Black players, too.\n\nJackie's **courage** changed baseball and helped change the country. In 1997, fifty years after his first game, every team in the major leagues **retired** his number, 42, so that no one will wear it again.",
+    "vocabulary": [
+      {
+        "word": "segregated",
+        "definition": "Kept apart by race or group.",
+        "example": "Many schools were segregated until the 1950s."
+      },
+      {
+        "word": "prejudice",
+        "definition": "An unfair dislike of people because of their race or group.",
+        "example": "He worked to fight prejudice in his town."
+      },
+      {
+        "word": "gifted",
+        "definition": "Having a special talent.",
+        "example": "The gifted musician played three instruments."
+      },
+      {
+        "word": "rookie",
+        "definition": "A player in their first year in a sport.",
+        "example": "The rookie scored the winning run."
+      },
+      {
+        "word": "retired",
+        "definition": "Taken out of use so no one else can use it.",
+        "example": "The team retired the star player’s jersey."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Jackie Robinson’s courage helped change baseball and the country.",
+          "The Dodgers always won.",
+          "Baseball is the best sport.",
+          "Number 42 is lucky."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article tells how Jackie faced prejudice and changed baseball."
+      },
+      {
+        "question": "Why did Branch Rickey choose Jackie Robinson?",
+        "options": [
+          "He was a great player and strong enough to stay calm.",
+          "He was the tallest player.",
+          "He was Rickey’s cousin.",
+          "He asked for the job."
+        ],
+        "correctIndex": 0,
+        "explanation": "Rickey needed a talented player who could handle unfair treatment calmly."
+      },
+      {
+        "question": "What does segregated mean in the first paragraph?",
+        "options": [
+          "Kept apart",
+          "Very popular",
+          "Paid well",
+          "Made of wood"
+        ],
+        "correctIndex": 0,
+        "explanation": "Black and white players could not play together, so they were kept apart."
+      },
+      {
+        "question": "Which sentence from the article shows how Jackie answered cruel treatment?",
+        "options": [
+          "“Jackie kept his promise and let his playing speak for him.”",
+          "“Some people shouted cruel things at him.”",
+          "“He was named Rookie of the Year.”",
+          "“Baseball in America was segregated.”"
+        ],
+        "correctIndex": 0,
+        "explanation": "He did not fight back; he answered by playing well."
+      },
+      {
+        "question": "Why was Jackie Robinson’s number retired by every team in 1997?",
+        "options": [
+          "To honor him and what he did for baseball",
+          "Because the number was unlucky",
+          "Because he asked them to",
+          "Because the teams ran out of numbers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Retiring a number is a way to show lasting honor and respect."
+      }
+    ]
+  },
+
+  // ── NEW ── kennedy-space-center
+  {
+    "id": "kennedy-space-center",
+    "title": "Florida’s Gateway to Space: Kennedy Space Center",
+    "topic": "space",
+    "coverEmoji": "🚀",
+    "coverColor": "#a5b4fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 257,
+    "readTimeMin": 1,
+    "text": "On Florida's east coast, on a piece of land called Merritt Island, stands one of the most famous places in the world: the Kennedy Space Center. For more than sixty years, rockets carrying **astronauts** and spacecraft have lifted off from here.\n\nWhy Florida? The location was chosen for good reasons. It is far south, where Earth spins faster, which gives rockets a small extra push. It also sits beside the ocean, so rockets can fly eastward over water. If a rocket has a problem, it will fall into the sea, far from people.\n\nSome of the biggest moments in history began here. In July 1969, the Apollo 11 rocket **launched** from the center, carrying the astronauts who became the first people to walk on the Moon. Later, from 1981 to 2011, the space shuttles blasted off from here, carrying astronauts and parts of the International Space Station into **orbit**.\n\nAt the center stands the Vehicle **Assembly** Building, one of the largest buildings in the world by volume. It is so tall that rockets can be put together inside while standing upright. Then a huge machine called a crawler moves the rocket slowly to the launch pad.\n\nThe space center shares its land with a national wildlife **refuge**, where alligators, manatees, and hundreds of kinds of birds live. Visitors can see a rocket and an alligator on the same day.\n\nToday, new rockets are being built and launched from Florida. Scientists plan missions to the Moon and Mars, and Kennedy Space Center will play a part in them.",
+    "vocabulary": [
+      {
+        "word": "launched",
+        "definition": "Sent into the air or space.",
+        "example": "The rocket launched at sunrise."
+      },
+      {
+        "word": "orbit",
+        "definition": "The path an object takes as it travels around a planet or star.",
+        "example": "The space station is in orbit around Earth."
+      },
+      {
+        "word": "assembly",
+        "definition": "The putting together of parts to make something.",
+        "example": "The assembly of the model took an hour."
+      },
+      {
+        "word": "refuge",
+        "definition": "A protected place for animals or people.",
+        "example": "The park is a refuge for wildlife."
+      },
+      {
+        "word": "astronauts",
+        "definition": "People who are trained to travel into space.",
+        "example": "The astronauts floated inside the space station."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Kennedy Space Center in Florida has been an important place for launching rockets and exploring space.",
+          "Alligators are good at building rockets.",
+          "Astronauts live in Florida.",
+          "Rockets are the fastest cars."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article explains why the center is in Florida and what has happened there."
+      },
+      {
+        "question": "Why was Florida chosen for rocket launches?",
+        "options": [
+          "It is far south and beside the ocean, which is safer and gives rockets a push.",
+          "It has the tallest mountains.",
+          "It is the coldest place.",
+          "There are no storms."
+        ],
+        "correctIndex": 0,
+        "explanation": "The second paragraph gives these two reasons."
+      },
+      {
+        "question": "Which event is described as happening in July 1969?",
+        "options": [
+          "The launch of Apollo 11 to the Moon",
+          "The last shuttle flight",
+          "The building of the Vehicle Assembly Building",
+          "The start of the space station"
+        ],
+        "correctIndex": 0,
+        "explanation": "The third paragraph says Apollo 11 launched in July 1969."
+      },
+      {
+        "question": "What does the word refuge mean in this article?",
+        "options": [
+          "A protected place where animals can live safely",
+          "A kind of rocket",
+          "A very tall building",
+          "A type of spacecraft"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article mentions a wildlife refuge where alligators, manatees, and birds live."
+      },
+      {
+        "question": "Which detail shows that the center is still important today?",
+        "options": [
+          "New rockets are being built and launched from Florida for missions to the Moon and Mars.",
+          "It is on Merritt Island.",
+          "It shares land with a refuge.",
+          "The Vehicle Assembly Building is very tall."
+        ],
+        "correctIndex": 0,
+        "explanation": "The last paragraph says it will play a part in future missions."
+      }
+    ]
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
