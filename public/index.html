@@ -139,6 +139,12 @@
     .mt-badge.Just { background: #d1fae5; color: #065f46; }
     .mission-bonus { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: 0.85rem; font-weight: 700; text-align: center; }
     .mission-bonus.got { background: #d1fae5; color: #065f46; }
+    .goal-card { border-color: #a7f3d0; box-shadow: 0 4px 20px rgba(16,185,129,0.16); }
+    .goal-card.done { border-color: #34d399; background: #f0fdf4; }
+    .goal-card .mission-count { color: #047857; background: #d1fae5; }
+    .goal-bar { height: 7px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .goal-bar > div { height: 100%; background: linear-gradient(90deg, #10b981, #2563eb); border-radius: 99px; }
+    .mission-task.locked { opacity: 0.55; }
 
     /* LEVEL LADDER */
     .level-ladder {
@@ -270,6 +276,9 @@
           <div class="xp-bar-label" id="xp-label">Loading…</div>
         </div>
       </div>
+
+      <!-- Daily goal (parent-set reading time + test) -->
+      <div class="mission goal-card" id="daily-goal" style="display:none;"></div>
 
       <!-- Today's mission -->
       <div class="mission" id="mission" style="display:none;"></div>
@@ -426,6 +435,7 @@
   <script src="stories-meta.js"></script>
   <script src="skills-data.js"></script>
   <script src="mission.js"></script>
+  <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -912,6 +922,37 @@
         }).catch(err => console.warn('mission not loaded:', err && err.message));
       })();
 
+      // ── Daily Goal ──────────────────────────────────────────────────────────
+      // The parent picks reading minutes + a test (typed or multiple choice) + the score that counts. Done = both.
+      (function () {
+        const box = document.getElementById('daily-goal');
+        if (!box || typeof DailyGoal === 'undefined') return;
+        const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const todayIso = new Date().toISOString().slice(0, 10);
+        if (sd.goalDoneDate === todayIso) { try { localStorage.setItem('goalDone_' + profile.readerId, todayIso); } catch (e) {} }
+        const G = DailyGoal.status({ profile, secs: DailyGoal.readSecsToday(profile.readerId, todayIso), stats: sd, today: todayIso });
+        if (!G.enabled) return;
+        const label = m => m === 60 ? '1 hour' : m === 90 ? '1½ hours' : m === 120 ? '2 hours' : m + ' minutes';
+        const rows = [];
+        if (G.mins) rows.push({ done: G.timeMet, emoji: '📖', title: 'Read for ' + label(G.mins), href: 'library.html',
+          sub: '<div>' + G.minsDone + ' of ' + G.mins + ' min today</div><div class="goal-bar"><div style="width:' + G.pctTime + '%"></div></div>' });
+        if (G.testNeeded) rows.push({ done: G.testDone, locked: !G.timeMet && !G.testDone, emoji: '📝', title: 'Pass the Daily Check', href: 'daily-test.html',
+          sub: G.testDone ? 'Passed today' + (G.lastPct != null ? ' (' + G.lastPct + '%)' : '') : (G.timeMet ? G.nq + ' questions · ' + (G.mode === 'type' ? 'type your answers' : 'multiple choice') + ' · ' + G.pass + '% or higher' : 'Opens after your reading') });
+        const doneN = rows.filter(r => r.done).length;
+        box.className = 'mission goal-card' + (G.done ? ' done' : '');
+        box.innerHTML = '<div class="mission-head"><span style="font-size:1.4rem;">🎯</span><h3>Daily Goal</h3>'
+          + (G.streak > 1 ? '<span class="mission-count">🔥 ' + G.streak + ' days</span>' : '<span class="mission-count">' + doneN + ' / ' + rows.length + '</span>') + '</div>'
+          + rows.map(r => '<a class="mission-task' + (r.done ? ' done' : '') + (r.locked ? ' locked' : '') + '" href="' + r.href + '"><span class="check">' + (r.done ? '✓' : '') + '</span><span class="mt-emoji">' + r.emoji + '</span>'
+            + '<span class="mt-body"><div class="mt-title">' + esc2(r.title) + '</div><div class="mt-sub">' + r.sub + '</div></span></a>').join('')
+          + '<div class="mission-bonus' + (G.done ? ' got' : '') + '">' + (G.done ? '🎉 Daily goal complete! You\'re done for today.' : '⭐ Finish ' + (rows.length - doneN === 1 ? 'this' : 'both') + ' to be done for the day (+' + DailyGoal.GOAL_XP + ' XP)') + '</div>';
+        box.style.display = 'block';
+        // A reading-only goal has no test to finish, so it is recorded here the first time it is met each day.
+        if (G.done && !G.testNeeded && sd.goalDoneDate !== todayIso && localStorage.getItem('goalDoneSaved_' + profile.readerId) !== todayIso) {
+          localStorage.setItem('goalDoneSaved_' + profile.readerId, todayIso);
+          DailyGoal.markDone(db, profile.readerId, sd, todayIso, null).catch(reportSaveError('daily goal'));
+        }
+      })();
+
       // All aggregated values come from StudentStats (written by results/math-results pages)
       const readStars     = sd.readStars     || 0;
       const bestReadScore = sd.bestReadScore || 0;
@@ -1355,7 +1396,7 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/mission.js', '/word-tracker.js', '/weekly-summary.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/mission.js', '/daily-goal.js', '/word-tracker.js', '/weekly-summary.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
@@ -1376,7 +1417,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v32'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v33'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

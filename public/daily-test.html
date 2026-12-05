@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Check – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --amber-soft: #fef3c7;
+      --green: #10b981; --green-soft: #d1fae5;
+      --red: #ef4444; --red-soft: #fee2e2;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.05rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-count { font-size: 0.9rem; font-weight: 700; color: var(--muted); min-width: 60px; text-align: right; }
+    .progress { height: 6px; background: #e5e7eb; }
+    .progress > div { height: 100%; background: var(--purple); transition: width .3s; }
+    .page { max-width: 640px; margin: 0 auto; padding: 20px 16px 70px; }
+
+    .card { background: var(--surface); border-radius: 22px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 30px 24px; text-align: center; }
+    .card .big-emoji { font-size: 3.6rem; }
+    .card h2 { font-size: 1.5rem; margin: 10px 0 8px; }
+    .card p { color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .rules { text-align: left; background: var(--purple-soft); border-radius: 14px; padding: 12px 16px 12px 34px; margin: 14px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+    .bar { height: 14px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin: 14px 0 6px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--purple), var(--blue)); border-radius: 99px; }
+    .big { font-size: 2.6rem; font-weight: 800; color: var(--purple); margin: 6px 0; }
+    .chip { display: inline-block; background: var(--amber-soft); color: #92400e; font-weight: 800; padding: 6px 16px; border-radius: 99px; margin: 6px 4px 14px; }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn { display: block; padding: 14px; border-radius: 12px; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1rem; border: none; cursor: pointer; text-align: center; }
+    .btn.primary { background: var(--purple); color: #fff; }
+    .btn.secondary { background: var(--purple-soft); color: var(--purple); }
+    .btn:hover { filter: brightness(1.06); }
+
+    .q-card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 20px; }
+    .from { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--purple); margin-bottom: 8px; }
+    .q-text { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-bottom: 16px; }
+    .type-in { width: 100%; padding: 14px 16px; font-family: inherit; font-size: 1.08rem; border: 2px solid #d1d5db; border-radius: 12px; color: var(--text); background: #fff; }
+    .type-in:focus { outline: none; border-color: var(--purple); }
+    .type-in:disabled { background: #f3f4f6; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt { text-align: left; font-family: inherit; font-size: 1.02rem; line-height: 1.4; padding: 14px 16px; border-radius: 12px; border: 2px solid #e5e7eb; background: #fff; color: #1e1b4b; cursor: pointer; }
+    .opt:hover:not(:disabled) { border-color: var(--purple); background: var(--purple-soft); }
+    .opt:disabled { cursor: default; }
+    .opt.right { border-color: var(--green); background: var(--green-soft); color: #064e3b; font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; text-decoration: line-through; opacity: .85; }
+    .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.97rem; line-height: 1.5; }
+    .feedback.good { background: var(--green-soft); color: #064e3b; }
+    .feedback.bad { background: var(--red-soft); color: #7f1d1d; }
+    .feedback.nudge { background: var(--amber-soft); color: #78350f; }
+    .linkish { background: none; border: none; color: var(--purple); font-family: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; text-decoration: underline; margin-top: 8px; }
+    .miss { text-align: left; background: #f9fafb; border-radius: 12px; padding: 12px 16px; margin: 10px 0; font-size: 0.92rem; line-height: 1.5; color: #1e1b4b; }
+    .miss b { display: block; margin-bottom: 2px; }
+    .save-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-back">← Home</a>
+    <div class="nav-title">📝 Daily Check</div>
+    <div class="nav-count" id="nav-count"></div>
+  </nav>
+  <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
+
+  <div class="page" id="page-content">
+    <div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>
+  </div>
+
+  <script src="app-errors.js"></script>
+  <script src="stories.js?v=20260705"></script>
+  <script src="daily-goal.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+
+    const db = firebase.firestore();
+    const today = new Date().toISOString().slice(0, 10);
+    const page = document.getElementById('page-content');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const setBar = (n, total) => {
+      document.getElementById('progress-bar').style.width = (total ? Math.round(n / total * 100) : 0) + '%';
+      document.getElementById('nav-count').textContent = total ? Math.min(n + 1, total) + ' / ' + total : '';
+    };
+
+    let stats = {}, S = null, storyIds = [];
+    const asked = {};          // question keys already asked this visit (a retry draws new ones where it can)
+    let attempt = 0;
+
+    // ── Load the parent's settings, today's progress and today's reading ───────
+    Promise.all([
+      profile.profileDocId ? db.collection('StudentProfiles').doc(profile.profileDocId).get().catch(() => null) : null,
+      db.collection('StudentStats').doc(profile.readerId).get().catch(() => null),
+      db.collection('Progress').where('readerId', '==', profile.readerId).get().catch(() => null)
+    ]).then(([pdoc, sdoc, psnap]) => {
+      if (pdoc && pdoc.exists) {
+        const d = pdoc.data();
+        ['dailyReadMinutes', 'dailyTestMode', 'dailyTestPass', 'dailyTestQuestions'].forEach(k => { if (d[k] !== undefined) profile[k] = d[k]; });
+        try { localStorage.setItem('readerProfile', JSON.stringify(profile)); } catch (e) {}
+      }
+      stats = sdoc && sdoc.exists ? sdoc.data() : {};
+      if (stats.goalDoneDate === today) { try { localStorage.setItem('goalDone_' + profile.readerId, today); } catch (e) {} }
+
+      // stories read today: opened on this device, or finished (quiz saved) on any device
+      const ids = DailyGoal.storiesReadToday(profile.readerId, today).slice();
+      if (psnap) psnap.forEach(d => {
+        const p = d.data(), t = p.completedAt || p.timestamp;
+        const ms = t && t.toMillis ? t.toMillis() : 0;
+        if (ms && new Date(ms).toISOString().slice(0, 10) === today && ids.indexOf(p.storyId) < 0) ids.push(p.storyId);
+      });
+      storyIds = ids.filter(id => STORIES.some(s => s.id === id));
+
+      S = DailyGoal.status({ profile, secs: DailyGoal.readSecsToday(profile.readerId, today), stats, today });
+      intro();
+    });
+
+    function intro() {
+      setBar(0, 0);
+      if (S.mode === 'off') {
+        page.innerHTML = '<div class="card"><div class="big-emoji">📖</div><h2>No test today</h2><p>Your daily goal is just reading' + (S.mins ? ' for <b>' + S.mins + ' minutes</b>' : '') + '. Keep going!</p><div class="btn-row"><a class="btn primary" href="library.html">📚 Read a story</a><a class="btn secondary" href="index.html">Home</a></div></div>';
+        return;
+      }
+      if (S.testDone && S.timeMet) {
+        page.innerHTML = '<div class="card"><div class="big-emoji">🎉</div><h2>You\'re done for today!</h2><p>You read and passed your Daily Check' + (S.lastPct != null ? ' with <b>' + S.lastPct + '%</b>' : '') + '. See you tomorrow!</p>'
+          + (S.streak > 1 ? '<div class="chip">🔥 ' + S.streak + '-day goal streak</div>' : '')
+          + '<div class="btn-row"><a class="btn primary" href="index.html">Home</a></div></div>';
+        return;
+      }
+      if (!S.timeMet) {
+        const left = S.mins - S.minsDone;
+        page.innerHTML = '<div class="card"><div class="big-emoji">🔒</div><h2>Read first, then take the check</h2>'
+          + '<p>Your Daily Check opens after <b>' + S.mins + ' minutes</b> of reading today.</p>'
+          + '<div class="bar"><div style="width:' + S.pctTime + '%"></div></div>'
+          + '<p><b>' + S.minsDone + ' / ' + S.mins + ' minutes</b> · ' + left + ' to go</p>'
+          + '<div class="btn-row"><a class="btn primary" href="library.html">📚 Read a story</a><a class="btn secondary" href="index.html">Home</a></div></div>';
+        return;
+      }
+      // reading time is met and the test is still to do
+      const pool = poolIds();
+      if (!pool.length) {
+        page.innerHTML = '<div class="card"><div class="big-emoji">📚</div><h2>Open a story first</h2><p>The Daily Check asks about stories you read. Read at least one, then come back.</p><div class="btn-row"><a class="btn primary" href="library.html">📚 Read a story</a></div></div>';
+        return;
+      }
+      const typed = S.mode === 'type';
+      const nAsk = Math.min(S.nq, pool.reduce((n, id) => n + ((STORIES.find(s => s.id === id) || {}).questions || []).length, 0));
+      page.innerHTML = '<div class="card"><div class="big-emoji">📝</div><h2>Your Daily Check</h2>'
+        + '<p>Great reading today! Finish this check to be done for the day.</p>'
+        + '<ol class="rules"><li>' + nAsk + ' questions about the stories you read.</li>'
+        + '<li>' + (typed ? 'Type your answer to each question.' : 'Pick the best answer for each question.') + '</li>'
+        + '<li>You need <b>' + S.pass + '%</b> or higher to finish. Missed it? You can try again with new questions.</li></ol>'
+        + '<div class="btn-row"><button class="btn primary" onclick="startTest()">Start</button><a class="btn secondary" href="index.html">Not yet</a></div></div>';
+    }
+
+    // today's stories first; when that isn't enough questions, top up with the stories finished most recently
+    function poolIds() {
+      const ids = storyIds.slice();
+      if (ids.length * 5 < S.nq) {
+        (stats.completedStoryIds || []).slice().reverse().forEach(id => {
+          if (ids.length * 5 < S.nq * 1.5 && ids.indexOf(id) < 0 && STORIES.some(s => s.id === id)) ids.push(id);
+        });
+      }
+      return ids;
+    }
+
+    // ── The test ───────────────────────────────────────────────────────────────
+    let qs = [], qi = 0, results = [], typedMode = true, locked = false, showChoices = false;
+
+    window.startTest = function () {
+      attempt++;
+      qs = DailyGoal.pickQuestions(STORIES, poolIds(), S.nq, Math.random, asked);
+      qs.forEach(q => { asked[q.key] = 1; });
+      qi = 0; results = [];
+      typedMode = S.mode === 'type';
+      renderQ();
+    };
+
+    function renderQ() {
+      const q = qs[qi]; locked = false; showChoices = !typedMode;
+      setBar(qi, qs.length);
+      const card = '<div class="q-card"><div class="from">' + q.emoji + ' From “' + esc(q.storyTitle) + '”</div><div class="q-text">' + esc(q.question) + '</div><div id="answer-area"></div><div id="fb"></div></div>';
+      page.innerHTML = card;
+      drawAnswerArea();
+    }
+
+    function drawAnswerArea() {
+      const q = qs[qi], area = document.getElementById('answer-area');
+      if (showChoices) {
+        area.innerHTML = '<div class="opts">' + q.options.map((o, i) => '<button class="opt" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div>';
+        area.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => finish(parseInt(b.dataset.i, 10) === q.correctIndex, b.dataset.i)));
+      } else {
+        area.innerHTML = '<input class="type-in" id="typed" type="text" placeholder="Type your answer here" autocomplete="off" autocapitalize="off" spellcheck="false" />'
+          + '<div class="btn-row"><button class="btn primary" id="check-btn">Check answer</button></div>';
+        const inp = document.getElementById('typed');
+        inp.focus();
+        const go = () => checkTyped(inp.value);
+        document.getElementById('check-btn').addEventListener('click', go);
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+      }
+    }
+
+    function checkTyped(text) {
+      if (locked) return;
+      const q = qs[qi], fb = document.getElementById('fb');
+      const g = DailyGoal.gradeTyped(text, q.options, q.correctIndex);
+      if (g === 'unclear') {
+        fb.innerHTML = '<div class="feedback nudge">🤔 I couldn\'t tell what you meant. Try again with a few more words from the story, or tap Show choices.</div>'
+          + '<button class="linkish" id="show-choices">Show choices</button>';
+        document.getElementById('show-choices').addEventListener('click', () => { showChoices = true; fb.innerHTML = ''; drawAnswerArea(); });
+        return;
+      }
+      finish(g === 'correct', null, text);
+    }
+
+    function finish(correct, pickedIdx, typedText) {
+      if (locked) return; locked = true;
+      const q = qs[qi];
+      results.push({ q, correct, typed: typedText || null, picked: pickedIdx == null ? null : +pickedIdx });
+      const area = document.getElementById('answer-area'), fb = document.getElementById('fb');
+      if (showChoices && pickedIdx != null) {
+        area.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.i === q.correctIndex) b.classList.add('right'); else if (b.dataset.i === String(pickedIdx)) b.classList.add('wrong'); });
+      } else {
+        const inp = document.getElementById('typed'); if (inp) inp.disabled = true;
+        const cb = document.getElementById('check-btn'); if (cb) cb.style.display = 'none';
+      }
+      fb.innerHTML = (correct
+        ? '<div class="feedback good">✅ Correct! ' + esc(q.explanation) + '</div>'
+        : '<div class="feedback bad">Not quite. The answer was: <b>' + esc(q.options[q.correctIndex]) + '</b>. ' + esc(q.explanation) + '</div>')
+        + '<div class="btn-row"><button class="btn primary" id="next-btn">' + (qi + 1 < qs.length ? 'Next →' : 'See my score') + '</button></div>';
+      const nb = document.getElementById('next-btn'); nb.focus();
+      nb.addEventListener('click', () => { qi++; if (qi < qs.length) renderQ(); else results_(); });
+    }
+
+    function results_() {
+      setBar(qs.length, qs.length);
+      const n = results.length, c = results.filter(r => r.correct).length, pct = n ? Math.round(c / n * 100) : 0;
+      const passed = pct >= S.pass;
+      const missed = results.filter(r => !r.correct);
+      const missHtml = missed.length ? '<div class="miss"><b>Questions to review</b>' + missed.map(r => '• ' + esc(r.q.question) + '<br><span style="color:#047857">→ ' + esc(r.q.options[r.q.correctIndex]) + '</span>').join('<br><br>') + '</div>' : '';
+      const hist = { goalHistory: { [today]: { pct, c, n, tries: attempt, passed } }, goalLastTestPct: pct };
+
+      if (passed) {
+        page.innerHTML = '<div class="card"><div class="big-emoji">🎉</div><h2>You did it!</h2><div class="big">' + c + ' / ' + n + ' · ' + pct + '%</div>'
+          + '<p>That\'s over ' + S.pass + '%. Your daily goal is complete. You\'re done for today!</p><div id="reward"></div>' + missHtml
+          + '<div class="btn-row"><a class="btn primary" href="index.html">Home</a><a class="btn secondary" href="library.html">Keep reading for fun</a></div><div class="save-note" id="note">Saving…</div></div>';
+        try { localStorage.setItem('goalDone_' + profile.readerId, today); } catch (e) {}
+        DailyGoal.markDone(db, profile.readerId, stats, today, pct, hist).then(d => {
+          stats.goalDoneDate = today;
+          document.getElementById('reward').innerHTML = (d.xp ? '<div class="chip">⭐ +' + d.xp + ' bonus XP</div>' : '') + (d.fields.goalStreak > 1 ? '<div class="chip">🔥 ' + d.fields.goalStreak + '-day goal streak</div>' : '');
+          document.getElementById('note').textContent = '✅ Progress saved';
+        }).catch(err => {
+          console.error('daily goal save failed:', err);
+          document.getElementById('note').textContent = '⚠️ Could not save. Check your internet and ask a grown-up.';
+        });
+      } else {
+        page.innerHTML = '<div class="card"><div class="big-emoji">💪</div><h2>So close. Try again!</h2><div class="big">' + c + ' / ' + n + ' · ' + pct + '%</div>'
+          + '<p>You need <b>' + S.pass + '%</b> to finish today. Look over the answers below, then try again with new questions.</p>' + missHtml
+          + '<div class="btn-row"><button class="btn primary" onclick="startTest()">Try again</button><a class="btn secondary" href="index.html">Home</a></div><div class="save-note" id="note"></div></div>';
+        db.collection('StudentStats').doc(profile.readerId).set(Object.assign({ readerId: profile.readerId }, hist), { merge: true })
+          .catch(typeof reportSaveError === 'function' ? reportSaveError('daily test attempt') : () => {});
+      }
+    }
+
+    }
+  </script>
+</body>
+</html>

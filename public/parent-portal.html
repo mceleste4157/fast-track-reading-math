@@ -440,16 +440,51 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="f-read-mins">Reading time required before math each day</label>
-          <select id="f-read-mins" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
-            <option value="0">No reading required before math</option>
-            <option value="10">10 minutes of reading</option>
-            <option value="20">20 minutes of reading</option>
-            <option value="30" selected>30 minutes — Recommended ⭐</option>
-            <option value="45">45 minutes of reading</option>
-            <option value="60">60 minutes of reading</option>
-          </select>
+        <div class="form-group" style="background:#f5f3ff;border:2px solid #ddd6fe;border-radius:14px;padding:14px 14px 4px;">
+          <div style="font-weight:800;margin-bottom:10px;">🎯 Daily Goal</div>
+          <div class="form-group">
+            <label for="f-read-mins">Reading time each day</label>
+            <select id="f-read-mins" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+              <option value="0">No daily reading goal</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30" selected>30 minutes — Recommended ⭐</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="90">1 hour 30 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-test-mode">Test after reading</label>
+            <select id="f-test-mode" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+              <option value="off">No test (reading time only)</option>
+              <option value="type" selected>Daily Check: he types the answers ⭐</option>
+              <option value="choice">Daily Check: multiple choice</option>
+            </select>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;line-height:1.4;">Questions come from the stories he read today. Typed answers are checked automatically; if the app can't tell what he meant, he can tap "Show choices".</div>
+          </div>
+          <div class="form-group">
+            <label for="f-test-pass">Score needed to be done for the day</label>
+            <select id="f-test-pass" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+              <option value="60">60% or higher</option>
+              <option value="70">70% or higher</option>
+              <option value="80" selected>80% or higher ⭐</option>
+              <option value="90">90% or higher</option>
+              <option value="100">100% (every question)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-test-qs">Questions in the test</label>
+            <select id="f-test-qs" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+              <option value="5">5 questions</option>
+              <option value="10" selected>10 questions</option>
+              <option value="15">15 questions</option>
+              <option value="20">20 questions</option>
+            </select>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;line-height:1.4;">Until the daily goal is done, the Math Zone stays locked. If he misses the score he can try again with new questions.</div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -651,6 +686,8 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 4, 2026', label: 'Latest Update', items: [
+        { icon: '🎯', title: 'New: Daily Goal with a Daily Check test', text: 'In Edit your child, choose how much reading is needed each day (10 minutes up to 2 hours) and add a test. After the reading time is done, your child takes a Daily Check: questions about the stories they read that day, answered by typing (or multiple choice, your choice). Pick the score needed, for example 80%. Below it, they try again with new questions. Once they pass, they are done for the day: it adds a goal streak and bonus XP, and unlocks the Math Zone. The home screen shows their progress, and Progress (Parent view) shows how many days the goal was met this week. Reading time now counts only while the story is on screen.' },
+        { icon: '🎶', title: 'More poetry practice', text: 'Eight new poems in Reading Skills: Poetry (rhyme, repeated lines, personification, acrostic, cinquain and free verse), with questions like the ones on the FAST test.' },
         { icon: '🧠', title: 'New: Reading Skills practice', text: 'A new "Reading Skills" card on the home screen (and in the Library) gives short practice rounds on the 13 grade-4 FAST reading skills: context clues, summarizing, comparing two accounts, text features and structure, figurative language, narrator and point of view, prefixes/suffixes/roots, claims and evidence, poetry, central idea, author\'s perspective, plot, and theme. Each round has a short original passage (with a "Read to me" button when read-aloud is on), a tip card, and questions that must be answered. A first wrong answer gets a strategy nudge, not the answer; a second wrong answer shows the answer and why. The skills that FAST scores kids on most (vocabulary and summarizing) come first in "Up next". Parent view → Reading Skills Practice shows first-try accuracy for each skill so you can see what to work on. Practice earns XP. The four skills that were hardest on the FAST report (summarizing, comparing accounts, text features, and claims and evidence) have an extra round each, and the vocabulary skills have bigger question banks.' },
         { icon: '🎯', title: 'Today\'s Reading Mission', text: 'The home screen now has a daily mission with up to three short jobs: a Reading Skills round on the skill your child needs most, a story picked from how their last 5 quizzes went, and their spelling-list words (when there are any). The story adapts: quiz averages of 85% or more get a "Challenge" story about a grade up, 60–84% gets a "Just right" story, and under 60% gets an easier "Warm-up" story so they can rebuild confidence. Finishing all the tasks earns 25 bonus XP once a day. It uses only the stories they have not read yet.' },
         { icon: '📅', title: 'Week in Review in the Parent view', text: 'Open a child\'s Progress (Parent view) and the new "Week in Review" card shows the last 7 days next to the 7 days before: active days, stories read and quiz average, math sets, Reading Skills rounds with first-try accuracy for each skill, XP earned, and spelling words to learn. Under it are plain-language next steps, like which skill to practice again, whether the weekly story goal was met, and good news to celebrate. "Copy summary" puts a text version on your clipboard to send to a teacher or family member, and "Print" makes a one-page copy.' },
@@ -1298,6 +1335,9 @@
               weeklyGoalStories: kid.weeklyGoalStories ?? 3,
               mathUnlockScore:   kid.mathUnlockScore   ?? 0,
               dailyReadMinutes:  kid.dailyReadMinutes  ?? 0,
+              dailyTestMode:     kid.dailyTestMode     || 'off',
+              dailyTestPass:     kid.dailyTestPass     || 80,
+              dailyTestQuestions: kid.dailyTestQuestions || 10,
               dailyMathMinutes:  kid.dailyMathMinutes  ?? 10,
               videosEnabled:     kid.videosEnabled !== false,
               easierStories:     kid.easierStories === true,
@@ -1409,6 +1449,9 @@
       document.getElementById('f-goal').value         = child.weeklyGoalStories || 3;
       document.getElementById('f-math-unlock').value  = child.mathUnlockScore  ?? 0;
       document.getElementById('f-read-mins').value    = child.dailyReadMinutes ?? 0;
+      document.getElementById('f-test-mode').value    = child.dailyTestMode || 'off';
+      document.getElementById('f-test-pass').value    = child.dailyTestPass || 80;
+      document.getElementById('f-test-qs').value      = child.dailyTestQuestions || 10;
       document.getElementById('f-math-mins').value    = child.dailyMathMinutes ?? 10;
       document.getElementById('f-help-videos').value  = child.videosEnabled === false ? 'off' : 'on';
       document.getElementById('f-easy-stories').value = child.easierStories === true ? 'on' : 'off';
@@ -1453,6 +1496,9 @@
       document.getElementById('f-reading-timer').value = 'full';
       document.getElementById('f-math-unlock').value   = '0';
       document.getElementById('f-read-mins').value     = '0';
+      document.getElementById('f-test-mode').value     = 'off';
+      document.getElementById('f-test-pass').value     = '80';
+      document.getElementById('f-test-qs').value       = '10';
       document.getElementById('f-math-mins').value     = '10';
       document.getElementById('f-help-videos').value   = 'on';
       document.getElementById('f-easy-stories').value  = 'off';
@@ -1491,6 +1537,9 @@
       const weeklyGoalStories = parseInt(document.getElementById('f-goal').value)        || 3;
       const mathUnlockScore   = parseInt(document.getElementById('f-math-unlock').value);
       const dailyReadMinutes  = parseInt(document.getElementById('f-read-mins').value);
+      const dailyTestMode     = document.getElementById('f-test-mode').value;
+      const dailyTestPass     = parseInt(document.getElementById('f-test-pass').value) || 80;
+      const dailyTestQuestions = parseInt(document.getElementById('f-test-qs').value) || 10;
       const dailyMathMinutes  = parseInt(document.getElementById('f-math-mins').value);
       const videosEnabled     = document.getElementById('f-help-videos').value !== 'off';
       const easierStories     = document.getElementById('f-easy-stories').value === 'on';
@@ -1519,6 +1568,9 @@
           weeklyGoalStories: weeklyGoalStories,
           mathUnlockScore:   mathUnlockScore,
           dailyReadMinutes:  dailyReadMinutes,
+          dailyTestMode:     dailyTestMode,
+          dailyTestPass:     dailyTestPass,
+          dailyTestQuestions: dailyTestQuestions,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,
@@ -1553,6 +1605,9 @@
           weeklyGoalStories: weeklyGoalStories,
           mathUnlockScore:   mathUnlockScore,
           dailyReadMinutes:  dailyReadMinutes,
+          dailyTestMode:     dailyTestMode,
+          dailyTestPass:     dailyTestPass,
+          dailyTestQuestions: dailyTestQuestions,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,

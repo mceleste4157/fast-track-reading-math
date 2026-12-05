@@ -641,7 +641,8 @@
 
     window.addEventListener('beforeunload', () => { try { speechSynthesis && speechSynthesis.cancel(); } catch(e) {} });
 
-    // ─── Daily reading-time tracker (feeds the math gate) ─────────────────────
+    // ─── Daily reading-time tracker (feeds the Daily Goal and the math gate) ──────
+    // Counts only the time this page is actually on screen, so a tab left open in the background does not count.
     (function () {
       const READ_DATE_KEY = 'readTimeDate_' + profile.readerId;
       const READ_SECS_KEY = 'readTimeSecs_' + profile.readerId;
@@ -651,17 +652,30 @@
         localStorage.setItem(READ_DATE_KEY, todayStr);
         localStorage.setItem(READ_SECS_KEY, '0');
       }
-      const secsBase    = parseInt(localStorage.getItem(READ_SECS_KEY) || '0');
-      const pageStart   = Date.now();
+      const secsBase = parseInt(localStorage.getItem(READ_SECS_KEY) || '0');
+      let visibleMs = 0, since = document.hidden ? 0 : Date.now();
 
       function saveReadTime() {
-        const elapsed = Math.floor((Date.now() - pageStart) / 1000);
-        localStorage.setItem(READ_SECS_KEY, (secsBase + elapsed).toString());
+        if (since) { visibleMs += Date.now() - since; since = document.hidden ? 0 : Date.now(); }
+        localStorage.setItem(READ_SECS_KEY, (secsBase + Math.floor(visibleMs / 1000)).toString());
       }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { saveReadTime(); since = 0; } else { since = Date.now(); }
+      });
 
       // Save every 30 seconds so the math gate sees progress without page-exit
       setInterval(saveReadTime, 30000);
       window.addEventListener('beforeunload', saveReadTime);
+      window.addEventListener('pagehide', saveReadTime);
+
+      // Remember which stories were opened today: the Daily Check asks about them.
+      try {
+        const k = 'goalStories_' + profile.readerId;
+        let v = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!v || v.date !== todayStr) v = { date: todayStr, ids: [] };
+        if (v.ids.indexOf(story.id) < 0) v.ids.push(story.id);
+        localStorage.setItem(k, JSON.stringify(v));
+      } catch (e) {}
     })();
 
     // ─── Favorites ────────────────────────────────────────────────────────────────

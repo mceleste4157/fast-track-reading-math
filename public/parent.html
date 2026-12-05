@@ -619,7 +619,8 @@
           if (!el || typeof buildWeeklySummary !== 'function') return;
           const W = buildWeeklySummary({
             read: readSnap.docs.map(d => d.data()), math: mathSnap.docs.map(d => d.data()), acts: activitySnap.docs.map(d => d.data()),
-            stats: sd, skills: typeof SKILLS !== 'undefined' ? SKILLS : [], mathSets: MATH_SETS, goal: weeklyGoal, name: profileData.name || ''
+            stats: sd, skills: typeof SKILLS !== 'undefined' ? SKILLS : [], mathSets: MATH_SETS, goal: weeklyGoal, name: profileData.name || '',
+            goalOn: (profileData.dailyReadMinutes || 0) > 0 || (profileData.dailyTestMode && profileData.dailyTestMode !== 'off')
           });
           const arrow = (n, p) => n > p ? '<span style="color:#10b981;">▲ ' + (n - p) + '</span>' : n < p ? '<span style="color:#ef4444;">▼ ' + (p - n) + '</span>' : '<span style="color:#9ca3af;">–</span>';
           const tile = (label, big, sub) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,0.05);text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:#7c3aed;">' + big + '</div><div style="font-size:0.78rem;font-weight:700;margin-top:2px;">' + label + '</div><div style="font-size:0.75rem;color:#6b7280;margin-top:2px;">' + sub + '</div></div>';
@@ -629,6 +630,7 @@
             + tile('Stories read', W.stories.n, arrow(W.stories.n, W.stories.prev) + ' · quiz avg ' + p(W.stories.pct))
             + tile('Math sets', W.math.n, arrow(W.math.n, W.math.prev) + ' · avg ' + p(W.math.pct))
             + tile('Skill rounds', W.skills.rounds, arrow(W.skills.rounds, W.skills.prevRounds) + ' · ' + p(W.skills.pct) + ' first try')
+            + (W.daily.on ? tile('Daily goal', W.daily.days + '/7', 'days met' + (W.daily.streak > 1 ? ' · 🔥 ' + W.daily.streak : '')) : '')
             + tile('XP earned', W.xp, 'this week')
             + tile('Spelling words', W.words.toLearn, 'to learn' + (W.words.learnedThisWeek ? ' · ' + W.words.learnedThisWeek + ' learned' : ''))
             + '</div>'

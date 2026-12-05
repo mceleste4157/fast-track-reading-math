@@ -63,7 +63,7 @@ try {
 //     four distinct options and a "why". A bad key would teach a child the wrong thing.
 try {
   const ctx = { window: {} }; ctx.window = ctx;
-  ['skills-data.js', 'skills-literary.js', 'skills-informational.js', 'skills-more.js'].forEach(f => vm.runInNewContext(read(path.join(pub, f)), ctx, { filename: f }));
+  ['skills-data.js', 'skills-literary.js', 'skills-informational.js', 'skills-more.js', 'skills-poetry.js'].forEach(f => vm.runInNewContext(read(path.join(pub, f)), ctx, { filename: f }));
   const SK = ctx.SKILLS, RD = ctx.SKILL_ROUNDS, CATS = ctx.SKILL_CATEGORIES.map(c => c.id);
   const ids = new Set();
   SK.forEach(s => {
@@ -177,6 +177,76 @@ try {
   eq('no missed words -> no spelling task', m.tasks.some(t => t.id === 'words'), false);
   eq('bonus already claimed flag', M.build(Object.assign({ progress: [], stats: { missionBonusDate: today } }, base)).bonusClaimed, true);
 } catch (e) { fail('mission', 'could not test mission.js: ' + e.message); }
+
+// 2g. Daily Goal (daily-goal.js): the parent's reading minutes + test, typed-answer grading, question picking and streaks.
+try {
+  const ctx = { window: {} }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'daily-goal.js')), ctx, { filename: 'daily-goal.js' });
+  const G = ctx.window.DailyGoal;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('daily-goal', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const today = '2026-12-10';
+  // settings
+  eq('defaults are off', G.settings({}).enabled, false);
+  eq('hour + typed test', [G.settings({ dailyReadMinutes: 60, dailyTestMode: 'type' }).mins, G.settings({ dailyReadMinutes: 60, dailyTestMode: 'type' }).pass, G.settings({ dailyReadMinutes: 60, dailyTestMode: 'type' }).nq], [60, 80, 10]);
+  eq('pass percent is bounded', [G.settings({ dailyTestPass: 10 }).pass, G.settings({ dailyTestPass: 500 }).pass], [50, 100]);
+  // status
+  const prof = { dailyReadMinutes: 30, dailyTestMode: 'type' };
+  let st = G.status({ profile: prof, secs: 600, stats: {}, today });
+  eq('reading in progress', [st.timeMet, st.minsDone, st.pctTime, st.done], [false, 10, 33, false]);
+  st = G.status({ profile: prof, secs: 1800, stats: {}, today });
+  eq('time met, test still to do', [st.timeMet, st.testNeeded, st.testDone, st.done], [true, true, false, false]);
+  st = G.status({ profile: prof, secs: 1800, stats: { goalDoneDate: today }, today });
+  eq('time + test passed = done', st.done, true);
+  eq('yesterday does not count', G.status({ profile: prof, secs: 1800, stats: { goalDoneDate: '2026-12-09' }, today }).done, false);
+  eq('passed the test but not the minutes = not done', G.status({ profile: prof, secs: 60, stats: { goalDoneDate: today }, today }).done, false);
+  eq('reading only goal', G.status({ profile: { dailyReadMinutes: 20 }, secs: 1200, stats: {}, today }).done, true);
+  eq('test only goal is unlocked at once', G.status({ profile: { dailyTestMode: 'choice' }, secs: 0, stats: {}, today }).timeMet, true);
+  // typed grading: options like a real story question
+  const opts = ['She was nervous about the big race', 'She was proud because she finished', 'She felt bored and sleepy', 'She was angry at her teammate'];
+  eq('exact words', G.gradeTyped('She was proud because she finished', opts, 1), 'correct');
+  eq('short answer using the key word', G.gradeTyped('proud', opts, 1), 'correct');
+  eq('a sentence with extra words', G.gradeTyped('I think she felt really proud at the end', opts, 1), 'correct');
+  eq('typos are forgiven', G.gradeTyped('prowd and she finishd', opts, 1), 'correct');
+  eq('one-letter typo on a long word', G.gradeTyped('she was nervus', opts, 0), 'correct');
+  eq('wrong answer is wrong', G.gradeTyped('she felt bored', opts, 1), 'wrong');
+  eq('gibberish is unclear, not wrong', G.gradeTyped('idk', opts, 1), 'unclear');
+  eq('empty is unclear', G.gradeTyped('   ', opts, 1), 'unclear');
+  eq('a word shared by every option does not decide', G.gradeTyped('she was', opts, 1), 'unclear');
+  eq('hedging between two answers is unclear', G.gradeTyped('nervous or proud', opts, 1), 'unclear');
+  eq('number answers', G.gradeTyped('7', ['3', '5', '7', '9'], 2), 'correct');
+  // picking questions
+  const mk = (id, n) => ({ id, title: id.toUpperCase(), coverEmoji: '📘', questions: Array.from({ length: n }, (_, i) => ({ question: id + ' q' + i, options: ['a' + i, 'b' + i, 'c' + i, 'd' + i], correctIndex: i % 4, explanation: 'why' })) });
+  const SS = [mk('x', 5), mk('y', 5), mk('z', 5)];
+  let qs = G.pickQuestions(SS, ['x', 'y'], 6, Math.random);
+  eq('draws evenly from each story', [qs.length, qs.filter(q => q.storyId === 'x').length, qs.filter(q => q.storyId === 'y').length], [6, 3, 3]);
+  eq('only the asked-for stories', qs.some(q => q.storyId === 'z'), false);
+  eq('no repeats', new Set(qs.map(q => q.key)).size, qs.length);
+  eq('answer key survives the shuffle', qs.every(q => q.options[q.correctIndex] === ['a', 'b', 'c', 'd'][+q.key.split('#')[1] % 4] + q.key.split('#')[1]), true);
+  eq('asks for fewer when the pool is small', G.pickQuestions([mk('s', 3)], ['s'], 10, Math.random).length, 3);
+  const first5 = G.pickQuestions(SS, ['x'], 5, Math.random);
+  const avoid = {}; first5.slice(0, 2).forEach(q => { avoid[q.key] = 1; });
+  eq('a retry prefers new questions', G.pickQuestions(SS, ['x', 'y'], 6, Math.random, avoid).filter(q => avoid[q.key]).length, 0);
+  // streaks + done bookkeeping
+  eq('first ever', G.nextStreak(0, undefined, today), 1);
+  eq('consecutive day', G.nextStreak(4, '2026-12-09', today), 5);
+  eq('gap resets', G.nextStreak(4, '2026-12-07', today), 1);
+  eq('same day is idempotent', G.nextStreak(4, today, today), 4);
+  eq('across a month end', G.nextStreak(2, '2026-11-30', '2026-12-01'), 3);
+  let d = G.doneFields({ goalStreak: 2, goalStreakDate: '2026-12-09' }, today, 90);
+  eq('first completion pays the bonus', [d.firstTime, d.xp, d.fields.goalStreak, d.fields.goalLastPct], [true, G.GOAL_XP, 3, 90]);
+  d = G.doneFields({ goalDoneDate: today, goalStreak: 3, goalStreakDate: today }, today, 100);
+  eq('second completion pays nothing', [d.firstTime, d.xp, d.fields.goalStreak], [false, 0, 3]);
+  // the parent's weekly summary counts the days the goal was met
+  const wctx = { window: {} }; wctx.window.window = wctx.window;
+  vm.runInNewContext(read(path.join(pub, 'weekly-summary.js')), wctx, { filename: 'weekly-summary.js' });
+  const now = Date.UTC(2026, 11, 10, 15);
+  const hist = { '2026-12-09': { passed: true }, '2026-12-08': { passed: false }, '2026-12-07': { passed: true }, '2026-11-20': { passed: true } };
+  const W = wctx.window.buildWeeklySummary({ now, stats: { goalHistory: hist, goalStreak: 2 }, goalOn: true });
+  eq('weekly summary counts passed days in the last 7 only', [W.daily.on, W.daily.days, W.daily.streak], [true, 2, 2]);
+  eq('weekly text mentions the daily goal', /Daily goal met: 2 of 7/.test(W.text), true);
+  eq('no goal set, nothing met = hidden', buildOff(), false);
+  function buildOff() { return wctx.window.buildWeeklySummary({ now, stats: {} }).daily.on; }
+} catch (e) { fail('daily-goal', 'could not test daily-goal.js: ' + e.message); }
 
 // 3. Stories + the files derived from them.
 let STORIES = [];

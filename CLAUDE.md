@@ -93,6 +93,14 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
   Done-today state comes from saved data: StudentStats.lastSkillDate / wordPracticeDate and today's Progress docs. Bonus XP (25) is
   claimed once per day via StudentStats.missionBonusDate (+ skillsXp/totalXp increments). Tested in scripts/check.js (section 2f).
 
+## Daily goal
+- Parent sets, per child: `dailyReadMinutes`, `dailyTestMode` ('off'|'type'|'choice'), `dailyTestPass` (default 80), `dailyTestQuestions` (default 10).
+  `daily-goal.js` (`DailyGoal`) holds the pure logic (settings, status, typed-answer grading, question picking, streak); tested in scripts/check.js section 2g.
+- Reading seconds live in localStorage (`readTimeSecs_<readerId>`, written by read.html, visible-time only); stories opened today in `goalStories_<readerId>`.
+  `daily-test.html` asks questions from those stories (topped up from recently finished ones) and, on a pass, writes StudentStats
+  `goalDoneDate/goalStreak/goalStreakDate/goalLastPct/goalHistory.<date>` (+30 XP once per day through skillsXp/totalXp). math.html stays locked until
+  the reading minutes and the test are done. index.html shows the Daily Goal card; weekly-summary.js counts days met.
+
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal
 - Can read `Suggestions` collection (enforced in Firestore rules)
