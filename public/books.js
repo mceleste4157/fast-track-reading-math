@@ -6,7 +6,13 @@ const BOOKS = [
   { id: 'loggerhead', title: 'Loggerhead: A Sea Turtle’s Journey', kind: '🐢 True story', emoji: '🐢', color: '#059669',
     blurb: 'Follow one loggerhead sea turtle from a nest on a Florida beach, across the ocean, and back home again.' },
   { id: 'zoe-beans', title: 'Zoe and the Bean Plant Project', kind: '🌱 Science story', emoji: '🌱', color: '#65a30d',
-    blurb: 'Zoe has three weeks to finish her very first science experiment. Then her plan goes wrong.' }
+    blurb: 'Zoe has three weeks to finish her very first science experiment. Then her plan goes wrong.' },
+  { id: 'ember-dragon', title: 'Ember and the Cold Fire', kind: '🐉 Fantasy', emoji: '🐉', color: '#7c3aed',
+    blurb: 'Every dragon in the valley breathes fire, except Ember. Her breath is cold. Then a fire starts in the forest.' },
+  { id: 'hurricanes', title: 'Hurricane Science', kind: '🌀 True facts', emoji: '🌀', color: '#2563eb',
+    blurb: 'How a hurricane forms, what is inside one, how scientists track it, and how a family gets ready.' },
+  { id: 'mae-jemison', title: 'Mae Jemison: Reaching for the Stars', kind: '🚀 True story', emoji: '🚀', color: '#dc2626',
+    blurb: 'The true story of a girl who loved the night sky and grew up to become an astronaut.' }
 ];
 
 // The chapters of a book, in order. `stories` can be the full STORIES list or STORIES_META.

@@ -29777,6 +29777,1608 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     "recap": "Zoe starts over with a fair test and waters every cup with exactly the same amount. She measures her plants for ten days and also helps Brandon fix his stuck robot arm."
   },
 
+  // ── NEW ── hurricanes-1
+  {
+    "id": "hurricanes-1",
+    "title": "Hurricane Science · Ch. 1: How a Storm Is Born",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 364,
+    "readTimeMin": 2,
+    "text": "Every year, from June 1 to November 30, people in Florida keep an eye on the ocean. This time of year is called **hurricane** season. A hurricane is a huge, spinning storm with powerful winds and heavy rain. But how does such a giant storm get started?\n\nIt begins over warm ocean water. Hurricanes need water that is at least about 80 degrees Fahrenheit. The warm water heats the air just above it, and the heated air also fills with water **vapor**, which is water in the form of a gas. Warm, damp air is lighter than cool air, so it rises.\n\nAs the air rises, it cools, and the water vapor turns back into tiny drops. These drops form clouds and thunderstorms. Meanwhile, the warm air that rose leaves an empty space near the ocean's surface. More warm, damp air rushes in to take its place, and then that air rises too. This keeps happening again and again, like an engine that is fueled by warm water.\n\nBecause Earth is spinning, the winds do not rush straight into the middle. They curve and begin to swirl. At first, the swirl may be small and weak. Many Atlantic hurricanes begin as a **cluster** of thunderstorms moving off the coast of Africa.\n\nScientists use names for the stages of a growing storm:\n\n1. A tropical depression has winds up to 38 miles per hour.\n2. A tropical storm has winds from 39 to 73 miles per hour. At this point, the storm gets a name, such as Ana, Bill, or Claudette.\n3. A hurricane has winds of 74 miles per hour or more.\n\nThe names come from lists made ahead of time. They go in **alphabetical** order, and the lists alternate between girls' and boys' names. Naming storms makes it easier for people to talk about them and stay safe.\n\nNot every tropical storm becomes a hurricane. The storm needs warm water, damp air, and light winds high above it. If the **conditions** change, the storm can fade away.\n\nIn the next chapters, you will learn what a hurricane looks like from the inside, how scientists measure its strength, and how families can get ready.",
+    "vocabulary": [
+      {
+        "word": "hurricane",
+        "definition": "A huge, spinning storm with winds of at least 74 miles per hour.",
+        "example": "The hurricane brought strong winds and heavy rain."
+      },
+      {
+        "word": "vapor",
+        "definition": "Water in the form of a gas, such as steam.",
+        "example": "Water vapor rose from the hot soup."
+      },
+      {
+        "word": "cluster",
+        "definition": "A group of things close together.",
+        "example": "A cluster of grapes hung from the vine."
+      },
+      {
+        "word": "alphabetical",
+        "definition": "Arranged in the order of the letters of the alphabet.",
+        "example": "The books were in alphabetical order."
+      },
+      {
+        "word": "conditions",
+        "definition": "The weather or situation at a certain time.",
+        "example": "The conditions were perfect for a picnic."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do hurricanes need in order to form?",
+        "options": [
+          "Warm ocean water",
+          "Cold, dry air",
+          "Mountains",
+          "Snow"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter says hurricanes begin over ocean water that is at least about 80 degrees."
+      },
+      {
+        "question": "Why does warm, damp air rise?",
+        "options": [
+          "It is lighter than cool air.",
+          "It is heavier than cool air.",
+          "The wind pushes it up.",
+          "The clouds pull it up."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains that warm, damp air is lighter than cool air, so it rises."
+      },
+      {
+        "question": "Which list shows the stages of a growing storm in the correct order?",
+        "options": [
+          "Hurricane, tropical storm, tropical depression",
+          "Tropical depression, tropical storm, hurricane",
+          "Tropical storm, hurricane, tropical depression",
+          "Tropical storm, tropical depression, hurricane"
+        ],
+        "correctIndex": 1,
+        "explanation": "Wind speed increases from tropical depression to tropical storm to hurricane."
+      },
+      {
+        "question": "What does the word \"cluster\" mean in \"a cluster of thunderstorms\"?",
+        "options": [
+          "A single large storm",
+          "A group of things close together",
+          "A kind of cloud",
+          "A strong wind"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many thunderstorms are gathered together in a group."
+      },
+      {
+        "question": "How is this chapter mostly organized?",
+        "options": [
+          "It explains how a hurricane forms, step by step.",
+          "It compares two storms.",
+          "It tells a story about one family.",
+          "It lists the names of every hurricane."
+        ],
+        "correctIndex": 0,
+        "explanation": "The author explains the cause and the stages as the storm forms."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 1
+  },
+
+  // ── NEW ── hurricanes-2
+  {
+    "id": "hurricanes-2",
+    "title": "Hurricane Science · Ch. 2: Inside the Storm",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 359,
+    "readTimeMin": 2,
+    "text": "Imagine you could float high above a hurricane and look down. You would see a giant white pinwheel spinning slowly over the ocean. Some hurricanes are hundreds of miles wide, large enough to cover most of the state of Florida.\n\nIn the very center of the pinwheel is a round, quiet area called the **eye**. In the eye, the winds are light, the sky may be partly clear, and the air feels calm. The eye is usually about 20 to 40 miles across. A person standing in the eye might think that the storm is over, but that would be a mistake. The other half of the storm is still coming.\n\nAround the eye is a thick ring of tall thunderstorm clouds called the **eyewall**. This is the most dangerous part of the hurricane. The strongest winds and the heaviest rain are found here. When a hurricane's eyewall moves over land, the wind can tear off roofs, snap trees, and knock down power lines.\n\nFarther out, long, curved bands of clouds called **rainbands** spiral around the center. Each rainband brings bursts of rain and gusty winds. Between the bands, the weather might calm down for a short time before the next one arrives.\n\nThe hurricane's winds are not the only danger. Water can be even more harmful. A strong hurricane pushes the ocean toward the shore. This rise of seawater is called a storm **surge**. A storm surge can flood streets and homes near the coast, sometimes miles **inland**. It is often the most dangerous part of a hurricane.\n\nA hurricane may also bring heavy rain, which causes flooding far away from the coast. Some hurricanes drop more than a foot of rain in a single day. Hurricanes can even spin off tornadoes.\n\nThe hurricane moves across the ocean like a spinning top that is slowly traveling. Most hurricanes move at about the speed of a bicycle. Because they move so slowly, a storm may take a day or more to pass over a town.\n\nKnowing the parts of a hurricane helps people understand why officials ask coastal families to leave when a big storm is on the way.",
+    "vocabulary": [
+      {
+        "word": "eye",
+        "definition": "The calm center of a hurricane.",
+        "example": "The sky cleared in the eye of the storm."
+      },
+      {
+        "word": "eyewall",
+        "definition": "The ring of strong storms around the eye of a hurricane.",
+        "example": "The eyewall had the strongest winds."
+      },
+      {
+        "word": "rainbands",
+        "definition": "Long, curved lines of clouds and rain that spiral around a hurricane.",
+        "example": "The first rainbands reached the coast at noon."
+      },
+      {
+        "word": "surge",
+        "definition": "A sudden, powerful rise or rush.",
+        "example": "A surge of water flooded the street."
+      },
+      {
+        "word": "inland",
+        "definition": "Away from the coast, toward the middle of the land.",
+        "example": "The storm moved inland and weakened."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the eye of a hurricane like?",
+        "options": [
+          "It has the strongest winds.",
+          "It is a calm, quiet area at the center.",
+          "It is the rainiest part.",
+          "It is the edge of the storm."
+        ],
+        "correctIndex": 1,
+        "explanation": "The chapter says winds are light and the air is calm in the eye."
+      },
+      {
+        "question": "Why would it be a mistake to think the storm is over while you are in the eye?",
+        "options": [
+          "The eye is the largest part.",
+          "The dangerous eyewall will arrive from the other side.",
+          "The eye is full of rain.",
+          "The eye lasts for days."
+        ],
+        "correctIndex": 1,
+        "explanation": "The other half of the storm, including the eyewall, is still coming."
+      },
+      {
+        "question": "What is a storm surge?",
+        "options": [
+          "A rise of seawater pushed toward the shore by the storm",
+          "A kind of thunderstorm",
+          "A strong wind in the eye",
+          "A type of tornado"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author defines it as the rise of seawater that a strong hurricane pushes toward land."
+      },
+      {
+        "question": "What does the word \"inland\" mean in this chapter?",
+        "options": [
+          "Under the water",
+          "Farther away from the coast",
+          "Near the beach",
+          "High in the sky"
+        ],
+        "correctIndex": 1,
+        "explanation": "The surge can flood places miles from the coast."
+      },
+      {
+        "question": "Why does the author compare a hurricane to a pinwheel and a spinning top?",
+        "options": [
+          "To help readers picture the storm’s shape and movement",
+          "To show that hurricanes are toys",
+          "To prove that hurricanes are harmless",
+          "To list the parts of a toy"
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparisons make it easier to imagine how a hurricane spins and travels."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 2,
+    "recap": "Hurricanes form over warm ocean water, where warm, damp air rises and keeps drawing in more air. The spinning storms grow from a tropical depression to a tropical storm, and become a hurricane when their winds reach 74 miles per hour."
+  },
+
+  // ── NEW ── hurricanes-3
+  {
+    "id": "hurricanes-3",
+    "title": "Hurricane Science · Ch. 3: Measuring a Hurricane",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 350,
+    "readTimeMin": 2,
+    "text": "When a storm is on the way, people want to know one thing: How strong is it? To answer, scientists use a tool called the Saffir-Simpson Hurricane Wind Scale. It was created in the 1970s by an engineer named Herbert Saffir and a **meteorologist** named Robert Simpson. A meteorologist is a scientist who studies weather.\n\nThe scale sorts hurricanes into five **categories**. The category depends only on how fast the winds are blowing. A higher number means stronger winds and greater damage.\n\n- Category 1: 74 to 95 miles per hour. Some damage is likely, such as broken tree branches.\n- Category 2: 96 to 110 miles per hour. Roofs, doors, and windows can be damaged, and many trees fall.\n- Category 3: 111 to 129 miles per hour. Serious damage. Power may be out for days or weeks.\n- Category 4: 130 to 156 miles per hour. Severe damage. Entire roofs and walls may fail.\n- Category 5: 157 miles per hour or more. **Catastrophic** damage. Many homes are destroyed.\n\nHurricanes of Category 3, 4, and 5 are called major hurricanes, because they can cause so much destruction.\n\nTo picture how fast that is, remember that cars on a highway go about 70 miles per hour. A Category 5 hurricane has winds more than twice that fast.\n\nThe scale has an important limit. It measures wind only. It does not measure rain or storm surge, even though those can be the most dangerous parts. A Category 1 hurricane that **stalls** over a city can still drop huge amounts of rain and cause deadly floods. That is why **forecasters** give warnings about water, as well as wind.\n\nStorms change too. A hurricane can strengthen quickly over warm water, and it can weaken when it moves over land or cooler water. This is why forecasters check the winds again and again, and why the category you hear on the news can change from morning to night.\n\nA category number is useful, but it is only one piece of information. To stay safe, families need to pay attention to the whole forecast.",
+    "vocabulary": [
+      {
+        "word": "meteorologist",
+        "definition": "A scientist who studies weather.",
+        "example": "The meteorologist explained why it would rain."
+      },
+      {
+        "word": "categories",
+        "definition": "Groups that things are sorted into.",
+        "example": "The library sorts books into categories."
+      },
+      {
+        "word": "catastrophic",
+        "definition": "Causing great damage or harm.",
+        "example": "The flood was catastrophic for the town."
+      },
+      {
+        "word": "stalls",
+        "definition": "Stops moving or makes very little progress.",
+        "example": "The storm stalls over the coast and keeps raining."
+      },
+      {
+        "word": "forecasters",
+        "definition": "People who predict what the weather will be.",
+        "example": "Forecasters said a storm was coming."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does the Saffir-Simpson scale measure?",
+        "options": [
+          "Rainfall",
+          "Wind speed",
+          "Storm surge",
+          "The size of the eye"
+        ],
+        "correctIndex": 1,
+        "explanation": "The chapter says the category depends only on wind speed."
+      },
+      {
+        "question": "Which category begins at 111 miles per hour?",
+        "options": [
+          "Category 2",
+          "Category 3",
+          "Category 4",
+          "Category 5"
+        ],
+        "correctIndex": 1,
+        "explanation": "Category 3 ranges from 111 to 129 miles per hour."
+      },
+      {
+        "question": "Why does the author say the scale has \"an important limit\"?",
+        "options": [
+          "It does not measure rain or storm surge, which can be very dangerous.",
+          "It does not have enough categories.",
+          "It only works in Florida.",
+          "It was made a long time ago."
+        ],
+        "correctIndex": 0,
+        "explanation": "A storm with lower winds can still cause deadly flooding."
+      },
+      {
+        "question": "What does the word \"catastrophic\" mean in Category 5?",
+        "options": [
+          "Slightly annoying",
+          "Causing very great damage",
+          "Quick and quiet",
+          "Cold and wet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many homes are destroyed in a Category 5 hurricane."
+      },
+      {
+        "question": "Why does the author compare a Category 5 hurricane to cars on a highway?",
+        "options": [
+          "To show how fast 157 miles per hour is",
+          "To give driving advice",
+          "To prove cars are dangerous",
+          "To compare roads and storms"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cars go about 70 mph, so the hurricane winds are more than twice as fast."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 3,
+    "recap": "A hurricane has a calm eye, a dangerous eyewall with the strongest winds, and rainbands that spiral around it. Storm surge, the rise of seawater pushed ashore, is often the most dangerous part."
+  },
+
+  // ── NEW ── hurricanes-4
+  {
+    "id": "hurricanes-4",
+    "title": "Hurricane Science · Ch. 4: Hurricane Hunters and Forecasts",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 343,
+    "readTimeMin": 2,
+    "text": "How do people know where a hurricane is going days before it arrives? The answer is a team of scientists, **satellites**, and some very brave pilots.\n\nWeather satellites orbit high above Earth. They take pictures of storms from space, and they watch clouds swirl across the ocean day and night. Satellites are the first to spot a storm starting far out at sea.\n\nBut pictures from above cannot show everything. To learn what is happening inside, scientists send in the Hurricane Hunters. These are special airplanes flown by crews from the National Oceanic and Atmospheric Administration (NOAA) and the Air Force Reserve. The planes fly right into the storm, through the eyewall, and into the calm eye. It can be a bumpy ride!\n\nThe planes carry tools that measure the wind, the air **pressure**, and the temperature. They also drop small devices called dropsondes. A **dropsonde** is a tube with a tiny parachute, and it measures the weather as it falls toward the ocean. Then it sends the measurements back to the plane by radio.\n\nAll of this information goes into powerful computers. The computers use the numbers to make forecast models, which are **predictions** of where the storm will travel. You may see a forecast map with a white \"cone\" on the news. The cone shows where the center of the storm is likely to go. But the cone is not the size of the storm. The wind and rain can reach far outside it, so people outside the cone can still be in danger.\n\nForecasters also use two important words. A hurricane watch means a hurricane is possible within about 48 hours. A hurricane warning means a hurricane is expected within about 36 hours. A watch means it is time to get ready, and a warning means it is time to finish getting ready and follow the advice of local officials.\n\nForecasts of a storm's path have become much more **accurate** over the years, thanks to better satellites, planes, and computers. Even so, storms can surprise us, so careful listening matters.",
+    "vocabulary": [
+      {
+        "word": "satellites",
+        "definition": "Machines that circle Earth and send back information.",
+        "example": "Satellites take pictures of the weather from space."
+      },
+      {
+        "word": "pressure",
+        "definition": "The force of air pressing on things around it.",
+        "example": "Air pressure drops when a storm is coming."
+      },
+      {
+        "word": "dropsonde",
+        "definition": "A weather tool dropped from a plane that measures the storm and sends back data.",
+        "example": "The dropsonde fell through the storm on a tiny parachute."
+      },
+      {
+        "word": "predictions",
+        "definition": "Statements about what will happen in the future.",
+        "example": "Her predictions about the weather were right."
+      },
+      {
+        "word": "accurate",
+        "definition": "Correct and free from mistakes.",
+        "example": "The map was accurate and led us straight to the park."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do the Hurricane Hunters do?",
+        "options": [
+          "They fly planes into hurricanes to measure the storm.",
+          "They chase storms in cars.",
+          "They name the storms.",
+          "They move storms away from land."
+        ],
+        "correctIndex": 0,
+        "explanation": "The planes fly through the eyewall and the eye, using tools to measure wind, pressure, and temperature."
+      },
+      {
+        "question": "What does the \"cone\" on a forecast map show?",
+        "options": [
+          "Where the center of the storm is likely to go",
+          "How wide the storm is",
+          "Where the rain will fall",
+          "Where the hurricane began"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the cone is not the size of the storm; it shows the likely path of the center."
+      },
+      {
+        "question": "What is the difference between a watch and a warning?",
+        "options": [
+          "A watch means a hurricane is possible; a warning means it is expected soon.",
+          "A watch is stronger than a warning.",
+          "They mean the same thing.",
+          "A watch is for rain and a warning is for wind."
+        ],
+        "correctIndex": 0,
+        "explanation": "A watch is about 48 hours away; a warning is about 36 hours away."
+      },
+      {
+        "question": "What does the word \"accurate\" mean in this chapter?",
+        "options": [
+          "Correct and free from mistakes",
+          "Strong and loud",
+          "Very fast",
+          "Hard to read"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modern forecasts of the path are right more often than older ones."
+      },
+      {
+        "question": "What is the main purpose of this chapter?",
+        "options": [
+          "To explain how scientists track and forecast hurricanes",
+          "To argue that hurricanes are not dangerous",
+          "To tell the story of one hurricane",
+          "To teach how to build a weather satellite"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes satellites, planes, computers, and forecast terms."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 4,
+    "recap": "The Saffir-Simpson scale sorts hurricanes into five categories by wind speed, but it does not measure rain or storm surge. Hurricanes can strengthen or weaken quickly, so forecasters keep checking the storm."
+  },
+
+  // ── NEW ── hurricanes-5
+  {
+    "id": "hurricanes-5",
+    "title": "Hurricane Science · Ch. 5: Getting Ready",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "Hurricanes are powerful, but knowledge and planning can keep families safe. The best time to get ready is before the storm is on the news. Here is what experts recommend.\n\nFirst, make a family plan. Talk about where you would go if you had to leave your home, how you would stay in touch, and who would take care of pets. Find out if your home is in an **evacuation** zone. An evacuation zone is an area that officials may ask people to leave when a storm is coming, because of the risk of flooding from storm surge. If officials say to leave, the safest choice is to go.\n\nSecond, build an **emergency** kit. Pack the **supplies** you would need if the power goes out and stores are closed:\n\n- Water: at least one gallon per person per day, for three days or more\n- Food that will not spoil, such as canned food and granola bars\n- A flashlight and extra batteries\n- A first-aid kit and any medicines\n- A battery-powered radio\n- Copies of important papers in a waterproof bag\n\nThird, prepare your home. Bring in or tie down anything outside that could blow away, such as chairs and trash cans. If you have windows, cover them with hurricane shutters or boards as officials recommend.\n\nAfter the storm passes, be careful. Stay away from downed power lines and anything touching them. Never drive or walk through floodwater. Just a foot of moving water can float a car, and the water may hide dangers. A popular saying reminds people: \"Turn around, don't drown.\" If you use a **generator** for power, always keep it outside, far from windows, because the fumes can be deadly indoors.\n\nMost important, listen to local officials and stay calm. Remember that houses can be repaired, but people cannot be replaced.\n\nHurricanes are a part of life along the coast, but they do not have to be a surprise. Understanding how they form, how they are measured, and how they are tracked helps everyone make smart choices. With a plan, a kit, and good information, a family can face the season with **confidence**.",
+    "vocabulary": [
+      {
+        "word": "evacuation",
+        "definition": "Leaving a dangerous place to go somewhere safe.",
+        "example": "The evacuation began as soon as the storm was announced."
+      },
+      {
+        "word": "emergency",
+        "definition": "A sudden, serious situation that needs quick action.",
+        "example": "The emergency kit was kept in the closet."
+      },
+      {
+        "word": "supplies",
+        "definition": "Things that are needed for a particular purpose.",
+        "example": "We packed supplies for the camping trip."
+      },
+      {
+        "word": "generator",
+        "definition": "A machine that makes electricity.",
+        "example": "The generator gave power to the house during the blackout."
+      },
+      {
+        "word": "confidence",
+        "definition": "A strong feeling that you can do something well.",
+        "example": "She spoke with confidence in front of the class."
+      }
+    ],
+    "questions": [
+      {
+        "question": "When does the author say is the best time to get ready for a hurricane?",
+        "options": [
+          "Before the storm is on the news",
+          "During the storm",
+          "After the storm passes",
+          "When the power goes out"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter begins, \"The best time to get ready is before the storm is on the news.\""
+      },
+      {
+        "question": "Which item is NOT listed in the emergency kit?",
+        "options": [
+          "A flashlight",
+          "Water for three days",
+          "A television",
+          "Copies of important papers"
+        ],
+        "correctIndex": 2,
+        "explanation": "The kit lists a battery-powered radio, not a television."
+      },
+      {
+        "question": "Why should you \"turn around, don't drown\"?",
+        "options": [
+          "Floodwater can be deeper and stronger than it looks and can hide dangers.",
+          "Floodwater is warm.",
+          "Cars are faster than water.",
+          "It saves gas."
+        ],
+        "correctIndex": 0,
+        "explanation": "Just a foot of moving water can float a car."
+      },
+      {
+        "question": "What does the word \"evacuation\" mean in this chapter?",
+        "options": [
+          "Leaving a dangerous place to go somewhere safer",
+          "A kind of storm",
+          "Packing a kit",
+          "Waiting at home"
+        ],
+        "correctIndex": 0,
+        "explanation": "Officials ask people in evacuation zones to leave because of flood risk."
+      },
+      {
+        "question": "Which statement best expresses the central idea of the whole book?",
+        "options": [
+          "Understanding hurricanes and being prepared helps families stay safe.",
+          "Hurricanes only happen in Florida.",
+          "Hurricane names are chosen alphabetically.",
+          "Satellites are the best weather tool."
+        ],
+        "correctIndex": 0,
+        "explanation": "The book explains how storms form, are measured, and are forecast, then shows how to prepare."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 5,
+    "recap": "Satellites and Hurricane Hunter planes collect information, and computers use it to forecast a storm’s path. A watch means a hurricane is possible, and a warning means one is expected soon."
+  },
+
+  // ── NEW ── ember-dragon-1
+  {
+    "id": "ember-dragon-1",
+    "title": "Ember and the Cold Fire · Ch. 1: A Dragon Without Fire",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 394,
+    "readTimeMin": 3,
+    "text": "High in the Gray Mountains, where the clouds drifted like sleepy sheep, there lived a young dragon named Ember. She had shiny green scales, wings as wide as a sailboat's sails, and a tail that swished like a happy cat's. There was only one problem. Ember could not breathe fire.\n\nEvery dragon in the valley could do it. Her older brother Flare could light a campfire with a single sneeze. Her cousin Blaze could roast a whole **bushel** of chestnuts in the time it took to say \"supper.\" Even tiny Cinder, who was still learning to fly, could puff a perfect smoke ring.\n\nBut when Ember opened her mouth and tried, only a puff of cold, white mist came out. It floated in the air for a moment, sparkling like frost, and then it vanished.\n\n\"Cold breath,\" Flare **teased**. \"Maybe you are part snowman.\"\n\nThe other young dragons giggled. Ember's cheeks burned, and she felt as small as a pebble.\n\n\"Be kind,\" said her grandmother, Old Smoke, who watched from a ledge. She was the wisest dragon in the mountains, and her voice **rumbled** like faraway thunder. \"Every dragon grows in her own time.\"\n\n\"But the Midsummer Festival is in one week,\" Ember whispered. \"Every young dragon has to light the Great Torch in front of everyone. What if I cannot do it?\"\n\nOld Smoke did not answer right away. She only blinked her golden eyes slowly. \"Try again tomorrow,\" she said at last.\n\nThat evening, Ember flew down to the edge of the forest, where her best friend Pip lived. Pip was a field mouse the size of her claw. He wore a tiny red scarf and always carried a small stick that he called his sword.\n\n\"You look **glum**, Ember,\" Pip squeaked. \"Did your fire stay away again?\"\n\nEmber nodded. A single tear slid down her **snout** and froze on the ground like a tiny diamond.\n\nPip stared at it. \"Ember, look at that!\"\n\nBut Ember was too sad to look. She curled her tail around herself and watched the sun melt into the mountains, red and orange, like a dragon's breath that did not belong to her.\n\n\"I am a dragon without fire,\" she sighed. \"What good am I?\"\n\nPip had no answer. But he sat beside her until the first stars came out, because that is what good friends do.",
+    "vocabulary": [
+      {
+        "word": "bushel",
+        "definition": "A large basket or measure for fruit or grain.",
+        "example": "The farmer picked a bushel of apples."
+      },
+      {
+        "word": "teased",
+        "definition": "Made fun of someone in a playful or unkind way.",
+        "example": "His brother teased him about his messy hair."
+      },
+      {
+        "word": "rumbled",
+        "definition": "Made a deep, rolling sound.",
+        "example": "The thunder rumbled across the sky."
+      },
+      {
+        "word": "glum",
+        "definition": "Sad and quiet.",
+        "example": "He felt glum when the picnic was canceled."
+      },
+      {
+        "word": "snout",
+        "definition": "The long nose and mouth of an animal.",
+        "example": "The dog pushed its snout into the bag."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is Ember’s problem at the beginning of the story?",
+        "options": [
+          "She is afraid of flying.",
+          "She cannot breathe fire like the other dragons.",
+          "She has lost her friend Pip.",
+          "She does not like the mountains."
+        ],
+        "correctIndex": 1,
+        "explanation": "Only cold, white mist comes out when Ember tries to breathe fire."
+      },
+      {
+        "question": "Which sentence from the chapter contains a simile?",
+        "options": [
+          "\"Ember was a young dragon.\"",
+          "\"Her tail swished like a happy cat’s.\"",
+          "\"Pip was a field mouse.\"",
+          "\"Every dragon in the valley could do it.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "A simile compares two things using \"like\" or \"as.\""
+      },
+      {
+        "question": "What does the phrase \"felt as small as a pebble\" tell the reader about Ember?",
+        "options": [
+          "She is very short.",
+          "She feels embarrassed and unimportant.",
+          "She is playing with stones.",
+          "She wants to be a rock."
+        ],
+        "correctIndex": 1,
+        "explanation": "The comparison shows how tiny and ashamed she feels after being teased."
+      },
+      {
+        "question": "What is the meaning of \"glum\" in \"You look glum, Ember\"?",
+        "options": [
+          "Sad and quiet",
+          "Excited",
+          "Hungry",
+          "Sleepy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pip says this because Ember seems upset that her fire stayed away."
+      },
+      {
+        "question": "What detail does the author include that might be important later in the story?",
+        "options": [
+          "Ember’s cold breath sparkles like frost and a tear freezes into a diamond.",
+          "Pip wears a red scarf.",
+          "Flare can light a campfire with a sneeze.",
+          "Old Smoke has golden eyes."
+        ],
+        "correctIndex": 0,
+        "explanation": "The cold, frosty breath is unusual and may turn out to be useful."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 1
+  },
+
+  // ── NEW ── ember-dragon-2
+  {
+    "id": "ember-dragon-2",
+    "title": "Ember and the Cold Fire · Ch. 2: The Test of the Torch",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 398,
+    "readTimeMin": 3,
+    "text": "For six days, Ember practiced. Every morning she climbed to the highest rock, took the deepest breath she could, and pushed with all her might. And every morning, the same cold mist drifted out of her mouth and hung in the air like a tiny cloud.\n\nOn the sixth day, Pip sat on her nose to cheer her on. \"Pretend you are very, very angry,\" he suggested.\n\nEmber scrunched her face and imagined that someone had stepped on her favorite tail spike. Nothing happened but a **gust** of icy fog, and Pip sneezed.\n\n\"Maybe you should try to be happy instead?\" he asked, wiping his whiskers.\n\nShe tried that too. Still nothing but snow-colored mist. By evening, the grass beneath her feet was covered with sparkling frost.\n\nOn the seventh day, the Midsummer Festival began. The whole valley glowed with lanterns, and dragons gathered from every cave. At the center of the field stood the Great Torch, a pile of dry logs taller than a house. One by one, the young dragons stepped forward and set it **ablaze**.\n\nFlare went first. His fire roared out like a lion, and the logs **crackled** and sparked. The crowd cheered. Blaze went next, and his flames danced in curls of gold. Even tiny Cinder managed a bright little puff that made everyone clap.\n\nThen came Ember's turn. Her heart thumped like a drum. Her knees felt like jelly. Hundreds of eyes were fixed on her.\n\nShe stepped up to the torch and took a long, shaky breath. She closed her eyes and pushed with everything she had.\n\nOut came a whoosh of cold white mist. It swirled around the logs, and tiny **crystals** of ice sparkled on the wood. For a moment, nobody made a sound.\n\nThen someone laughed. Then someone else. Soon, the whole field was filled with giggles.\n\n\"She froze the torch!\" Flare shouted. \"Ember the Ice Dragon!\"\n\nEmber did not wait to hear any more. She spread her wings, leaped into the air, and flew away into the dark, with tears streaming down her face. Behind her, the sound of laughter **faded** like the glow of a dying ember, until all she could hear was the wind.\n\nDown in the field, Old Smoke watched her granddaughter go. She did not laugh. She was looking at the frost on the torch, and her golden eyes were thinking very hard.",
+    "vocabulary": [
+      {
+        "word": "gust",
+        "definition": "A sudden, strong rush of wind.",
+        "example": "A gust of wind blew the hat off his head."
+      },
+      {
+        "word": "ablaze",
+        "definition": "On fire; burning brightly.",
+        "example": "The sky was ablaze with the colors of the sunset."
+      },
+      {
+        "word": "crackled",
+        "definition": "Made short, sharp snapping sounds.",
+        "example": "The campfire crackled and popped."
+      },
+      {
+        "word": "crystals",
+        "definition": "Tiny, hard pieces with flat sides, such as ice or salt.",
+        "example": "Frost left crystals on the window."
+      },
+      {
+        "word": "faded",
+        "definition": "Slowly became weaker or less bright.",
+        "example": "The music faded as we walked away."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Ember fail at the Great Torch?",
+        "options": [
+          "She forgot the rules.",
+          "Only cold mist comes out when she tries to breathe fire.",
+          "The logs were wet.",
+          "She was late to the festival."
+        ],
+        "correctIndex": 1,
+        "explanation": "Her breath is cold, so it freezes the logs instead of lighting them."
+      },
+      {
+        "question": "What does \"Her knees felt like jelly\" show about Ember?",
+        "options": [
+          "She ate too much jelly.",
+          "She was very nervous.",
+          "She was tired from flying.",
+          "She was feeling cold."
+        ],
+        "correctIndex": 1,
+        "explanation": "The simile shows she felt shaky and scared."
+      },
+      {
+        "question": "What is the meaning of \"faded\" in \"the laughter faded like the glow of a dying ember\"?",
+        "options": [
+          "Became louder",
+          "Slowly became weaker until it was gone",
+          "Turned red",
+          "Started to rumble"
+        ],
+        "correctIndex": 1,
+        "explanation": "The sound of laughter grew softer as Ember flew farther away."
+      },
+      {
+        "question": "Which sentence best describes the mood at the end of the chapter?",
+        "options": [
+          "Joyful and proud",
+          "Sad and hopeful because Old Smoke is thinking hard",
+          "Funny and silly",
+          "Angry and loud"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ember is heartbroken, but Old Smoke’s thoughtful look hints that something good may happen."
+      },
+      {
+        "question": "How is the way Flare breathes fire different from the way Ember does?",
+        "options": [
+          "His fire roars like a lion, and her breath is cold mist.",
+          "His fire is cold, and hers is hot.",
+          "He has no fire, and she has lots.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 0,
+        "explanation": "Flare’s fire roared out, but Ember’s breath was a whoosh of cold mist."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 2,
+    "recap": "Ember is a young dragon who cannot breathe fire. Only cold, sparkling mist comes out. Her brother Flare teases her, and with the Midsummer Festival just one week away, she feels ashamed. Only her friend Pip, a field mouse, stays by her side."
+  },
+
+  // ── NEW ── ember-dragon-3
+  {
+    "id": "ember-dragon-3",
+    "title": "Ember and the Cold Fire · Ch. 3: Smoke on the Mountain",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 367,
+    "readTimeMin": 2,
+    "text": "Ember flew until her wings ached. At last she landed on a quiet **ledge** far from the valley and curled up, hiding her face under her tail. The night air was cool, and the stars blinked down like thousands of curious eyes.\n\n\"Ember?\" called a tiny voice. Pip had followed her. He had ridden the whole way on the back of an owl, which had not been his idea. \"I brought you something,\" he said, holding up a little acorn cup of berries.\n\nEmber **sniffled**. \"Everyone laughed at me, Pip.\"\n\n\"Not everyone,\" Pip said. \"I did not. Also, your grandmother did not.\"\n\nBefore Ember could answer, she smelled something strange on the wind. It was sharp and bitter, like burnt toast. She lifted her head. Far across the dark valley, a thin ribbon of orange glowed on the side of the mountain.\n\n\"Pip,\" she whispered. \"That is not a lantern.\"\n\n\"It looks like...\" Pip's whiskers trembled. \"It looks like a fire.\"\n\nIt was. During the festival, a spark from the Great Torch had drifted away on the breeze and landed in the dry grass of Hollow Wood. Now the flames were creeping from tree to tree, hungry and quick. Smoke curled up in thick gray ropes, and the sleepy night rang with the cries of frightened birds.\n\nEmber flapped back to the festival field as fast as she could. The dragons had spotted the **blaze**, too. They were already pouring out of the valley, roaring and flapping.\n\n\"Spray it with fire!\" shouted Flare.\n\n\"Fire will not help,\" Old Smoke said sadly, rising above the crowd. \"Fire only feeds fire. We would make it bigger.\"\n\n\"Then what do we do?\" cried Blaze.\n\nFor once, the clever grandmother had no answer. The dragons circled the forest, **helpless**, while the flames grew taller.\n\nEmber **hovered** at the edge of the group, her heart pounding. She looked at the fire, and then at the cold mist that was still curling from her nose. A small, strange idea sparked in her mind.\n\n\"Pip,\" she whispered, \"what if...\"\n\n\"What if what?\" asked Pip.\n\n\"What if my cold breath is not a mistake?\" Ember said slowly. \"What if it is exactly what we need?\"",
+    "vocabulary": [
+      {
+        "word": "ledge",
+        "definition": "A narrow shelf of rock that sticks out.",
+        "example": "The bird sat on a ledge high above the river."
+      },
+      {
+        "word": "sniffled",
+        "definition": "Breathed in through the nose with short sounds, as if crying.",
+        "example": "She sniffled and wiped her eyes."
+      },
+      {
+        "word": "blaze",
+        "definition": "A large, bright, and fierce fire.",
+        "example": "Firefighters rushed to put out the blaze."
+      },
+      {
+        "word": "helpless",
+        "definition": "Unable to do anything to fix a problem.",
+        "example": "He felt helpless as the boat drifted away."
+      },
+      {
+        "word": "hovered",
+        "definition": "Stayed in the air in one place.",
+        "example": "The hummingbird hovered near the flower."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did the forest fire start?",
+        "options": [
+          "A spark from the Great Torch drifted into dry grass in Hollow Wood.",
+          "Flare lit it on purpose.",
+          "Lightning struck the trees.",
+          "Pip knocked over a lantern."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says a spark drifted away on the breeze and landed in the dry grass."
+      },
+      {
+        "question": "Why does Old Smoke say fire will not help?",
+        "options": [
+          "The dragons are too tired.",
+          "Fire only feeds fire and would make it bigger.",
+          "The fire is too small to bother with.",
+          "The wind is too strong."
+        ],
+        "correctIndex": 1,
+        "explanation": "She explains that spraying fire would make the blaze larger."
+      },
+      {
+        "question": "What does the line \"the stars blinked down like thousands of curious eyes\" mean?",
+        "options": [
+          "The stars were real eyes.",
+          "The stars looked like watchful eyes.",
+          "The stars were falling.",
+          "The stars were loud."
+        ],
+        "correctIndex": 1,
+        "explanation": "The author compares the stars to eyes to make the night feel alive."
+      },
+      {
+        "question": "What does \"helpless\" mean in \"the dragons circled the forest, helpless\"?",
+        "options": [
+          "Unable to do anything about the problem",
+          "Happy to help",
+          "Very hungry",
+          "Very proud"
+        ],
+        "correctIndex": 0,
+        "explanation": "They cannot fight the fire with their own fire."
+      },
+      {
+        "question": "What question does the chapter end with?",
+        "options": [
+          "Whether Ember’s cold breath could be exactly what is needed",
+          "Whether Pip will return home",
+          "Whether Flare will win a prize",
+          "Whether the festival will be held next year"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ember asks, \"What if my cold breath is not a mistake?\""
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 3,
+    "recap": "At the Midsummer Festival, Ember tries to light the Great Torch, but her cold breath only frosts it. The other dragons laugh, and she flies away in tears. Her grandmother, Old Smoke, stays behind studying the frost."
+  },
+
+  // ── NEW ── ember-dragon-4
+  {
+    "id": "ember-dragon-4",
+    "title": "Ember and the Cold Fire · Ch. 4: The Biggest Breath",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 388,
+    "readTimeMin": 3,
+    "text": "Ember took a deep breath and flew toward the fire. Pip **clung** to her scarf like a tiny sailor in a storm.\n\n\"Ember, are you sure?\" he squeaked.\n\n\"No,\" said Ember honestly. \"But nobody else has a plan.\"\n\nThe closer she flew, the hotter the air became. It stung her eyes and made her scales feel like a baking pan. Under her wings, the trees of Hollow Wood glowed like a field of giant candles. Smoke rose up and tickled her throat, and for one second she wanted to turn around and fly home.\n\nThen she remembered the way Flare had laughed. She remembered how it felt to be the dragon who did not belong. She felt her old fear stir inside her like a cold stone.\n\n\"I can't,\" she gasped, hovering above the flames. \"What if it doesn't work? What if they laugh again?\"\n\nPip climbed to her ear. He was so small that she could hardly feel him, but his voice was loud and clear. \"Ember, listen. Last winter, when the lake froze, who skated on it first? Everyone was afraid to try. You were not. You are braver than you think.\"\n\nEmber closed her eyes. She thought about the frost on the grass, and the tear that had turned into a diamond, and the sparkling mist that had **dazzled** her on that very first day. She did not think about being a dragon without fire. She thought about being a dragon with something different.\n\n\"Hold on,\" she said.\n\nShe sucked in the biggest breath of her life, the kind that made her chest **swell** like a hot-air balloon. Then she opened her mouth wide and let it all out.\n\nA great white cloud poured from her jaws. It rolled down onto the trees like a blanket of snow. Where it touched the flames, the fire hissed and **sputtered**, and thick clouds of steam rose up. The flames shrank back, trembling, like animals that had been **scolded**.\n\n\"It is working!\" Pip shouted.\n\nEmber flew in a wide circle around the burning wood, breathing frost with all her strength. The air turned cool. Silver ice sparkled on every branch. And one by one, the orange glows went out.\n\nBelow her, the other dragons stopped flapping, and every one of them looked up. No one was laughing now.",
+    "vocabulary": [
+      {
+        "word": "clung",
+        "definition": "Held on tightly.",
+        "example": "The koala clung to the branch."
+      },
+      {
+        "word": "dazzled",
+        "definition": "Amazed and delighted by something bright or beautiful.",
+        "example": "The fireworks dazzled the crowd."
+      },
+      {
+        "word": "swell",
+        "definition": "To grow bigger or fuller.",
+        "example": "Her lungs swell when she takes a deep breath."
+      },
+      {
+        "word": "sputtered",
+        "definition": "Made weak, popping sounds, as if running out of power.",
+        "example": "The old engine sputtered and stopped."
+      },
+      {
+        "word": "scolded",
+        "definition": "Told off for doing something wrong.",
+        "example": "The puppy looked ashamed after it was scolded."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Ember feel like turning around?",
+        "options": [
+          "The air is hot, the smoke is in her throat, and she is afraid her plan will fail.",
+          "She forgot her scarf.",
+          "She wants to find Flare.",
+          "She is sleepy."
+        ],
+        "correctIndex": 0,
+        "explanation": "The heat and her fear that the others will laugh make her want to flee."
+      },
+      {
+        "question": "What does Pip say to help Ember feel braver?",
+        "options": [
+          "He reminds her that she was the first to skate on the frozen lake.",
+          "He offers her a prize.",
+          "He tells her he will do it instead.",
+          "He promises her fire."
+        ],
+        "correctIndex": 0,
+        "explanation": "Pip says she is braver than she thinks, and gives an example."
+      },
+      {
+        "question": "Which phrase is a metaphor or personification that shows the fire shrinking?",
+        "options": [
+          "\"The flames shrank back, trembling, like animals that had been scolded.\"",
+          "\"Smoke rose up.\"",
+          "\"Ember took a deep breath.\"",
+          "\"The air became hotter.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "The author compares the flames to scolded animals, as if they were alive."
+      },
+      {
+        "question": "What does \"dazzled\" mean in \"the sparkling mist that had dazzled her\"?",
+        "options": [
+          "Amazed her with its beauty",
+          "Frightened her",
+          "Bored her",
+          "Tired her out"
+        ],
+        "correctIndex": 0,
+        "explanation": "She had been amazed by the sparkling mist."
+      },
+      {
+        "question": "What changes in Ember between the start and the end of this chapter?",
+        "options": [
+          "She goes from feeling ashamed of her breath to using it bravely.",
+          "She learns to breathe fire.",
+          "She decides to leave the mountains.",
+          "She becomes angry at Pip."
+        ],
+        "correctIndex": 0,
+        "explanation": "With Pip’s encouragement, she stops seeing her difference as a flaw."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 4,
+    "recap": "A spark from the Great Torch has set Hollow Wood on fire. The dragons cannot fight it, because fire only feeds fire. Ember wonders whether her cold breath, which everyone laughed at, may be just what the forest needs."
+  },
+
+  // ── NEW ── ember-dragon-5
+  {
+    "id": "ember-dragon-5",
+    "title": "Ember and the Cold Fire · Ch. 5: Every Dragon’s Gift",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 429,
+    "readTimeMin": 3,
+    "text": "When the last glowing spark had gone out, Hollow Wood was silent. Ember landed on a **charred** rock, and all of her strength drained away like water from a leaky bucket. She was so tired that she could hardly lift her head.\n\nThe dragons landed around her in a wide circle. Nobody spoke. Flare stared at the frosty trees, and then at his sister. His mouth hung open.\n\nAt last, Old Smoke stepped forward. Her golden eyes shone. \"Ember,\" she said in her rumbling voice, \"when I saw the frost on the torch, I wondered. Long ago, when I was a young dragon, I heard a story about a dragon with cold breath. The old stories call it the Cold Fire. It is very **rare**. It only appears once in many **generations**.\"\n\n\"The Cold Fire?\" Ember repeated.\n\n\"Our fire can warm a cave, cook a meal, and light a torch,\" said her grandmother. \"But it can also destroy. Your breath can protect. Both gifts are important. A mountain needs both.\"\n\nFlare shuffled forward. His ears drooped, and his wings were tucked tightly against his sides. \"Ember,\" he **mumbled**, \"I am sorry. I laughed because I did not understand. I thought different meant wrong. You saved the whole forest.\"\n\n\"And the birds' nests,\" added Blaze.\n\n\"And my favorite berry patch,\" added Cinder.\n\nEmber felt her cheeks glow with warmth, though it was not from fire. \"Thank you,\" she said softly. \"But I did not do it alone. Pip helped. He reminded me to be brave.\"\n\nAll the dragons turned to look at the little mouse, who was sitting on Ember's snout, his chest puffed out. He gave a tiny bow, and the whole forest rang with cheers.\n\nThe next day, a new festival was held in the clearing, and this time it was held for Ember. The animals of Hollow Wood came out of hiding, and the squirrels brought acorns, and the owls sang. Old Smoke placed a crown of silver leaves on her granddaughter's head. Then Ember lit up the Great Torch in a way no one expected: she gave it a gentle breath, and the logs **glittered** with a thousand tiny crystals, like a tree full of stars.\n\nFrom that day on, whenever a wildfire flickered in the mountains, the dragons knew who to call. And whenever a young dragon felt different or left out, Ember would say the same thing: \"Your gift may not look like everyone else's. That does not mean it is not a gift.\"\n\nPip, of course, always agreed. He was her best friend.",
+    "vocabulary": [
+      {
+        "word": "charred",
+        "definition": "Burned black on the surface.",
+        "example": "The charred toast was too bitter to eat."
+      },
+      {
+        "word": "generations",
+        "definition": "Groups of people or animals born around the same time; the span between parents and children.",
+        "example": "The farm has belonged to the family for four generations."
+      },
+      {
+        "word": "rare",
+        "definition": "Not often found or seen.",
+        "example": "The rare bird was seen only twice this year."
+      },
+      {
+        "word": "mumbled",
+        "definition": "Spoke quietly and unclearly.",
+        "example": "He mumbled an apology."
+      },
+      {
+        "word": "glittered",
+        "definition": "Sparkled with small flashes of light.",
+        "example": "The snow glittered in the sunlight."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Old Smoke tell Ember about her cold breath?",
+        "options": [
+          "It is a rare gift called the Cold Fire.",
+          "It is a curse.",
+          "It is a mistake.",
+          "It will go away when she grows up."
+        ],
+        "correctIndex": 0,
+        "explanation": "Old Smoke says the old stories call it the Cold Fire, and it appears once in many generations."
+      },
+      {
+        "question": "Why does Flare apologize?",
+        "options": [
+          "He thought \"different\" meant \"wrong\" and now understands.",
+          "He lost the contest.",
+          "He wants to borrow Ember’s breath.",
+          "He is afraid of Old Smoke."
+        ],
+        "correctIndex": 0,
+        "explanation": "Flare says, \"I thought different meant wrong. You saved the whole forest.\""
+      },
+      {
+        "question": "What is the theme of this story?",
+        "options": [
+          "Being different can be a strength, and everyone has a special gift.",
+          "Fire is the strongest power.",
+          "Small animals should stay home.",
+          "You should never try new things."
+        ],
+        "correctIndex": 0,
+        "explanation": "Ember’s difference turns out to be what saves the forest."
+      },
+      {
+        "question": "What does the simile \"all of her strength drained away like water from a leaky bucket\" show?",
+        "options": [
+          "Ember was completely worn out.",
+          "Ember was thirsty.",
+          "Ember had a bucket.",
+          "Ember had hidden water."
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison shows how quickly and fully her energy was used up."
+      },
+      {
+        "question": "How do the other dragons’ feelings about Ember change from Chapter 1 to Chapter 5?",
+        "options": [
+          "They go from teasing her to thanking and honoring her.",
+          "They go from admiring her to ignoring her.",
+          "They stay the same.",
+          "They become afraid of her."
+        ],
+        "correctIndex": 0,
+        "explanation": "At first they laughed, but after she saves the forest they cheer for her."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 5,
+    "recap": "Ember takes a deep breath and flies over the burning forest. With Pip’s encouragement, she breathes out a huge cloud of frost that puts out the fire. The other dragons stop laughing."
+  },
+
+  // ── NEW ── mae-jemison-1
+  {
+    "id": "mae-jemison-1",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 1: A Girl Who Loved the Sky",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 387,
+    "readTimeMin": 3,
+    "text": "Mae Jemison was born on October 17, 1956, in Alabama. When she was a young child, her family moved to Chicago, Illinois. Her father, Charlie, worked as a roofer and carpenter. Her mother, Dorothy, was a teacher. Mae had an older brother and sister, and the family lived in a busy neighborhood on the city's south side.\n\nFrom a very early age, Mae was **curious** about everything. She loved to ask questions. Why is the sky blue? How do birds fly? What is a star made of? When she wanted to learn more, she went to the library. She read book after book about animals, rocks, dinosaurs, and space.\n\nAt night, Mae liked to look up at the stars. In a big city, the lights can make it hard to see the sky, but she searched for the brightest ones. She wondered what was out there, and whether someday people would travel among the stars.\n\nMae also loved to dance. She took lessons in ballet, jazz, and other styles, and she even performed on stage. Dance taught her to be **graceful** and to practice again and again until she got it right. She later said that both science and art were important to her. To Mae, they were not opposites. She believed that both come from imagination and **creativity**.\n\nWhen Mae was in school, she knew exactly what she wanted to be: a scientist. But not everyone around her thought that was a good idea. In the 1960s, there were few scientists who were girls, and even fewer who were African American girls. Some adults wondered why she did not choose something else. Mae did not let those words stop her. She felt strongly that her dreams were as important as anyone else's.\n\nHer parents helped her believe in herself. They **encouraged** her curiosity and told her she could achieve anything she worked for. In the evenings, her family talked about school and ideas, and they celebrated her good grades.\n\nLike many children in the 1960s, Mae was **fascinated** by the space race. She watched astronauts blast off on television, and she dreamed of going there herself. But in those years, all of the American astronauts were men. As she watched, she asked herself a question: Where were the women?\n\nThat question would help change her life.",
+    "vocabulary": [
+      {
+        "word": "curious",
+        "definition": "Eager to learn or know more about something.",
+        "example": "The curious boy asked many questions."
+      },
+      {
+        "word": "graceful",
+        "definition": "Moving in a smooth, beautiful way.",
+        "example": "The dancer was graceful and light on her feet."
+      },
+      {
+        "word": "creativity",
+        "definition": "The ability to think of new and imaginative ideas.",
+        "example": "Her creativity showed in her paintings."
+      },
+      {
+        "word": "encouraged",
+        "definition": "Gave someone hope, support, or confidence.",
+        "example": "Her teacher encouraged her to keep trying."
+      },
+      {
+        "word": "fascinated",
+        "definition": "Very interested in something.",
+        "example": "He was fascinated by the insects in the garden."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Mae Jemison’s curiosity, interests, and family support in her childhood shaped her dreams.",
+          "Chicago is a big city.",
+          "Dance is better than science.",
+          "Astronauts are always men."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes how her love of questions, learning, and the stars, and her parents’ support, shaped her dreams."
+      },
+      {
+        "question": "What did Mae do when she wanted to learn more?",
+        "options": [
+          "She went to the library and read many books.",
+          "She asked an astronaut.",
+          "She watched cartoons.",
+          "She waited until she was older."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she went to the library and read book after book."
+      },
+      {
+        "question": "The author says science and art were \"not opposites\" to Mae. What does this mean?",
+        "options": [
+          "Mae believed both science and art come from imagination and creativity.",
+          "Mae stopped dancing to study science.",
+          "Mae thought art was easy.",
+          "Mae did not like either."
+        ],
+        "correctIndex": 0,
+        "explanation": "She saw them as connected, not as competing choices."
+      },
+      {
+        "question": "What does the word \"encouraged\" mean in \"her parents encouraged her curiosity\"?",
+        "options": [
+          "Supported her and gave her confidence",
+          "Told her to stop",
+          "Ignored her",
+          "Corrected her"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her parents told her she could achieve anything she worked for."
+      },
+      {
+        "question": "Why does the author end the chapter with the question \"Where were the women?\"",
+        "options": [
+          "It shows that Mae noticed something unfair that she would later help change.",
+          "It means Mae was lost.",
+          "It is a joke.",
+          "It means women were not allowed to read."
+        ],
+        "correctIndex": 0,
+        "explanation": "All the American astronauts at that time were men, and Mae’s question points toward her future role."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 1
+  },
+
+  // ── NEW ── mae-jemison-2
+  {
+    "id": "mae-jemison-2",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 2: Stanford and Medical School",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 364,
+    "readTimeMin": 2,
+    "text": "Mae was an excellent student. She was so good that she finished high school early, and when she was only sixteen years old, she started college at Stanford University in California. That is two or three years younger than most students.\n\nAt Stanford, Mae studied chemical engineering. An **engineer** uses science and math to design and build things that solve problems. She also studied African and African American studies, because she wanted to understand the history and **cultures** of people around the world. She still found time to dance. She took part in dance groups and even helped to organize shows.\n\nCollege was not always easy. Mae was one of the very few African American women in her science classes, and sometimes she felt alone. A few teachers did not take her seriously, and she had to work harder to prove herself. But Mae kept going. She believed in herself, and she knew that the stars were waiting.\n\nMae **graduated** from Stanford in 1977. By then, she had decided to become a doctor. She felt that being a doctor was a way to help people directly and to use her knowledge of science for good. She **enrolled** at Cornell University Medical College in New York City, one of the best medical schools in the country.\n\nMedical school is hard, and students study for years. But Mae found ways to learn outside the classroom, too. While she was a student, she traveled to other countries to help people and study how doctors care for patients. She visited Cuba, Kenya, and Thailand. In Thailand, she worked in a camp that cared for people who had been forced to leave their homes. Each trip taught her something new about the world.\n\nIn 1981, Mae earned her medical **degree** and became Dr. Mae Jemison. She was twenty-four years old, and she had already traveled farther than many adults.\n\nMae's story shows something important. A dream is not just a wish. It takes years of learning, practice, and effort. Each step brings you closer to the next one. Mae's steps were taking her toward a very big goal, though she did not know yet exactly where they would lead.",
+    "vocabulary": [
+      {
+        "word": "engineer",
+        "definition": "A person who uses science and math to design and build things.",
+        "example": "The engineer designed a strong bridge."
+      },
+      {
+        "word": "cultures",
+        "definition": "The ways of life, beliefs, and traditions of groups of people.",
+        "example": "We learned about the cultures of many countries."
+      },
+      {
+        "word": "graduated",
+        "definition": "Finished a course of study at a school or college.",
+        "example": "She graduated from high school in June."
+      },
+      {
+        "word": "enrolled",
+        "definition": "Signed up to become a student.",
+        "example": "He enrolled in a swimming class."
+      },
+      {
+        "word": "degree",
+        "definition": "A title given by a college to someone who has finished their studies.",
+        "example": "She earned a degree in nursing."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How old was Mae when she started college?",
+        "options": [
+          "Sixteen",
+          "Eighteen",
+          "Twenty",
+          "Twenty-four"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she was only sixteen years old when she started at Stanford."
+      },
+      {
+        "question": "What is an engineer, according to the chapter?",
+        "options": [
+          "Someone who uses science and math to design and build things that solve problems",
+          "Someone who teaches dance",
+          "Someone who flies airplanes",
+          "Someone who cares for sick people"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author defines the word in the second paragraph."
+      },
+      {
+        "question": "Why did Mae decide to become a doctor?",
+        "options": [
+          "She wanted to help people directly and use science for good.",
+          "She was afraid of space.",
+          "Her teacher told her to.",
+          "She could not find any other job."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says being a doctor was a way to help people directly."
+      },
+      {
+        "question": "Which detail best shows that Mae did not give up when college was hard?",
+        "options": [
+          "\"But Mae kept going.\"",
+          "\"She took part in dance groups.\"",
+          "\"Stanford is in California.\"",
+          "\"She earned a degree in 1981.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "Even when she felt alone or was not taken seriously, she continued."
+      },
+      {
+        "question": "What is the author’s main message in the last paragraph?",
+        "options": [
+          "Dreams take years of learning, practice, and effort, one step at a time.",
+          "A wish is enough to reach your goal.",
+          "Travel is more important than school.",
+          "Doctors always become astronauts."
+        ],
+        "correctIndex": 0,
+        "explanation": "The author says that a dream is not just a wish and that each step brings you closer."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 2,
+    "recap": "Mae Jemison grew up in Chicago, curious about everything. She read about science at the library, loved the stars, and loved dancing. Her parents supported her dreams, even though few girls like her became scientists."
+  },
+
+  // ── NEW ── mae-jemison-3
+  {
+    "id": "mae-jemison-3",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 3: Doctor in West Africa",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 365,
+    "readTimeMin": 2,
+    "text": "After medical school, Dr. Jemison could have started a comfortable job at a hospital close to home. Instead, she chose an adventure. In 1983, she joined the Peace Corps, a United States program that sends **volunteers** to help people in other countries.\n\nThe Peace Corps sent Mae to West Africa. For about two years, she lived in two countries, Sierra Leone and Liberia. She worked as a medical officer, which means she was in charge of the health of the Peace Corps volunteers and the people who worked at the U.S. **Embassy** there. She treated everything from sore throats to serious illnesses. She also helped to create health programs and to train workers.\n\nThe work was not easy. Hospitals and clinics sometimes had few supplies, and she often had to solve problems quickly with what she had. In Mae's words, she learned to be creative and **resourceful**. The people she met also taught her a great deal about courage and kindness.\n\nWhile Mae was living in West Africa, something exciting happened in the United States. In June 1983, an astronaut named Sally Ride flew into space aboard the space shuttle Challenger. She was the first American woman to travel into space. A few months later, Guion Bluford became the first African American to fly in space.\n\nWhen Mae heard the news, her old dream rushed back. If other people had broken these **barriers**, then maybe she could, too. She had a long road behind her, and a lot of training ahead, but she had never been afraid of hard work.\n\nIn 1985, Mae returned to the United States and began working as a doctor in Los Angeles. She also started studying more engineering classes. She kept up her dancing, too. But in the back of her mind, one thought stayed with her. She wanted to become an astronaut.\n\nIn 1986, the nation was shocked and saddened when the space shuttle Challenger exploded shortly after launch, and the program paused its missions. Many people thought that space travel might be over for a while. But Mae decided that she still wanted to go. Once the shuttle program restarted, she knew it would be time to **apply**.",
+    "vocabulary": [
+      {
+        "word": "volunteers",
+        "definition": "People who help others without being paid.",
+        "example": "Volunteers helped clean up the park."
+      },
+      {
+        "word": "embassy",
+        "definition": "The offices of a country’s officials who live and work in another country.",
+        "example": "She went to the embassy to get her passport renewed."
+      },
+      {
+        "word": "resourceful",
+        "definition": "Good at finding ways to solve problems with what you have.",
+        "example": "The resourceful camper used a rock as a hammer."
+      },
+      {
+        "word": "barriers",
+        "definition": "Things that stand in the way and keep people from doing something.",
+        "example": "Language can be a barrier between people."
+      },
+      {
+        "word": "apply",
+        "definition": "To ask formally for a job or a place in a program.",
+        "example": "She decided to apply for the scholarship."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What was Mae’s job in the Peace Corps?",
+        "options": [
+          "Medical officer",
+          "Pilot",
+          "Teacher",
+          "Dancer"
+        ],
+        "correctIndex": 0,
+        "explanation": "She was in charge of the health of Peace Corps volunteers and embassy workers."
+      },
+      {
+        "question": "Why did news about Sally Ride and Guion Bluford matter to Mae?",
+        "options": [
+          "It reminded her that people like her were breaking barriers and made her dream feel possible.",
+          "It made her want to leave the Peace Corps at once.",
+          "It made her stop dancing.",
+          "It made her afraid of space."
+        ],
+        "correctIndex": 0,
+        "explanation": "She thought that if others had broken barriers, she could too."
+      },
+      {
+        "question": "What does the word \"resourceful\" mean in this chapter?",
+        "options": [
+          "Good at solving problems with what you have",
+          "Easily frightened",
+          "Very rich",
+          "Slow and careful"
+        ],
+        "correctIndex": 0,
+        "explanation": "She had few supplies and had to solve problems quickly."
+      },
+      {
+        "question": "How are the events in this chapter arranged?",
+        "options": [
+          "In time order, from 1983 to 1986",
+          "From largest to smallest",
+          "By comparing two countries",
+          "As a list of rules"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author uses dates such as 1983, 1985, and 1986 to tell what happened in order."
+      },
+      {
+        "question": "What can you tell about Mae from her reaction after the Challenger accident?",
+        "options": [
+          "She stayed determined and kept working toward her goal.",
+          "She gave up her dream.",
+          "She blamed other people.",
+          "She moved to another country."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she decided she still wanted to go and would apply when the program restarted."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 3,
+    "recap": "Mae started college at Stanford at only sixteen and studied chemical engineering. She later earned her medical degree at Cornell. Along the way, she traveled to other countries to learn and help people."
+  },
+
+  // ── NEW ── mae-jemison-4
+  {
+    "id": "mae-jemison-4",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 4: Becoming an Astronaut",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 329,
+    "readTimeMin": 2,
+    "text": "In 1987, NASA, the United States space agency, announced that it was looking for new astronauts. Mae sent in her **application**. About two thousand people from all over the country did the same.\n\nNASA looked closely at every person. Astronauts need excellent health, strong science and math skills, and the ability to stay calm in dangerous situations. They also need to work well on a team. After many **interviews** and tests, NASA chose only fifteen new astronauts. Dr. Mae Jemison was one of them.\n\nShe was thrilled. She was also the first African American woman ever chosen to train as an astronaut. She moved to Houston, Texas, to begin.\n\nTraining lasted for about a year, and it was tough. The new astronauts studied how the space shuttle works, from its engines to its computers. They learned about the stars, about Earth's weather, and about the human body in space. They practiced emergency plans, such as what to do if there was a fire or if they needed to leave the shuttle quickly.\n\nThey also trained their bodies. They learned how to survive in the water after a landing. They flew as passengers in T-38 jets, fast jets that gave them a feel for flying. And they practiced what it feels like to float. In space, there is almost no **gravity**, so everything seems to drift. To prepare, astronauts train in a large pool of water, and in airplanes that fly in special arcs to make people feel **weightless** for a short time.\n\nMae's training helped her to become a **mission** specialist. A mission specialist is an astronaut who does science experiments and handles the equipment in space. She worked with other astronauts, engineers, and scientists, and she helped to solve problems on the ground while she waited for her chance to fly.\n\nAfter her training, Mae waited several more years for a mission. Waiting was hard, but she kept learning and preparing. Her patience was about to pay off.",
+    "vocabulary": [
+      {
+        "word": "application",
+        "definition": "A formal request for a job or program, usually on paper.",
+        "example": "She filled out an application for the summer camp."
+      },
+      {
+        "word": "interviews",
+        "definition": "Meetings where someone asks you questions.",
+        "example": "The company held interviews for the new job."
+      },
+      {
+        "word": "gravity",
+        "definition": "The force that pulls things toward Earth.",
+        "example": "Gravity makes a ball fall to the ground."
+      },
+      {
+        "word": "weightless",
+        "definition": "Having no feeling of weight, as if floating.",
+        "example": "The astronauts felt weightless in space."
+      },
+      {
+        "word": "mission",
+        "definition": "An important job or task, often in space or for a special purpose.",
+        "example": "The mission was to study the moon."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How many new astronauts did NASA choose in 1987?",
+        "options": [
+          "Fifteen",
+          "Two thousand",
+          "Two",
+          "One hundred"
+        ],
+        "correctIndex": 0,
+        "explanation": "About two thousand people applied, but NASA chose only fifteen."
+      },
+      {
+        "question": "Why did Mae and the others train in a large pool of water?",
+        "options": [
+          "To practice what it feels like to float, since space has almost no gravity",
+          "To practice swimming races",
+          "To cool off from the Texas heat",
+          "To learn to fish"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter says that water training helps astronauts prepare for weightlessness."
+      },
+      {
+        "question": "What does the word \"weightless\" mean in this chapter?",
+        "options": [
+          "Feeling as if you have no weight and are floating",
+          "Very heavy",
+          "Hard to see",
+          "Cold"
+        ],
+        "correctIndex": 0,
+        "explanation": "In space, everything seems to drift."
+      },
+      {
+        "question": "What is a mission specialist?",
+        "options": [
+          "An astronaut who does experiments and handles equipment in space",
+          "A pilot of the airplane",
+          "A science teacher",
+          "A person who builds rockets"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author defines it in the second-to-last paragraph."
+      },
+      {
+        "question": "Why is the last sentence, \"Her patience was about to pay off,\" a good ending for the chapter?",
+        "options": [
+          "It shows that Mae waited a long time and good news is coming.",
+          "It says Mae spent a lot of money.",
+          "It says Mae is angry.",
+          "It says the mission is canceled."
+        ],
+        "correctIndex": 0,
+        "explanation": "It tells the reader that Mae’s waiting will soon be rewarded."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 4,
+    "recap": "Mae joined the Peace Corps and worked as a doctor in West Africa. When Sally Ride and Guion Bluford flew in space, her old dream came rushing back. After the Challenger accident in 1986, she decided she would still apply to become an astronaut."
+  },
+
+  // ── NEW ── mae-jemison-5
+  {
+    "id": "mae-jemison-5",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 5: Flight of the Endeavour",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 390,
+    "readTimeMin": 3,
+    "text": "On September 12, 1992, Dr. Mae Jemison climbed aboard the space shuttle Endeavour at the Kennedy Space Center in Florida. She was strapped into her seat as the **countdown** began. Then, with a rumble that shook the ground, the shuttle roared into the sky.\n\nIn a matter of minutes, Mae was traveling at thousands of miles per hour. The engines shut down, and the shuttle floated in **orbit** around the Earth. Mae unbuckled and drifted gently upward. She had done it. Mae Jemison had become the first African American woman to travel into space.\n\nShe was part of a **crew** of seven astronauts. The mission, which lasted about eight days, was a joint project with Japan. As the science mission specialist, Mae worked on **experiments** that studied how living things, including people, are affected by weightlessness. Scientists hoped to learn more about how bodies change in space, and how that could help doctors on Earth too.\n\nMae also carried some special items with her. One was a poster from a famous dance company, because dance had always been a part of her life. Another was a small statue from West Africa, in honor of the time she had spent there. These items showed that she carried all of herself into space: the scientist, the doctor, and the dancer.\n\nBetween her work shifts, Mae looked out of the window at the planet below. She saw oceans, clouds, and cities glowing at night. From space, she could not see any **borders** drawn between countries. Looking at Earth from this view, she felt a strong connection to everyone who lived on it.\n\nOn September 20, the shuttle returned safely and landed at the Kennedy Space Center. Mae had traveled around the Earth more than one hundred times.\n\nIn 1993, Mae left NASA to follow other goals. She started a company that uses technology to improve people's lives, and she created programs to help young people, especially girls, learn about science. She has often told students to follow their curiosity, to work hard, and to not let anyone tell them what they can or cannot do.\n\nMae Jemison's story reminds us that a dream might begin with a question, such as a girl looking up at the night sky. If you ask, learn, and keep going, you may reach farther than you ever imagined.",
+    "vocabulary": [
+      {
+        "word": "countdown",
+        "definition": "Counting backward to zero before something begins, such as a rocket launch.",
+        "example": "The crowd cheered at the end of the countdown."
+      },
+      {
+        "word": "orbit",
+        "definition": "The path an object takes as it circles a planet or star.",
+        "example": "The moon is in orbit around Earth."
+      },
+      {
+        "word": "crew",
+        "definition": "A group of people who work together on a ship, plane, or spacecraft.",
+        "example": "The crew prepared the ship for takeoff."
+      },
+      {
+        "word": "experiments",
+        "definition": "Careful tests done to learn something new.",
+        "example": "The scientists did experiments with plants in space."
+      },
+      {
+        "word": "borders",
+        "definition": "Lines that divide one country or area from another.",
+        "example": "The river forms a border between the two countries."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What historic first did Mae Jemison achieve in 1992?",
+        "options": [
+          "She became the first African American woman to travel into space.",
+          "She became the first person to walk on the moon.",
+          "She built the space shuttle.",
+          "She became the first person to orbit Earth."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she became the first African American woman to travel into space."
+      },
+      {
+        "question": "Why did Mae take a dance poster and a statue from West Africa into space?",
+        "options": [
+          "They showed that she carried all parts of herself with her: scientist, doctor, and dancer.",
+          "They were needed for the experiments.",
+          "They were gifts for the other astronauts.",
+          "She was not allowed to bring anything else."
+        ],
+        "correctIndex": 0,
+        "explanation": "The author explains that the items honored her love of dance and her time in West Africa."
+      },
+      {
+        "question": "What does the word \"orbit\" mean in this chapter?",
+        "options": [
+          "The path an object takes as it circles a planet",
+          "A kind of rocket fuel",
+          "A space suit",
+          "A star"
+        ],
+        "correctIndex": 0,
+        "explanation": "The shuttle floated in orbit around Earth."
+      },
+      {
+        "question": "Which sentence from the chapter best supports the idea that Mae wants to inspire others?",
+        "options": [
+          "\"She has often told students to follow their curiosity, to work hard, and to not let anyone tell them what they can or cannot do.\"",
+          "\"She was part of a crew of seven astronauts.\"",
+          "\"On September 20, the shuttle returned safely.\"",
+          "\"She saw oceans, clouds, and cities glowing at night.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "This sentence shows her advice to young people."
+      },
+      {
+        "question": "Which idea best fits the whole book?",
+        "options": [
+          "With curiosity, hard work, and support, a childhood dream can come true.",
+          "Space is too dangerous to visit.",
+          "Science is more important than art.",
+          "A person should stay in one place."
+        ],
+        "correctIndex": 0,
+        "explanation": "The book follows Mae from a curious girl to an astronaut and shows how each step led to the next."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 5,
+    "recap": "In 1987, Mae was chosen to be an astronaut out of about two thousand applicants. She trained to be a mission specialist, learning about the space shuttle and practicing weightlessness, and she waited several years for her first mission."
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
