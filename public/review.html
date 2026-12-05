@@ -178,7 +178,11 @@
       practiceMode = !!anyway;
       const keys = practiceMode ? shuffle(activeQs()).slice(0, 5) : dueQs().slice(0, MAX_Q);
       const words = practiceMode ? [] : activeWords().slice(0, MAX_W);
-      deck = shuffle(keys.map(buildQ).concat(words.map(buildW)));
+      // questions grouped by story (so the child is not bounced between stories), then the vocabulary cards
+      const qCards = keys.map(buildQ), storyOrder = shuffle(Array.from(new Set(qCards.map(c => c.story.id))));
+      deck = [];
+      storyOrder.forEach(id => { deck = deck.concat(shuffle(qCards.filter(c => c.story.id === id))); });
+      deck = deck.concat(shuffle(words.map(buildW)));
       di = 0; results = []; retried = {};
       render();
     };

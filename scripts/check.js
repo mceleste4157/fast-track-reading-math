@@ -222,6 +222,9 @@ try {
   eq('only the asked-for stories', qs.some(q => q.storyId === 'z'), false);
   eq('no repeats', new Set(qs.map(q => q.key)).size, qs.length);
   eq('answer key survives the shuffle', qs.every(q => q.options[q.correctIndex] === ['a', 'b', 'c', 'd'][+q.key.split('#')[1] % 4] + q.key.split('#')[1]), true);
+  qs = G.pickQuestions(SS, ['y', 'x', 'z'], 9, Math.random);
+  const seq = qs.map(q => q.storyId).join('');
+  eq('questions are grouped by story, in the order the stories were given', /^y+x+z+$/.test(seq), true);
   eq('asks for fewer when the pool is small', G.pickQuestions([mk('s', 3)], ['s'], 10, Math.random).length, 3);
   const first5 = G.pickQuestions(SS, ['x'], 5, Math.random);
   const avoid = {}; first5.slice(0, 2).forEach(q => { avoid[q.key] = 1; });

@@ -117,7 +117,14 @@
     while (out.length < n && groups.some(function (g) { return g.length; })) {
       groups.forEach(function (g) { if (out.length < n && g.length) out.push(g.shift()); });
     }
-    return shuffle(out, rand).map(function (x) {
+    // Ask about one story at a time (all of its questions together), stories in the order they were given
+    // (today's reading first), so a child is not bounced between stories question by question.
+    var order = [], by = {};
+    out.forEach(function (x) { if (!by[x.st.id]) { by[x.st.id] = []; order.push(x.st.id); } by[x.st.id].push(x); });
+    order.sort(function (a, b) { return ids.indexOf(a) - ids.indexOf(b); });
+    var arranged = [];
+    order.forEach(function (id) { arranged = arranged.concat(shuffle(by[id], rand)); });
+    return arranged.map(function (x) {
       var order = shuffle([0, 1, 2, 3].slice(0, x.q.options.length), rand);
       return {
         key: x.key, storyId: x.st.id, storyTitle: x.st.title, emoji: x.st.coverEmoji || '📖',
