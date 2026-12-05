@@ -246,6 +246,13 @@
       nb.addEventListener('click', () => { qi++; if (qi < qs.length) renderQ(); else results_(); });
     }
 
+    // "Read this story again" for every story that had a missed question (reading time keeps counting)
+    function rereadHtml(missed) {
+      const seen = {};
+      return missed.filter(r => !seen[r.q.storyId] && (seen[r.q.storyId] = 1)).map(r =>
+        '<a class="btn secondary" href="read.html?story=' + encodeURIComponent(r.q.storyId) + '">📖 Read “' + esc(r.q.storyTitle) + '” again</a>').join('');
+    }
+
     function results_() {
       setBar(qs.length, qs.length);
       const n = results.length, c = results.filter(r => r.correct).length, pct = n ? Math.round(c / n * 100) : 0;
@@ -270,7 +277,7 @@
       } else {
         page.innerHTML = '<div class="card"><div class="big-emoji">💪</div><h2>So close. Try again!</h2><div class="big">' + c + ' / ' + n + ' · ' + pct + '%</div>'
           + '<p>You need <b>' + S.pass + '%</b> to finish today. Look over the answers below, then try again with new questions.</p>' + missHtml
-          + '<div class="btn-row"><button class="btn primary" onclick="startTest()">Try again</button><a class="btn secondary" href="index.html">Home</a></div><div class="save-note" id="note"></div></div>';
+          + '<div class="btn-row">' + rereadHtml(missed) + '<button class="btn primary" onclick="startTest()">Try again</button><a class="btn secondary" href="index.html">Home</a></div><div class="save-note" id="note"></div></div>';
         db.collection('StudentStats').doc(profile.readerId).set(Object.assign({ readerId: profile.readerId }, hist), { merge: true })
           .catch(typeof reportSaveError === 'function' ? reportSaveError('daily test attempt') : () => {});
       }
