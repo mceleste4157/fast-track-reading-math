@@ -90,6 +90,18 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Add a book: write chapters with `book`/`chapter`/`recap` (5 questions + 3-5 vocab words each), add them with the scratchpad add-stories tool (chapters use ~150 wpm for readTimeMin),
   add the book to `BOOKS`, run `npm run build:data`, bump the sw.js cache name.
 
+## Test prep (Fix My Misses, Fluency, Practice Tests, Talk About It)
+- `prep.html` is the hub (home screen card "Test Prep"). No new collections: everything lives on `StudentStats`.
+- **Fix My Misses** (`review.html`, `miss-tracker.js`): `missedQs["<storyId>#<qIndex>"] = {m, s, t, d}` (misses, right-in-a-row, last date, next review date). A miss is due the next day, one right answer pushes
+  it 3 days out, two in a row (on different days) = fixed. Recorded from results.html (first-try wrong), daily-test.html and the review page itself. The first visit reads old `Progress` answers once (`missBackfill`).
+  The page also drills spelling-list words (`wordStats`) as "What does ___ mean?" cards. Review XP: 3 per first-try right answer, once a day (`reviewXpDate`).
+- **Fluency** (`fluency.html`, `fluency.js`): child reads a short story passage aloud, a grown-up counts missed words; `fluencyLog` keeps the last 40 readings {d,id,w,s,e,c,r}. WCPM = (words - missed) / minutes.
+  Grade-4 median norms (94/112/123 fall/winter/spring) are only a guide. +10 XP once a day (`fluencyXpDate`). No microphone is used.
+- **Practice tests** (`practice-test.html`, `practice-tests.js`): 3 tests x 2 passages x 5 items (mc, two-part A/B, choose-two). Part B options must be word-for-word from the passage (check.js enforces it).
+  Results go to `ptHistory` (last 20: {id,d,c,n,pct,s,k:{skill:[right,total]}}); +20 XP once a day (`ptXpDate`). To add a test, copy the shape of an existing one; skill ids come from skills-data.js.
+- **Talk About It** (`discussion.js`): 3 questions per chapter (check.js requires them for every chapter) and 3 general questions for other stories. Shown in parent.html and as one random question on results.html.
+- parent.html has "Test Prep" and "Talk About It" sections. check.js section 2h tests all of this.
+
 ## Spelling list
 - `word-tracker.js` records vocabulary words a child misses into `StudentStats.wordStats` ({ word: {m: misses, s: right in a row, t: date} }).
   Recorded from story quizzes (via results.html), spelling.html, spelling-quiz.html, fill-in-blank.html and vocab-game.html.

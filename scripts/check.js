@@ -297,6 +297,95 @@ try {
   if (r.status !== 0) fail('derived-data', (r.stderr || 'build-data.js --check failed').trim());
 } catch (e) { fail('derived-data', e.message); }
 
+// 2h. Test prep: Fix My Misses (miss-tracker.js), Fluency (fluency.js), FAST practice tests (practice-tests.js) and Talk About It (discussion.js).
+try {
+  const eq = (area, name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(area, `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+
+  // miss-tracker: a miss is due tomorrow, one right answer pushes it 3 days out, two in a row = fixed
+  const MT = require(path.join(pub, 'miss-tracker.js'));
+  let st = MT.apply(undefined, false, '2026-12-01');
+  eq('miss-tracker', 'first miss', st, { m: 1, s: 0, t: '2026-12-01', d: '2026-12-02' });
+  eq('miss-tracker', 'due the next day', [MT.isDue(st, '2026-12-01'), MT.isDue(st, '2026-12-02')], [false, true]);
+  st = MT.apply(st, true, '2026-12-02');
+  eq('miss-tracker', 'one right', st, { m: 1, s: 1, t: '2026-12-02', d: '2026-12-05' });
+  st = MT.apply(st, false, '2026-12-05');
+  eq('miss-tracker', 'a miss resets the streak', [st.s, st.m, st.d], [0, 2, '2026-12-06']);
+  st = MT.apply(MT.apply(st, true, '2026-12-06'), true, '2026-12-09');
+  eq('miss-tracker', 'two right = fixed', [MT.mastered(st), MT.active(st), MT.isDue(st, '2027-01-01')], [true, false, false]);
+  const map = {};
+  eq('miss-tracker', 'never-missed correct is not stored', MT.applyAll(map, [{ key: 'a#0', correct: true }], '2026-12-01'), []);
+  MT.applyAll(map, [{ key: 'a#1', correct: false }, { key: 'b#2', correct: false }], '2026-12-01');
+  eq('miss-tracker', 'summary', MT.summary(map, '2026-12-02'), { tracked: 2, due: 2, upcoming: 0, mastered: 0 });
+  eq('miss-tracker', 'pickDue limit', MT.pickDue(map, '2026-12-02', 1).length, 1);
+  const bf = MT.fromProgress([
+    { storyId: 's1', date: '2026-11-01', answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 2 }, { correct: false, attempts: 3 }] },
+    { storyId: 's1', date: '2026-11-10', answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 1 }, { correct: true, attempts: 1 }] }
+  ]);
+  eq('miss-tracker', 'backfill: only missed questions, later right answers count', [Object.keys(bf).sort(), bf['s1#1'].s, bf['s1#2'].s, bf['s1#2'].m], [['s1#1', 's1#2'], 1, 1, 1]);
+  eq('miss-tracker', 'key round trip', MT.parseKey(MT.key('blue-spring-3', 4)), { storyId: 'blue-spring-3', qi: 4 });
+  // every "valid" miss key must point at a real story question
+  const FL = require(path.join(pub, 'fluency.js'));
+  eq('fluency', 'wcpm', [FL.wcpm(200, 10, 120), FL.wcpm(100, 0, 60), FL.wcpm(0, 0, 60), FL.wcpm(100, 0, 0), FL.wcpm(50, 80, 30)], [95, 100, 0, 0, 0]);
+  eq('fluency', 'accuracy', [FL.accuracy(200, 10), FL.accuracy(0, 0)], [95, 0]);
+  eq('fluency', 'seasons', [FL.season('2026-09-15'), FL.season('2026-12-05'), FL.season('2027-02-01'), FL.season('2027-05-01')], ['fall', 'winter', 'winter', 'spring']);
+  eq('fluency', 'summary', FL.summary([{ d: 'a', c: 80, w: 100, e: 5 }, { d: 'b', c: 90, w: 100, e: 2 }, { d: 'c', c: 100, w: 100, e: 1 }]).change, 20);
+  eq('fluency', 'log is capped', FL.addEntry(new Array(40).fill({ c: 1 }), { c: 2 }).length, 40);
+  const sg = FL.suggest(STORIES, STORIES.slice(0, 3).map(s => s.id), 4);
+  if (!sg.fresh.length) fail('fluency', 'no passages to offer');
+  [...sg.fresh, ...sg.reread].forEach(x => { if (x.book || x.wordCount < 180 || x.wordCount > 320 || x.level !== 'grade4') fail('fluency', `${x.id} should not be offered as a fluency passage`); });
+
+  // practice tests: structure, and Part B must quote the passage word for word
+  const PT = require(path.join(pub, 'practice-tests.js'));
+  const SK = vm.runInNewContext('var window = this;\n' + read(path.join(pub, 'skills-data.js')) + '\n;SKILLS', {}).map(k => k.id);
+  const squash = t => String(t).replace(/\s+/g, ' ').trim();
+  const ids = new Set();
+  if (PT.TESTS.length < 3) fail('practice-tests', 'expected at least 3 practice tests');
+  PT.TESTS.forEach(t => {
+    if (ids.has(t.id)) fail('practice-tests', `duplicate test id ${t.id}`); ids.add(t.id);
+    if (!t.title || !t.emoji || !t.blurb || !t.passages.length) fail('practice-tests', `${t.id}: missing title/emoji/blurb/passages`);
+    t.passages.forEach(p => {
+      if (!p.id || !p.title || !p.text || !['literary', 'informational', 'poetry', 'paired'].includes(p.kind)) fail('practice-tests', `${t.id}/${p.id}: bad passage`);
+      const text = squash(p.text);
+      if (!p.items.length) fail('practice-tests', `${p.id}: no items`);
+      p.items.forEach((it, i) => {
+        const w = `${p.id} item ${i + 1}`;
+        if (!SK.includes(it.skill)) fail('practice-tests', `${w}: unknown skill "${it.skill}"`);
+        if (!it.explanation) fail('practice-tests', `${w}: missing explanation`);
+        const okOpts = (o, n, label) => { if (!Array.isArray(o) || o.length !== n || new Set(o).size !== n || o.some(x => !String(x).trim())) fail('practice-tests', `${w}: ${label} needs ${n} distinct non-empty options`); };
+        if (it.type === 'mc') { okOpts(it.options, 4, 'options'); if (!(it.correctIndex >= 0 && it.correctIndex < 4)) fail('practice-tests', `${w}: bad correctIndex`); }
+        else if (it.type === 'twopart') {
+          okOpts(it.a.options, 4, 'Part A'); okOpts(it.b.options, 4, 'Part B');
+          if (!(it.a.correctIndex >= 0 && it.a.correctIndex < 4) || !(it.b.correctIndex >= 0 && it.b.correctIndex < 4)) fail('practice-tests', `${w}: bad correctIndex`);
+          if (!/^Part A:/.test(it.a.question) || !/^Part B:/.test(it.b.question)) fail('practice-tests', `${w}: questions should start with "Part A:" / "Part B:"`);
+          it.b.options.forEach(o => { if (!text.includes(squash(o))) fail('practice-tests', `${w}: Part B option is not word-for-word in the passage: "${o}"`); });
+        } else if (it.type === 'multi') {
+          okOpts(it.options, 5, 'options');
+          if (!Array.isArray(it.correct) || it.correct.length !== 2 || it.correct[0] === it.correct[1] || it.correct.some(c => !(c >= 0 && c < 5))) fail('practice-tests', `${w}: "choose two" needs exactly two different correct indexes`);
+        } else fail('practice-tests', `${w}: unknown type ${it.type}`);
+      });
+    });
+    // scoring
+    const flat = PT.flatten(t);
+    const perfect = flat.map(f => f.item.type === 'mc' ? f.item.correctIndex : f.item.type === 'twopart' ? { a: f.item.a.correctIndex, b: f.item.b.correctIndex } : f.item.correct.slice().reverse());
+    eq('practice-tests', `${t.id} perfect score`, PT.score(t, perfect).c, flat.length);
+    eq('practice-tests', `${t.id} blank score`, PT.score(t, flat.map(() => null)).c, 0);
+    const half = perfect.slice(); const tp = flat.findIndex(f => f.item.type === 'twopart');
+    half[tp] = { a: flat[tp].item.a.correctIndex, b: (flat[tp].item.b.correctIndex + 1) % 4 };
+    eq('practice-tests', `${t.id} two-part needs both parts`, PT.score(t, half).c, flat.length - 1);
+    const mi = flat.findIndex(f => f.item.type === 'multi'); const one = perfect.slice(); one[mi] = [flat[mi].item.correct[0]];
+    eq('practice-tests', `${t.id} choose-two needs both answers`, PT.score(t, one).c, flat.length - 1);
+  });
+
+  // discussion: every chapter has its own 3 questions, and there are no leftovers for stories that do not exist
+  const DS = require(path.join(pub, 'discussion.js'));
+  STORIES.filter(s => s.book).forEach(s => {
+    const q = DS.CHAPTERS[s.id];
+    if (!q || q.length !== 3 || q.some(x => !String(x).trim())) fail('discussion', `${s.id}: needs exactly 3 discussion questions in discussion.js`);
+  });
+  Object.keys(DS.CHAPTERS).forEach(id => { if (!STORIES.some(s => s.id === id && s.book)) fail('discussion', `discussion.js has questions for "${id}" which is not a chapter`); });
+  if (DS.forStory(STORIES.find(s => !s.book)).length !== 3) fail('discussion', 'general questions should be 3 long');
+} catch (e) { fail('test-prep', 'could not test the test-prep modules: ' + e.message); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));

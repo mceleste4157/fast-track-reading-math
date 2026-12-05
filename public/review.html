@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix My Misses – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --amber-soft: #fef3c7;
+      --green: #10b981; --green-soft: #d1fae5;
+      --red: #ef4444; --red-soft: #fee2e2;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.05rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-count { font-size: 0.9rem; font-weight: 700; color: var(--muted); min-width: 60px; text-align: right; }
+    .progress { height: 6px; background: #e5e7eb; }
+    .progress > div { height: 100%; background: var(--purple); transition: width .3s; }
+    .page { max-width: 640px; margin: 0 auto; padding: 20px 16px 70px; }
+
+    .card { background: var(--surface); border-radius: 22px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 30px 24px; text-align: center; }
+    .card .big-emoji { font-size: 3.6rem; }
+    .card h2 { font-size: 1.5rem; margin: 10px 0 8px; }
+    .card p { color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .rules { text-align: left; background: var(--purple-soft); border-radius: 14px; padding: 12px 16px 12px 34px; margin: 14px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+    .big { font-size: 2.6rem; font-weight: 800; color: var(--purple); margin: 6px 0; }
+    .chip { display: inline-block; background: var(--amber-soft); color: #92400e; font-weight: 800; padding: 6px 16px; border-radius: 99px; margin: 6px 4px 14px; }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn { display: block; padding: 14px; border-radius: 12px; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1rem; border: none; cursor: pointer; text-align: center; }
+    .btn.primary { background: var(--purple); color: #fff; }
+    .btn.secondary { background: var(--purple-soft); color: var(--purple); }
+    .btn:hover { filter: brightness(1.06); }
+
+    .q-card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 20px; }
+    .from { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--purple); margin-bottom: 8px; }
+    .q-text { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-bottom: 16px; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt { text-align: left; font-family: inherit; font-size: 1.02rem; line-height: 1.4; padding: 14px 16px; border-radius: 12px; border: 2px solid #e5e7eb; background: #fff; color: #1e1b4b; cursor: pointer; }
+    .opt:hover:not(:disabled) { border-color: var(--purple); background: var(--purple-soft); }
+    .opt:disabled { cursor: default; }
+    .opt.right { border-color: var(--green); background: var(--green-soft); color: #064e3b; font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; text-decoration: line-through; opacity: .85; }
+    .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.97rem; line-height: 1.5; }
+    .feedback.good { background: var(--green-soft); color: #064e3b; }
+    .feedback.bad { background: var(--red-soft); color: #7f1d1d; }
+    .look { margin-bottom: 14px; background: #f9fafb; border-radius: 12px; padding: 10px 14px; font-size: 0.93rem; line-height: 1.6; }
+    .look summary { cursor: pointer; font-weight: 800; color: var(--purple); }
+    .look p { margin-top: 10px; }
+    .miss { text-align: left; background: #f9fafb; border-radius: 12px; padding: 12px 16px; margin: 10px 0; font-size: 0.92rem; line-height: 1.5; color: #1e1b4b; }
+    .miss b { display: block; margin-bottom: 2px; }
+    .save-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+    .again { display: inline-block; background: var(--amber-soft); color: #92400e; font-weight: 800; font-size: 0.78rem; padding: 3px 10px; border-radius: 99px; margin-left: 8px; text-transform: none; letter-spacing: 0; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="prep.html" class="nav-back">← Test Prep</a>
+    <div class="nav-title">🔁 Fix My Misses</div>
+    <div class="nav-count" id="nav-count"></div>
+  </nav>
+  <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
+
+  <div class="page" id="page-content">
+    <div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>
+  </div>
+
+  <script src="app-errors.js"></script>
+  <script src="stories.js?v=20260705"></script>
+  <script src="word-tracker.js"></script>
+  <script src="miss-tracker.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+
+    const db = firebase.firestore();
+    const today = new Date().toISOString().slice(0, 10);
+    const page = document.getElementById('page-content');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const setBar = (n, total) => {
+      document.getElementById('progress-bar').style.width = (total ? Math.round(n / total * 100) : 0) + '%';
+      document.getElementById('nav-count').textContent = total ? Math.min(n + 1, total) + ' / ' + total : '';
+    };
+    const byId = {}; STORIES.forEach(s => { byId[s.id] = s; });
+
+    // definitions for "What does ___ mean?" cards, from every story's vocabulary list
+    const DEFS = {};
+    STORIES.forEach(s => (s.vocabulary || []).forEach(v => { const w = WordTracker.norm(v.word); if (w && v.definition && !DEFS[w]) DEFS[w] = { word: v.word, def: v.definition }; }));
+
+    const MAX_Q = 10, MAX_W = 5, XP_EACH = 3;
+    let stats = {}, qMap = {}, wMap = {};
+
+    // ── Load: StudentStats, plus a one-time read of older quiz results ─────────
+    db.collection('StudentStats').doc(profile.readerId).get().catch(() => null).then(sdoc => {
+      stats = sdoc && sdoc.exists ? sdoc.data() : {};
+      qMap = stats.missedQs || {};
+      wMap = stats.wordStats || {};
+      if (stats.missBackfill) return;
+      // First visit: look at the quizzes already taken so earlier misses are not lost.
+      return db.collection('Progress').where('readerId', '==', profile.readerId).get().then(snap => {
+        const docs = [];
+        snap.forEach(d => {
+          const p = d.data(), t = p.completedAt || p.timestamp, ms = t && t.toMillis ? t.toMillis() : 0;
+          docs.push({ storyId: p.storyId, date: ms ? new Date(ms).toISOString().slice(0, 10) : today, answers: p.answers || [] });
+        });
+        const old = MissTracker.fromProgress(docs, (sid, qi) => !!(byId[sid] && byId[sid].questions && byId[sid].questions[qi]));
+        qMap = Object.assign({}, old, qMap);                       // anything already tracked is newer and wins
+        return MissTracker.saveBackfill(profile.readerId, qMap);
+      }).catch(err => { console.warn('backfill skipped:', err && err.message); });
+    }).then(() => {
+      MissTracker.load(profile.readerId).then(m => { Object.assign(m, qMap); });   // keep the shared cache in step
+      intro();
+    });
+
+    // ── What is available ──────────────────────────────────────────────────────
+    function validKey(k) { const p = MissTracker.parseKey(k); const s = byId[p.storyId]; return !!(s && s.questions && s.questions[p.qi]); }
+    function dueQs() { return MissTracker.pickDue(qMap, today, 999).filter(validKey); }
+    function activeQs() { return Object.keys(qMap).filter(k => MissTracker.active(qMap[k]) && validKey(k)); }
+    function activeWords() { return Object.keys(wMap).filter(w => WordTracker.onList(wMap[w]) && DEFS[w]).sort((a, b) => wMap[b].m - wMap[a].m); }
+
+    function intro() {
+      setBar(0, 0);
+      const due = dueQs(), act = activeQs(), words = activeWords();
+      const sum = MissTracker.summary(qMap, today);
+      if (!act.length && !words.length) {
+        page.innerHTML = '<div class="card"><div class="big-emoji">🌟</div><h2>' + (sum.mastered ? 'You fixed them all!' : 'Nothing to fix yet') + '</h2>'
+          + '<p>' + (sum.mastered ? 'Every question you missed before is now learned. Great work!' : 'When you miss a question in a story quiz, it shows up here so you can practice it again a day or two later.') + '</p>'
+          + '<div class="btn-row"><a class="btn primary" href="library.html">📚 Read a story</a><a class="btn secondary" href="prep.html">Test Prep</a></div></div>';
+        return;
+      }
+      const nDue = Math.min(due.length, MAX_Q), nWords = Math.min(words.length, MAX_W);
+      if (!nDue && !nWords) {
+        page.innerHTML = '<div class="card"><div class="big-emoji">✅</div><h2>All caught up!</h2>'
+          + '<p>Nothing is ready to review today. ' + (act.length ? act.length + ' question' + (act.length === 1 ? ' is' : 's are') + ' coming back in the next few days.' : '') + '</p>'
+          + '<div class="btn-row"><button class="btn secondary" onclick="start(true)">Practice a few anyway</button><a class="btn primary" href="library.html">📚 Read a story</a><a class="btn secondary" href="prep.html">Test Prep</a></div></div>';
+        return;
+      }
+      page.innerHTML = '<div class="card"><div class="big-emoji">🔁</div><h2>Fix My Misses</h2>'
+        + '<p>These are questions that were tricky before. Try them again. Getting them right two times in a row fixes them for good.</p>'
+        + '<ol class="rules"><li>' + [nDue ? '<b>' + nDue + '</b> question' + (nDue === 1 ? '' : 's') + ' from your stories' : '', nWords ? '<b>' + nWords + '</b> vocabulary word' + (nWords === 1 ? '' : 's') : ''].filter(Boolean).join(' + ') + '.</li>'
+        + '<li>You can open the story to look back while you answer.</li>'
+        + '<li>A missed card comes back once at the end.</li></ol>'
+        + '<div class="btn-row"><button class="btn primary" onclick="start(false)">Start</button><a class="btn secondary" href="prep.html">Not yet</a></div></div>';
+    }
+
+    // ── The deck ───────────────────────────────────────────────────────────────
+    let deck = [], di = 0, results = [], practiceMode = false, locked = false, retried = {};
+
+    function buildQ(k) {
+      const p = MissTracker.parseKey(k), st = byId[p.storyId], q = st.questions[p.qi];
+      const order = shuffle(q.options.map((_, i) => i));
+      return { type: 'q', key: k, story: st, title: st.title, emoji: st.coverEmoji || '📖', question: q.question,
+        options: order.map(i => q.options[i]), correctIndex: order.indexOf(q.correctIndex), explanation: q.explanation || '' };
+    }
+    function buildW(w) {
+      const d = DEFS[w], others = shuffle(Object.keys(DEFS).filter(x => x !== w && DEFS[x].def !== d.def)).slice(0, 3).map(x => DEFS[x].def);
+      const opts = shuffle([d.def].concat(others));
+      return { type: 'w', key: 'w:' + w, word: d.word, norm: w, question: 'What does the word “' + d.word + '” mean?', options: opts, correctIndex: opts.indexOf(d.def), explanation: d.word + ': ' + d.def };
+    }
+
+    window.start = function (anyway) {
+      practiceMode = !!anyway;
+      const keys = practiceMode ? shuffle(activeQs()).slice(0, 5) : dueQs().slice(0, MAX_Q);
+      const words = practiceMode ? [] : activeWords().slice(0, MAX_W);
+      deck = shuffle(keys.map(buildQ).concat(words.map(buildW)));
+      di = 0; results = []; retried = {};
+      render();
+    };
+
+    function storyHtml(st) {
+      return String(st.text || '').replace(/\*\*/g, '').split(/\n\n+/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+    }
+
+    function render() {
+      const c = deck[di]; locked = false;
+      setBar(di, deck.length);
+      const head = c.type === 'q'
+        ? '<div class="from">' + c.emoji + ' From “' + esc(c.title) + '”' + (c.again ? '<span class="again">second try</span>' : '') + '</div>'
+        : '<div class="from">📋 Vocabulary' + (c.again ? '<span class="again">second try</span>' : '') + '</div>';
+      const look = c.type === 'q' ? '<details class="look"><summary>📖 Look back at the story</summary>' + storyHtml(c.story) + '</details>' : '';
+      page.innerHTML = '<div class="q-card">' + head + look + '<div class="q-text">' + esc(c.question) + '</div>'
+        + '<div class="opts">' + c.options.map((o, i) => '<button class="opt" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div><div id="fb"></div></div>';
+      page.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
+    }
+
+    function record(c, correct) {
+      try {
+        if (c.type === 'q') {
+          if (correct && practiceMode) return;                    // practicing early should not move the review dates
+          MissTracker.record(profile.readerId, [{ key: c.key, correct }]);
+        } else {
+          if (correct && practiceMode) return;
+          WordTracker.record(profile.readerId, [{ word: c.norm, correct }]);
+        }
+      } catch (e) { console.warn('could not record review answer:', e && e.message); }
+    }
+
+    function answer(i) {
+      if (locked) return; locked = true;
+      const c = deck[di], correct = i === c.correctIndex;
+      page.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.i === c.correctIndex) b.classList.add('right'); else if (+b.dataset.i === i) b.classList.add('wrong'); });
+      if (!c.again) {
+        results.push({ c, correct });
+        record(c, correct);
+        if (!correct && !retried[c.key]) { retried[c.key] = 1; deck.push(Object.assign({}, c, { again: true, options: c.options.slice() })); }
+      } else {
+        results.push({ c, correct, second: true });
+      }
+      const last = di + 1 >= deck.length;
+      document.getElementById('fb').innerHTML = (correct
+        ? '<div class="feedback good">✅ ' + (c.again ? 'Got it this time! ' : 'Correct! ') + esc(c.explanation) + '</div>'
+        : '<div class="feedback bad">Not quite. The answer was: <b>' + esc(c.options[c.correctIndex]) + '</b> ' + esc(c.explanation) + (c.again ? '' : ' This one comes back at the end.') + '</div>')
+        + '<div class="btn-row"><button class="btn primary" id="next-btn">' + (last ? 'See my results' : 'Next →') + '</button></div>';
+      const nb = document.getElementById('next-btn'); nb.focus();
+      nb.addEventListener('click', () => { di++; if (di < deck.length) render(); else finishUp(); });
+    }
+
+    function finishUp() {
+      setBar(deck.length, deck.length);
+      const first = results.filter(r => !r.second);
+      const ok = first.filter(r => r.correct), stillMiss = first.filter(r => !r.correct);
+      const fixedLater = results.filter(r => r.second && r.correct).length;
+      const xp = (!practiceMode && stats.reviewXpDate !== today) ? ok.length * XP_EACH : 0;
+      const missHtml = stillMiss.length ? '<div class="miss"><b>Still tricky (you will see these again)</b>' + stillMiss.map(r => '• ' + esc(r.c.question) + '<br><span style="color:#047857">→ ' + esc(r.c.options[r.c.correctIndex]) + '</span>').join('<br><br>') + '</div>' : '';
+      const rereads = []; const seen = {};
+      stillMiss.forEach(r => { if (r.c.type === 'q' && !seen[r.c.story.id]) { seen[r.c.story.id] = 1; rereads.push('<a class="btn secondary" href="read.html?story=' + encodeURIComponent(r.c.story.id) + '">📖 Read “' + esc(r.c.title) + '” again</a>'); } });
+      page.innerHTML = '<div class="card"><div class="big-emoji">' + (stillMiss.length ? '💪' : '🎉') + '</div><h2>' + (stillMiss.length ? 'Nice work. Keep fixing them!' : 'All fixed this time!') + '</h2>'
+        + '<div class="big">' + ok.length + ' / ' + first.length + '</div><p>right the first time' + (fixedLater ? ' · ' + fixedLater + ' fixed on the second try' : '') + '.</p>'
+        + (xp ? '<div class="chip">⭐ +' + xp + ' XP</div>' : '') + missHtml
+        + '<div class="btn-row">' + rereads.join('') + '<a class="btn primary" href="prep.html">Test Prep</a><a class="btn secondary" href="index.html">Home</a></div><div class="save-note" id="note"></div></div>';
+      // flush the tracker now, and pay the small XP once per day
+      MissTracker.flush();
+      WordTracker.flush();
+      if (xp) {
+        const FV = firebase.firestore.FieldValue;
+        stats.reviewXpDate = today;
+        db.collection('StudentStats').doc(profile.readerId).set({ reviewXpDate: today, skillsXp: FV.increment(xp), totalXp: FV.increment(xp), lastUpdated: FV.serverTimestamp() }, { merge: true })
+          .catch(typeof reportSaveError === 'function' ? reportSaveError('review XP') : () => {});
+      }
+    }
+
+    }
+  </script>
+</body>
+</html>

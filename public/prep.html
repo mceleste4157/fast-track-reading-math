@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Prep – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --green: #10b981; --amber-soft: #fef3c7;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.05rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-spacer { min-width: 60px; }
+    .page { max-width: 640px; margin: 0 auto; padding: 22px 16px 70px; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .sub { color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .tile { display: flex; align-items: center; gap: 14px; background: var(--surface); border-radius: 18px; padding: 18px; margin-bottom: 12px; text-decoration: none; color: var(--text); box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px solid transparent; }
+    .tile:hover { border-color: var(--purple); }
+    .tile .em { font-size: 2.4rem; }
+    .tile .body { flex: 1; }
+    .tile .t { font-weight: 800; font-size: 1.1rem; }
+    .tile .d { font-size: 0.88rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .tile .badge { background: var(--amber-soft); color: #92400e; font-weight: 800; font-size: 0.8rem; padding: 4px 12px; border-radius: 99px; white-space: nowrap; }
+    .tile .badge.good { background: #d1fae5; color: #065f46; }
+    .tile .go { color: var(--purple); font-weight: 800; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-back">← Home</a>
+    <div class="nav-title">🎯 Test Prep</div>
+    <div class="nav-spacer"></div>
+  </nav>
+  <div class="page">
+    <h1>Get ready for the FAST test</h1>
+    <p class="sub">Three ways to practice what the test asks for: fixing past mistakes, reading smoothly out loud, and trying real-style tests.</p>
+
+    <a class="tile" href="review.html"><span class="em">🔁</span><span class="body"><div class="t">Fix My Misses</div><div class="d">Try again the questions and words that were tricky. Two right in a row and they are fixed.</div></span><span class="badge" id="b-review">…</span></a>
+    <a class="tile" href="fluency.html"><span class="em">🎙️</span><span class="body"><div class="t">Fluency Practice</div><div class="d">Read a passage out loud to a grown-up and see how many words per minute. Read it again to get faster.</div></span><span class="badge good" id="b-fluency">Start</span></a>
+    <a class="tile" href="practice-test.html"><span class="em">📝</span><span class="body"><div class="t">FAST Practice Tests</div><div class="d">Two passages, 10 questions, including two-part and choose-two questions. Takes about 20 minutes.</div></span><span class="badge good" id="b-test">Start</span></a>
+    <a class="tile" href="skills.html"><span class="em">🧠</span><span class="body"><div class="t">Reading Skills</div><div class="d">Short practice rounds on each of the 13 FAST reading skills.</div></span><span class="go">→</span></a>
+  </div>
+
+  <script src="app-errors.js"></script>
+  <script src="miss-tracker.js"></script>
+  <script src="fluency.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+      const today = new Date().toISOString().slice(0, 10);
+      firebase.firestore().collection('StudentStats').doc(profile.readerId).get().then(snap => {
+        const sd = snap.exists ? snap.data() : {};
+        // misses: due now (the first visit to Fix My Misses also reads in older quiz results)
+        const b = document.getElementById('b-review');
+        if (!sd.missBackfill && !Object.keys(sd.missedQs || {}).length) { b.textContent = 'Check'; }
+        else {
+          const m = MissTracker.summary(sd.missedQs || {}, today);
+          b.textContent = m.due ? m.due + ' ready' : m.tracked ? 'All caught up' : 'Nothing yet';
+          if (!m.due) b.className = 'badge good';
+        }
+        const F = Fluency.summary(sd.fluencyLog || []);
+        if (F) document.getElementById('b-fluency').textContent = F.last + ' wpm';
+        const t = (sd.ptHistory || []).slice(-1)[0];
+        if (t) document.getElementById('b-test').textContent = 'Last ' + t.pct + '%';
+      }).catch(() => { document.getElementById('b-review').textContent = 'Open'; });
+    }
+  </script>
+</body>
+</html>

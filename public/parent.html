@@ -317,6 +317,20 @@
         <div id="word-list"><div class="loading">Loading…</div></div>
       </div>
 
+      <!-- Test prep -->
+      <div class="section">
+        <div class="section-title">🎯 Test Prep</div>
+        <div class="section-sub">Fix My Misses (review of missed questions), Fluency Practice (reading out loud), and FAST Practice Tests.</div>
+        <div id="prep-box"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- Talk about it -->
+      <div class="section">
+        <div class="section-title">💬 Talk About It</div>
+        <div class="section-sub">Questions to ask about what your child read most recently. Talking about a text is one of the best ways to build understanding and vocabulary.</div>
+        <div id="talk-box"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Math Coverage -->
       <div class="section">
         <div class="section-title">Math Topic Coverage</div>
@@ -375,6 +389,10 @@
   <script src="math-data.js"></script>
   <script src="skills-data.js"></script>
   <script src="word-tracker.js"></script>
+  <script src="miss-tracker.js"></script>
+  <script src="fluency.js"></script>
+  <script src="discussion.js"></script>
+  <script src="practice-tests.js"></script>
   <script src="weekly-summary.js"></script>
   <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
@@ -664,6 +682,54 @@
           el.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
             todo.slice(0, 30).map(w => '<span style="display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:99px;background:#fdf2f8;color:#831843;font-weight:700;font-size:0.9rem;">' + w.replace(/[<>&"]/g, '') + ' <span style="font-weight:600;opacity:0.7;">×' + ws[w].m + '</span></span>').join('') +
             '</div><div style="font-size:0.8rem;color:#6b7280;margin-top:8px;">' + todo.length + ' to learn' + (done ? ' · ' + done + ' learned' : '') + '. Your child practices these in Spelling → My Spelling List.</div>';
+        })();
+
+        // ── Test prep: Fix My Misses, Fluency, Practice Tests ──
+        (function () {
+          const el = document.getElementById('prep-box');
+          if (!el) return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const row = (emoji, title, body) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);"><div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">' + emoji + ' ' + title + '</div><div style="font-size:0.88rem;line-height:1.55;color:#374151;">' + body + '</div></div>';
+          const todayIso = new Date().toISOString().slice(0, 10);
+          let html = '';
+          // Fix My Misses
+          const mq = sd.missedQs || {}, M = MissTracker.summary(mq, todayIso);
+          html += row('🔁', 'Fix My Misses', M.tracked
+            ? '<b>' + M.due + '</b> ready to review now · ' + M.upcoming + ' coming back soon · <b>' + M.mastered + '</b> fixed so far (of ' + M.tracked + ' missed). A question is fixed after two right answers in a row on different days.'
+            : (sd.missBackfill ? 'No missed questions to review.' : 'Not started yet. Your child\'s earlier quiz misses are added the first time they open Test Prep → Fix My Misses.'));
+          // Fluency
+          const F = Fluency.summary(sd.fluencyLog || []), B = Fluency.benchmark(todayIso);
+          if (F) {
+            const recent = (sd.fluencyLog || []).slice(-5).reverse().map(e => { const st = storyMap[e.id]; return '<li>' + e.d + ': <b>' + e.c + '</b> wpm, ' + Fluency.accuracy(e.w, e.e) + '% accurate' + (st ? ' (' + esc(st.title.slice(0, 40)) + ')' : '') + '</li>'; }).join('');
+            html += row('🎙️', 'Fluency Practice', 'Last reading: <b>' + F.last + '</b> words correct per minute (best ' + F.best + '; average of the last 3: ' + F.avg3 + '). A typical 4th grader is around ' + B.target + ' in the ' + B.season + '. This is a guide, not a grade.'
+              + '<ul style="margin:6px 0 0 20px;">' + recent + '</ul>'
+              + (F.last < B.target * 0.8 ? '<div style="margin-top:6px;color:#92400e;">Speed is well below typical. If reading out loud is slow or full of stumbles, it is worth sharing these numbers with his teacher and asking about a reading check.</div>' : ''));
+          } else html += row('🎙️', 'Fluency Practice', 'No readings yet. Your child reads a passage out loud while you listen and count missed words.');
+          // Practice tests
+          const H = sd.ptHistory || [];
+          if (H.length) {
+            const bySk = {};
+            H.forEach(h => Object.keys(h.k || {}).forEach(k => { const x = bySk[k] = bySk[k] || [0, 0]; x[0] += h.k[k][0]; x[1] += h.k[k][1]; }));
+            const weakest = Object.keys(bySk).filter(k => bySk[k][1] >= 2).sort((a, b) => bySk[a][0] / bySk[a][1] - bySk[b][0] / bySk[b][1]).slice(0, 3).map(k => { const sk = (typeof SKILLS !== 'undefined' ? SKILLS : []).find(x => x.id === k); return (sk ? sk.title : k) + ' (' + Math.round(bySk[k][0] / bySk[k][1] * 100) + '%)'; });
+            html += row('📝', 'FAST Practice Tests', H.slice(-5).reverse().map(h => h.d + ': <b>' + h.pct + '%</b> (' + h.c + '/' + h.n + ', ' + Math.floor(h.s / 60) + ' min)').join(' · ')
+              + (weakest.length ? '<div style="margin-top:6px;">Weakest skills across tests: ' + weakest.map(esc).join(', ') + '.</div>' : ''));
+          } else html += row('📝', 'FAST Practice Tests', 'No tests taken yet.');
+          el.innerHTML = html;
+        })();
+
+        // ── Talk about it: questions for the most recently read stories ──
+        (function () {
+          const el = document.getElementById('talk-box');
+          if (!el) return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const seen = {}, recent = [];
+          readSnap.docs.map(d => d.data()).sort((a, b) => ((b.completedAt && b.completedAt.toMillis ? b.completedAt.toMillis() : 0) - (a.completedAt && a.completedAt.toMillis ? a.completedAt.toMillis() : 0)))
+            .forEach(p => { if (!seen[p.storyId] && storyMap[p.storyId] && recent.length < 4) { seen[p.storyId] = 1; recent.push(storyMap[p.storyId]); } });
+          if (!recent.length) { el.innerHTML = '<div style="color:#9ca3af;font-size:0.9rem;padding:8px 0;">Questions appear here after your child finishes a story.</div>'; return; }
+          el.innerHTML = '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;font-size:0.85rem;font-weight:700;color:#5b21b6;margin-bottom:10px;">Tip: ' + esc(Discussion.TIP) + '</div>'
+            + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
+              + '<summary style="cursor:pointer;font-weight:800;font-size:0.92rem;">' + (st.coverEmoji || '📖') + ' ' + esc(st.title) + '</summary>'
+              + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
         })();
 
         // ── Reading skills practice (StudentStats.skillStats = { skillId: { c: first-try correct, t: attempted } }) ──

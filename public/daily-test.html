@@ -80,6 +80,7 @@
   <script src="app-errors.js"></script>
   <script src="stories.js?v=20260705"></script>
   <script src="daily-goal.js"></script>
+  <script src="miss-tracker.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -246,6 +247,7 @@
       if (locked) return; locked = true;
       const q = qs[qi];
       results.push({ q, correct, typed: typedText || null, picked: pickedIdx == null ? null : +pickedIdx });
+      try { MissTracker.record(profile.readerId, [{ key: q.key, correct: !!correct }]); } catch (e) {}   // missed here = review it later
       const area = document.getElementById('answer-area'), fb = document.getElementById('fb');
       if (showChoices && pickedIdx != null) {
         area.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.i === q.correctIndex) b.classList.add('right'); else if (b.dataset.i === String(pickedIdx)) b.classList.add('wrong'); });

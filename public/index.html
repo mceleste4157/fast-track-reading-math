@@ -301,6 +301,14 @@
           </div>
           <div class="mod-badge">Go! →</div>
         </a>
+        <a href="prep.html" class="module-card skills" id="prep-card">
+          <div class="mod-icon">🎯</div>
+          <div class="mod-body">
+            <div class="mod-title">Test Prep</div>
+            <div class="mod-sub" id="prep-sub">Fix My Misses • Fluency • FAST practice tests</div>
+          </div>
+          <div class="mod-badge">Go! →</div>
+        </a>
         <a href="typing.html" class="module-card typing">
           <div class="mod-icon">⌨️</div>
           <div class="mod-body">
@@ -1414,7 +1422,7 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/miss-tracker.js', '/fluency.js', '/discussion.js', '/practice-tests.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
@@ -1426,6 +1434,7 @@
         '/trivia.html','/typing.html','/typing-practice.html','/story-type.html',
         '/paired-read.html','/spelling-quiz.html','/flashcards.html',
         '/fill-in-blank.html','/unscramble.html','/memory-match.html','/vocab-bank.html',
+        '/prep.html','/review.html','/fluency.html','/practice-test.html','/daily-test.html',
         '/parent-portal.html',
       ];
 
@@ -1435,7 +1444,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v39'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v40'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {
