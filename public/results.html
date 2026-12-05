@@ -299,6 +299,17 @@
       </div>
     </div>
 
+    <!-- Chapter book: on to the next chapter, or the book is finished -->
+    <div class="adaptive-card" id="chapter-card" style="display:none;border-color:#0ea5e9;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);">
+      <div class="adaptive-emoji" id="chapter-emoji">📚</div>
+      <div class="adaptive-body">
+        <div class="adaptive-label" id="chapter-label" style="color:#0369a1;"></div>
+        <div class="adaptive-title" id="chapter-title"></div>
+        <div class="adaptive-meta" id="chapter-meta"></div>
+      </div>
+      <a class="adaptive-btn" id="chapter-link" href="#" style="background:#0ea5e9;">Read →</a>
+    </div>
+
     <!-- Adaptive suggestion (low score) -->
     <div class="adaptive-card" id="adaptive-card" style="display:none;">
       <div class="adaptive-emoji" id="adaptive-emoji">📖</div>
@@ -348,6 +359,7 @@
   </div>
 
   <script src="stories.js?v=20260705"></script>
+  <script src="books.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -493,6 +505,29 @@
     document.getElementById('try-again-btn').href = 'quiz.html?story=' + result.storyId;
     if (stars >= 5) {
       document.getElementById('try-again-btn').textContent = '📖 Read Again';
+    }
+
+    // Chapter books: offer the next chapter (or celebrate finishing the book)
+    if (story.book && typeof BOOKS !== 'undefined') {
+      const book = BOOKS.find(b => b.id === story.book);
+      const chapters = bookChapters(STORIES, story.book);
+      const next = chapters.find(c => c.chapter === story.chapter + 1);
+      if (book) {
+        document.getElementById('chapter-emoji').textContent = book.emoji;
+        if (next) {
+          document.getElementById('chapter-label').textContent = book.title + ' · chapter ' + story.chapter + ' of ' + chapters.length + ' done';
+          document.getElementById('chapter-title').textContent = 'Next: ' + next.title.split(': ').slice(1).join(': ');
+          document.getElementById('chapter-meta').textContent = '~' + next.readTimeMin + ' min · ' + next.wordCount + ' words';
+          document.getElementById('chapter-link').href = 'read.html?story=' + next.id;
+        } else {
+          document.getElementById('chapter-label').textContent = '🎉 You finished the book!';
+          document.getElementById('chapter-title').textContent = book.title;
+          document.getElementById('chapter-meta').textContent = 'All ' + chapters.length + ' chapters read. Nice stamina!';
+          document.getElementById('chapter-link').href = 'library.html';
+          document.getElementById('chapter-link').textContent = 'More books →';
+        }
+        document.getElementById('chapter-card').style.display = 'flex';
+      }
     }
 
     // Spelling quiz button — only if story has vocab words
@@ -1045,7 +1080,7 @@
         const readIds = new Set(snap.docs.map(d => d.data().storyId));
         const nextGrade = grade + 1;
         const suggestion = STORIES.find(s =>
-          !readIds.has(s.id) &&
+          !s.book && !readIds.has(s.id) &&
           Array.isArray(s.grades) && s.grades.includes(nextGrade)
         );
         if (!suggestion) return;
@@ -1067,12 +1102,12 @@
         const read = new Set();
         snap.forEach(d => read.add(d.data().storyId));
         const suggestion = STORIES.find(s =>
-          s.id !== story.id &&
+          !s.book && s.id !== story.id &&
           !read.has(s.id) &&
           s.topic === story.topic &&
           Array.isArray(s.grades) && s.grades.includes(grade)
         ) || STORIES.find(s =>
-          s.id !== story.id &&
+          !s.book && s.id !== story.id &&
           !read.has(s.id) &&
           Array.isArray(s.grades) && s.grades.includes(grade)
         );

@@ -81,6 +81,15 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
   results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 
+## Chapter books
+- A chapter is an ordinary story in `stories.js` with extra fields `book` (id from `public/books.js`), `chapter` (1, 2, 3…) and, for chapters 2+, `recap` ("Last time…").
+  Everything else (quiz, results, XP, vocab, Daily Check) treats it like any story. `books.js` holds `BOOKS` (title, blurb, emoji, color) plus `bookChapters`/`bookStatus`.
+  `build-data.js` copies `book`/`chapter` into `stories-meta.js`. Chapters are hidden from the normal Library grids, Surprise Me, Story of the Day, the daily mission and the
+  results-page suggestions (`!s.book`); they live on the Library's "Chapter Books" shelf, where chapter n+1 opens once chapter n has a Progress doc. index.html shows a
+  "Your book" card; results.html shows "Next chapter" / "You finished the book". check.js section 3b validates books. No new collection, so no rules change.
+- Add a book: write chapters with `book`/`chapter`/`recap` (5 questions + 3-5 vocab words each), add them with the scratchpad add-stories tool (chapters use ~150 wpm for readTimeMin),
+  add the book to `BOOKS`, run `npm run build:data`, bump the sw.js cache name.
+
 ## Spelling list
 - `word-tracker.js` records vocabulary words a child misses into `StudentStats.wordStats` ({ word: {m: misses, s: right in a row, t: date} }).
   Recorded from story quizzes (via results.html), spelling.html, spelling-quiz.html, fill-in-blank.html and vocab-game.html.

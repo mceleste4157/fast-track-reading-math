@@ -433,6 +433,7 @@
     }
   </script>
   <script src="stories-meta.js"></script>
+  <script src="books.js"></script>
   <script src="skills-data.js"></script>
   <script src="mission.js"></script>
   <script src="daily-goal.js"></script>
@@ -481,7 +482,7 @@
     (function() {
       const grade = parseInt(profile.gradeLevel) || 4;
       const eligible = (typeof STORIES_META !== 'undefined') ? STORIES_META.filter(s =>
-        isRecommendedForGrade(s, grade)) : [];
+        !s.book && isRecommendedForGrade(s, grade)) : [];
       if (!eligible.length) return;
       const dayNum = Math.floor(Date.now() / 86400000);
       const story = eligible[dayNum % eligible.length];
@@ -1046,7 +1047,7 @@
       (function() {
         const grade = parseInt(profile.gradeLevel) || 4;
         const completedIds = new Set(sd.completedStoryIds || []);
-        const gradeStories = STORIES_META.filter(s => isRecommendedForGrade(s, grade));
+        const gradeStories = STORIES_META.filter(s => !s.book && isRecommendedForGrade(s, grade));
         const gradeTotal     = gradeStories.length;
         const gradeCompleted = gradeStories.filter(s => completedIds.has(s.id)).length;
         const gradePct = gradeTotal > 0 ? Math.min(100, Math.round((gradeCompleted / gradeTotal) * 100)) : 0;
@@ -1095,13 +1096,30 @@
         document.getElementById('monthly-challenge-wrap').style.display = 'block';
       })();
 
+      // ── Continue your chapter book (next unread chapter of a book that has been started) ──
+      (function() {
+        if (typeof BOOKS === 'undefined') return;
+        const doneIds = new Set(sd.completedStoryIds || []);
+        const lastBook = ((STORIES_META.find(s => s.id === sd.lastStoryId) || {}).book) || '';
+        const open = BOOKS.map(b => ({ b: b, st: bookStatus(STORIES_META, b.id, id => doneIds.has(id)) }))
+          .filter(x => x.st.started && !x.st.finished);
+        if (!open.length) return;
+        const pick = open.filter(x => x.b.id === lastBook)[0] || open[0];
+        const next = pick.st.next;
+        const banner = document.createElement('div');
+        banner.style.cssText = 'width:100%;max-width:480px;margin-bottom:16px;background:var(--surface);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid #0ea5e9;';
+        banner.innerHTML = '<div style="font-size:1.8rem;flex-shrink:0;">' + pick.b.emoji + '</div><div style="flex:1;min-width:0;"><div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#0369a1;margin-bottom:2px;">Your book · chapter ' + next.chapter + ' of ' + pick.st.total + '</div><div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + pick.b.title + '</div></div><a href="read.html?story=' + next.id + '" style="flex-shrink:0;padding:8px 14px;background:#0ea5e9;color:#fff;border-radius:9px;font-size:0.82rem;font-weight:700;text-decoration:none;">Read →</a>';
+        const moduleGrid = document.querySelector('.module-grid');
+        if (moduleGrid) moduleGrid.before(banner);
+      })();
+
       // ── Continue reading banner (uses lastStoryId cached in StudentStats) ──────
       (function() {
         const lastStoryId = sd.lastStoryId;
         const lastReadDate = sd.lastReadDate || '';
         if (!lastStoryId || lastReadDate === new Date().toISOString().slice(0,10)) return;
         const story = STORIES_META.find(s => s.id === lastStoryId);
-        if (!story) return;
+        if (!story || story.book) return;   // chapter books get their own "Continue your book" card below
         const banner = document.createElement('div');
         banner.style.cssText = 'width:100%;max-width:480px;margin-bottom:16px;background:var(--surface);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--purple);';
         banner.innerHTML = `<div style="font-size:1.8rem;flex-shrink:0;">${story.coverEmoji}</div><div style="flex:1;min-width:0;"><div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--purple);margin-bottom:2px;">Continue Reading</div><div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${story.title}</div></div><a href="read.html?story=${story.id}" style="flex-shrink:0;padding:8px 14px;background:var(--purple);color:#fff;border-radius:9px;font-size:0.82rem;font-weight:700;text-decoration:none;">Read →</a>`;
@@ -1396,7 +1414,7 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/word-tracker.js', '/weekly-summary.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
@@ -1417,7 +1435,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v36'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v37'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

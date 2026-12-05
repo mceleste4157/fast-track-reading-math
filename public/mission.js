@@ -25,7 +25,7 @@
   function pickStory(stories, readIds, grade, diff, rand) {
     var target = grade + diff.delta;
     var pool = (stories || []).filter(function (s) {
-      return !readIds[s.id] && s.level !== 'challenge' && typeof s.rg === 'number' && s.rg <= grade + 4;
+      return !s.book && !readIds[s.id] && s.level !== 'challenge' && typeof s.rg === 'number' && s.rg <= grade + 4;
     }).map(function (s) { return { s: s, d: Math.abs(s.rg - target) }; }).sort(function (a, b) { return a.d - b.d; });
     if (!pool.length) return null;
     var top = pool.slice(0, 3);

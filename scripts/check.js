@@ -263,6 +263,34 @@ STORIES.forEach(s => {
       fail('stories', `${s.id} Q${i + 1}: bad options/correctIndex`);
   });
 });
+// 3b. Chapter books (books.js): every chapter belongs to a listed book, chapters count 1..n, later chapters have a recap,
+//     and the helpers the Library / home screen / results page use give the right "what's next".
+try {
+  const bctx = {}; vm.runInNewContext(read(path.join(pub, 'books.js')) + '\n;this.BOOKS = BOOKS; this.bookChapters = bookChapters; this.bookStatus = bookStatus;', bctx, { filename: 'books.js' });
+  const eqb = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('books', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const bookIds = new Set(bctx.BOOKS.map(b => b.id));
+  if (bookIds.size !== bctx.BOOKS.length) fail('books', 'duplicate book id in books.js');
+  STORIES.filter(s => s.book).forEach(s => { if (!bookIds.has(s.book)) fail('books', `${s.id} belongs to unknown book "${s.book}"`); });
+  bctx.BOOKS.forEach(b => {
+    if (!b.title || !b.blurb || !b.emoji || !b.color || !b.kind) fail('books', `${b.id}: needs title, blurb, emoji, color and kind`);
+    const ch = bctx.bookChapters(STORIES, b.id);
+    if (ch.length < 2) fail('books', `${b.id}: a book needs at least 2 chapters (found ${ch.length})`);
+    ch.forEach((c, i) => {
+      if (c.chapter !== i + 1) fail('books', `${b.id}: chapters must be numbered 1, 2, 3… (got ${c.chapter} at position ${i + 1})`);
+      if (i > 0 && !c.recap) fail('books', `${c.id}: chapter ${c.chapter} needs a "recap" ("Last time…")`);
+      if ((c.questions || []).length < 5) fail('books', `${c.id}: a chapter needs at least 5 quiz questions`);
+      if ((c.vocabulary || []).length < 3) fail('books', `${c.id}: a chapter needs at least 3 vocabulary words`);
+    });
+  });
+  const demo = [{ id: 'a2', book: 'x', chapter: 2 }, { id: 'a1', book: 'x', chapter: 1 }, { id: 'a3', book: 'x', chapter: 3 }, { id: 'z', book: 'y', chapter: 1 }, { id: 'plain' }];
+  const st = (done) => { const r = bctx.bookStatus(demo, 'x', id => done.indexOf(id) >= 0); return [r.chapters.map(c => c.id).join(','), r.doneCount, r.total, r.next && r.next.id, r.finished, r.started]; };
+  eqb('chapters come back in order', st([])[0], 'a1,a2,a3');
+  eqb('nothing read yet', st([]).slice(1), [0, 3, 'a1', false, false]);
+  eqb('one chapter read', st(['a1']).slice(1), [1, 3, 'a2', false, true]);
+  eqb('book finished', st(['a1', 'a2', 'a3']).slice(1), [3, 3, null, true, true]);
+  eqb('other books do not count', bctx.bookStatus(demo, 'x', id => id === 'z').started, false);
+} catch (e) { fail('books', 'could not load books.js: ' + e.message); }
+
 try {
   const { spawnSync } = require('child_process');
   const r = spawnSync(process.execPath, [path.join(__dirname, 'build-data.js'), '--check'], { encoding: 'utf8' });

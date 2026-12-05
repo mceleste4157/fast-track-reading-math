@@ -28175,6 +28175,1608 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     ]
   },
 
+  // ── NEW ── blue-spring-1
+  {
+    "id": "blue-spring-1",
+    "title": "The Mystery at Blue Spring · Ch. 1: A Camera Goes Missing",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 429,
+    "readTimeMin": 3,
+    "text": "Maya pressed her nose against the car window. The road was lined with tall palm trees, and the morning air felt cool for Florida. It was January, and Grandpa Gus had promised her something special.\n\n\"Manatees,\" he said, tapping the steering wheel. \"Every winter, hundreds of them swim into Blue Spring to stay warm. The spring water stays the same temperature all year, so it is like a giant bathtub.\"\n\n\"I hope we see a baby one,\" said her little brother Theo, who was bouncing in his seat.\n\nAt the park, a **ranger** in a green uniform waved from the boardwalk. Her name tag read RANGER ORTIZ. She was pacing back and forth, and she did not look happy.\n\n\"Is something wrong?\" asked Grandpa Gus.\n\nRanger Ortiz sighed. \"I am afraid so. We have a special camera strapped to a post by the water. It takes a picture every ten minutes, and it helps us count the manatees and check that they are healthy. When I came to work this morning, the camera was gone.\"\n\n\"Gone?\" Maya said. \"Like someone took it?\"\n\n\"I do not know,\" said the ranger. \"That camera cost a lot of money, and it holds a whole winter of pictures.\"\n\nMaya felt a tingle of excitement. She loved puzzles, and this was a real **mystery**. She pulled a small notebook and a pencil from her backpack. On the first page she wrote: THE CASE OF THE MISSING CAMERA.\n\n\"Can we help?\" she asked.\n\nRanger Ortiz smiled for the first time. \"Detectives are always welcome. But remember the rule of this park: look closely, but never touch the **wildlife**, and never go past the ropes.\"\n\n\"We promise,\" said Maya and Theo together.\n\nThey walked down the boardwalk to the spot where the camera used to be. A gray wooden post stood at the edge of the water. A blue strap with a metal buckle lay in the dirt beside it, and a few scratches ran across the wood.\n\n\"Somebody pulled the camera off,\" said Theo.\n\n\"Maybe,\" said Maya. \"Or maybe something did. We should not guess yet. First we need **clues**.\" She wrote down: 1. Open buckle. 2. Scratches on the post.\n\nBelow them, a large gray shape **drifted** through the clear blue water. It was a manatee, as big as a small boat, moving as slowly as a sleepy cloud. Theo gasped.\n\n\"Wow,\" he whispered. \"Now I really want to find that camera.\"\n\nMaya closed her notebook and looked around the park. Somebody, or something, knew what had happened. And she planned to find out.",
+    "vocabulary": [
+      {
+        "word": "mystery",
+        "definition": "Something strange that nobody can explain yet.",
+        "example": "The missing cookies were a mystery."
+      },
+      {
+        "word": "ranger",
+        "definition": "A person who takes care of a park and the wildlife in it.",
+        "example": "The ranger showed us the bird nest."
+      },
+      {
+        "word": "wildlife",
+        "definition": "Animals that live free in nature.",
+        "example": "We saw wildlife on our hike, including deer and herons."
+      },
+      {
+        "word": "clues",
+        "definition": "Pieces of information that help solve a puzzle or mystery.",
+        "example": "The muddy shoes were clues about where he had been."
+      },
+      {
+        "word": "drifted",
+        "definition": "Moved slowly, carried along by water or air.",
+        "example": "The leaf drifted down the stream."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do manatees swim into Blue Spring in the winter?",
+        "options": [
+          "The spring water stays warm all year.",
+          "The ranger feeds them there.",
+          "They like to race the boats.",
+          "The park is closed to people."
+        ],
+        "correctIndex": 0,
+        "explanation": "Grandpa Gus says the spring water stays the same temperature all year, like a giant bathtub."
+      },
+      {
+        "question": "What problem does Ranger Ortiz have at the start of the story?",
+        "options": [
+          "A manatee is lost.",
+          "A camera that counts manatees is missing.",
+          "The boardwalk is broken.",
+          "Her car will not start."
+        ],
+        "correctIndex": 1,
+        "explanation": "The camera strapped to the post had disappeared."
+      },
+      {
+        "question": "In this chapter, what does the word \"clues\" mean?",
+        "options": [
+          "Things that help you solve a puzzle",
+          "Pictures of manatees",
+          "Rules of the park",
+          "Notebooks and pencils"
+        ],
+        "correctIndex": 0,
+        "explanation": "Maya needs clues, like the open buckle and the scratches, to figure out what happened."
+      },
+      {
+        "question": "Maya says, \"We should not guess yet.\" What does this show about her?",
+        "options": [
+          "She is afraid of the water.",
+          "She wants facts before she decides what happened.",
+          "She does not want to help.",
+          "She already knows the answer."
+        ],
+        "correctIndex": 1,
+        "explanation": "A careful detective collects evidence before reaching a conclusion."
+      },
+      {
+        "question": "What happens right after Maya and Theo promise to follow the park rules?",
+        "options": [
+          "They see a baby manatee.",
+          "They walk to the post where the camera used to be.",
+          "They go home.",
+          "Ranger Ortiz finds the camera."
+        ],
+        "correctIndex": 1,
+        "explanation": "They walk down the boardwalk to the spot where the camera used to be."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 1
+  },
+
+  // ── NEW ── blue-spring-2
+  {
+    "id": "blue-spring-2",
+    "title": "The Mystery at Blue Spring · Ch. 2: Clues in the Mud",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 407,
+    "readTimeMin": 3,
+    "text": "Maya knelt beside the wooden post and studied the ground. Theo knelt beside her and tried to look just as serious.\n\n\"A good detective looks at the small things,\" Maya said. \"Everybody else walks right past them.\"\n\nThe dirt near the post was soft and damp. Maya spotted two kinds of marks. The first were large footprints with a zigzag **pattern** on the bottom, the kind a hiking boot leaves behind. The second were tiny, and they were half wiped away by the morning **dew**. Each one had five little toes and looked a bit like a baby's hand.\n\n\"Those are weird,\" said Theo. \"What made them?\"\n\n\"I do not know yet,\" said Maya. She drew both kinds of prints in her notebook. Then she wrote: 3. Big boot prints. 4. Tiny five-toed prints.\n\nNext she picked up the blue strap and turned it over. It was not cut, and it was not torn. The buckle was simply open.\n\n\"Somebody could have unbuckled it,\" said Theo.\n\n\"Or something with clever fingers,\" Maya **murmured**. She added a fifth clue: Strap not broken.\n\nWhile Maya worked, Theo wandered over to a sign beside the boardwalk and read it out loud. \"Manatees eat about one hundred pounds of plants every day. They have to rise to the surface to breathe every few minutes.\" He grinned. \"Reading about manatees is almost as good as seeing them.\"\n\n\"Almost,\" Maya agreed. Then she froze.\n\nA boy about twelve years old was pushing a cart loaded with kayak paddles up the path. He wore hiking boots with a zigzag pattern on the soles. When he saw Maya and Theo staring, he frowned. He grabbed a lumpy canvas bag from the cart, glanced at the post, and **hurried** away behind the boat dock.\n\n\"Did you see that?\" Maya whispered. \"He looked so **suspicious**.\"\n\n\"Maybe he is just in a rush,\" said Theo.\n\n\"Maybe,\" said Maya, \"but those were zigzag boots. And he took that bag like he did not want us to see it.\"\n\nShe flipped to a fresh page in her notebook and wrote in large letters: SUSPECT #1: THE BOY WITH THE BAG.\n\nTheo tugged on her sleeve. \"Maya, we should ask Grandpa before we...\"\n\nBut Maya was already walking toward the dock, her pencil tight in her hand. She had a feeling that she was very close to solving the case. She had no idea she was about to make a mistake.",
+    "vocabulary": [
+      {
+        "word": "pattern",
+        "definition": "A design made of lines or shapes that repeat.",
+        "example": "The shirt had a pattern of blue and white stripes."
+      },
+      {
+        "word": "dew",
+        "definition": "Tiny drops of water that form on grass and ground overnight.",
+        "example": "The grass was wet with dew in the morning."
+      },
+      {
+        "word": "murmured",
+        "definition": "Said something in a very soft, low voice.",
+        "example": "She murmured a secret in her friend’s ear."
+      },
+      {
+        "word": "suspicious",
+        "definition": "Seeming like someone might be doing something wrong.",
+        "example": "The dog was suspicious of the stranger at the gate."
+      },
+      {
+        "word": "hurried",
+        "definition": "Moved or acted quickly.",
+        "example": "He hurried to catch the bus."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which two kinds of marks does Maya find near the post?",
+        "options": [
+          "Bike tracks and hoof prints",
+          "Large boot prints and tiny five-toed prints",
+          "Wet paw prints and wheel tracks",
+          "Shoe prints and manatee flipper marks"
+        ],
+        "correctIndex": 1,
+        "explanation": "She finds big zigzag boot prints and tiny prints with five little toes."
+      },
+      {
+        "question": "Why does Maya think the open strap is important?",
+        "options": [
+          "It shows the strap was cut with scissors.",
+          "It shows the strap was not broken, only unbuckled.",
+          "It shows the camera fell in the water.",
+          "It proves the boy took it."
+        ],
+        "correctIndex": 1,
+        "explanation": "The strap was not cut or torn, so someone or something opened the buckle."
+      },
+      {
+        "question": "Why does Maya decide the boy with the bag is a suspect?",
+        "options": [
+          "He is rude to the ranger.",
+          "He wears zigzag boots and hurries away with a bag.",
+          "He is the only person in the park.",
+          "He tells her he took the camera."
+        ],
+        "correctIndex": 1,
+        "explanation": "The boy’s boots match the big prints, and he hurried away with a bag."
+      },
+      {
+        "question": "What does the word \"suspicious\" mean in this chapter?",
+        "options": [
+          "Very sleepy",
+          "Seeming like he might be doing something wrong",
+          "Friendly and helpful",
+          "Excited about manatees"
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya thinks the boy looks like he might be hiding something."
+      },
+      {
+        "question": "The last paragraph says Maya \"had no idea she was about to make a mistake.\" What does this make the reader expect?",
+        "options": [
+          "Maya will give up detective work.",
+          "Maya’s guess about the boy may turn out to be wrong.",
+          "The camera will fall into the spring.",
+          "Theo will find the camera first."
+        ],
+        "correctIndex": 1,
+        "explanation": "The author warns that Maya’s plan to go after the boy will not go well."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 2,
+    "recap": "Maya, her little brother Theo, and Grandpa Gus visit Blue Spring to see manatees. Ranger Ortiz tells them that a special camera has disappeared from its post, and Maya starts a notebook of clues."
+  },
+
+  // ── NEW ── blue-spring-3
+  {
+    "id": "blue-spring-3",
+    "title": "The Mystery at Blue Spring · Ch. 3: A Wrong Guess",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 429,
+    "readTimeMin": 3,
+    "text": "Maya marched down the dock with Theo trotting behind her. The boy was sitting on an upside-down kayak, holding a cracked paddle and a roll of tape.\n\n\"Excuse me,\" Maya said, in her most serious voice. \"Where were you this morning? Somebody took the ranger's camera, and your boots match the prints by the post.\"\n\nThe boy's face turned red. \"You think I stole a camera? My name is Cody. My mom owns the kayak **rental**, and I am here every morning at six to get the boats ready. I have never touched any camera!\"\n\nMaya felt her stomach twist. She had **accused** someone without enough facts, and she knew it.\n\n\"A boot print is not enough **evidence**,\" Cody went on. He pointed his tape at the rental shop. \"Look. Half the people in this park wear those boots. The gift shop sells them.\"\n\nMaya looked. A tourist by the counter wore zigzag boots. So did a man loading a kayak onto a trailer. Even Ranger Ortiz, walking toward the shop, had the very same pattern on her soles.\n\nMaya's cheeks burned with **embarrassment**. \"I am sorry,\" she said. \"I should have asked questions before I pointed a finger at you.\"\n\nCody's frown slowly faded. \"It is okay. Honestly, I would be curious too. And I might be able to help. Last night, when I locked up the kayaks, I saw something near the picnic tables. It was gray with a striped tail, and it was dragging something shiny and blue.\"\n\n\"A blue strap!\" Theo shouted.\n\n\"And the bag?\" Maya asked quietly.\n\nCody held up the lumpy canvas bag. Inside were a water bottle, a sandwich, and a first-aid kit. \"My lunch,\" he said with a grin. \"That is what you thought was so suspicious.\"\n\nMaya pulled out her notebook and showed him her sketch of the tiny five-toed prints. Cody burst out laughing. \"Those are raccoon **tracks**! They look like little hands because raccoons have long, bendy fingers. One of them stole my whole sandwich last week.\"\n\nBehind the shop hung a poster of animal tracks. Maya compared it to her drawing. The raccoon tracks matched perfectly.\n\nGrandpa Gus, who had been watching from a bench, walked over. \"Maya,\" he said gently, \"a good detective changes her mind when the facts change.\"\n\nMaya nodded. She crossed out SUSPECT #1 and wrote a new line: SUSPECT #2: A RACCOON?\n\n\"But how could a raccoon open a buckle?\" asked Theo.\n\n\"Raccoons are famous for opening latches,\" said Cody. \"Do you want to find out?\"\n\nMaya smiled. \"Let's follow the tracks.\"",
+    "vocabulary": [
+      {
+        "word": "accused",
+        "definition": "Said that someone did something wrong.",
+        "example": "He accused his brother of eating the last cookie."
+      },
+      {
+        "word": "evidence",
+        "definition": "Facts or signs that show something is true.",
+        "example": "The footprints in the snow were evidence that someone had walked there."
+      },
+      {
+        "word": "rental",
+        "definition": "A business that lets you borrow things for a short time for a fee.",
+        "example": "We got our bikes from the bike rental shop."
+      },
+      {
+        "word": "embarrassment",
+        "definition": "The uncomfortable feeling you get when you feel foolish.",
+        "example": "She felt embarrassment when she tripped on the stage."
+      },
+      {
+        "word": "tracks",
+        "definition": "Marks left on the ground by a person or animal.",
+        "example": "We followed the deer tracks through the snow."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Cody say Maya’s boot-print clue is not enough evidence?",
+        "options": [
+          "The prints were too small.",
+          "Many people in the park wear the same kind of boots.",
+          "Cody does not own any boots.",
+          "The prints washed away."
+        ],
+        "correctIndex": 1,
+        "explanation": "Cody points out that half the park wears zigzag boots, including the ranger."
+      },
+      {
+        "question": "What was really inside Cody’s canvas bag?",
+        "options": [
+          "The missing camera",
+          "His lunch, a water bottle, and a first-aid kit",
+          "A blue strap",
+          "Kayak paddles"
+        ],
+        "correctIndex": 1,
+        "explanation": "The lumpy bag held an ordinary lunch and supplies."
+      },
+      {
+        "question": "What does the word \"embarrassment\" mean in this chapter?",
+        "options": [
+          "The uncomfortable feeling of looking foolish",
+          "The excitement of finding a clue",
+          "A feeling of being sleepy",
+          "The fear of animals"
+        ],
+        "correctIndex": 0,
+        "explanation": "Maya’s cheeks burn because she accused Cody without enough facts."
+      },
+      {
+        "question": "What does Grandpa Gus mean by \"a good detective changes her mind when the facts change\"?",
+        "options": [
+          "Detectives should never be sure of anything.",
+          "A detective should follow new facts, even if they prove her first idea wrong.",
+          "Detectives should guess quickly.",
+          "Detectives should not talk to suspects."
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya’s first idea was wrong, so she should follow the new evidence about the raccoon."
+      },
+      {
+        "question": "Which clue connects the raccoon to the missing camera?",
+        "options": [
+          "Cody saw a gray animal with a striped tail dragging something shiny and blue.",
+          "Cody’s kayak was cracked.",
+          "Cody owns a rental shop.",
+          "The tourists wore zigzag boots."
+        ],
+        "correctIndex": 0,
+        "explanation": "The strap was blue, and Cody saw a striped-tail animal dragging something blue."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 3,
+    "recap": "Maya finds two kinds of prints near the post: big zigzag boot prints and tiny five-toed prints. When a boy with zigzag boots hurries away with a bag, she makes him Suspect #1 and heads toward the dock."
+  },
+
+  // ── NEW ── blue-spring-4
+  {
+    "id": "blue-spring-4",
+    "title": "The Mystery at Blue Spring · Ch. 4: The Night Watch",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 348,
+    "readTimeMin": 2,
+    "text": "Maya, Theo, and Cody followed the raccoon tracks along the edge of the woods. Ranger Ortiz and Grandpa Gus came along too. The tracks wandered past the picnic tables, around a trash can, and toward a thick cluster of cypress trees by the spring run.\n\n\"Raccoons are **nocturnal**,\" Ranger Ortiz explained. \"That means they sleep during the day and wake up at night. If one of them has the camera, it will come back to its den after dark.\"\n\n\"So we wait,\" said Maya.\n\n\"So we wait,\" the ranger agreed. \"Quietly.\"\n\nThe sun slid behind the trees, and the park turned gold, then gray, then dark. The five of them sat behind a fallen log with their flashlights switched off. Frogs croaked. Somewhere in the water, a manatee blew a soft breath.\n\nTheo leaned close to Maya. \"How long do we have to be quiet?\" he whispered.\n\n\"As long as it takes,\" Maya whispered back. \"Detectives have to be **patient**.\"\n\nTen minutes passed. Then twenty. Theo's head slowly drooped onto Grandpa Gus's shoulder, and he began to snore.\n\nJust as Maya's legs started to tingle from sitting still, she heard a rustle. A small gray shape waddled out of a **hollow** cypress tree at the water's edge. Its tail was wrapped in black rings, and a dark mask of fur covered its eyes.\n\n\"A raccoon,\" breathed Cody.\n\nThe raccoon sniffed the air, sat up like a tiny person, and **scampered** off into the bushes, probably to hunt for crayfish and berries.\n\nRanger Ortiz tapped Maya's arm. \"Wait until it is far away,\" she whispered. \"We must not scare it.\"\n\nAfter a few minutes, they crept over to the hollow tree. The trunk was split open at the bottom, like a doorway. Maya raised her flashlight and clicked it on, pointing the beam inside.\n\nAt first she saw only dry leaves and shredded bark. Then something **glinted**. A tiny circle of glass flashed back at her, round and shiny, deep inside the hollow.\n\nMaya's heart pounded. \"Ranger Ortiz,\" she whispered. \"I think the camera is looking back at us.\"",
+    "vocabulary": [
+      {
+        "word": "nocturnal",
+        "definition": "Active at night and asleep during the day.",
+        "example": "Owls are nocturnal birds."
+      },
+      {
+        "word": "patient",
+        "definition": "Able to wait calmly without getting upset.",
+        "example": "The patient fisherman waited all afternoon."
+      },
+      {
+        "word": "hollow",
+        "definition": "Empty on the inside.",
+        "example": "The squirrel hid its nuts inside a hollow tree."
+      },
+      {
+        "word": "scampered",
+        "definition": "Ran quickly with light, quick steps.",
+        "example": "The puppy scampered across the yard."
+      },
+      {
+        "word": "glinted",
+        "definition": "Gave off a quick flash of light.",
+        "example": "The coin glinted in the sunlight."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does the group wait until after dark to look for the camera?",
+        "options": [
+          "Raccoons are nocturnal and return to their den at night.",
+          "The park only opens at night.",
+          "Cody works the night shift.",
+          "Manatees only appear at night."
+        ],
+        "correctIndex": 0,
+        "explanation": "Ranger Ortiz explains that nocturnal raccoons sleep by day and wake up at night."
+      },
+      {
+        "question": "What does the word \"patient\" mean in \"Detectives have to be patient\"?",
+        "options": [
+          "Fast and loud",
+          "Able to wait calmly",
+          "Afraid of the dark",
+          "Good at climbing"
+        ],
+        "correctIndex": 1,
+        "explanation": "They must sit quietly and wait for the raccoon without getting restless."
+      },
+      {
+        "question": "Why does Ranger Ortiz tell Maya to wait until the raccoon is far away?",
+        "options": [
+          "She wants the raccoon to take the camera again.",
+          "She does not want to scare the animal.",
+          "She forgot her flashlight.",
+          "She wants to take a nap."
+        ],
+        "correctIndex": 1,
+        "explanation": "She says, \"We must not scare it,\" following the rule of respecting wildlife."
+      },
+      {
+        "question": "What happens to Theo during the long wait?",
+        "options": [
+          "He finds the camera.",
+          "He falls asleep on Grandpa Gus’s shoulder.",
+          "He goes home.",
+          "He scares the raccoon."
+        ],
+        "correctIndex": 1,
+        "explanation": "Theo’s head drooped onto Grandpa Gus’s shoulder and he began to snore."
+      },
+      {
+        "question": "What does the last line, \"I think the camera is looking back at us,\" mean?",
+        "options": [
+          "The camera is alive.",
+          "The camera’s glass lens is shining back in the flashlight beam.",
+          "Theo is awake.",
+          "The raccoon returned."
+        ],
+        "correctIndex": 1,
+        "explanation": "The glint of glass in the hollow is the lens of the missing camera."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 4,
+    "recap": "Cody proves he is not the thief. He saw a raccoon dragging something blue near the picnic tables, and the tiny five-toed prints are raccoon tracks. Maya crosses out her first suspect and decides to follow the tracks."
+  },
+
+  // ── NEW ── blue-spring-5
+  {
+    "id": "blue-spring-5",
+    "title": "The Mystery at Blue Spring · Ch. 5: Case Closed",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 386,
+    "readTimeMin": 3,
+    "text": "Ranger Ortiz did not reach inside the hollow tree with her bare hands. Instead, she brought a long-handled **grabber** from her truck, the kind rangers use to pick up trash. Very gently, she slid the grabber into the den and lifted out a dusty gray box.\n\n\"The camera!\" cheered Theo, who had woken up just in time. \"We solved the mystery!\"\n\nThe camera was scratched, and the lens was covered with muddy **smudges**, but it was still in one piece. Ranger Ortiz opened the little door on the back and clicked a button. A tiny screen lit up.\n\n\"Let us see what happened,\" she said.\n\nEveryone crowded around. The last pictures were taken just before sunrise. In the first, a raccoon crept up to the post. In the second, it was sniffing the blue strap. In the third, its little black hands were tugging at the buckle. Then the buckle clicked open, and the camera tumbled down. The final picture showed a huge raccoon nose and two bright eyes, pressed right against the lens.\n\nTheo laughed so hard he nearly fell over. \"It is a raccoon selfie!\"\n\n\"And there is more,\" said the ranger, scrolling back through the winter's photos. \"Look at all these manatees. We counted sixty-two in one morning, and there is even a mother with a baby.\"\n\nMaya smiled. Every picture was **proof** that the camera had been doing its job all along.\n\nRanger Ortiz turned to the group. \"I want to thank all of you. Maya, you gathered clues. Cody, your sharp eyes solved the biggest piece. And Theo, you stayed up past your bedtime. That is real detective work.\"\n\nShe reached into her pocket and pulled out three shiny **badges** that said JUNIOR RANGER. Everyone grinned, even Cody.\n\n\"Tomorrow I will mount the camera in a locking box,\" the ranger said. \"No more raccoon thieves.\"\n\nLater, Maya sat on the boardwalk and opened her notebook one last time. She thought about her mistake with Cody and how quickly she had decided he was **guilty**. She had learned that guesses are not the same as evidence, and that saying sorry matters.\n\nShe turned to her very first page, drew a line through MISSING, and wrote: CASE CLOSED.\n\nBelow her, a manatee rolled gently in the warm blue water, as if it agreed.",
+    "vocabulary": [
+      {
+        "word": "grabber",
+        "definition": "A long tool for picking up things that are out of reach.",
+        "example": "He used a grabber to reach the can on the high shelf."
+      },
+      {
+        "word": "smudges",
+        "definition": "Dirty marks left by rubbing.",
+        "example": "There were smudges on the window from small hands."
+      },
+      {
+        "word": "proof",
+        "definition": "Something that shows clearly that a fact is true.",
+        "example": "The photograph was proof that the fish was real."
+      },
+      {
+        "word": "badges",
+        "definition": "Small pins or patches that show a person’s job or achievement.",
+        "example": "The scouts proudly wore their badges."
+      },
+      {
+        "word": "guilty",
+        "definition": "Having done something wrong.",
+        "example": "The puppy looked guilty when the pillow was torn."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did the raccoon end up with the camera?",
+        "options": [
+          "It pulled the camera into the water.",
+          "It opened the buckle with its hands and the camera fell.",
+          "Cody gave it the camera.",
+          "A manatee pushed the camera."
+        ],
+        "correctIndex": 1,
+        "explanation": "The pictures show the raccoon tugging the buckle until it clicked open and the camera tumbled down."
+      },
+      {
+        "question": "What does the word \"proof\" mean in \"Every picture was proof that the camera had been doing its job\"?",
+        "options": [
+          "A guess",
+          "Something that clearly shows a fact is true",
+          "A game",
+          "A rule"
+        ],
+        "correctIndex": 1,
+        "explanation": "The pictures clearly show that the camera kept working."
+      },
+      {
+        "question": "Why does Ranger Ortiz use a grabber instead of her hands?",
+        "options": [
+          "She does not like raccoons.",
+          "It is safer and gentler for her and the animal.",
+          "The grabber is faster.",
+          "Her hands were dirty."
+        ],
+        "correctIndex": 1,
+        "explanation": "Rangers keep a respectful distance from wildlife and use tools to reach safely."
+      },
+      {
+        "question": "What lesson does Maya learn in this story?",
+        "options": [
+          "Never trust a raccoon.",
+          "Guesses are not the same as evidence, and it is important to say sorry.",
+          "Manatees are always friendly.",
+          "Cameras are dangerous."
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya thinks about how she accused Cody and what she learned about facts and apologies."
+      },
+      {
+        "question": "Which detail from the story best supports the idea that Maya is a good detective?",
+        "options": [
+          "She wears a ranger badge.",
+          "She gathers clues and changes her mind when the facts change.",
+          "She never makes a mistake.",
+          "She is afraid of the dark."
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya records evidence, admits her error, and follows the new clues until she solves the case."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 5,
+    "recap": "The group waits quietly after dark. A raccoon leaves its den inside a hollow cypress tree, and when Maya shines her flashlight inside, something glints. She thinks she has found the missing camera."
+  },
+
+  // ── NEW ── loggerhead-1
+  {
+    "id": "loggerhead-1",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 1: The Nest on the Beach",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 355,
+    "readTimeMin": 2,
+    "text": "On a warm summer night in Florida, long after the beachgoers have gone home, a large shape rises out of the waves. It is a female **loggerhead** sea turtle. She weighs about 250 pounds, and her shell is around three feet long. She moves slowly and heavily across the sand, because her body was built for swimming, not walking.\n\nWhy has she come ashore? She has a very important job to do. Every two or three years, a mother loggerhead returns to the beach to lay her eggs. This is called nesting. The nesting season in Florida lasts from May through October, and more loggerhead nests are laid on Florida beaches than anywhere else in the United States.\n\nFirst, the turtle climbs above the high tide line, where the sea cannot wash her nest away. She uses her front **flippers** to sweep out a wide, shallow pit and settle her body into it. Then comes the careful part. With her back flippers, which work like two small shovels, she digs a narrow **chamber** in the sand. The hole is about as deep as a person's arm.\n\nNext, she lays her eggs. They are round, white, and about the size of ping-pong balls. Their shells are soft and **leathery**, not hard like a chicken's egg. This keeps them from cracking when they drop. A typical nest holds around 100 eggs. The whole process can take an hour or more.\n\nWhen she is finished, the mother turtle covers the eggs with sand and packs it down. Then she throws more sand across the beach with her flippers to **disguise** the spot. This makes it harder for raccoons, foxes, and crabs to find the eggs. Finally, she drags herself back to the sea.\n\nShe will never see her babies. In fact, she may nest three or four more times this season, laying a new nest about every two weeks. After that, she will swim away and will not return to the beach for another two or three years.\n\nThe eggs are on their own now, warm and hidden under the sand. Their long journey is about to begin.",
+    "vocabulary": [
+      {
+        "word": "loggerhead",
+        "definition": "A large sea turtle with a big head and strong jaws.",
+        "example": "The loggerhead swam slowly past the reef."
+      },
+      {
+        "word": "flippers",
+        "definition": "Wide, flat limbs that help sea animals swim.",
+        "example": "The turtle paddled with its strong flippers."
+      },
+      {
+        "word": "chamber",
+        "definition": "An enclosed space or hollow room.",
+        "example": "The ant dug a chamber deep underground."
+      },
+      {
+        "word": "leathery",
+        "definition": "Tough and bendable like leather.",
+        "example": "The lizard’s leathery skin felt dry."
+      },
+      {
+        "word": "disguise",
+        "definition": "To change how something looks so it is hard to notice.",
+        "example": "The chameleon can disguise itself against a leaf."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "A mother loggerhead comes ashore to dig a nest, lay eggs, and hide them before returning to the sea.",
+          "Sea turtles are slow on land.",
+          "Florida has many beaches.",
+          "Raccoons are the biggest danger to turtles."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains step by step how and why a mother loggerhead nests."
+      },
+      {
+        "question": "What does the word \"leathery\" tell the reader about the turtle’s eggs?",
+        "options": [
+          "The shells are soft and tough, not hard like a chicken egg.",
+          "The eggs are made of leather.",
+          "The eggs are brown.",
+          "The eggs are very heavy."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains the soft, leathery shells keep the eggs from cracking when they drop."
+      },
+      {
+        "question": "Which word best describes how this chapter is organized?",
+        "options": [
+          "In order of what happens, from first to last",
+          "By comparing two animals",
+          "By listing problems and solutions",
+          "By asking questions and answering them"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author uses words like \"first,\" \"next,\" and \"finally\" to show the order of the nesting steps."
+      },
+      {
+        "question": "Why does the mother turtle throw sand across the beach after covering the eggs?",
+        "options": [
+          "To clean her flippers",
+          "To hide the nest from animals that might eat the eggs",
+          "To make a place for her babies to play",
+          "To warm the eggs"
+        ],
+        "correctIndex": 1,
+        "explanation": "She disguises the spot so raccoons, foxes, and crabs have a harder time finding the eggs."
+      },
+      {
+        "question": "How do the mother turtle’s back flippers help her?",
+        "options": [
+          "They work like shovels to dig the egg chamber.",
+          "They help her see in the dark.",
+          "They carry her eggs to the sea.",
+          "They help her fly."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says her back flippers \"work like two small shovels.\""
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 1
+  },
+
+  // ── NEW ── loggerhead-2
+  {
+    "id": "loggerhead-2",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 2: Hatching Day",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 372,
+    "readTimeMin": 2,
+    "text": "For about two months, the eggs lie in the warm, dark sand. Inside each one, a tiny turtle is growing. The temperature of the sand matters a great deal. Warmer sand tends to produce more female turtles, and cooler sand tends to produce more males.\n\nAfter around 55 to 60 days, the eggs begin to wiggle. Each baby uses a tiny, sharp bump on the tip of its nose, called an egg tooth, to cut through its shell. The bump falls off soon after the turtle is born.\n\nThe babies are called **hatchlings**. Each one is only about two inches long, small enough to fit in the palm of your hand. For a day or two, they rest in the nest. Then, working as a team, they wriggle and scrape at the sand around them. Some dig the ceiling, some push down the walls, and some trample the floor. Slowly, the whole group rises toward the surface.\n\nHatchlings usually wait until nighttime to come out. The sand is cooler at night, and there are fewer hungry birds around. Then they pour out of the nest all at once. This is sometimes called a \"boil\" because it looks like the sand is bubbling.\n\nNow the hatchlings face an important task: they must find the ocean. No one has taught them the way. They follow their **instinct**. Nature has taught them to crawl toward the brightest **horizon**, which on a natural beach is the sea, sparkling under moonlight and stars.\n\nBut today there is a problem. Streetlights, hotel signs, and porch lights shine brightly, too. These **artificial** lights can confuse the hatchlings, and they may crawl the wrong way, toward roads and parking lots. That is why many Florida beach towns have special rules during turtle season. Homes near the beach turn off or shield their lights, and everyone is asked to keep the beach dark.\n\n**Volunteers** also help. Every morning of nesting season, they walk the beaches at sunrise to look for tracks and mark new nests with stakes and tape. They protect nests from people and predators, and they check on hatchlings that need help finding the water.\n\nEach tiny turtle that reaches the waves has already survived the first big test.",
+    "vocabulary": [
+      {
+        "word": "hatchlings",
+        "definition": "Baby animals that have just come out of eggs.",
+        "example": "The hatchlings tumbled out of their nest."
+      },
+      {
+        "word": "instinct",
+        "definition": "A natural way of behaving that an animal does without being taught.",
+        "example": "A baby bird’s instinct is to open its beak when it is hungry."
+      },
+      {
+        "word": "horizon",
+        "definition": "The line in the distance where the sky seems to meet the land or sea.",
+        "example": "The sun slowly sank below the horizon."
+      },
+      {
+        "word": "artificial",
+        "definition": "Made by people, not found in nature.",
+        "example": "The room was lit by artificial light."
+      },
+      {
+        "word": "volunteers",
+        "definition": "People who choose to do a job to help without being paid.",
+        "example": "Volunteers cleaned up the beach on Saturday."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does sand temperature affect?",
+        "options": [
+          "Whether hatchlings are male or female",
+          "How big the eggs are",
+          "What color the turtles are",
+          "How many eggs the mother lays"
+        ],
+        "correctIndex": 0,
+        "explanation": "Warmer sand tends to produce more females, and cooler sand tends to produce more males."
+      },
+      {
+        "question": "What is the author’s purpose in describing the \"boil\"?",
+        "options": [
+          "To explain why hatchlings come out of the nest all at once, and what it looks like",
+          "To make readers afraid of the beach",
+          "To show that turtles can swim fast",
+          "To teach how to cook eggs"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author describes how hatchlings emerge together and why people call it a boil."
+      },
+      {
+        "question": "Why can artificial lights be a problem for hatchlings?",
+        "options": [
+          "They make the sand too hot.",
+          "They confuse hatchlings, who may crawl toward the lights instead of the sea.",
+          "They wake the mother turtle.",
+          "They help hatchlings find the ocean faster."
+        ],
+        "correctIndex": 1,
+        "explanation": "Hatchlings crawl toward bright light, so lights on land can lead them the wrong way."
+      },
+      {
+        "question": "In this chapter, what does the word \"instinct\" mean?",
+        "options": [
+          "A tool for digging",
+          "A natural way of acting that no one has to teach",
+          "A very bright light",
+          "A kind of sand"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nature has taught hatchlings to crawl toward the brightest horizon; they do not need lessons."
+      },
+      {
+        "question": "Which detail best shows how people help sea turtles?",
+        "options": [
+          "Volunteers walk the beach at sunrise, mark nests, and protect them.",
+          "Turtles are tagged by scientists in the sea.",
+          "Hatchlings lay their own eggs.",
+          "People feed turtles every day."
+        ],
+        "correctIndex": 0,
+        "explanation": "Volunteers mark new nests with stakes and tape and help protect hatchlings."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 2,
+    "recap": "A mother loggerhead comes ashore on a Florida beach, digs a nest, lays about 100 leathery eggs, covers them with sand, and returns to the sea without ever meeting her babies."
+  },
+
+  // ── NEW ── loggerhead-3
+  {
+    "id": "loggerhead-3",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 3: Race to the Sea",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "The crawl to the water may only last a few minutes, but it is a dangerous trip. Ghost crabs, seagulls, and raccoons hunt along the beach. Hatchlings that reach the surf have escaped the first set of **predators**, but the biggest danger is still waiting in the waves: fish.\n\nThe moment a hatchling touches the water, something remarkable happens. It starts to swim with all its might. Scientists call this a \"swim **frenzy**.\" For the first day or more, the hatchling paddles nonstop with its front flippers, pushing through the waves and swimming straight out to sea. The frenzy carries it away from the shallow water near the shore, where many predators wait.\n\nNext, the hatchling must find a safe place to grow up. Luckily, the ocean has a surprising answer. Out in the open sea, giant floating mats of a brown seaweed called **sargassum** drift along on the currents. A **current** is a steady flow of water, like a river inside the ocean. One of the strongest currents near Florida is the Gulf Stream, which flows north along the coast and then across the Atlantic.\n\nSargassum is like a floating island. Its leaves and tiny air bladders keep it at the surface, where it makes a cozy hiding place. Young turtles tuck themselves into the seaweed and rest. They also find food there, such as small crabs, shrimp, and jellyfish that live among the leaves. The seaweed also gives them shade and keeps them hidden from seabirds above.\n\nEven with such good hiding places, life is hard. For every thousand eggs laid, only about one hatchling is expected to **survive** to adulthood. That might sound sad, but a mother turtle lays many nests over her lifetime, so a few of her babies will make it.\n\nHatchlings that survive will spend years drifting and growing in the open ocean. Scientists sometimes call this period \"the lost years,\" because it has been so hard to find and study the young turtles. They are small, they travel far, and the ocean is enormous.\n\nThe tiny hatchling that raced out to sea is just beginning a trip across a whole ocean.",
+    "vocabulary": [
+      {
+        "word": "predators",
+        "definition": "Animals that hunt other animals for food.",
+        "example": "Hawks and owls are predators of mice."
+      },
+      {
+        "word": "frenzy",
+        "definition": "A wild burst of fast, excited activity.",
+        "example": "The dogs ran in a frenzy when they saw the squirrel."
+      },
+      {
+        "word": "current",
+        "definition": "A steady flow of water or air in one direction.",
+        "example": "The strong current carried the boat downstream."
+      },
+      {
+        "word": "sargassum",
+        "definition": "A floating brown seaweed found in warm ocean water.",
+        "example": "The turtle hid in the sargassum."
+      },
+      {
+        "word": "survive",
+        "definition": "To stay alive despite danger or difficulty.",
+        "example": "Camels can survive for days without water."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a \"swim frenzy\"?",
+        "options": [
+          "A turtle nap that lasts all day",
+          "A burst of nonstop swimming that carries hatchlings away from shore",
+          "A race between two turtles",
+          "A game that turtles play"
+        ],
+        "correctIndex": 1,
+        "explanation": "For a day or more, hatchlings paddle nonstop to get far away from the shallow water near shore."
+      },
+      {
+        "question": "How does sargassum help young sea turtles?",
+        "options": [
+          "It gives them a place to hide, rest, and find food.",
+          "It teaches them to swim.",
+          "It makes them grow faster than all other animals.",
+          "It keeps them warm in winter."
+        ],
+        "correctIndex": 0,
+        "explanation": "The seaweed offers shade, hiding places, and small animals to eat."
+      },
+      {
+        "question": "What does the word \"current\" mean in this chapter?",
+        "options": [
+          "The present time",
+          "A steady flow of water",
+          "A type of fish",
+          "A strong wave"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text defines it as a steady flow of water, like a river inside the ocean."
+      },
+      {
+        "question": "Which statement is supported by the chapter?",
+        "options": [
+          "Most hatchlings survive to become adults.",
+          "Only about one in a thousand hatchlings is expected to survive to adulthood.",
+          "Hatchlings live on beaches for years.",
+          "The Gulf Stream flows south."
+        ],
+        "correctIndex": 1,
+        "explanation": "The author says only about one hatchling for every thousand eggs is expected to survive."
+      },
+      {
+        "question": "Why do scientists call these the \"lost years\"?",
+        "options": [
+          "Because the turtles forget how to swim",
+          "Because young turtles are so hard to find and study in the huge ocean",
+          "Because the turtles lose their shells",
+          "Because nobody counts the years"
+        ],
+        "correctIndex": 1,
+        "explanation": "The young turtles are small and travel far, so scientists struggle to find and study them."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 3,
+    "recap": "After about two months, hatchlings dig out of the nest at night and crawl toward the brightest horizon, which should be the sea. Artificial lights can confuse them, so volunteers and beach towns help protect them."
+  },
+
+  // ── NEW ── loggerhead-4
+  {
+    "id": "loggerhead-4",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 4: Growing Up in the Open Sea",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 342,
+    "readTimeMin": 2,
+    "text": "Year after year, the young loggerhead grows. The ocean currents carry her in a huge loop around the North Atlantic. She may travel past the coast of Europe and Africa before circling back toward North America. This long trip is called a **migration**, and it can cover thousands of miles and take many years.\n\nHow do we know where sea turtles go? Scientists use a special tool. They glue or attach a small **satellite** **transmitter** to the shell of a turtle. The transmitter sends signals to a satellite orbiting Earth, and the satellite sends the turtle's location to a computer. Researchers can then watch a turtle's journey on a map, almost like following a dot across a screen.\n\nAs the turtle grows, she changes what she eats. At first, she snacks on small floating animals. Later, she moves from the open ocean to **coastal** waters near the shore, where the bottom is shallow. This is a big change, and her body is ready for it. A loggerhead gets her name from her large head. Her powerful jaws can crush hard-shelled food such as crabs, clams, and conchs. A hungry loggerhead is a crunchy eater.\n\nEven though she lives in the sea, a loggerhead is not a fish. She is a **reptile**, just like a snake or a lizard. That means she has lungs and must come to the surface to breathe air. When she is active, she comes up every few minutes. When she is resting, she can stay underwater for several hours by slowing down her heartbeat.\n\nOver the years, she keeps getting larger. A hatchling weighs less than an ounce. A grown loggerhead can weigh 200 to 350 pounds. Her shell grows into a strong armor that protects her from most predators, though large sharks can still be a danger.\n\nGrowing up takes a very long time for a sea turtle. Even after years of eating, swimming, and traveling, the loggerhead is still not ready for the big moment she was born to reach. That moment is still decades away.",
+    "vocabulary": [
+      {
+        "word": "migration",
+        "definition": "A long trip that animals make from one place to another, usually each year.",
+        "example": "The birds’ migration took them south for the winter."
+      },
+      {
+        "word": "satellite",
+        "definition": "A machine that circles Earth and sends back information.",
+        "example": "A satellite took pictures of the storm."
+      },
+      {
+        "word": "transmitter",
+        "definition": "A device that sends out signals.",
+        "example": "The transmitter on the collar tracked the wolf."
+      },
+      {
+        "word": "coastal",
+        "definition": "Near the coast, where land meets the sea.",
+        "example": "Coastal towns often have beautiful beaches."
+      },
+      {
+        "word": "reptile",
+        "definition": "A cold-blooded animal with scaly skin, such as a snake or turtle.",
+        "example": "A lizard is a reptile."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How do scientists follow a sea turtle’s journey?",
+        "options": [
+          "They swim beside the turtles for years.",
+          "They attach a satellite transmitter that sends the turtle’s location to a computer.",
+          "They ask fishermen where turtles are.",
+          "They watch from airplanes only."
+        ],
+        "correctIndex": 1,
+        "explanation": "A small transmitter sends signals to a satellite, which sends the location to a computer map."
+      },
+      {
+        "question": "What does the word \"migration\" mean in this chapter?",
+        "options": [
+          "A long trip animals take from one place to another",
+          "A kind of food",
+          "A deep dive",
+          "A type of seaweed"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the long trip around the North Atlantic is a migration."
+      },
+      {
+        "question": "Why is a loggerhead good at eating crabs and clams?",
+        "options": [
+          "She has very powerful jaws that can crush hard shells.",
+          "She can use her flippers like hands.",
+          "She swims faster than crabs.",
+          "She only eats at night."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says her powerful jaws can crush hard-shelled food."
+      },
+      {
+        "question": "Which sentence from the chapter shows that a loggerhead is a reptile?",
+        "options": [
+          "\"A loggerhead gets her name from her large head.\"",
+          "\"She is a reptile, just like a snake or a lizard.\"",
+          "\"She may travel past the coast of Europe and Africa.\"",
+          "\"Her shell grows into a strong armor.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "The author directly states that she is a reptile with lungs, like snakes and lizards."
+      },
+      {
+        "question": "How is this chapter mostly organized?",
+        "options": [
+          "It describes how the turtle grows and changes over time.",
+          "It argues that turtles should be pets.",
+          "It compares loggerheads and sharks.",
+          "It lists rules for visiting beaches."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter follows the turtle as she grows, travels, and changes what she eats."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 4,
+    "recap": "Hatchlings swim furiously away from the beach in a swim frenzy, then hide and feed in floating sargassum seaweed carried by currents like the Gulf Stream. Only about one in a thousand will survive to adulthood."
+  },
+
+  // ── NEW ── loggerhead-5
+  {
+    "id": "loggerhead-5",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 5: Coming Home",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 371,
+    "readTimeMin": 2,
+    "text": "After twenty-five to thirty years, the young turtle has finally become an adult. She is strong, large, and ready to nest. Now something amazing happens. She swims thousands of miles back to the part of the coast where she was born.\n\nHow does she find her way? Scientists have an idea. Earth is like a giant magnet, and it has an invisible **magnetic** field that stretches around the planet. Different places on the coast have slightly different magnetic **signatures**. Scientists believe that a baby turtle may remember the feel of the magnetic field at its home beach. Years later, an adult turtle uses that memory like a map to steer back. Scientists are still studying this mystery, and there is more to learn.\n\nWhen she arrives, she waits in the warm water just off the beach. After mating, she crawls out at night to lay her eggs. The **cycle** begins again: a nest, a boil of hatchlings, a rush to the sea, and a long swim around the ocean.\n\nSadly, sea turtles face many dangers. Loggerheads are listed as a **threatened** species, which means they could become endangered if they are not protected. Plastic bags float in the water and look like jellyfish, so turtles sometimes eat them. Fishing nets and lines can trap them. Bright lights on the beach confuse hatchlings. Even beach chairs, toys, and holes dug in the sand can block a turtle from reaching the sea.\n\nFortunately, there are many ways to help. Here are some things anyone can do:\n\n- Turn off or shade bright lights near the beach at night.\n- Fill in any holes and knock down sand castles before you leave.\n- Pick up trash and use less plastic.\n- Never touch a nest or a turtle. Stay far back and keep flashlights off.\n\nBecause of people who care, loggerhead nests in Florida are increasing in many places. Every hatchling that makes it to the sea is a sign that the work is paying off.\n\nThe next time you walk on a Florida beach at dawn and see the faint tracks of a turtle in the sand, remember her long journey. She is home, and a new **generation** is waiting under the sand.",
+    "vocabulary": [
+      {
+        "word": "magnetic",
+        "definition": "Having to do with a magnet’s power to pull or point.",
+        "example": "A compass needle is magnetic and points north."
+      },
+      {
+        "word": "signatures",
+        "definition": "Special marks that make something different from everything else.",
+        "example": "Each bird has its own song, like a signature."
+      },
+      {
+        "word": "cycle",
+        "definition": "A set of events that happens again and again in the same order.",
+        "example": "The water cycle moves water from the sea to the clouds and back."
+      },
+      {
+        "word": "threatened",
+        "definition": "In danger of becoming rare or endangered.",
+        "example": "The threatened bird needs protected nesting spots."
+      },
+      {
+        "word": "generation",
+        "definition": "A group of animals or people born around the same time.",
+        "example": "A new generation of turtles hatched this summer."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do scientists think helps adult turtles find their way back to their home beach?",
+        "options": [
+          "They smell the sand.",
+          "They remember the magnetic feel of the place where they were born.",
+          "They follow ships.",
+          "They follow the moon every night."
+        ],
+        "correctIndex": 1,
+        "explanation": "Scientists think turtles use the magnetic field like a map; they are still studying it."
+      },
+      {
+        "question": "What is the author’s main purpose in the final chapter?",
+        "options": [
+          "To explain how turtles come home and to encourage readers to help protect them",
+          "To describe a new kind of seaweed",
+          "To compare sharks and turtles",
+          "To teach how to build sand castles"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains the return and lists ways people can help."
+      },
+      {
+        "question": "Why are plastic bags dangerous to sea turtles?",
+        "options": [
+          "They look like jellyfish, which turtles eat.",
+          "They make the water too warm.",
+          "They block the sun from the sea.",
+          "They make the sand cold."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says plastic bags float in the water and look like jellyfish."
+      },
+      {
+        "question": "What does the word \"cycle\" mean in \"The cycle begins again\"?",
+        "options": [
+          "A set of events that happens again and again in the same order",
+          "A kind of bicycle",
+          "A loud noise",
+          "A type of storm"
+        ],
+        "correctIndex": 0,
+        "explanation": "The nest, hatchlings, swim, and return happen over and over."
+      },
+      {
+        "question": "Which idea best fits the whole book?",
+        "options": [
+          "A sea turtle’s life is a long journey that depends on both nature and people.",
+          "Hatchlings are strong swimmers.",
+          "Sharks eat turtles.",
+          "Beaches are better at night."
+        ],
+        "correctIndex": 0,
+        "explanation": "The book follows a turtle from nest to ocean to home, and shows that people can protect her."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 5,
+    "recap": "Young loggerheads travel in a great loop around the North Atlantic. Scientists track them with satellite transmitters. As they grow, they move to coastal waters and use powerful jaws to eat crabs, clams, and conchs."
+  },
+
+  // ── NEW ── zoe-beans-1
+  {
+    "id": "zoe-beans-1",
+    "title": "Zoe and the Bean Plant Project · Ch. 1: A Big Idea",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 458,
+    "readTimeMin": 3,
+    "text": "The science fair was only three weeks away, and everyone in Mr. Patel's class was talking about it.\n\n\"I'm building a volcano,\" said Kenji.\n\n\"I'm making a lemon battery,\" said Priya.\n\n\"I'm building a robot that can pick up pencils,\" said Brandon, who always **bragged** about his projects before they were finished. \"It will be the best project in the whole school. Zoe, what are you doing?\"\n\nZoe stared at her blank notebook. \"I don't know yet,\" she mumbled.\n\nThat afternoon, she walked to her grandmother's house, which was only two blocks from school. Abuela Rosa was in the backyard, watering her tomato plants. Along the sunny fence, the plants seemed to **thrive**. They were tall, green, and covered with red tomatoes. But under the big mango tree, where it was shady, the tomato plants were small and thin, with just a few yellow leaves.\n\n\"Abuela,\" said Zoe, \"why are those plants so different? You gave them all the same seeds.\"\n\nHer grandmother shrugged. \"I put them there at the same time, mija. I think the sunny spot is better, but I have never really tested it.\"\n\nZoe stopped. A tiny spark of an idea began to glow in her mind. Could she test it? Could she find out whether sunlight really made a difference?\n\nThe next morning, she ran to Mr. Patel's desk. \"I want to do an **experiment** on plants and sunlight,\" she said. \"I will grow seeds in sunny, shady, and dark places and see which grow best.\"\n\nMr. Patel smiled. \"That is a good start. A good experiment begins with a question that can be tested. Can you write it as a question?\"\n\nZoe thought hard. Then she wrote: How does the amount of sunlight change how fast bean seeds grow?\n\n\"Excellent,\" said Mr. Patel. \"Now you need a **hypothesis**. That is your best prediction of what will happen, and why.\"\n\nZoe grinned. \"I think the plants in the sun will grow the tallest, because plants need light to make food.\"\n\n\"A hypothesis is a guess based on what you already know,\" said Mr. Patel. \"The experiment will show whether you were right. And remember, it is fine to be wrong. Scientists learn a lot from surprises.\"\n\nAt lunch, Brandon laughed when he heard her plan. \"Beans? That is the most boring project ever. Mine will have motors and blinking lights.\"\n\nZoe felt her cheeks go warm. But she lifted her chin. She was **curious** about her question, and the answer did not depend on whether anyone else thought it was exciting.\n\nThat night, she wrote the title across the top of a clean page: Does Sunlight Matter? An Experiment by Zoe Rivera.\n\nHer heart thumped. Her very first experiment was about to begin.",
+    "vocabulary": [
+      {
+        "word": "bragged",
+        "definition": "Talked about something in a way that shows too much pride.",
+        "example": "He bragged about winning the race."
+      },
+      {
+        "word": "experiment",
+        "definition": "A careful test to find out if an idea is true.",
+        "example": "We did an experiment to see which paper towel soaks up the most water."
+      },
+      {
+        "word": "hypothesis",
+        "definition": "A smart guess about what will happen, based on what you know.",
+        "example": "My hypothesis is that ice melts faster in the sun."
+      },
+      {
+        "word": "curious",
+        "definition": "Eager to learn or find out about something.",
+        "example": "The curious kitten explored every room."
+      },
+      {
+        "word": "thrive",
+        "definition": "To grow strong and healthy.",
+        "example": "Cactus plants thrive in dry, sunny places."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What gives Zoe the idea for her project?",
+        "options": [
+          "Brandon’s robot",
+          "Her grandmother’s tomato plants, which look very different in sunny and shady spots",
+          "A lemon battery",
+          "A book from the library"
+        ],
+        "correctIndex": 1,
+        "explanation": "Zoe notices that the tomatoes by the sunny fence are tall and healthy, while those in the shade are small."
+      },
+      {
+        "question": "What is a hypothesis, according to Mr. Patel?",
+        "options": [
+          "A fancy word for a prize",
+          "A smart guess about what will happen, based on what you know",
+          "A machine",
+          "A list of materials"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mr. Patel says it is a guess based on what you already know."
+      },
+      {
+        "question": "What is Zoe’s hypothesis?",
+        "options": [
+          "Plants in the sun will grow the tallest because plants need light to make food.",
+          "Plants do not need water.",
+          "Plants in the dark will grow the fastest.",
+          "Brandon’s robot will win."
+        ],
+        "correctIndex": 0,
+        "explanation": "She says that plants in the sun will grow the tallest."
+      },
+      {
+        "question": "How does Zoe respond when Brandon laughs at her project?",
+        "options": [
+          "She gives up and picks a different idea.",
+          "She feels hurt but stays curious about her own question.",
+          "She argues loudly.",
+          "She laughs with him."
+        ],
+        "correctIndex": 1,
+        "explanation": "Her cheeks go warm, but she lifts her chin and keeps her focus on her question."
+      },
+      {
+        "question": "What does the word \"thrive\" most nearly mean in \"the plants seemed to thrive\"?",
+        "options": [
+          "Grow strong and healthy",
+          "Turn yellow",
+          "Die",
+          "Grow upside down"
+        ],
+        "correctIndex": 0,
+        "explanation": "The sunny plants are tall, green, and full of tomatoes, so they are doing very well."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 1
+  },
+
+  // ── NEW ── zoe-beans-2
+  {
+    "id": "zoe-beans-2",
+    "title": "Zoe and the Bean Plant Project · Ch. 2: Seeds in Cups",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 425,
+    "readTimeMin": 3,
+    "text": "On Saturday, Zoe spread everything out on the kitchen table: nine paper cups, a bag of soil, a pack of bean seeds, a ruler, a marker, and her notebook.\n\n\"Nine cups?\" asked her little cousin Mateo, who was visiting. \"That is a lot of cups for beans.\"\n\n\"I need a group of cups for each place,\" Zoe explained. \"Three cups will go in the sunny window. Three will go on the shady bookshelf. Three will go in the dark closet. I use three cups each so that if one seed does not grow, I still have two more to **compare**.\"\n\nShe wrote on each cup with a marker: SUN 1, SUN 2, SUN 3, SHADE 1, and so on. Then she filled every cup with soil, pushed a bean seed in about an inch deep, and sprinkled each one with water.\n\n\"Plants need water too, right?\" asked Mateo.\n\n\"Of course,\" said Zoe. \"I will water them whenever they look dry.\"\n\nHer grandmother, who was drinking tea at the table, raised an eyebrow. \"Mija, do you plan to give each group the same amount of water?\"\n\n\"Sure,\" said Zoe, a little too quickly. \"I will just water them when they look thirsty.\"\n\nIn her notebook, she made a table with the days across the top: Day 1, Day 3, Day 5, and Day 7. Each day, she would **measure** the height of every plant with a ruler and write down the numbers. A scientist's **data** should be neat, she decided, and she used her best handwriting.\n\nBefore she carried the cups away, Mr. Patel's words came back to her. \"In a fair test,\" he had said, \"you change only one thing, and you keep everything else the same. That one thing is called the **variable**.\"\n\nFor Zoe's experiment, the variable was sunlight. She counted on her fingers. The same kind of seed. The same soil. The same cups. The same size. What else? She frowned, then shrugged. She was too excited to worry.\n\nShe set the cups in their places. The sunny cups sat on the windowsill, glowing with morning light. The shady cups sat on a shelf across the room. The last three disappeared into the dark closet, and she shut the door.\n\n\"Now what?\" Mateo asked.\n\n\"Now we wait,\" said Zoe. \"Beans can take a few days to **sprout**.\"\n\nOn Monday, she felt proud as she walked into school. Even Brandon's blinking robot arm could not make her feel less excited. She had a plan, a notebook, and nine small cups full of hope.",
+    "vocabulary": [
+      {
+        "word": "compare",
+        "definition": "To look at things to see how they are alike and different.",
+        "example": "We compared the two kinds of apples."
+      },
+      {
+        "word": "variable",
+        "definition": "The one thing that you change in an experiment.",
+        "example": "In the experiment, the variable was the amount of light."
+      },
+      {
+        "word": "data",
+        "definition": "Facts and numbers collected in an experiment.",
+        "example": "She wrote the data in a table."
+      },
+      {
+        "word": "measure",
+        "definition": "To find the size, length, or amount of something.",
+        "example": "Please measure the length of the desk."
+      },
+      {
+        "word": "sprout",
+        "definition": "To start to grow; a tiny new plant.",
+        "example": "The bean seed will sprout in a few days."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Zoe use three cups in each place?",
+        "options": [
+          "She only had three seeds.",
+          "So she can compare if one seed does not grow.",
+          "Because Mr. Patel told her to.",
+          "She wants to use up the cups."
+        ],
+        "correctIndex": 1,
+        "explanation": "If one seed fails, she still has two to compare."
+      },
+      {
+        "question": "What is the variable in Zoe’s experiment?",
+        "options": [
+          "The amount of sunlight",
+          "The size of the cups",
+          "The type of seed",
+          "The kind of soil"
+        ],
+        "correctIndex": 0,
+        "explanation": "She is testing how sunlight changes how the plants grow."
+      },
+      {
+        "question": "Which detail suggests that Zoe’s experiment may not be fair?",
+        "options": [
+          "She uses the same soil in every cup.",
+          "She says she will water the plants \"whenever they look dry.\"",
+          "She writes names on the cups.",
+          "She plants seeds one inch deep."
+        ],
+        "correctIndex": 1,
+        "explanation": "The sunny cups might dry faster and get watered differently than the dark ones."
+      },
+      {
+        "question": "What does the word \"data\" mean in this chapter?",
+        "options": [
+          "Facts and numbers collected in an experiment",
+          "A kind of plant",
+          "A type of cup",
+          "A test grade"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe plans to measure the plants and write the numbers in a table."
+      },
+      {
+        "question": "Why does Abuela raise her eyebrow?",
+        "options": [
+          "She wants more tea.",
+          "She suspects Zoe may not give each group the same amount of water.",
+          "She thinks beans are silly.",
+          "She is angry at Mateo."
+        ],
+        "correctIndex": 1,
+        "explanation": "She asks if each group will get the same amount of water, hinting at a possible problem."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 2,
+    "recap": "Zoe wonders if sunlight is why her grandmother’s tomato plants look so different. With Mr. Patel’s help, she writes a testable question and a hypothesis for her science fair project. Brandon makes fun of her idea, but she stays curious."
+  },
+
+  // ── NEW ── zoe-beans-3
+  {
+    "id": "zoe-beans-3",
+    "title": "Zoe and the Bean Plant Project · Ch. 3: A Surprise",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 380,
+    "readTimeMin": 3,
+    "text": "By Day 3, the first green shoots had pushed up through the soil. Zoe measured them with her ruler and wrote the numbers carefully. She was **thrilled**.\n\nBy Day 5, however, something was wrong.\n\nThe cups in the sunny window were **wilting**. Their leaves drooped like tired flags, and the soil was cracked and dry. The shady cups looked fine. Even stranger, the three beans in the closet had grown the tallest of all. They were **pale** and thin, with long, floppy stems.\n\nZoe stared at her notebook. \"That is not what I expected at all.\"\n\nShe set the cups on the table and checked the dates. She had watered the shade cups three times that week. But the sunny cups dried out so fast that she had splashed water on them only once, and she had forgotten them completely on the day of a birthday party. And the closet cups? She had watered them only twice, because they never looked dry.\n\nHer stomach sank. \"Oh no,\" she whispered. \"I did not give them the same amount of water.\"\n\nAbuela Rosa walked in carrying a bowl of rice. \"Everything all right, mija?\"\n\n\"My experiment is ruined,\" said Zoe. She pushed her notebook away. \"The sun plants are wilting. I think I messed up. I changed two things: the light and the water. Now I do not know which one caused the problem.\"\n\nAbuela sat beside her. \"You are right. That is called an unfair test. But the experiment is not ruined. It just taught you something.\"\n\n\"It taught me I made a mistake,\" Zoe said **gloomily**.\n\n\"Exactly,\" said Abuela, smiling. \"And what do scientists do after they make a mistake?\"\n\nZoe sighed. \"They learn from it?\"\n\n\"And then?\"\n\n\"They try again.\" She said it slowly, as though she was just hearing the words for the first time.\n\n\"The science fair is still eleven days away,\" said Abuela. \"Do you have enough time?\"\n\nZoe counted on her fingers. Beans sprout in a few days. If she planted new seeds tonight and measured every day, she could have enough data by the fair. She felt **discouraged**, but she also felt a flicker of determination.\n\nShe picked up her marker and flipped to a new page. At the top, she wrote: ATTEMPT #2.",
+    "vocabulary": [
+      {
+        "word": "wilting",
+        "definition": "Becoming weak and drooping because of too little water.",
+        "example": "The flowers were wilting in the heat."
+      },
+      {
+        "word": "pale",
+        "definition": "Light in color; not bright.",
+        "example": "The sick plant had pale leaves."
+      },
+      {
+        "word": "thrilled",
+        "definition": "Very excited and happy.",
+        "example": "She was thrilled to win the ribbon."
+      },
+      {
+        "word": "gloomily",
+        "definition": "In a sad, hopeless way.",
+        "example": "He stared gloomily at the rain."
+      },
+      {
+        "word": "discouraged",
+        "definition": "Feeling less hopeful or confident.",
+        "example": "She felt discouraged after losing the game."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is Zoe’s experiment an unfair test?",
+        "options": [
+          "She forgot the ruler.",
+          "She changed two things, light and water, instead of only one.",
+          "She used too many cups.",
+          "She planted seeds too deep."
+        ],
+        "correctIndex": 1,
+        "explanation": "Because the plants also got different amounts of water, she cannot tell which change caused the results."
+      },
+      {
+        "question": "What did Zoe notice about the closet plants?",
+        "options": [
+          "They did not grow at all.",
+          "They grew tall but were pale and thin.",
+          "They were the greenest plants.",
+          "They were wilting."
+        ],
+        "correctIndex": 1,
+        "explanation": "The closet beans had long, floppy stems and pale color."
+      },
+      {
+        "question": "What does the word \"discouraged\" mean in this chapter?",
+        "options": [
+          "Feeling less hopeful",
+          "Feeling very proud",
+          "Feeling hungry",
+          "Feeling sleepy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe feels let down but still has a flicker of determination."
+      },
+      {
+        "question": "What lesson does Abuela want Zoe to learn?",
+        "options": [
+          "Mistakes can teach you what to do better next time.",
+          "Beans are hard to grow.",
+          "You should never do experiments.",
+          "Always water plants every day."
+        ],
+        "correctIndex": 0,
+        "explanation": "Abuela says the experiment is not ruined; it taught Zoe something."
+      },
+      {
+        "question": "What does Zoe decide to do at the end of the chapter?",
+        "options": [
+          "Quit the science fair",
+          "Start again with a new, fair experiment",
+          "Ask Brandon for help",
+          "Water the closet plants twice"
+        ],
+        "correctIndex": 1,
+        "explanation": "She writes ATTEMPT #2 and plans to plant new seeds tonight."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 3,
+    "recap": "Zoe plants bean seeds in nine cups and puts three in the sun, three in the shade, and three in a dark closet. She plans to water them when they look dry, even though Abuela hints she should give each group the same amount."
+  },
+
+  // ── NEW ── zoe-beans-4
+  {
+    "id": "zoe-beans-4",
+    "title": "Zoe and the Bean Plant Project · Ch. 4: Starting Over",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 377,
+    "readTimeMin": 3,
+    "text": "That night, Zoe planted nine new seeds. This time, she was careful about everything.\n\nShe used the same kind of seeds and the same soil. She picked cups that were exactly the same size. Then she took a measuring cup from the kitchen and put a small sticky note on the counter: ¼ CUP EVERY MORNING. At breakfast each day, before she even brushed her teeth, she poured exactly a quarter cup of water into every cup, no more and no less.\n\n\"That is how you keep things fair,\" she told Mateo over video chat. \"Only the sunlight changes.\"\n\nEach afternoon, she measured the sprouts and added the numbers to her data table. On Day 3, the first beans broke through. By Day 7, the sunny cups had **sturdy**, dark green leaves. The shady plants were a little shorter. And the closet plants were stretching again, tall and pale, like they were searching for light.\n\nOn the same Thursday, Zoe noticed Brandon sitting alone at lunch with his robot on the table. Its arm was stuck, and he looked close to tears.\n\n\"The gears are **jammed**,\" he said without looking up. \"The fair is in four days, and I cannot get it to move.\"\n\nZoe **hesitated**. This was the boy who had called her project boring. But she remembered how it felt when she thought her own experiment had failed. \"Can I look?\" she asked.\n\nShe studied the robot. A small gear was **wedged** against a plastic piece. Zoe thought about what she had learned in her own project: change one thing at a time. \"Try loosening this one screw,\" she suggested, \"and leave everything else alone.\"\n\nBrandon turned the screw a quarter of a turn. The arm swung freely and picked up a pencil with a little click.\n\n\"It works!\" he shouted. Then he looked at Zoe, surprised. \"Thanks. I thought you would be mad at me.\"\n\n\"A little,\" Zoe admitted. \"But the robot is cool.\"\n\nBrandon grinned **sheepishly**. \"Your plants look pretty cool too.\"\n\nBy the end of Day 10, Zoe had finished her last measurement. She had ten days of data in neat rows, and she was ready to make a graph. She could not wait to find out what the numbers would say.",
+    "vocabulary": [
+      {
+        "word": "sturdy",
+        "definition": "Strong and not easily broken.",
+        "example": "The sturdy table held all the books."
+      },
+      {
+        "word": "jammed",
+        "definition": "Stuck so that it cannot move.",
+        "example": "The door was jammed shut."
+      },
+      {
+        "word": "hesitated",
+        "definition": "Paused for a moment before doing something.",
+        "example": "He hesitated before jumping into the cold pool."
+      },
+      {
+        "word": "wedged",
+        "definition": "Pushed tightly into a small space.",
+        "example": "The ball was wedged under the couch."
+      },
+      {
+        "word": "sheepishly",
+        "definition": "In a shy or embarrassed way.",
+        "example": "He sheepishly admitted he had eaten the last cookie."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Zoe do differently in her second experiment?",
+        "options": [
+          "She waters every cup with exactly the same amount each morning.",
+          "She plants fewer seeds.",
+          "She moves all the cups to the closet.",
+          "She skips the data table."
+        ],
+        "correctIndex": 0,
+        "explanation": "She pours a quarter cup into every cup, so that only the sunlight changes."
+      },
+      {
+        "question": "Why does Zoe hesitate before helping Brandon?",
+        "options": [
+          "She does not know how robots work.",
+          "He had called her project boring.",
+          "She is late for class.",
+          "She wants to win."
+        ],
+        "correctIndex": 1,
+        "explanation": "The text says Brandon was the boy who called her project boring."
+      },
+      {
+        "question": "What does the word \"sheepishly\" suggest about how Brandon feels?",
+        "options": [
+          "Proud and loud",
+          "Shy and a little embarrassed",
+          "Angry",
+          "Sleepy"
+        ],
+        "correctIndex": 1,
+        "explanation": "He grins in a shy way because he had made fun of her."
+      },
+      {
+        "question": "How does Zoe’s lesson from her experiment help her fix Brandon’s robot?",
+        "options": [
+          "She remembers to change one thing at a time.",
+          "She remembers how to water plants.",
+          "She remembers a lemon battery.",
+          "She remembers to measure in inches."
+        ],
+        "correctIndex": 0,
+        "explanation": "She tells him to loosen only one screw and leave everything else alone."
+      },
+      {
+        "question": "What does Zoe do at the end of this chapter?",
+        "options": [
+          "She throws away her notebook.",
+          "She finishes measuring and gets ready to make a graph.",
+          "She starts a new experiment.",
+          "She gives up."
+        ],
+        "correctIndex": 1,
+        "explanation": "She has ten days of data and is ready to graph them."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 4,
+    "recap": "Zoe’s first test goes badly. The sunny plants wilt because she watered each group differently, so she changed two things at once. With Abuela’s encouragement, she decides to start over with a fair test."
+  },
+
+  // ── NEW ── zoe-beans-5
+  {
+    "id": "zoe-beans-5",
+    "title": "Zoe and the Bean Plant Project · Ch. 5: Science Fair Day",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 417,
+    "readTimeMin": 3,
+    "text": "On the morning of the science fair, the school gym was full of trifold boards, blinking lights, and the smell of baking soda from three different volcanoes.\n\nZoe set up her display on a long table. At the top of her board was her question. Below it were her hypothesis, her materials, her steps, and her data table. In the center, she had taped a graph with three bars, one for each group of plants. Beside it she placed her real bean plants in their paper cups.\n\nThe graph showed the **average** height of the plants on Day 10:\n\n- Sun: 11 centimeters\n- Shade: 9 centimeters\n- Dark closet: 16 centimeters\n\nAt first glance, the closet plants looked like the winners. But Zoe had taped a photograph beside the graph, and the plants themselves told a different story. The closet plants were tall but pale and floppy. The sunny plants were shorter but thick, green, and strong.\n\nSoon, two **judges** stopped at her table. One was a woman in a blue jacket, and the other was Mr. Patel.\n\n\"Tell us about your experiment,\" said the woman.\n\nZoe took a breath. \"I asked how the amount of sunlight changes how fast bean seeds grow. I thought the sunny plants would grow tallest. But the closet plants grew tallest. They were pale and weak, though. I think they **stretched** because they were searching for light. The sunny plants were sturdier.\"\n\n\"Interesting,\" said the woman. \"So your hypothesis was not completely right.\"\n\n\"No,\" said Zoe. \"But that is okay. I learned more because I was wrong.\" She explained her mistake from the first try, and how she started over with a fair test, giving every cup exactly the same water. \"Now I know that taller does not always mean healthier.\"\n\nThe judges exchanged a look and smiled. \"That is a very **honest** **conclusion**,\" said the woman.\n\nAt the end of the day, the principal handed out ribbons. Brandon won Best Design for his robot, which picked up pencils without a single jam. He gave Zoe a thumbs-up across the gym.\n\nThen the principal announced the final prize. \"Best Scientific Thinking goes to Zoe Rivera for 'Does Sunlight Matter?'\"\n\nZoe froze. Then Abuela Rosa, standing in the back with her camera, started clapping so loudly that everyone turned around.\n\nZoe held the ribbon in both hands. The prize felt wonderful. But what she was proudest of was something else. She had made a mistake, tried again, and learned the truth.",
+    "vocabulary": [
+      {
+        "word": "average",
+        "definition": "The number you get by adding amounts together and dividing by how many there are.",
+        "example": "The average of 2, 4, and 6 is 4."
+      },
+      {
+        "word": "judges",
+        "definition": "People who decide who wins a contest.",
+        "example": "The judges chose the best science project."
+      },
+      {
+        "word": "honest",
+        "definition": "Truthful; not hiding or changing facts.",
+        "example": "It is honest to say when you made a mistake."
+      },
+      {
+        "word": "conclusion",
+        "definition": "What you decide after thinking about the facts and evidence.",
+        "example": "Her conclusion was that sunlight helps beans grow strong."
+      },
+      {
+        "word": "stretched",
+        "definition": "Grew longer or reached out farther.",
+        "example": "The plant stretched toward the window."
+      }
+    ],
+    "questions": [
+      {
+        "question": "According to the data, which group of plants grew tallest on Day 10?",
+        "options": [
+          "Sun",
+          "Shade",
+          "Dark closet",
+          "They were all the same."
+        ],
+        "correctIndex": 2,
+        "explanation": "The graph says the closet plants averaged 16 centimeters."
+      },
+      {
+        "question": "Why does Zoe say, \"Taller does not always mean healthier\"?",
+        "options": [
+          "The closet plants were tall but pale and weak.",
+          "The sunny plants were taller.",
+          "The shade plants did not grow.",
+          "The plants were all sick."
+        ],
+        "correctIndex": 0,
+        "explanation": "She noticed the tallest plants were thin and floppy, while the shorter sunny plants were sturdy."
+      },
+      {
+        "question": "What does the word \"conclusion\" mean in \"a very honest conclusion\"?",
+        "options": [
+          "What you decide after thinking about the evidence",
+          "The very first step",
+          "A kind of ribbon",
+          "A decoration"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe explained what her data showed, even though it did not match her hypothesis."
+      },
+      {
+        "question": "Which sentence best states the theme of the whole story?",
+        "options": [
+          "Mistakes can help you learn and do better when you try again.",
+          "Bigger projects always win.",
+          "Plants do not need water.",
+          "Robots are better than plants."
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe learns from her first failed experiment and ends up proud of her honest work."
+      },
+      {
+        "question": "How does Zoe’s relationship with Brandon change during the story?",
+        "options": [
+          "They stay enemies.",
+          "He teases her at first, but she helps him, and they become friendly.",
+          "He wins and she gives up.",
+          "They do the project together."
+        ],
+        "correctIndex": 1,
+        "explanation": "Brandon laughs at her idea at first, then thanks her and gives her a thumbs-up at the fair."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 5,
+    "recap": "Zoe starts over with a fair test and waters every cup with exactly the same amount. She measures her plants for ten days and also helps Brandon fix his stuck robot arm."
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
