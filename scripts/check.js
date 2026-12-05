@@ -339,7 +339,7 @@ try {
   const SK = vm.runInNewContext('var window = this;\n' + read(path.join(pub, 'skills-data.js')) + '\n;SKILLS', {}).map(k => k.id);
   const squash = t => String(t).replace(/\s+/g, ' ').trim();
   const ids = new Set();
-  if (PT.TESTS.length < 3) fail('practice-tests', 'expected at least 3 practice tests');
+  if (PT.TESTS.length < 7) fail('practice-tests', 'expected at least 7 practice tests');
   PT.TESTS.forEach(t => {
     if (ids.has(t.id)) fail('practice-tests', `duplicate test id ${t.id}`); ids.add(t.id);
     if (!t.title || !t.emoji || !t.blurb || !t.passages.length) fail('practice-tests', `${t.id}: missing title/emoji/blurb/passages`);

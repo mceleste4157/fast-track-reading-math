@@ -167,6 +167,11 @@
       let n = 0;
       const body = String(p.text).split(/\n\n+/).map(par => {
         if (/^Text \d:/.test(par)) return '<p class="head">' + esc(par) + '</p>';
+        if (/^## /.test(par)) {                                   // "## Heading" line(s): a section heading, then its first paragraph
+          const lines = par.split('\n'), h = '<p class="head">' + esc(lines[0].replace(/^## /, '')) + '</p>';
+          if (lines.length < 2) return h;
+          n++; return h + '<p>' + '<span class="pn">' + n + '</span>' + esc(lines.slice(1).join(' ')) + '</p>';
+        }
         n++;
         return '<p>' + (poem ? '' : '<span class="pn">' + n + '</span>') + esc(par) + '</p>';
       }).join('');

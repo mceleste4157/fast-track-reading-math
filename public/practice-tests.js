@@ -162,6 +162,222 @@ Walking to school sounds like a great idea, but it does not work for every famil
           'The sentence about long distances and roads without sidewalks gives a reason walking is not safe for some families. (The other choices are from Text 1.)'),
         MULTI('claim-evidence', 'Choose TWO details from Text 1 that support the claim that walking helps children.', ['Walking is free exercise.', 'Students who are active in the morning often pay better attention in class.', 'Some children live miles from school.', 'A parent who must leave for work early cannot always walk with a child.', 'Others must cross busy streets with no crossing guard.'], [0, 1], 'The last three choices come from Text 2 and describe problems with walking.')
       ] }
+  ] },
+
+  // ─────────────────────────────────────────────────────────────────────────
+  { id: 'pt-4', title: 'Practice Test 4', emoji: '🐢', blurb: 'A folktale about a turtle and an article about why leaves change color.', passages: [
+
+    { id: 'pt4-a', kind: 'literary', title: 'The Turtle Who Wanted Wings',
+      text: `Long ago, beside a muddy river, there lived a turtle named Tuma. Every day she watched the herons glide over the water on their long, white wings, and every day she sighed. "How lucky they are," she said. "They can go anywhere. I can only crawl."
+
+One morning, Tuma asked the wise old heron for help. "I would give anything to fly," she said.
+
+The heron looked at her kindly. "Anything?" she asked. "Very well. Climb onto this stick and hold on tight with your mouth."
+
+Tuma bit down on the stick. The heron and her sister each took one end and lifted. Up, up they went, higher than the tallest trees. Tuma saw the whole river shining like a silver ribbon below. She wanted to shout with joy, but she remembered that if she opened her mouth, she would fall. So she held on.
+
+Soon they passed over a village. The children pointed and cheered. "Look at that clever turtle!" they cried. Tuma felt so proud that she forgot everything else. "Yes, it is I!" she began to shout, and the stick slipped from her teeth.
+
+Down she tumbled, spinning and spinning, until she landed with a splash in the soft mud of her own river. She was not hurt, only embarrassed.
+
+From then on, Tuma stayed close to the water. She no longer sighed when the herons passed. She had learned that boasting can ruin a good thing, and that a turtle who is happy in her own shell has all she needs.`,
+      items: [
+        MC('theme', 'Which statement best expresses the theme of this folktale?', ['Bragging can spoil a good thing, and it is wise to be content with who you are.', 'Herons are kinder than turtles.', 'Flying is dangerous for everyone.', 'Clever animals always get what they wish for.'], 0, 'Tuma falls because she brags, and in the end she is happy being a turtle.'),
+        MC('context-clues', 'In the last paragraph, what does the word "boasting" mean?', ['Bragging about yourself', 'Flying very high', 'Staying quiet', 'Asking for help'], 0, 'Tuma shouts "Yes, it is I!" out of pride, and that is what makes her fall.'),
+        MC('figurative', 'The author says the river was "shining like a silver ribbon." What does this comparison help the reader picture?', ['A long, thin, shiny river seen from high above', 'A river made of cloth', 'A river covered with ice', 'A gift tied with a bow'], 0, 'From high in the air, the river would look long and thin and bright, like a ribbon.'),
+        TWO('plot',
+          { question: 'Part A: Why did Tuma fall from the sky?', options: ['She opened her mouth to shout proudly.', 'The herons got tired and let go.', 'A strong wind blew her away.', 'The stick broke in half.'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from the story best supports your answer in Part A?', options: ['"Yes, it is I!" she began to shout, and the stick slipped from her teeth.', 'Tuma bit down on the stick.', 'Soon they passed over a village.', 'She was not hurt, only embarrassed.'], correctIndex: 0 },
+          'When Tuma shouted, she let go of the stick, which is why she fell.'),
+        MULTI('plot', 'Choose TWO details that show how Tuma changed from the beginning of the story to the end.', ['At first she sighed when she watched the herons.', 'In the end she no longer sighed when the herons passed.', 'The children cheered when they saw her.', 'She held on tight to the stick.', 'The heron looked at her kindly.'], [0, 1], 'Tuma began unhappy about being a turtle and ended content.')
+      ] },
+
+    { id: 'pt4-b', kind: 'informational', title: 'Why Leaves Change Color',
+      text: `Each fall, forests in many parts of the country put on a show. Green leaves turn yellow, orange, and red. But where do these colors come from?
+
+The secret begins in spring and summer. During those months, leaves are full of chlorophyll, a green substance that helps plants make food from sunlight. There is so much chlorophyll that it hides all the other colors in the leaf, which stay unseen until fall.
+
+In the fall, the days grow shorter and the nights grow cooler. Trees sense that winter is coming, and they stop making new chlorophyll. As the green fades away, the yellow and orange colors that were there all along begin to show. These colors come from substances called carotenoids, which also give carrots and corn their color.
+
+Red leaves are a different story. Many red colors are made new in the fall. Sugars trapped in the leaf turn into a red substance called anthocyanin. The brightest reds appear when autumn has sunny days and cool, but not freezing, nights.
+
+Finally, the tree seals off each leaf stem. The leaf, now cut off from food and water, dries out and falls to the ground. In spring, the tree will grow fresh green leaves, and the cycle will begin again.`,
+      items: [
+        MC('summarize', 'Which is the best summary of this passage?', ['Leaves look green because of chlorophyll, and in fall the green fades so hidden yellow and orange colors show, while red colors are newly made.', 'Trees drop their leaves in fall because winter is cold and snowy.', 'Carrots and corn get their color from the same substance as red leaves.', 'Leaves are green in the summer and brown in the winter.'], 0, 'A good summary covers the main ideas: chlorophyll hides colors, then fades, and red is made new.'),
+        MC('author-perspective', 'Why does the author begin the passage with a question?', ['To make readers curious about the topic', 'To show that the author does not know the answer', 'To argue that fall is the best season', 'To list the names of trees'], 0, 'Opening with "where do these colors come from?" makes the reader want to find out.'),
+        MC('word-parts', 'In the second paragraph, the word "unseen" has the prefix un-. What does "unseen" mean?', ['Not seen', 'Seen again', 'Seen before', 'Very easy to see'], 0, 'The prefix un- means "not," so unseen means not seen.'),
+        TWO('claim-evidence',
+          { question: 'Part A: What causes the yellow and orange colors to show in the fall?', options: ['Trees stop making chlorophyll, so colors that were hidden begin to show.', 'The leaves absorb colors from the soil.', 'Cold weather paints the leaves.', 'Carrots and corn drop their color on the leaves.'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from the passage best supports your answer in Part A?', options: ['As the green fades away, the yellow and orange colors that were there all along begin to show.', 'Red leaves are a different story.', 'Finally, the tree seals off each leaf stem.', 'During those months, leaves are full of chlorophyll, a green substance that helps plants make food from sunlight.'], correctIndex: 0 },
+          'The sentence says that as the green fades, yellow and orange colors that were already there begin to show.'),
+        MULTI('claim-evidence', 'Choose TWO statements about red leaves that are supported by the passage.', ['Many red colors are made new in the fall.', 'The brightest reds appear when autumn has sunny days and cool, but not freezing, nights.', 'Red colors come from chlorophyll.', 'Red leaves appear in the spring.', 'Red leaves get their color from carrots.'], [0, 1], 'These two ideas come straight from the fourth paragraph.')
+      ] }
+  ] },
+
+  // ─────────────────────────────────────────────────────────────────────────
+  { id: 'pt-5', title: 'Practice Test 5', emoji: '🏆', blurb: 'A spelling bee story and an article about Florida manatees.', passages: [
+
+    { id: 'pt5-a', kind: 'literary', title: 'The Word I Knew',
+      text: `I knew the word. That was the worst part.
+
+When Mr. Okafor said "necessary," I could see it in my head, every letter lined up like soldiers. But my mouth felt as dry as sand, and the whole gym was staring at me. My hands were sweating. I took a breath and began. "N-E-C-C-E-S-S-A-R-Y."
+
+Ding. The little bell rang, and my stomach dropped to my sneakers.
+
+"I'm sorry, that is incorrect," said Mr. Okafor gently. I walked off the stage with my face burning. I did not look at anyone, not even my best friend, Lily, who was clapping anyway.
+
+In the hallway, I sat on a bench and stared at the floor. My dad found me there. He did not say, "It's okay," which is what everyone says. Instead, he sat down next to me and said, "That was brave. Most people would never stand on that stage."
+
+"But I lost," I said.
+
+"You lost one word," he said. "You did not lose the whole bee. And you know what? You will never misspell 'necessary' again."
+
+I thought about that. He was right. The word had burned itself into my brain, extra C and all. I almost smiled.
+
+That night, I wrote "necessary" fifty times in my notebook. Next year, I told myself, I would be ready.`,
+      items: [
+        MC('narrator', 'How does telling the story from the narrator\'s point of view help the reader?', ['The reader learns the narrator\'s private thoughts and feelings.', 'The reader learns what every character is thinking.', 'The reader sees the story from far away.', 'The reader learns only what happens, not how it feels.'], 0, 'The narrator says "I," so we know what she thinks and feels, such as being nervous and embarrassed.'),
+        MC('figurative', 'The narrator says her "mouth felt as dry as sand." What does this show?', ['She was very nervous.', 'She had been eating at the beach.', 'She was thirsty because of the weather.', 'She was bored.'], 0, 'A dry mouth is a sign of nerves, and the simile makes the feeling clear.'),
+        MC('theme', 'Which message is the best theme of this story?', ['Being brave and learning from a mistake matters more than winning.', 'You should never enter a spelling bee.', 'Friends are more important than family.', 'Only some words are necessary.'], 0, 'Her dad praises her bravery, and she decides to be ready next year.'),
+        TWO('plot',
+          { question: 'Part A: How do the narrator\'s feelings change by the end of the story?', options: ['She goes from embarrassed to determined.', 'She goes from proud to angry.', 'She goes from bored to excited.', 'She goes from confident to afraid.'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from the story best supports your answer in Part A?', options: ['Next year, I told myself, I would be ready.', 'My hands were sweating.', 'I walked off the stage with my face burning.', 'I did not look at anyone, not even my best friend, Lily, who was clapping anyway.'], correctIndex: 0 },
+          'Telling herself she would be ready next year shows she is determined, not just embarrassed.'),
+        MULTI('plot', 'Choose TWO details that show the narrator\'s dad is supportive.', ['He told her that standing on the stage was brave.', 'He reminded her that she lost one word, not the whole bee.', 'He rang the bell.', 'He said she would never spell anything wrong again.', 'He told her she should have practiced more.'], [0, 1], 'His words about bravery and about losing only one word are meant to comfort her.')
+      ] },
+
+    { id: 'pt5-b', kind: 'informational', title: 'Manatees: Gentle Giants of Florida',
+      text: `## A Big, Gentle Animal
+A Florida manatee can grow to about ten feet long and weigh over a thousand pounds. Even so, manatees are slow, peaceful animals. They have no sharp teeth or claws, and they spend their days swimming slowly, resting, and eating.
+
+## What Manatees Eat
+Manatees are herbivores, which means they eat only plants. They graze on sea grass and other water plants. A manatee may spend six to eight hours a day eating, and a large one can eat about a tenth of its body weight in plants each day.
+
+## A Need for Warm Water
+Manatees have very little body fat, so they cannot stand cold water. When the water in the Gulf and the Atlantic cools in winter, manatees move to warm places, such as springs that stay the same temperature all year. Hundreds gather in some springs, which is why people visit Florida's springs to see them.
+
+## Dangers and Help
+Manatees breathe air, so they must rise to the surface every few minutes. This puts them at risk from boats. Many manatees carry scars from propellers. To protect them, Florida has set up slow-speed zones where boats must slow down. Boaters can help by watching for the round snouts and flat tails that rise above the water.`,
+      items: [
+        MC('text-features', 'Which section would a reader use to find out why manatees gather in springs in the winter?', ['A Need for Warm Water', 'A Big, Gentle Animal', 'What Manatees Eat', 'Dangers and Help'], 0, 'That section explains that manatees cannot stand cold water and move to warm springs.'),
+        MC('central-idea', 'What is the central idea of this passage?', ['Manatees are large, gentle plant-eaters that need warm water and protection from boats.', 'Manatees are dangerous to boaters.', 'Springs are the best place to find sea grass.', 'Florida has more manatees than any other animal.'], 0, 'Each section adds to the idea that manatees are gentle animals with particular needs.'),
+        MC('context-clues', 'What does the word "herbivores" mean as it is used in the second section?', ['Animals that eat only plants', 'Animals that eat only fish', 'Animals that live in warm water', 'Animals that sleep all day'], 0, 'The sentence explains it: herbivores "eat only plants."'),
+        TWO('claim-evidence',
+          { question: 'Part A: Why are boats a danger to manatees?', options: ['Manatees must come to the surface to breathe, where boats can hit them.', 'Boats make the water too warm.', 'Boats eat the sea grass.', 'Manatees are afraid of loud noises.'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from the passage best supports your answer in Part A?', options: ['Manatees breathe air, so they must rise to the surface every few minutes.', 'They have no sharp teeth or claws, and they spend their days swimming slowly, resting, and eating.', 'Manatees have very little body fat, so they cannot stand cold water.', 'To protect them, Florida has set up slow-speed zones where boats must slow down.'], correctIndex: 0 },
+          'Because manatees breathe air, they have to rise to the surface, which puts them near boats.'),
+        MULTI('central-idea', 'Choose TWO details that show manatees are gentle.', ['They have no sharp teeth or claws.', 'They are slow, peaceful animals.', 'They weigh over a thousand pounds.', 'Many of them carry scars from propellers.', 'They can eat about a tenth of their body weight each day.'], [0, 1], 'Having no sharp teeth or claws and being slow and peaceful both show they are gentle.')
+      ] }
+  ] },
+
+  // ─────────────────────────────────────────────────────────────────────────
+  { id: 'pt-6', title: 'Practice Test 6', emoji: '🖐️', blurb: 'A poem about a grandfather and two articles about recess.', passages: [
+
+    { id: 'pt6-a', kind: 'poetry', title: 'Grandpa\'s Hands',
+      text: `My grandpa's hands are weathered maps,
+With lines like rivers on a plain.
+They show the roads he used to walk
+Through sunshine, wind, and summer rain.
+
+These hands once fixed a broken swing,
+And planted beans in rows so neat.
+They taught me how to tie my shoes
+And how to whistle on the street.
+
+Now when I hold his hand in mine,
+It feels like holding home.
+His fingers, strong and kind and slow,
+Say, "You are never alone."`,
+      items: [
+        MC('figurative', 'The speaker says, "My grandpa\'s hands are weathered maps." What does this metaphor suggest?', ['His hands show the long life he has lived.', 'His hands are made of paper.', 'His hands are cold from the weather.', 'He draws maps for a living.'], 0, 'The lines on his hands are compared to rivers and roads, which stand for the places and years he has known.'),
+        MC('poetry', 'Which pair of words rhyme in the first stanza?', ['plain and rain', 'maps and lines', 'walk and wind', 'show and roads'], 0, 'Lines 2 and 4 end with "plain" and "rain."'),
+        MC('theme', 'Which statement best expresses the theme of the poem?', ['The love and care of family can make us feel safe and at home.', 'Growing old is sad.', 'Everyone should learn to whistle.', 'Maps are the best way to find your way home.'], 0, 'The poem ends with holding Grandpa\'s hand and feeling at home.'),
+        TWO('poetry',
+          { question: 'Part A: How does the speaker feel when holding Grandpa\'s hand?', options: ['Safe and loved', 'Bored and restless', 'Worried and alone', 'Proud and boastful'], correctIndex: 0 },
+          { question: 'Part B: Which line from the poem best supports your answer in Part A?', options: ['It feels like holding home.', 'With lines like rivers on a plain.', 'And planted beans in rows so neat.', 'These hands once fixed a broken swing,'], correctIndex: 0 },
+          'Comparing the hand-holding to "holding home" shows a feeling of safety and love.'),
+        MULTI('poetry', 'Choose TWO things that Grandpa\'s hands did for the speaker, according to the second stanza.', ['Taught the speaker to tie shoes', 'Taught the speaker to whistle', 'Built a house of sand', 'Painted the speaker\'s room', 'Drove the speaker to school'], [0, 1], 'The second stanza says the hands taught the speaker to tie shoes and to whistle.')
+      ] },
+
+    { id: 'pt6-b', kind: 'paired', title: 'Paired Passages: How Long Should Recess Be?',
+      text: `Text 1: Longer Recess Helps Students
+
+Schools should give students at least thirty minutes of recess every day. After sitting at desks for hours, kids need to move. Running and playing give their bodies a break and help them feel less stressed. Recess is also when children practice sharing, taking turns, and solving problems with friends. Teachers often notice that students come back from recess ready to focus. A longer recess is a small change that could make the whole school day better.
+
+Text 2: Class Time Is Precious
+
+Recess is fun, but a longer recess is not the answer. Students already have lunch, gym, and breaks between classes. Every extra minute outside is a minute away from reading and math, and many students need that time to catch up. Instead of making recess longer, schools should make sure the time students spend in class is used well. Short stretch breaks inside the classroom can give kids the movement they need without losing lessons.`,
+      items: [
+        MC('author-perspective', 'Which statement best describes the author\'s point of view in Text 2?', ['Class time is too valuable to give up for a longer recess.', 'Recess is a waste of time.', 'Students do not need to move during the day.', 'Gym class should be longer.'], 0, 'The author says every extra minute outside is a minute away from reading and math.'),
+        MC('central-idea', 'What is the central idea of Text 1?', ['A longer recess would help students feel better, learn social skills, and focus in class.', 'Teachers should not give homework.', 'Recess should be shorter than lunch.', 'Children should play only with friends.'], 0, 'The author lists several benefits of a longer recess.'),
+        MC('compare-accounts', 'On which point do the authors of both texts seem to agree?', ['Students benefit from chances to move during the school day.', 'Recess should be longer.', 'Students have too many breaks.', 'Math is more important than reading.'], 0, 'Text 1 says kids need to move, and Text 2 suggests stretch breaks to give kids the movement they need.'),
+        TWO('claim-evidence',
+          { question: 'Part A: What does the author of Text 2 suggest instead of a longer recess?', options: ['Short stretch breaks inside the classroom', 'A longer lunch', 'No recess at all', 'More homework'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from Text 2 best supports your answer in Part A?', options: ['Short stretch breaks inside the classroom can give kids the movement they need without losing lessons.', 'Students already have lunch, gym, and breaks between classes.', 'After sitting at desks for hours, kids need to move.', 'Recess is also when children practice sharing, taking turns, and solving problems with friends.'], correctIndex: 0 },
+          'The last sentence of Text 2 names the stretch breaks. (Two of the choices come from Text 1.)'),
+        MULTI('claim-evidence', 'Choose TWO details from Text 1 that support the claim that recess helps students.', ['Running and playing give their bodies a break and help them feel less stressed.', 'Recess is also when children practice sharing, taking turns, and solving problems with friends.', 'Students already have lunch, gym, and breaks between classes.', 'Every extra minute outside is a minute away from reading and math.', 'Short stretch breaks inside the classroom can give kids the movement they need.'], [0, 1], 'The last three choices come from Text 2.')
+      ] }
+  ] },
+
+  // ─────────────────────────────────────────────────────────────────────────
+  { id: 'pt-7', title: 'Practice Test 7', emoji: '🍰', blurb: 'A funny story about a bake sale and an article about Louis Braille.', passages: [
+
+    { id: 'pt7-a', kind: 'literary', title: 'The Lemon Waterfall Cake',
+      text: `Marisol had one job: carry the lemon cake to the school bake sale without dropping it. It was not a hard job. The cake sat on a sturdy plate, and the gym was only two blocks away. Still, her little brother Eli insisted on walking beside her, chattering the whole way.
+
+"Do you think the cake knows it's going to be eaten?" he asked.
+
+"Cakes don't think," said Marisol.
+
+"Then why is it wobbling?"
+
+Marisol glanced down. The cake was, in fact, wobbling. One edge of the frosting had begun to slide. A warm breeze was blowing, and the sun beat down on the sidewalk. The lemon frosting was melting like a snowman in July.
+
+"Hurry," she said. They broke into a jog. By the time they reached the gym, the frosting had run down the sides in sticky yellow streams, and one corner of the cake had a small dent.
+
+Ms. Park, who was running the sale, looked at the cake and tilted her head. "Oh, my," she said. Marisol's cheeks burned. She was sure she had ruined everything.
+
+Then Eli spoke up. "It's a lemon waterfall cake!" he announced. "It's an art cake! It's extra delicious!"
+
+Ms. Park laughed so hard she had to hold the table. She grabbed a marker and made a sign: LEMON WATERFALL CAKE, ONE OF A KIND. She set it beside the plate.
+
+Within ten minutes, the cake was sold to a man who said he had never seen anything so interesting. Marisol stared at her brother. He grinned and shrugged. "Cakes can't think," he said. "But I can."`,
+      items: [
+        MC('figurative', 'The author writes, "The lemon frosting was melting like a snowman in July." What does this comparison show?', ['The frosting was melting quickly in the heat.', 'The frosting was very cold.', 'The frosting looked like snow.', 'The frosting was made of ice.'], 0, 'A snowman in July would melt fast, so the simile shows the frosting melting quickly.'),
+        MC('narrator', 'Which sentence shows that the story is told mostly from Marisol\'s point of view?', ['She was sure she had ruined everything.', 'Eli grinned and shrugged.', 'Ms. Park laughed so hard she had to hold the table.', 'Within ten minutes, the cake was sold to a man.'], 0, 'This sentence tells what Marisol is thinking, which only her point of view can show.'),
+        MC('theme', 'Which statement best expresses a theme of the story?', ['Looking at a problem in a new way can turn it into a success.', 'Little brothers should not go to bake sales.', 'Lemon cake is better than chocolate cake.', 'It is always best to carry food alone.'], 0, 'Eli\'s fresh idea turns a messy cake into something people want.'),
+        TWO('plot',
+          { question: 'Part A: How does Eli help solve the problem?', options: ['He turns the messy cake into something special to sell.', 'He cleans the frosting off the cake.', 'He bakes a new cake.', 'He carries the cake the rest of the way.'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from the story best supports your answer in Part A?', options: ['"It\'s a lemon waterfall cake!" he announced.', 'Marisol\'s cheeks burned.', 'Marisol had one job: carry the lemon cake to the school bake sale without dropping it.', 'They broke into a jog.'], correctIndex: 0 },
+          'Eli gives the messy cake a new name and sells it as art.'),
+        MULTI('plot', 'Choose TWO details that show how the cake changed on the way to the gym.', ['One edge of the frosting had begun to slide.', 'The frosting had run down the sides in sticky yellow streams.', 'The cake sat on a sturdy plate.', 'Ms. Park made a sign.', 'Eli chattered the whole way.'], [0, 1], 'These details describe the cake melting and sliding as they walked.')
+      ] },
+
+    { id: 'pt7-b', kind: 'informational', title: 'Louis Braille and the Dots That Changed Reading',
+      text: `## A Boy Who Loved to Learn
+Louis Braille was born in 1809 in a small town in France. When he was three years old, he hurt his eye with a tool in his father's workshop. The injury led to an infection, and soon Louis lost the sight in both eyes.
+
+At that time, blind children had few chances to go to school. But Louis was bright and curious, and when he was ten, he won a place at a school for blind students in Paris.
+
+## A Problem to Solve
+The students there read books with large, raised letters that they traced with their fingers. The books were huge and heavy, and reading them was very slow. Writing was nearly impossible.
+
+Then a soldier named Charles Barbier visited the school. He had invented a code of raised dots and dashes that soldiers could read at night without light. The code used twelve dots, which was too many for a fingertip to feel at once.
+
+## A Better Idea
+Louis, only fifteen, studied the code and simplified it. He used just six dots, arranged in two columns of three. By using different combinations of those six dots, he could stand for every letter of the alphabet, as well as numbers and punctuation marks.
+
+Over time, blind people around the world adopted the system, which was named braille in his honor. Today, braille is used in many languages. You may have seen braille on elevator buttons, signs, and food packages.`,
+      items: [
+        MC('text-features', 'Which section explains why the old way of reading was a problem for blind students?', ['A Problem to Solve', 'A Boy Who Loved to Learn', 'A Better Idea', 'None of the sections'], 0, 'That section describes the huge, heavy books and how slow reading and writing were.'),
+        MC('central-idea', 'What is the central idea of this passage?', ['Louis Braille, who was blind, created a system of raised dots that let blind people read and write.', 'Soldiers needed a code to read at night.', 'Paris has many schools for the blind.', 'Books used to have raised letters.'], 0, 'The passage tells how Louis Braille solved a problem with a new system that is still used today.'),
+        MC('word-parts', 'In the second section, the word "impossible" has the prefix im-. What does "impossible" mean?', ['Not possible', 'Very possible', 'Possible again', 'Almost possible'], 0, 'The prefix im- means "not," so impossible means not possible.'),
+        TWO('claim-evidence',
+          { question: 'Part A: Why was Charles Barbier\'s code hard for blind readers to use?', options: ['It had too many dots to feel at once.', 'It was written in a different language.', 'It could only be read at night.', 'It did not have any letters.'], correctIndex: 0 },
+          { question: 'Part B: Which sentence from the passage best supports your answer in Part A?', options: ['The code used twelve dots, which was too many for a fingertip to feel at once.', 'The books were huge and heavy, and reading them was very slow.', 'He had invented a code of raised dots and dashes that soldiers could read at night without light.', 'He used just six dots, arranged in two columns of three.'], correctIndex: 0 },
+          'The passage says the twelve dots were too many for a fingertip to feel at once.'),
+        MULTI('central-idea', 'Choose TWO details that show Louis Braille\'s system was successful.', ['Blind people around the world adopted the system.', 'Braille is used in many languages today.', 'Louis lost the sight in both eyes.', 'Louis won a place at a school in Paris.', 'Charles Barbier invented a code for soldiers.'], [0, 1], 'Being adopted around the world and used in many languages today shows it worked well.')
+      ] }
   ] }
 
   ];

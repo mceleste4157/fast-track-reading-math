@@ -97,7 +97,7 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
   The page also drills spelling-list words (`wordStats`) as "What does ___ mean?" cards. Review XP: 3 per first-try right answer, once a day (`reviewXpDate`).
 - **Fluency** (`fluency.html`, `fluency.js`): child reads a short story passage aloud, a grown-up counts missed words; `fluencyLog` keeps the last 40 readings {d,id,w,s,e,c,r}. WCPM = (words - missed) / minutes.
   Grade-4 median norms (94/112/123 fall/winter/spring) are only a guide. +10 XP once a day (`fluencyXpDate`). No microphone is used.
-- **Practice tests** (`practice-test.html`, `practice-tests.js`): 3 tests x 2 passages x 5 items (mc, two-part A/B, choose-two). Part B options must be word-for-word from the passage (check.js enforces it).
+- **Practice tests** (`practice-test.html`, `practice-tests.js`): 7 tests x 2 passages x 5 items (mc, two-part A/B, choose-two); a `## Heading` line in a passage shows as a section heading. Part B options must be word-for-word from the passage (check.js enforces it).
   Results go to `ptHistory` (last 20: {id,d,c,n,pct,s,k:{skill:[right,total]}}); +20 XP once a day (`ptXpDate`). To add a test, copy the shape of an existing one; skill ids come from skills-data.js.
 - **Talk About It** (`discussion.js`): 3 questions per chapter (check.js requires them for every chapter) and 3 general questions for other stories. Shown in parent.html and as one random question on results.html.
 - parent.html has "Test Prep" and "Talk About It" sections. check.js section 2h tests all of this.
