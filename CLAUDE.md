@@ -75,7 +75,9 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 
 ## Reading Skills Coach
 - `skills.html` (hub) + `skills-quiz.html` (rounds). Content: `skills-data.js` (13 FAST grade-4 skills + the three question banks),
-  `skills-literary.js` and `skills-informational.js` (passage rounds). All original text; `scripts/check.js` validates keys.
+  `skills-literary.js` and `skills-informational.js` (passage rounds); `skills-more.js`, `skills-poetry.js` and `skills-extra.js` add more rounds/questions
+  on top (they must load after the first three, and every skills file must be in check.js section 2c, sw.js, index.html and both skills pages).
+  Passage markup also supports `- ` bullet and `1. ` numbered list blocks. All original text; `scripts/check.js` validates keys.
 - Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
   results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 

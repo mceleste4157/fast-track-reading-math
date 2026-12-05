@@ -36,6 +36,8 @@
     .passage-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--purple); margin-bottom: 8px; }
     .passage p { font-size: 1.08rem; line-height: 1.75; margin-bottom: 12px; }
     .passage p:last-child { margin-bottom: 0; }
+    .passage ul, .passage ol { margin: 0 0 12px 24px; font-size: 1.08rem; line-height: 1.75; }
+    .passage li { margin-bottom: 4px; }
     .passage h3 { font-size: 1.15rem; font-weight: 800; margin: 6px 0 8px; color: var(--blue); }
     .passage .caption { font-size: 0.92rem; font-style: italic; color: var(--muted); background: #f3f4f6; border-left: 4px solid var(--blue); padding: 8px 12px; border-radius: 6px; }
     .passage.poem p { white-space: pre-line; font-size: 1.12rem; line-height: 1.9; text-align: center; }
@@ -91,6 +93,7 @@
   <script src="skills-informational.js"></script>
   <script src="skills-more.js"></script>
   <script src="skills-poetry.js"></script>
+  <script src="skills-extra.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -144,6 +147,9 @@
       const body = p.text.split(/\n\s*\n/).map(block => {
         if (/^# /.test(block)) return '<h3>' + fmt(block.replace(/^# /, '')) + '</h3>';
         if (/^Caption:/.test(block)) return '<p class="caption">🖼️ ' + fmt(block.replace(/^Caption:\s*/, '')) + '</p>';
+        const lines = block.split('\n');
+        if (lines.length > 1 && lines.every(l => /^- /.test(l))) return '<ul>' + lines.map(l => '<li>' + fmt(l.replace(/^- /, '')) + '</li>').join('') + '</ul>';
+        if (lines.length > 1 && lines.every(l => /^\d+\. /.test(l))) return '<ol>' + lines.map(l => '<li>' + fmt(l.replace(/^\d+\. /, '')) + '</li>').join('') + '</ol>';
         return '<p>' + fmt(block) + '</p>';
       }).join('');
       return '<div class="passage' + (kind === 'poem' ? ' poem' : '') + '"><div class="passage-label">' + esc(p.label || 'Read') + '</div>' + body + '</div>';
