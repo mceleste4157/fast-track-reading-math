@@ -56,7 +56,25 @@
     'wright-brothers-2': ['Why did the brothers think control was a bigger problem than a strong engine?', 'How did watching birds and twisting a box give Wilbur an idea?', 'How did the brothers learn from others, like Lilienthal and the Smithsonian?'],
     'wright-brothers-3': ['Why did the brothers choose Kitty Hawk? What made it hard to live there?', 'How did they react when the 1901 glider failed? What did they do next?', 'Why was the wind tunnel a turning point?'],
     'wright-brothers-4': ['Why did the Wright brothers build their own engine and propellers?', 'Why was Charlie Taylor important to the project?', 'The chapter says a propeller is like a spinning wing. Explain what that means.'],
-    'wright-brothers-5': ['What happened on December 17, 1903? Tell it in order.', 'Why was a 12-second flight such a big deal?', 'The chapter ends with the Moon and the Smithsonian. Why did the author include those?']
+    'wright-brothers-5': ['What happened on December 17, 1903? Tell it in order.', 'Why was a 12-second flight such a big deal?', 'The chapter ends with the Moon and the Smithsonian. Why did the author include those?'],
+
+    'florida-story-1': ['How did the Calusa live? How was that different from the Timucua?', 'Why do you think the Calusa built mounds and canals from shells?', 'What would you want to ask an archaeologist about Florida\'s first people?'],
+    'florida-story-2': ['How did Florida get its name?', 'The Fountain of Youth is a legend. How can you tell a legend from a fact?', 'Why is St. Augustine called the oldest city founded by Europeans that has been lived in ever since?'],
+    'florida-story-3': ['Why was coquina such a good stone for building a fort?', 'Why did people escape to Fort Mose? What does that tell you about what freedom meant to them?', 'How are the Castillo and Fort Mose alike, and how are they different?'],
+    'florida-story-4': ['Put these in order: the treaty, becoming a territory, choosing Tallahassee, becoming a state.', 'Why was Tallahassee chosen as the capital?', 'How did the Seminole people respond to being forced to leave? Where do their descendants live today?'],
+    'florida-story-5': ['How did Henry Flagler\'s railroad change Florida?', 'Why did so many people begin moving to Florida in the 1900s?', 'What does the last paragraph mean when it says "the story is still being written"?'],
+
+    'library-map-1': ['How does Juno feel when she finds the map? How do you know?', 'Why does Juno hide the map instead of telling Mr. Bell?', 'What do you think Mr. Bell knows? What makes you think so?'],
+    'library-map-2': ['What do the compass rose, legend, and scale on a map tell you?', 'If one inch on a map equals 100 steps, how far is something that is 3 inches away?', 'Why do Juno and Ravi decide not to ask Mr. Bell yet? Do you agree?'],
+    'library-map-3': ['What mistake did Juno make, and how did Ravi respond?', 'What does the way Ravi acts tell you about him as a friend?', 'What do you predict Dana knows?'],
+    'library-map-4': ['Why does Juno let Dana join them? How is Juno changing?', 'How did Dana solve the riddle?', 'The author adds a thunderstorm. How does it add to the mood?'],
+    'library-map-5': ['How did the clues lead the friends to the time capsule?', 'What does Mr. Bell mean by "Hope is the best hiding place"?', 'What is the theme of the whole story? What would you put in a time capsule?'],
+
+    'jane-goodall-1': ['What things in Jane\'s childhood helped her become a scientist?', 'What does the henhouse story tell you about her?', 'Why was her mother\'s advice important?'],
+    'jane-goodall-2': ['How did Jane get to Africa? What does that show about her?', 'Why did Dr. Leakey choose Jane even though she had no college degree?', 'This chapter is told in time order. Which words or dates show that?'],
+    'jane-goodall-3': ['Why did the chimpanzees run away from Jane at first? What did she do about it?', 'Why did Jane give the chimpanzees names? Do you agree with her choice?', 'What does this chapter show about patience?'],
+    'jane-goodall-4': ['Why was it such a surprise that David Greybeard made a tool?', 'How did Jane\'s discoveries change what people thought about animals?', 'What does the simile "like a lightning bolt" help you understand?'],
+    'jane-goodall-5': ['Why did Jane leave the forest to travel and speak? Was that a good choice?', 'What is Roots & Shoots? What could your class do for it?', 'What theme does Jane\'s life show? Which details prove it?']
   };
 
   var STORY_TOPICS = { fiction: 1, character: 1, folktale: 1, humor: 1, mystery: 1, fantasy: 1, poetry: 1 };

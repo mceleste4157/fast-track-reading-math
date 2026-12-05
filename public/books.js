@@ -18,7 +18,13 @@ const BOOKS = [
   { id: 'robot-club', title: 'Marcus and the Robot Club', kind: '🤖 School story', emoji: '🤖', color: '#ea580c',
     blurb: 'Marcus joins the robotics club. His robot will not roll, his team is upset, and he has to learn what really makes a good engineer.' },
   { id: 'wright-brothers', title: 'Wilbur and Orville Wright: Dreamers of Flight', kind: '✈️ True story', emoji: '✈️', color: '#ca8a04',
-    blurb: 'The true story of two bicycle makers from Ohio who figured out how to fly, from a toy helicopter to Kitty Hawk.' }
+    blurb: 'The true story of two bicycle makers from Ohio who figured out how to fly, from a toy helicopter to Kitty Hawk.' },
+  { id: 'florida-story', title: 'Florida Through Time', kind: '🏰 True history', emoji: '🏰', color: '#b45309',
+    blurb: 'From the Calusa and Timucua to St. Augustine, Fort Mose, statehood, railroads, and rockets: the story of Florida in five chapters.' },
+  { id: 'library-map', title: 'Juno and the Library Map', kind: '🗺️ Adventure', emoji: '🗺️', color: '#4f46e5',
+    blurb: 'Juno finds a hand-drawn map hidden in the library wall. Where does it lead, and who else is following the clues?' },
+  { id: 'jane-goodall', title: 'Jane Goodall: Friend of the Chimpanzees', kind: '🦍 True story', emoji: '🦍', color: '#c2410c',
+    blurb: 'The true story of a girl with a toy chimpanzee who traveled to Africa, watched wild chimps, and changed how we see animals.' }
 ];
 
 // The chapters of a book, in order. `stories` can be the full STORIES list or STORIES_META.

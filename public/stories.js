@@ -32981,6 +32981,1608 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     "recap": "In 1902, the Wrights’ new glider flew about a thousand times and showed that they had solved the problem of control. With mechanic Charlie Taylor, they built a light engine, and they designed spinning propellers. By fall 1903, their powered Flyer was ready."
   },
 
+  // ── NEW ── florida-story-1
+  {
+    "id": "florida-story-1",
+    "title": "Florida Through Time · Ch. 1: The First Floridians",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 321,
+    "readTimeMin": 2,
+    "text": "Long before there were highways, theme parks, or even a state called Florida, people were already living here. Scientists called **archaeologists** dig up old tools, bones, and pottery to learn about the past, and their discoveries show that the first people arrived in Florida more than twelve thousand years ago. These early Floridians were hunters. They followed large animals across the land and used tools made of stone and bone.\n\nAs the centuries passed, the climate changed and people changed with it. Their **ancestors** settled in villages, fished in the rivers and bays, and gathered nuts and berries. By about five hundred years ago, many different Native American groups lived across the land that is now Florida. Each group had its own language, leaders, and **customs**.\n\nThe Calusa lived along the southwest coast, near the places we now call Fort Myers and Charlotte Harbor. They did not farm, because the sea gave them everything they needed. They were skilled fishers who wove nets from palm fibers and paddled dugout canoes. The Calusa piled up the shells from their meals, year after year, until the piles became enormous **mounds**. Some mounds were tall enough to build houses on. The Calusa even dug **canals** through the land so their canoes could travel from place to place.\n\nIn the north, the Timucua lived in villages and grew corn, beans, and squash. Their houses were built from wood and palm leaves, and many villages had a large, round council house where leaders met. Farther south, along the southeast coast, lived the Tequesta, who fished and hunted along the bay where Miami stands today.\n\nThese Native American peoples knew Florida well. They knew where the best fishing grounds were, which plants were good for food or medicine, and how to read the weather. Everything was about to change, though. In the early 1500s, ships carrying strangers from far across the ocean would appear on the horizon.",
+    "vocabulary": [
+      {
+        "word": "archaeologists",
+        "definition": "Scientists who study the past by digging up and examining old objects.",
+        "example": "Archaeologists found pottery buried in the sand."
+      },
+      {
+        "word": "ancestors",
+        "definition": "Family members who lived long ago, before your grandparents.",
+        "example": "Her ancestors came to the country by ship."
+      },
+      {
+        "word": "mounds",
+        "definition": "Large piles of earth, shells, or other material.",
+        "example": "Ants built mounds all over the yard."
+      },
+      {
+        "word": "canals",
+        "definition": "Long, narrow channels dug in the ground for boats or water.",
+        "example": "Boats traveled along the canals."
+      },
+      {
+        "word": "customs",
+        "definition": "Traditional ways of doing things that a group of people share.",
+        "example": "Eating together is a custom in many families."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Many Native American groups, each with its own way of life, lived in Florida for thousands of years before Europeans arrived.",
+          "Archaeologists work only in Florida.",
+          "The Calusa invented the canoe.",
+          "Florida had no people until the 1500s."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the early peoples of Florida and how they lived."
+      },
+      {
+        "question": "Why did the Calusa not need to farm?",
+        "options": [
+          "The sea gave them what they needed, such as fish.",
+          "They did not like vegetables.",
+          "The soil was too cold.",
+          "They traded for all their food."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the Calusa did not farm because the sea gave them everything they needed."
+      },
+      {
+        "question": "How are the Calusa and the Timucua different?",
+        "options": [
+          "The Calusa depended on fishing, while the Timucua grew corn, beans, and squash.",
+          "The Calusa lived in the north, and the Timucua lived in the south.",
+          "The Calusa built houses, and the Timucua did not.",
+          "There is no difference."
+        ],
+        "correctIndex": 0,
+        "explanation": "The Calusa fished along the southwest coast; the Timucua farmed in the north."
+      },
+      {
+        "question": "What does the word \"mounds\" mean in \"the piles became enormous mounds\"?",
+        "options": [
+          "Large piles",
+          "Tiny holes",
+          "Wooden boats",
+          "Flat floors"
+        ],
+        "correctIndex": 0,
+        "explanation": "The shells were piled up until they formed big hills."
+      },
+      {
+        "question": "Why does the author end by describing ships appearing on the horizon?",
+        "options": [
+          "To show that big changes for the people of Florida were coming",
+          "To explain how boats are built",
+          "To tell a joke",
+          "To describe the weather"
+        ],
+        "correctIndex": 0,
+        "explanation": "The last paragraph says \"Everything was about to change\" and leads into the next chapter."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 1
+  },
+
+  // ── NEW ── florida-story-2
+  {
+    "id": "florida-story-2",
+    "title": "Florida Through Time · Ch. 2: A Land of Flowers",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 333,
+    "readTimeMin": 2,
+    "text": "In the spring of 1513, a Spanish **explorer** named Juan Ponce de León sailed along the coast of a land he had never seen before. His ships landed on the east coast of what is now Florida, near the time of the Easter celebration. In Spanish, the Easter season is called Pascua Florida, which means \"feast of flowers.\" Ponce de León saw green, flowering land, and he named it La Florida, \"the flowery land.\" That is how our state got its name.\n\nYou may have heard that Ponce de León came to Florida to find the Fountain of Youth, a **legend** about a spring that could make old people young. This is a popular story, but no record from his own time shows that he was looking for one. He was really looking for new land, gold, and power for Spain.\n\nHe returned in 1521 with settlers, but the Calusa **defended** their homeland. In a fight, Ponce de León was badly wounded by an arrow, and he soon died. The Spanish **colony** failed.\n\nOther explorers followed, and contact with Europeans was hard on Florida's Native Americans. Many people died of diseases such as smallpox, which they had never met before and could not fight. There were also battles over land.\n\nSpain did not give up. In 1565, a Spanish admiral named Pedro Menéndez de Avilés sailed to northeast Florida with ships full of soldiers and settlers. He chose a spot beside a bay, and on September 8 he founded a **settlement**. He named it St. Augustine, because he had first sighted land on the feast day of Saint Augustine.\n\nThe settlement survived. Today, St. Augustine is the oldest city in the United States that was founded by Europeans and has been lived in ever since. It is older than Jamestown, Virginia, by forty-two years, and older than the Pilgrims' landing at Plymouth by fifty-five. When you walk its narrow streets, you are walking through more than four hundred and fifty years of history.",
+    "vocabulary": [
+      {
+        "word": "explorer",
+        "definition": "A person who travels to unknown places to learn about them.",
+        "example": "The explorer drew a map of the coast."
+      },
+      {
+        "word": "legend",
+        "definition": "A very old story that many people tell but that may not be true.",
+        "example": "The legend says a dragon lives in the lake."
+      },
+      {
+        "word": "defended",
+        "definition": "Protected something from attack.",
+        "example": "The soldiers defended the castle."
+      },
+      {
+        "word": "settlement",
+        "definition": "A small community in a new place.",
+        "example": "The settlement had a few wooden houses."
+      },
+      {
+        "word": "colony",
+        "definition": "An area ruled by another country that is far away.",
+        "example": "The island was once a colony of Spain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did Florida get its name?",
+        "options": [
+          "Ponce de León named it \"the flowery land\" in Spanish.",
+          "A queen chose the name.",
+          "It was named after a river.",
+          "The Calusa named it."
+        ],
+        "correctIndex": 0,
+        "explanation": "He saw flowering land near the Pascua Florida season and called it La Florida."
+      },
+      {
+        "question": "What does the author say about the Fountain of Youth story?",
+        "options": [
+          "It is a popular legend, but no record from his time shows he was looking for it.",
+          "It was the main reason for his trip.",
+          "It was a real spring that he found.",
+          "It was written in his journal."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says it is a popular story, but no record shows he was searching for one."
+      },
+      {
+        "question": "What happened to the Native Americans after Europeans arrived?",
+        "options": [
+          "Many died from new diseases, and there were battles over land.",
+          "They moved to Spain.",
+          "They became explorers.",
+          "Nothing changed for them."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains that diseases and fights hurt Florida's Native Americans."
+      },
+      {
+        "question": "What does the word \"legend\" mean in this chapter?",
+        "options": [
+          "An old story people tell that may not be true",
+          "A kind of ship",
+          "A famous soldier",
+          "A type of flower"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Fountain of Youth is described as a legend about a spring."
+      },
+      {
+        "question": "Why is St. Augustine important?",
+        "options": [
+          "It is the oldest city in the United States founded by Europeans that has been lived in ever since.",
+          "It is the biggest city in Florida.",
+          "It was the first state capital.",
+          "It was founded by the Pilgrims."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text calls it the oldest such city and compares it with Jamestown and Plymouth."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 2,
+    "recap": "Florida’s first people arrived more than twelve thousand years ago. By about five hundred years ago, groups such as the Calusa, the Timucua, and the Tequesta lived across the land, each with its own way of life. Then ships from across the ocean began to appear."
+  },
+
+  // ── NEW ── florida-story-3
+  {
+    "id": "florida-story-3",
+    "title": "Florida Through Time · Ch. 3: A Fort of Shell Stone",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 330,
+    "readTimeMin": 2,
+    "text": "St. Augustine had many enemies. Pirates raided the town, and the English, who had colonies to the north, wanted Florida for themselves. In 1668, pirates attacked St. Augustine and killed or wounded many people. The Spanish decided they needed a stronger **fortress**.\n\nBuilding began in 1672 on a fort called the Castillo de San Marcos. It took about twenty-three years to finish. The builders used a special stone called **coquina**, which means \"tiny shells\" in Spanish. Coquina is made of millions of small seashells that are naturally pressed and glued together over thousands of years. It is soft enough to cut with a saw, and it hardens when it is **exposed** to air.\n\nThe fort's builders discovered an amazing thing about coquina. When a cannonball struck the walls, it did not shatter the stone. Instead, the ball sank into the soft stone and stuck, like a pebble pressed into clay. The fort's walls were thick and strong, and they stood up to attack after attack.\n\nInside the Castillo, there was space for hundreds of people. When an enemy army came, families from the town could take shelter within the walls. The Castillo was attacked more than once, but it was never captured in battle. It still stands in St. Augustine today, and visitors can walk along its walls and see its cannons.\n\nSpanish Florida was also home to a different kind of **refuge**. In the 1700s, enslaved people in the English colonies to the north heard that Spain would give freedom to those who escaped to Florida and agreed to join the Catholic Church. Many made the dangerous journey.\n\nIn 1738, the Spanish governor allowed these free people to build their own town, called Fort Mose, just north of St. Augustine. It is considered the first legally sanctioned free Black settlement in what is now the United States. The people of Fort Mose farmed, served in the **militia**, and helped defend St. Augustine. Today the site is a state park.",
+    "vocabulary": [
+      {
+        "word": "fortress",
+        "definition": "A strong building with thick walls built to protect people from attack.",
+        "example": "The fortress was built on a hill."
+      },
+      {
+        "word": "coquina",
+        "definition": "A soft stone made of tiny shells pressed together.",
+        "example": "The old wall was made of coquina."
+      },
+      {
+        "word": "exposed",
+        "definition": "Left open to something, with no cover.",
+        "example": "The paint faded because it was exposed to the sun."
+      },
+      {
+        "word": "refuge",
+        "definition": "A place of safety from danger.",
+        "example": "The cave was a refuge during the storm."
+      },
+      {
+        "word": "militia",
+        "definition": "A group of ordinary people trained to fight when needed.",
+        "example": "The town's militia helped defend the walls."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did the Spanish build the Castillo de San Marcos?",
+        "options": [
+          "They needed a stronger fortress to protect St. Augustine from pirates and enemies.",
+          "They wanted a place to store food.",
+          "They wanted a tourist attraction.",
+          "They wanted to hide treasure."
+        ],
+        "correctIndex": 0,
+        "explanation": "After the 1668 pirate attack, the Spanish decided to build a stronger fort."
+      },
+      {
+        "question": "Why was coquina a good material for the fort?",
+        "options": [
+          "Cannonballs sank into the soft stone instead of breaking it.",
+          "It could not be cut.",
+          "It was very light.",
+          "It was shiny, which scared enemies."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the ball sank into the soft stone and stuck."
+      },
+      {
+        "question": "What does \"refuge\" mean in \"a different kind of refuge\"?",
+        "options": [
+          "A place of safety",
+          "A kind of weapon",
+          "A large ship",
+          "A wooden wall"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fort Mose gave safety and freedom to people who escaped."
+      },
+      {
+        "question": "Which detail from the chapter supports the idea that Fort Mose was important?",
+        "options": [
+          "It is considered the first legally sanctioned free Black settlement in what is now the United States.",
+          "It is a state park today.",
+          "It was north of St. Augustine.",
+          "It had farms."
+        ],
+        "correctIndex": 0,
+        "explanation": "That detail explains why historians value Fort Mose."
+      },
+      {
+        "question": "How is the Castillo different from Fort Mose?",
+        "options": [
+          "The Castillo was a large stone fortress, while Fort Mose was a small town of free people who also helped defend the area.",
+          "The Castillo was in the north, and Fort Mose was in the south.",
+          "The Castillo was built by pirates.",
+          "Fort Mose was built from coquina."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text describes the Castillo as a strong fort, and Fort Mose as a community of free people."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 3,
+    "recap": "Ponce de León named Florida in 1513, but his colony failed. Contact with Europeans was hard on Native Americans, with new diseases and battles. In 1565, Spain founded St. Augustine, which became the oldest European-founded city in the United States that has been lived in ever since."
+  },
+
+  // ── NEW ── florida-story-4
+  {
+    "id": "florida-story-4",
+    "title": "Florida Through Time · Ch. 4: From Territory to State",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 313,
+    "readTimeMin": 2,
+    "text": "For almost three hundred years, Florida belonged to Spain, except for a short time under Great Britain. By the early 1800s, though, Spain was weak and could no longer protect its colony. The United States wanted Florida, partly because it was a place where enslaved people escaped, and partly to make its southern border safer.\n\nIn 1819, Spain and the United States signed a **treaty**. A treaty is an official agreement between countries. Spain gave Florida to the United States, and the change took effect in 1821. Florida became a United States **territory**. A territory is an area that belongs to a country but is not yet a state.\n\nAt first, Florida had two main towns: St. Augustine in the east and Pensacola in the west. They were far apart, and it took weeks to travel between them. The government chose a new **capital** in the middle: a site called Tallahassee. A capital is the city where a government meets. Tallahassee was chosen in 1824, and it is still Florida's capital today.\n\nAs more settlers arrived, they wanted more land. But Native Americans were already living there, including the Seminole people. The Seminoles were made up of groups who had moved south from other places along with Native peoples who had always lived in Florida. They did not want to leave their homes.\n\nThe United States and the Seminoles fought three wars between 1816 and 1858. The government pushed most Seminoles to move west to Oklahoma. But a small number of Seminoles refused to go. They moved deep into the Everglades, where soldiers could not easily follow, and they never **surrendered**. Today, their **descendants** are the Seminole Tribe of Florida and the Miccosukee Tribe, and they still live in Florida.\n\nOn March 3, 1845, Florida became the 27th state of the United States. Tallahassee remained its capital, and Florida began a new chapter.",
+    "vocabulary": [
+      {
+        "word": "treaty",
+        "definition": "An official agreement between countries.",
+        "example": "The two countries signed a peace treaty."
+      },
+      {
+        "word": "territory",
+        "definition": "An area that belongs to a country but is not yet a state.",
+        "example": "Alaska was a territory before it became a state."
+      },
+      {
+        "word": "capital",
+        "definition": "The city where a state or country's government meets.",
+        "example": "Tallahassee is the capital of Florida."
+      },
+      {
+        "word": "surrendered",
+        "definition": "Gave up to an enemy.",
+        "example": "The army surrendered after the long battle."
+      },
+      {
+        "word": "descendants",
+        "definition": "People who come from a certain ancestor or group, such as children and grandchildren.",
+        "example": "The descendants of the settlers still live in the town."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Florida went from a Spanish colony to a U.S. territory and then a state, and these changes affected Native peoples such as the Seminoles.",
+          "Tallahassee is a small city.",
+          "Spain never owned Florida.",
+          "The Seminoles built the Castillo."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains how Florida changed hands and became a state."
+      },
+      {
+        "question": "Why did the government choose Tallahassee as the capital?",
+        "options": [
+          "It was in the middle, between St. Augustine and Pensacola.",
+          "It was the largest city.",
+          "It was on the ocean.",
+          "It was the oldest town."
+        ],
+        "correctIndex": 0,
+        "explanation": "St. Augustine and Pensacola were far apart, so a middle location was chosen."
+      },
+      {
+        "question": "What is the difference between a territory and a state?",
+        "options": [
+          "A territory belongs to a country but is not yet a state.",
+          "A territory is bigger than a state.",
+          "A territory has no people.",
+          "A territory is another word for a capital."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text defines a territory as an area that belongs to a country but is not yet a state."
+      },
+      {
+        "question": "Which sequence of events is correct?",
+        "options": [
+          "Treaty signed in 1819, Florida became a territory in 1821, Tallahassee chosen in 1824, statehood in 1845",
+          "Statehood in 1845, treaty signed in 1819, Tallahassee chosen in 1824",
+          "Tallahassee chosen in 1824, treaty signed in 1819, territory in 1821",
+          "Territory in 1821, statehood in 1845, treaty in 1819"
+        ],
+        "correctIndex": 0,
+        "explanation": "The dates in the chapter give this order."
+      },
+      {
+        "question": "What does \"descendants\" mean in \"their descendants are the Seminole Tribe of Florida\"?",
+        "options": [
+          "People who come from earlier generations of the group",
+          "People who are leaving",
+          "People who build forts",
+          "People who rule the state"
+        ],
+        "correctIndex": 0,
+        "explanation": "The tribes today are made up of the family members who came after those who stayed."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 4,
+    "recap": "Spain built the Castillo de San Marcos out of coquina, a soft shell stone that cannonballs could not break. Nearby, Fort Mose became a settlement of free people who escaped slavery in the English colonies, with the Spanish governor’s permission."
+  },
+
+  // ── NEW ── florida-story-5
+  {
+    "id": "florida-story-5",
+    "title": "Florida Through Time · Ch. 5: Rails, Rockets, and Roller Coasters",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 331,
+    "readTimeMin": 2,
+    "text": "For a long time, most of Florida was hard to reach. Roads were few, swamps were wide, and the summer heat and mosquitoes kept many visitors away. Then, in the late 1800s, a rich businessman named Henry Flagler decided to change that.\n\nFlagler started building a railroad down the east coast. As the tracks moved south, he built grand hotels along the way, so that travelers would have a place to stay. The railroad reached Miami in 1896. Towns sprang up along the tracks, and farmers could ship oranges and other fruit north by train. Florida's **citrus** **industry** grew quickly.\n\nFlagler had an even bigger dream: to build a railroad all the way to Key West, over the open sea. The builders had to span water, hurricanes, and many miles of small islands called keys. The Overseas Railroad was finished in 1912, and people called it the \"Eighth Wonder of the World.\" A hurricane destroyed much of it in 1935, but the railroad's path became the **route** of today's Overseas Highway.\n\nIn the 1900s, more and more **tourists** came to enjoy Florida's beaches and warm winters. Visitors could swim, fish, and tour natural springs. Air conditioning later made life in the hot Florida summers much more comfortable, and many people decided to move here.\n\nFlorida also became a **gateway** to space. In the 1950s, rockets began launching from Cape Canaveral on the east coast. In 1969, a rocket from the Kennedy Space Center carried the Apollo 11 astronauts on their way to the Moon. Many other launches have followed.\n\nIn 1971, Walt Disney World opened near Orlando. The park brought millions of new visitors, along with new jobs, and many other theme parks were built nearby.\n\nToday, more than twenty million people live in Florida. The state's story includes the Calusa and Timucua, the Spanish, the Seminoles, railroad builders, farmers, astronauts, and the families who live here now. Every group has added a chapter, and the story is still being written.",
+    "vocabulary": [
+      {
+        "word": "citrus",
+        "definition": "A kind of fruit that includes oranges, lemons, and grapefruits.",
+        "example": "Florida is famous for its citrus."
+      },
+      {
+        "word": "industry",
+        "definition": "All the businesses that make one kind of product or provide one kind of service.",
+        "example": "The fishing industry employs many people."
+      },
+      {
+        "word": "tourists",
+        "definition": "People who travel to a place for fun.",
+        "example": "Tourists crowded the beach on summer weekends."
+      },
+      {
+        "word": "gateway",
+        "definition": "A place that serves as a way into somewhere else.",
+        "example": "The harbor was a gateway to the city."
+      },
+      {
+        "word": "route",
+        "definition": "The road or path that is followed to get somewhere.",
+        "example": "We took the shortest route to the park."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Railroads, tourism, and space launches helped Florida grow into the state it is today.",
+          "Henry Flagler built the first theme park.",
+          "Florida has always had a large population.",
+          "Hurricanes made Florida grow."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the changes that led to modern Florida."
+      },
+      {
+        "question": "How did Henry Flagler's railroad change Florida?",
+        "options": [
+          "It brought travelers and settlers and helped farmers ship fruit north.",
+          "It made the state smaller.",
+          "It ended tourism.",
+          "It stopped hurricanes."
+        ],
+        "correctIndex": 0,
+        "explanation": "The railroad led to new towns, hotels, and a bigger citrus industry."
+      },
+      {
+        "question": "What happened to the Overseas Railroad after 1935?",
+        "options": [
+          "A hurricane destroyed much of it, but its path became the route of the Overseas Highway.",
+          "It was rebuilt exactly as it was.",
+          "It was sold to Spain.",
+          "It was covered by a theme park."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says a hurricane destroyed much of it and the route was later used for a highway."
+      },
+      {
+        "question": "What does \"gateway\" mean in \"Florida also became a gateway to space\"?",
+        "options": [
+          "A way into somewhere else",
+          "A kind of fence",
+          "A kind of rocket",
+          "A place to store tools"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rockets launching from Florida carried people toward space."
+      },
+      {
+        "question": "Why does the author end by saying \"the story is still being written\"?",
+        "options": [
+          "To show that Florida's history continues as new people add to it",
+          "To say the book is not finished",
+          "To describe a new law",
+          "To say the past is not important"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author lists the groups who shaped Florida and says each added a chapter."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 5,
+    "recap": "Spain gave Florida to the United States in a treaty, and Florida became a territory in 1821. Tallahassee was chosen as the capital because it was in the middle. After the Seminole Wars, a small number of Seminoles stayed in the Everglades, and Florida became the 27th state in 1845."
+  },
+
+  // ── NEW ── library-map-1
+  {
+    "id": "library-map-1",
+    "title": "Juno and the Library Map · Ch. 1: The Loose Panel",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 379,
+    "readTimeMin": 3,
+    "text": "Every Saturday morning, I help Mr. Bell put books back on the shelves at the Maple Street Library. It is not the most exciting job in the world, but I love it. The library smells like old paper and floor polish, and nobody ever yells.\n\nThat Saturday, I was shelving a heavy atlas in the back corner, where the oldest books live. When I slid it into place, I heard a tiny click. The wooden panel at the back of the shelf wobbled. I pushed it with one finger, and it swung open like a little door.\n\n\"Mr. Bell?\" I whispered. Then I remembered he was upstairs, so I just stared.\n\nBehind the panel was a narrow **hollow** space, and inside it lay a flat, folded paper, **yellowed** at the edges and soft as cloth. I carefully pulled it out and unfolded it on the carpet. My heart thumped.\n\nIt was a map. Someone had drawn it by hand, in blue ink that had faded to the color of a rainy sky. I could see the library marked with a tiny book, a winding creek, a bridge, a fountain, and a huge tree at the edge of the park. In one corner was a **compass rose**, and in the opposite corner, someone had written a date: 1985. At the bottom, in small letters, was a message:\n\n\"Start where the books sleep. The oldest tree keeps the **secret**.\"\n\nA red X marked a spot beneath the tree.\n\n\"A treasure map,\" I breathed. \"A real one.\"\n\nI heard footsteps, and I quickly folded the map and slid it into my back pocket. I am not sure why. It felt like a secret that wanted to stay secret, at least for a little while.\n\n\"Find anything good?\" asked Mr. Bell, coming down the stairs. He had a tall, thin shadow and wore a cardigan with a hole in one elbow.\n\n\"Just a really heavy atlas,\" I said. My voice came out a **squeak**.\n\nMr. Bell gave me a long look over his glasses. Then he smiled in a way that made me wonder what he knew. \"Atlases are the best books,\" he said. \"They show you where things are, and where they might be.\"\n\nI held my pocket all the way home.",
+    "vocabulary": [
+      {
+        "word": "hollow",
+        "definition": "An empty space inside something.",
+        "example": "The squirrel hid nuts in a hollow in the tree."
+      },
+      {
+        "word": "yellowed",
+        "definition": "Turned yellow with age.",
+        "example": "The yellowed pages of the book felt dry."
+      },
+      {
+        "word": "compass rose",
+        "definition": "A drawing on a map that shows the directions north, south, east, and west.",
+        "example": "The compass rose showed which way was north."
+      },
+      {
+        "word": "squeak",
+        "definition": "A short, high sound.",
+        "example": "The mouse made a tiny squeak."
+      },
+      {
+        "word": "secret",
+        "definition": "Something kept hidden or known to only a few people.",
+        "example": "It was a secret that nobody knew."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How does Juno feel when she finds the map?",
+        "options": [
+          "Excited and amazed",
+          "Bored",
+          "Angry",
+          "Sleepy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her heart thumps and she calls it \"a real one,\" which shows excitement."
+      },
+      {
+        "question": "Why does Juno put the map in her pocket and tell Mr. Bell she only found an atlas?",
+        "options": [
+          "It felt like a secret that wanted to stay secret for a while.",
+          "She wanted to sell it.",
+          "She was afraid of Mr. Bell.",
+          "She did not like maps."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the map \"felt like a secret that wanted to stay secret.\""
+      },
+      {
+        "question": "What can you infer from the way Mr. Bell smiles and talks about atlases?",
+        "options": [
+          "He may know more about the map than he says.",
+          "He does not like Juno.",
+          "He wants Juno to leave.",
+          "He is angry about the missing book."
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator says his smile made her wonder what he knew."
+      },
+      {
+        "question": "What does the word \"hollow\" mean in \"a narrow hollow space\"?",
+        "options": [
+          "An empty space inside something",
+          "A very loud sound",
+          "A kind of paper",
+          "A tall shelf"
+        ],
+        "correctIndex": 0,
+        "explanation": "The map was hidden in an empty space behind the panel."
+      },
+      {
+        "question": "From whose point of view is the story told?",
+        "options": [
+          "Juno, using the word \"I\"",
+          "Mr. Bell, using the word \"he\"",
+          "An outside narrator who knows everyone's thoughts",
+          "The map itself"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator says \"I\" and tells her own thoughts and feelings."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 1
+  },
+
+  // ── NEW ── library-map-2
+  {
+    "id": "library-map-2",
+    "title": "Juno and the Library Map · Ch. 2: Reading the Map",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 359,
+    "readTimeMin": 2,
+    "text": "On Sunday, I spread the map across my bedroom floor and called my best friend, Ravi. He lives next door, so he arrived before I had finished saying hello.\n\n\"Whoa,\" he said, kneeling down. \"This is **legit**.\"\n\n\"There's a clue at the bottom,\" I said. \"Start where the books sleep.\"\n\n\"Where do books sleep?\" Ravi asked. \"In a library? On a shelf?\"\n\n\"Exactly,\" I said. \"The map says to start at the library. And there's a little arrow near the back door. I think that is where we begin.\"\n\nRavi **squinted** at the compass rose. \"The arrow points toward the N. That means north, right?\"\n\n\"Right,\" I said. \"North is usually at the top of a map, but this compass tells us for sure.\"\n\nWe studied the other **symbols**. In the corner was a small box called the **legend**, which told us what each symbol meant. A tiny book was the library. Wavy lines were the creek. A circle with a dot in the middle was the fountain. A tree with a star on it was the oldest oak, and the red X sat right next to it.\n\n\"Look at this,\" said Ravi. He pointed to the bottom edge. A line was marked with numbers, like a ruler. \"That's the **scale**. It shows how far something is in real life. One inch on the map is... one hundred steps.\"\n\nI grabbed a ruler. The distance from the library to the oak was about four inches. \"Four hundred steps,\" I said. \"That isn't far at all.\"\n\n\"But it doesn't go in a straight line,\" said Ravi, tracing the path with his finger. \"It goes past the fountain, over the bridge, and then curves around the creek.\"\n\nI felt a shiver of excitement. \"Ravi, whoever drew this wanted someone to follow it. Someone planned this.\"\n\n\"Who? And why?\" he asked.\n\nI thought of Mr. Bell's smile. \"I think I know who to ask,\" I said slowly. \"But not yet. If we ask, he might take the map away.\"\n\nRavi nodded. \"Okay. So we follow the clues ourselves.\"\n\nWe shook hands, like detectives in a movie. Tomorrow after school, we would begin.",
+    "vocabulary": [
+      {
+        "word": "legit",
+        "definition": "Real, genuine, or the real thing (a casual word).",
+        "example": "The old coin looked legit."
+      },
+      {
+        "word": "legend",
+        "definition": "A box on a map that explains what the symbols mean.",
+        "example": "The legend showed that a star stood for a school."
+      },
+      {
+        "word": "scale",
+        "definition": "A line on a map that shows how real distances compare to distances on the map.",
+        "example": "The scale said one inch equals one mile."
+      },
+      {
+        "word": "symbols",
+        "definition": "Pictures or marks that stand for something else.",
+        "example": "The map used symbols for lakes and roads."
+      },
+      {
+        "word": "squinted",
+        "definition": "Looked at something with eyes partly closed to see it better.",
+        "example": "He squinted at the tiny print."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a map \"legend\" used for, as shown in this chapter?",
+        "options": [
+          "It explains what each symbol on the map means.",
+          "It tells a story about the map.",
+          "It shows how old the map is.",
+          "It shows the weather."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the legend told them what each symbol meant."
+      },
+      {
+        "question": "The scale says one inch equals one hundred steps. The oak is about four inches from the library on the map. About how many steps is it?",
+        "options": [
+          "400 steps",
+          "4 steps",
+          "40 steps",
+          "1,000 steps"
+        ],
+        "correctIndex": 0,
+        "explanation": "4 inches × 100 steps per inch = 400 steps."
+      },
+      {
+        "question": "Why doesn't Juno ask Mr. Bell about the map right away?",
+        "options": [
+          "She is afraid he might take the map away.",
+          "She does not trust Ravi.",
+          "She does not care about the map.",
+          "Mr. Bell is on vacation."
+        ],
+        "correctIndex": 0,
+        "explanation": "She says that if they ask, he might take the map away."
+      },
+      {
+        "question": "What does the word \"squinted\" mean in \"Ravi squinted at the compass rose\"?",
+        "options": [
+          "Looked with eyes partly closed to see better",
+          "Laughed loudly",
+          "Closed his eyes to sleep",
+          "Looked away"
+        ],
+        "correctIndex": 0,
+        "explanation": "Squinting helps someone see small or faint things."
+      },
+      {
+        "question": "What is the main purpose of this chapter?",
+        "options": [
+          "To show how Juno and Ravi use map features to understand the map and plan their search",
+          "To describe Ravi's house",
+          "To explain how maps are printed",
+          "To tell about Mr. Bell's past"
+        ],
+        "correctIndex": 0,
+        "explanation": "They study the compass rose, legend, and scale."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 2,
+    "recap": "Juno was shelving books at the Maple Street Library when she found a hidden panel. Behind it was an old, hand-drawn map dated 1985 with a red X under a large tree. She hid it in her pocket, and Mr. Bell seemed to know more than he said."
+  },
+
+  // ── NEW ── library-map-3
+  {
+    "id": "library-map-3",
+    "title": "Juno and the Library Map · Ch. 3: A Wrong Turn",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 338,
+    "readTimeMin": 2,
+    "text": "On Monday, right after school, Ravi and I met outside the library's back door. I had the map in a plastic bag so it would not get **damaged**. We looked at the compass rose, took a deep breath, and set off.\n\n\"Okay,\" I said, and pointed. \"The arrow points north, so the fountain should be that way.\"\n\n\"Are you sure?\" Ravi asked. \"That looks like west to me.\"\n\n\"I'm sure,\" I said. I did not actually check. I was in a hurry, and I felt **confident**.\n\nWe walked the first hundred steps. Then two hundred. Instead of a fountain, we came to a fence, and behind it, a muddy field. There was no bridge, no creek, and no big tree. Ravi sighed. \"Juno, I don't think this is right.\"\n\nMy face grew hot. \"The map says...\"\n\n\"Let's turn the map the right way,\" he said. He held a small pocket compass that he had borrowed from his dad. The needle swung and pointed at the fence. \"That is north. But the arrow on the map isn't north at all. It's pointing the way to the first clue.\"\n\nI stared. He was right. I had mixed up the arrow with the compass rose, and I had led us in the wrong direction. \"I'm sorry,\" I **mumbled**. \"I should have checked.\"\n\n\"It's okay. Everyone makes mistakes,\" said Ravi. \"We just have to fix it.\"\n\nWe turned around. This time, we used Ravi's compass. We walked south past the library, and soon I heard the splashing of water. There was the fountain, with a stone fish **spouting** water from its mouth.\n\nBut we were not alone. A girl with a long braid was standing behind a tree, watching us. When I looked at her, she **ducked** out of sight.\n\n\"Did you see her?\" I whispered.\n\n\"That's Dana from school,\" said Ravi. \"Why is she following us?\"\n\nBefore I could answer, the girl stepped out, crossed her arms, and said, \"I know what you're looking for. And I know something you don't.\"",
+    "vocabulary": [
+      {
+        "word": "confident",
+        "definition": "Sure of yourself or sure that you are right.",
+        "example": "She felt confident before the big game."
+      },
+      {
+        "word": "damaged",
+        "definition": "Harmed or broken.",
+        "example": "The storm damaged the roof."
+      },
+      {
+        "word": "mumbled",
+        "definition": "Said something in a low, unclear voice.",
+        "example": "He mumbled an apology."
+      },
+      {
+        "word": "spouting",
+        "definition": "Shooting out a stream of liquid.",
+        "example": "The whale was spouting water from its blowhole."
+      },
+      {
+        "word": "ducked",
+        "definition": "Moved quickly down or aside to avoid being seen.",
+        "example": "She ducked behind the wall."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Juno and Ravi walk the wrong way at first?",
+        "options": [
+          "Juno mixed up the arrow on the map with the compass rose and did not check.",
+          "They had lost the map.",
+          "Ravi gave the wrong directions.",
+          "The fountain was moved."
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno says she had mixed up the arrow with the compass rose and had not checked."
+      },
+      {
+        "question": "How does Juno feel after her mistake?",
+        "options": [
+          "Embarrassed and sorry",
+          "Proud",
+          "Bored",
+          "Angry at Ravi"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her face grows hot and she mumbles an apology."
+      },
+      {
+        "question": "What does Ravi's response to Juno's mistake show about him?",
+        "options": [
+          "He is a kind and understanding friend.",
+          "He is jealous.",
+          "He wants to quit.",
+          "He is rude to her."
+        ],
+        "correctIndex": 0,
+        "explanation": "He says everyone makes mistakes and helps fix it."
+      },
+      {
+        "question": "What does the word \"confident\" mean in \"I felt confident\"?",
+        "options": [
+          "Sure of herself",
+          "Frightened",
+          "Lost",
+          "Tired"
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno was sure she was right, even though she had not checked."
+      },
+      {
+        "question": "The chapter ends with Dana saying, \"I know something you don't.\" What does this suggest about the story?",
+        "options": [
+          "Dana may know something important about the map, so there will be a new twist.",
+          "Dana will give up.",
+          "Juno and Ravi will stop searching.",
+          "The map was a fake."
+        ],
+        "correctIndex": 0,
+        "explanation": "This kind of ending hints at new information and keeps the reader curious."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 3,
+    "recap": "Juno and her friend Ravi studied the map, using the compass rose, the legend, and the scale. The oak and the red X were about four hundred steps from the library. They decided to follow the clues themselves, without asking Mr. Bell."
+  },
+
+  // ── NEW ── library-map-4
+  {
+    "id": "library-map-4",
+    "title": "Juno and the Library Map · Ch. 4: The Riddle Under the Bridge",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 360,
+    "readTimeMin": 2,
+    "text": "\"What do you know?\" I asked, my voice flat. I did not like being surprised.\n\nDana's chin lifted. \"I know that map is from the 1985 Summer Reading Club. My grandmother was in it. She told me about a game the club played. They hid a time **capsule** somewhere in town, and each member got a clue.\"\n\n\"A time capsule?\" Ravi said. \"Like a box with things from the past?\"\n\n\"Exactly. And my grandmother couldn't remember where it was, but she said the clues had to be solved in order.\" Dana shrugged. \"I looked for the map for a month. I thought it was lost.\"\n\nI looked at the map and then at Dana. Part of me wanted to say, \"Go away, it's ours.\" But another part of me remembered the muddy field and how I had almost ruined everything. Maybe three heads were better than two.\n\n\"We found it,\" I said at last. \"Do you want to help?\"\n\nDana grinned, and I could tell she had been hoping I would say that.\n\nTogether, we followed the map to the bridge over the creek. The sky had grown gray, and thunder rumbled in the distance. Under the bridge, a **damp** stone ledge held a rusty metal tin. Dana **pried** it open. Inside was a slip of paper, folded in four.\n\nI read it out loud. \"I have rings but no fingers. I grow but have no feet. I am older than your grandparents, and I hold the whole sky in my hands.\"\n\n\"A **riddle**,\" said Ravi. \"Rings, but no fingers...\"\n\n\"A tree,\" said Dana at once. \"A tree has rings inside its trunk, one for every year.\"\n\n\"The oldest oak!\" I said. \"It's the one with the X.\"\n\nA raindrop splashed on my nose, then another. In a moment, the rain was pouring down. We **huddled** under the bridge, listening to it drum on the stones. I felt oddly happy. For the first time all week, I wasn't alone with a secret.\n\n\"We'll go tomorrow,\" I said. \"All three of us.\"\n\nDana and Ravi nodded. I folded the riddle carefully and slipped it into the plastic bag with the map.",
+    "vocabulary": [
+      {
+        "word": "capsule",
+        "definition": "A small container that holds something, such as a time capsule holding objects from the past.",
+        "example": "They buried a capsule full of letters."
+      },
+      {
+        "word": "damp",
+        "definition": "Slightly wet.",
+        "example": "The towel was still damp."
+      },
+      {
+        "word": "pried",
+        "definition": "Opened something using force or a tool.",
+        "example": "He pried the lid off the can."
+      },
+      {
+        "word": "riddle",
+        "definition": "A puzzling question that has a clever answer.",
+        "example": "The riddle was hard to solve."
+      },
+      {
+        "word": "huddled",
+        "definition": "Crowded closely together.",
+        "example": "The campers huddled around the fire."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Juno decide to let Dana help?",
+        "options": [
+          "She remembers her mistake and thinks three heads might be better than two.",
+          "She is afraid of Dana.",
+          "Dana has a better map.",
+          "Ravi tells her to."
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno remembers how she almost ruined everything and decides to accept help."
+      },
+      {
+        "question": "How does Dana figure out that the answer to the riddle is a tree?",
+        "options": [
+          "She knows a tree has rings inside its trunk, one for each year.",
+          "She sees a tree growing under the bridge.",
+          "Ravi tells her the answer.",
+          "She reads the answer on the map."
+        ],
+        "correctIndex": 0,
+        "explanation": "Dana says a tree has rings inside its trunk, one for every year."
+      },
+      {
+        "question": "How has Juno changed since the beginning of the story?",
+        "options": [
+          "She goes from keeping a secret alone to sharing it with friends and enjoying it.",
+          "She goes from being friendly to being angry.",
+          "She goes from being brave to being afraid.",
+          "She does not change."
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno says she is happy not to be alone with the secret anymore."
+      },
+      {
+        "question": "What does the word \"riddle\" mean?",
+        "options": [
+          "A puzzling question with a clever answer",
+          "A kind of map",
+          "A box with a lock",
+          "A type of tree"
+        ],
+        "correctIndex": 0,
+        "explanation": "The paper contains a puzzle that points to the oak."
+      },
+      {
+        "question": "Why does the author include the rain and thunder?",
+        "options": [
+          "They add suspense and set up the group staying close under the bridge.",
+          "They prove the map is wrong.",
+          "They show the story takes place in winter.",
+          "They tell what a time capsule is."
+        ],
+        "correctIndex": 0,
+        "explanation": "The storm adds mood, and the shelter scene shows the friends bonding."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 4,
+    "recap": "Juno led Ravi in the wrong direction because she did not check the compass. They fixed their mistake and found the fountain. There, a girl named Dana stepped out from behind a tree and said she knew something they did not."
+  },
+
+  // ── NEW ── library-map-5
+  {
+    "id": "library-map-5",
+    "title": "Juno and the Library Map · Ch. 5: The Time Capsule",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 404,
+    "readTimeMin": 3,
+    "text": "The next afternoon, the rain had stopped, and the park smelled like wet grass. The oldest oak stood at the very edge, its branches spreading wide, its bark rough as an elephant's skin. I touched the trunk. It seemed like it had been waiting for us for a long, long time.\n\n\"X marks the spot,\" said Ravi, pointing at a place between two thick roots. The ground there looked a little different from the rest, darker and softer, as if it had been dug up once before.\n\nDana had brought a small garden **trowel**. We took turns digging. I scooped away the cool, damp earth, and after a few minutes, the trowel struck something hard with a *clunk*.\n\n\"This is it,\" Dana breathed.\n\nWe brushed away the dirt. It was a metal lunchbox, with faded cartoon characters on the lid and a rusty **latch**. My hands were shaking as I opened it.\n\nInside were letters, a cassette tape, a friendship bracelet, a ticket stub from a movie, and a photograph of about fifteen kids standing in front of the library. They wore bright, **baggy** clothes and big grins. In the back row, a tall, thin boy with a gap in his teeth held a sign: \"Maple Street Summer Reading Club, 1985.\"\n\n\"Look at his cardigan!\" Ravi laughed. \"That has to be—\"\n\n\"Mr. Bell!\" I said. The boy's smile was exactly the same.\n\nBeneath the photo lay a note in blue ink. I read it aloud: \"Dear future kid, if you found this, you are a good detective. I hope the library is still full of books and secrets. Please add something of your own. —M. Bell.\"\n\nWe looked at one another. Then we heard footsteps, and Mr. Bell himself came across the grass, pretending to be surprised.\n\n\"I wondered who would find it,\" he said with a **twinkle** in his eye. \"I left the map in that shelf when I was about your age. I almost gave up waiting.\"\n\n\"You knew all along!\" I said, grinning.\n\n\"I hoped,\" he said. \"Hope is the best hiding place.\"\n\nThat night, the four of us wrote letters of our own. We put them in the lunchbox with the old things, and we buried it again beneath the oak. I wrote, \"Dear future kid: **curiosity** is the best treasure map.\" Then I slipped a new map into the panel behind the atlases. Someone else would find it someday.",
+    "vocabulary": [
+      {
+        "word": "trowel",
+        "definition": "A small hand tool used for digging.",
+        "example": "She planted flowers with a trowel."
+      },
+      {
+        "word": "latch",
+        "definition": "A small metal bar used to keep a door or lid closed.",
+        "example": "He lifted the latch and opened the gate."
+      },
+      {
+        "word": "baggy",
+        "definition": "Hanging loosely; not fitting tightly.",
+        "example": "He wore baggy pants."
+      },
+      {
+        "word": "twinkle",
+        "definition": "A bright, sparkling look in the eyes.",
+        "example": "There was a twinkle in her eye when she told the joke."
+      },
+      {
+        "word": "curiosity",
+        "definition": "A strong desire to learn or know about something.",
+        "example": "Her curiosity made her ask many questions."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How does the group find the time capsule?",
+        "options": [
+          "They follow the riddle to the oak and dig where the X is marked.",
+          "Mr. Bell hands it to them.",
+          "They find it in the library.",
+          "They follow a dog."
+        ],
+        "correctIndex": 0,
+        "explanation": "They dig between the roots at the spot marked by the X."
+      },
+      {
+        "question": "What detail helps the reader figure out that Mr. Bell hid the map?",
+        "options": [
+          "The boy in the photograph has the same smile, and the note is signed M. Bell.",
+          "He owns an atlas.",
+          "He works at the library.",
+          "He was at the park that day."
+        ],
+        "correctIndex": 0,
+        "explanation": "Ravi points out the cardigan and Juno recognizes the smile; the note is signed M. Bell."
+      },
+      {
+        "question": "What does Mr. Bell mean by \"Hope is the best hiding place\"?",
+        "options": [
+          "He hid the map with hope that someone curious would one day find it.",
+          "He hides things in his pocket.",
+          "He wanted to forget the map.",
+          "He does not believe in secrets."
+        ],
+        "correctIndex": 0,
+        "explanation": "He left the map thirty-nine years ago hoping a curious kid would find it."
+      },
+      {
+        "question": "Which statement best expresses the theme of the story?",
+        "options": [
+          "Curiosity and teamwork can help us discover surprising things that connect us to the past and the future.",
+          "Never share a secret.",
+          "Maps are always right.",
+          "It is best to work alone."
+        ],
+        "correctIndex": 0,
+        "explanation": "The kids work together and add their own letters for the next finder."
+      },
+      {
+        "question": "What does the word \"curiosity\" mean?",
+        "options": [
+          "A strong desire to learn or find out",
+          "A feeling of fear",
+          "A kind of map",
+          "A habit of arguing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno writes that curiosity is the best treasure map."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 5,
+    "recap": "Dana told Juno and Ravi that the map came from a 1985 Summer Reading Club game with a hidden time capsule. The three friends found a riddle under the bridge that pointed to the oldest oak. Juno shared her secret with the others and felt happy."
+  },
+
+  // ── NEW ── jane-goodall-1
+  {
+    "id": "jane-goodall-1",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 1: A Girl and Her Toy Chimp",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 350,
+    "readTimeMin": 2,
+    "text": "Jane Goodall was born on April 3, 1934, in London, England. Her family did not have much money, but they had something better: a house full of love, books, and **curiosity**. Her mother, Vanne, and her father, Mortimer, let Jane explore the garden and ask as many questions as she liked.\n\nWhen Jane was about one year old, her father gave her a present. It was a stuffed toy chimpanzee, which she named Jubilee. A friend of the family worried that the toy would give her nightmares, but Jane loved it. She carried Jubilee everywhere, and she kept him for the rest of her life.\n\nJane was endlessly **fascinated** by animals. She collected worms, snails, and insects, and she made friends with every dog and cat on her street. Her mother never made her throw them out. Instead, she encouraged her daughter to watch and learn.\n\nOne of the most famous stories about Jane's childhood took place when she was about four. She wanted to know how a hen could lay an egg, because nobody could tell her where the egg came out. So she crept into a dark, stuffy henhouse and waited. And waited. Hours went by. Her family searched everywhere and grew very worried. At last, Jane came running out, eyes shining, with the answer. She had watched the hen lay an egg, all by herself. Her mother did not **scold** her. She listened to the whole exciting story.\n\nAs Jane grew older, she read books about faraway places. Two of her favorites were the stories of Doctor Dolittle, who could talk to animals, and the Tarzan stories, set in the African jungle. A dream grew in her mind: she would travel to Africa, live with wild animals, and write books about them.\n\nMany people told Jane that her dream was impossible. She was a girl, her family was not **wealthy**, and Africa was very far away. But her mother gave her good advice: if Jane really wanted something, she would have to work hard, take advantage of **opportunities**, and never give up.\n\nJane never forgot those words.",
+    "vocabulary": [
+      {
+        "word": "curiosity",
+        "definition": "A strong desire to learn or find out about something.",
+        "example": "His curiosity led him to take the clock apart."
+      },
+      {
+        "word": "fascinated",
+        "definition": "Very interested in something.",
+        "example": "She was fascinated by the stars."
+      },
+      {
+        "word": "scold",
+        "definition": "To tell someone angrily that they have done wrong.",
+        "example": "The teacher did not scold the child for being late."
+      },
+      {
+        "word": "wealthy",
+        "definition": "Having a lot of money.",
+        "example": "The wealthy family lived in a large house."
+      },
+      {
+        "word": "opportunities",
+        "definition": "Chances to do something good or useful.",
+        "example": "The program gives students new opportunities to learn."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Jane Goodall's curiosity and her mother's support in childhood started her dream of studying animals in Africa.",
+          "Jane Goodall lived in Africa as a child.",
+          "Jubilee was a real chimpanzee.",
+          "Hens are hard to find."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter shows how Jane's love of animals and her family's encouragement led to her dream."
+      },
+      {
+        "question": "Why did Jane hide in the henhouse?",
+        "options": [
+          "She wanted to find out how a hen lays an egg.",
+          "She was afraid of her family.",
+          "She wanted to play a trick.",
+          "She was lost."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she wanted to know how a hen could lay an egg."
+      },
+      {
+        "question": "How did Jane's mother react when Jane came out of the henhouse?",
+        "options": [
+          "She did not scold Jane and listened to her exciting story.",
+          "She was angry and punished her.",
+          "She did not notice.",
+          "She took her to the doctor."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says her mother did not scold her and listened to the whole story."
+      },
+      {
+        "question": "What does the word \"opportunities\" mean in \"take advantage of opportunities\"?",
+        "options": [
+          "Chances to do something good",
+          "Mistakes to avoid",
+          "Problems to solve",
+          "Gifts from friends"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her mother was telling her to use chances that came her way."
+      },
+      {
+        "question": "What can you infer about Jane from the story of the henhouse?",
+        "options": [
+          "She was patient and determined to learn the answers to her questions.",
+          "She liked to be alone.",
+          "She did not like chickens.",
+          "She was often lost."
+        ],
+        "correctIndex": 0,
+        "explanation": "She waited for hours to find an answer, which shows patience and determination."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 1
+  },
+
+  // ── NEW ── jane-goodall-2
+  {
+    "id": "jane-goodall-2",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 2: The Dream Comes True",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 360,
+    "readTimeMin": 2,
+    "text": "When Jane finished school, she could not **afford** to go to college. Instead, she took jobs. She worked as a secretary and as a waitress, and she saved every coin she could. Her goal was to earn enough money for a ticket to Africa.\n\nIn 1957, when Jane was twenty-three, a friend invited her to visit Kenya, a country in East Africa. Jane could hardly believe it. She had been dreaming about this for years! She worked extra hours until she had saved enough for a boat ticket. Then she packed her bags and set sail.\n\nThe trip took about three weeks. When Jane finally stepped onto African soil, she felt as if she had stepped into one of her childhood books. There were zebras on the plains, bright birds in the trees, and a huge, open sky. She wanted to stay forever.\n\nSoon after she arrived, someone told her, \"If you are interested in animals, you should meet Louis Leakey.\" Dr. Leakey was a famous scientist who studied **fossils**, the remains of ancient animals and early humans. He lived in Nairobi, the capital of Kenya, where he worked in a museum.\n\nJane called him and asked for a meeting. When she arrived, Dr. Leakey asked her many questions about animals. She knew a great deal, and she answered them all. He was so impressed that he hired her as his **assistant**.\n\nJane went with him to Olduvai Gorge, a dry canyon in Tanzania where fossils had been found. She helped dig up old bones and tools. The work was hot and dusty, but she loved it.\n\nDr. Leakey had an idea. He believed that if he could study how chimpanzees live in the wild, he might learn more about how early humans lived, because chimpanzees are our closest animal **relatives**. He needed someone patient, someone who would not give up, and someone who loved animals.\n\nHe looked at Jane. She had no college degree, but she had something rarer: a **passion** for animals, and the willingness to watch for as long as it took.\n\nHe asked her if she would be willing to go and live with the chimpanzees.",
+    "vocabulary": [
+      {
+        "word": "afford",
+        "definition": "To have enough money to pay for something.",
+        "example": "They could not afford a new car."
+      },
+      {
+        "word": "fossils",
+        "definition": "The remains or prints of ancient plants and animals preserved in rock.",
+        "example": "The museum had fossils of dinosaurs."
+      },
+      {
+        "word": "assistant",
+        "definition": "A person who helps someone else with their work.",
+        "example": "The scientist's assistant wrote down the results."
+      },
+      {
+        "word": "relatives",
+        "definition": "Members of the same family.",
+        "example": "They visited their relatives at the holidays."
+      },
+      {
+        "word": "passion",
+        "definition": "A very strong interest or love for something.",
+        "example": "He had a passion for music."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did Jane earn the money to go to Africa?",
+        "options": [
+          "She worked jobs like secretary and waitress and saved her money.",
+          "She won a contest.",
+          "Her family paid for it.",
+          "She sold her toy chimp."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she took jobs and saved every coin she could."
+      },
+      {
+        "question": "Why did Dr. Leakey choose Jane for the chimpanzee study?",
+        "options": [
+          "She was patient, loved animals, and was willing to watch for as long as it took.",
+          "She had a college degree in biology.",
+          "She had studied chimpanzees before.",
+          "She was his niece."
+        ],
+        "correctIndex": 0,
+        "explanation": "Leakey wanted someone patient who would not give up and loved animals."
+      },
+      {
+        "question": "Which choice lists the events in the correct order?",
+        "options": [
+          "Jane worked and saved money, traveled to Kenya, met Dr. Leakey, was asked to study chimpanzees",
+          "Met Dr. Leakey, saved money, traveled to Kenya, worked jobs",
+          "Studied chimpanzees, met Dr. Leakey, saved money, traveled to Kenya",
+          "Traveled to Kenya, saved money, met Dr. Leakey, worked jobs"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter follows these events in time order."
+      },
+      {
+        "question": "What does the word \"afford\" mean in \"She could not afford to go to college\"?",
+        "options": [
+          "Have enough money to pay for it",
+          "Want to go",
+          "Be old enough",
+          "Find the school"
+        ],
+        "correctIndex": 0,
+        "explanation": "She had to work instead because she did not have enough money."
+      },
+      {
+        "question": "Why did Dr. Leakey want to study chimpanzees?",
+        "options": [
+          "He thought it could teach him about how early humans lived.",
+          "He wanted to build a zoo.",
+          "He wanted to find fossils.",
+          "He wanted to sell photographs."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says chimpanzees are our closest animal relatives, so they might help explain early humans."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 2,
+    "recap": "Jane Goodall was born in 1934 in London. She loved animals, was given a toy chimpanzee named Jubilee, and once waited for hours in a henhouse to learn how hens lay eggs. Her mother told her to work hard, take chances, and never give up."
+  },
+
+  // ── NEW ── jane-goodall-3
+  {
+    "id": "jane-goodall-3",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 3: Gombe",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 342,
+    "readTimeMin": 2,
+    "text": "It took Dr. Leakey a few years to find money for the project. At last, in July 1960, twenty-six-year-old Jane arrived at a place called Gombe Stream, on the shore of Lake Tanganyika in Tanzania. The government would not let a young woman live alone in the forest, so her mother, Vanne, came along to keep her company for the first months.\n\nGombe was beautiful and wild. Steep, green mountains rose from the shore of a sparkling lake. Jane's tent stood on a pebbly beach, and each morning she hiked up the slopes with a pair of binoculars, and a notebook.\n\nAt first, the chimpanzees would have nothing to do with her. Whenever they saw the strange, pale creature coming, they screamed and vanished into the trees. For weeks, Jane saw nothing but the backs of **fleeing** chimps.\n\nShe could have given up. Instead, she tried a different **approach**. She sat on a peak with a good view of the valley and waited. She wore the same dull colors every day, so that the chimps would get used to her. She did not chase them. She did not make loud noises. Slowly, patiently, she let them get used to her **presence**.\n\nIt worked. After several months, some of the chimps stopped running away. One of them, an older male with a white beard, even let her come within a few feet. Jane named him David Greybeard. He became the first chimpanzee to trust her.\n\nMost scientists in those days gave animals numbers, not names. Jane gave her chimpanzees names, such as Flo, Fifi, and Frodo, because she saw that each chimpanzee had its own **personality**. Flo was a tough, caring mother. Fifi was playful. Some scientists thought that this was unscientific, and they **criticized** her. Jane did not care. She knew that the chimpanzees were individuals, and she wanted to record what she saw honestly.\n\nShe had learned her first big lesson as a scientist: to learn about animals, you have to be patient and let them show you who they are.",
+    "vocabulary": [
+      {
+        "word": "approach",
+        "definition": "A way of dealing with or doing something.",
+        "example": "She tried a new approach to solve the puzzle."
+      },
+      {
+        "word": "fleeing",
+        "definition": "Running away from danger.",
+        "example": "The deer were fleeing from the wolves."
+      },
+      {
+        "word": "presence",
+        "definition": "The fact of being in a place.",
+        "example": "The cat did not like the presence of the dog."
+      },
+      {
+        "word": "personality",
+        "definition": "The special way a person or animal thinks, feels, and acts.",
+        "example": "The puppy had a playful personality."
+      },
+      {
+        "word": "criticized",
+        "definition": "Said that something was wrong or bad.",
+        "example": "The coach criticized the team for being late."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Jane's mother go with her to Gombe?",
+        "options": [
+          "The government would not let a young woman live alone in the forest.",
+          "Jane was afraid of chimpanzees.",
+          "Jane needed help with her notebooks.",
+          "Her mother wanted to study chimpanzees."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the government would not let a young woman live alone in the forest."
+      },
+      {
+        "question": "What did Jane do to get the chimpanzees to trust her?",
+        "options": [
+          "She waited patiently, wore the same dull colors, and did not chase or startle them.",
+          "She gave them food every day.",
+          "She hid in a tree.",
+          "She spoke to them in a loud voice."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text describes how she waited quietly and let them get used to her."
+      },
+      {
+        "question": "Why did Jane give names to the chimpanzees instead of numbers?",
+        "options": [
+          "She saw that each chimpanzee had its own personality.",
+          "Numbers were too hard to remember.",
+          "Her mother told her to.",
+          "The government required names."
+        ],
+        "correctIndex": 0,
+        "explanation": "She believed the chimpanzees were individuals with different personalities."
+      },
+      {
+        "question": "What does \"fleeing\" mean in \"the backs of fleeing chimps\"?",
+        "options": [
+          "Running away",
+          "Eating",
+          "Sleeping",
+          "Climbing slowly"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chimps screamed and vanished into the trees when they saw her."
+      },
+      {
+        "question": "What does this chapter show about the kind of scientist Jane was?",
+        "options": [
+          "She was patient, honest, and willing to try new ways of working.",
+          "She was hurried and careless.",
+          "She wanted to be famous quickly.",
+          "She followed every rule other scientists set."
+        ],
+        "correctIndex": 0,
+        "explanation": "She waited for months and recorded what she saw even when others criticized her."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 3,
+    "recap": "Jane saved money for a trip to Kenya in 1957. There she met the scientist Louis Leakey, who hired her as his assistant. Leakey thought watching chimpanzees might teach us about early humans, and he asked Jane if she would go live with them."
+  },
+
+  // ── NEW ── jane-goodall-4
+  {
+    "id": "jane-goodall-4",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 4: A Surprising Discovery",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 351,
+    "readTimeMin": 2,
+    "text": "One morning in the fall of 1960, Jane was watching the forest when she spotted a dark shape beside a **termite** mound. It was David Greybeard. Jane raised her binoculars and held her breath.\n\nDavid picked up a long, thin blade of grass. He pushed one end into a small hole in the mound and waited. A moment later, he pulled the grass out, and it was covered with termites. He popped them into his mouth and smacked his lips.\n\nJane could hardly believe it. She watched as David picked up a twig, stripped off its leaves, and used it the same way. He was not only using a tool. He was making one. David was changing a twig to make it work better.\n\nThis was a very big deal. At the time, scientists believed that only human beings made and used tools. It was one of the things that were supposed to make humans different from all other animals. Jane's **observation** was like a lightning bolt. The chimpanzees were using tools, too.\n\nJane sent a message to Dr. Leakey. He was so excited that he sent back a famous reply. He said that scientists must now rethink what a tool was, or what it meant to be human, or else accept that chimpanzees were more like us than anyone had thought.\n\nOver the next months and years, Jane discovered more. Chimpanzees hugged, kissed, and held hands to **comfort** each other. They ate meat sometimes, not just fruit and leaves. They also fought and sometimes made peace. They had families, friendships, and moods, and they could feel joy and sorrow. All of this changed how people thought about animals.\n\nJane's **discoveries** made her famous. A magazine, National Geographic, helped pay for her work and sent a photographer named Hugo van Lawick to take pictures. Millions of people saw pictures of the chimpanzees of Gombe for the first time.\n\nIn 1965, Jane earned a **doctoral** degree from Cambridge University in England, even though she had never been to college. She had become Dr. Jane Goodall, a scientist who had changed the world.",
+    "vocabulary": [
+      {
+        "word": "termite",
+        "definition": "A small insect that eats wood and lives in large groups.",
+        "example": "The termite tunnels ran through the old log."
+      },
+      {
+        "word": "observation",
+        "definition": "Something you notice by watching carefully.",
+        "example": "Her observation helped the scientists understand the bird."
+      },
+      {
+        "word": "comfort",
+        "definition": "To make someone feel calmer or less sad.",
+        "example": "She hugged her friend to comfort her."
+      },
+      {
+        "word": "doctoral",
+        "definition": "Relating to the highest college degree, called a doctorate.",
+        "example": "She earned a doctoral degree after years of study."
+      },
+      {
+        "word": "discoveries",
+        "definition": "Things that are found or learned for the first time.",
+        "example": "The scientist made important discoveries about the planet."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why was Jane's discovery about David Greybeard so important?",
+        "options": [
+          "Scientists thought only humans made and used tools, and the chimpanzee had done both.",
+          "It proved chimpanzees eat only termites.",
+          "It showed that chimpanzees can fly.",
+          "It helped Jane get a job."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says scientists believed only humans made and used tools."
+      },
+      {
+        "question": "How did David Greybeard make a tool?",
+        "options": [
+          "He stripped the leaves off a twig so it would work better.",
+          "He carved a stick with a rock.",
+          "He tied two sticks together.",
+          "He bent a metal rod."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says he picked up a twig, stripped off its leaves, and used it to catch termites."
+      },
+      {
+        "question": "What does the simile \"like a lightning bolt\" tell you about Jane's observation?",
+        "options": [
+          "It was sudden and shocking, and it changed how people thought.",
+          "It was dangerous.",
+          "It was slow.",
+          "It was loud."
+        ],
+        "correctIndex": 0,
+        "explanation": "A lightning bolt is sudden and powerful, so the comparison shows how big the discovery was."
+      },
+      {
+        "question": "What did Jane learn about chimpanzees besides tool use?",
+        "options": [
+          "They hug, kiss, and comfort each other, and have families and moods.",
+          "They never eat meat.",
+          "They avoid each other.",
+          "They have no feelings."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text lists many ways chimpanzees behave like people."
+      },
+      {
+        "question": "What does \"observation\" mean in \"Jane's observation was like a lightning bolt\"?",
+        "options": [
+          "Something she noticed by watching carefully",
+          "A kind of tool",
+          "A loud noise",
+          "A letter to a friend"
+        ],
+        "correctIndex": 0,
+        "explanation": "Jane saw David using a tool by watching carefully."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 4,
+    "recap": "In 1960, Jane arrived at Gombe in Tanzania with her mother. At first, the chimpanzees ran away. By waiting quietly and patiently, she earned their trust, beginning with David Greybeard. She gave the chimps names, which some scientists criticized."
+  },
+
+  // ── NEW ── jane-goodall-5
+  {
+    "id": "jane-goodall-5",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 5: A Voice for the Wild",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "Jane spent years at Gombe, watching the chimpanzees raise their young, fight, make up, and play. Her research there became the longest-running study of wild chimpanzees in the world, and scientists still study the Gombe chimps today.\n\nBut over time, Jane noticed sad changes. Outside the park, the forests were being cut down for farms, roads, and villages. Chimpanzees lost their homes. Some were caught and sold, and their numbers were falling fast. A century earlier, there may have been a million chimpanzees across Africa. Now there were only a few hundred thousand.\n\nIn 1977, Jane started an **organization**, the Jane Goodall Institute, to protect chimpanzees and their forests. She learned that to help the animals, she also had to help the people who lived near them. The institute worked with villagers to build schools, improve farms, and find ways to earn a living without cutting down every tree.\n\nIn 1986, Jane attended a **conference** where scientists shared news about chimpanzees across Africa. What she heard **troubled** her deeply. She decided she could not stay in the forest, quietly watching, while the animals disappeared. From that day on, she traveled around the world, speaking to students, leaders, and anyone who would listen. For many years, she was traveling most days of the year.\n\nIn 1991, Jane started a program for young people called Roots & Shoots. It began with just twelve students in Tanzania. They chose projects to help people, animals, and the **environment**, such as planting trees, cleaning up beaches, and protecting wildlife. Today, thousands of Roots & Shoots groups meet in schools and communities around the world.\n\nJane often said that every one of us makes a difference every single day, and that we get to choose what kind of difference we make. She believed that even small actions, taken by many people, can change the world.\n\nJane Goodall started as a little girl with a stuffed chimpanzee and a lot of questions. She followed her curiosity, worked hard, and never gave up, just as her mother had told her. Because of her, people around the world look at animals, and at nature, with new **respect**.",
+    "vocabulary": [
+      {
+        "word": "organization",
+        "definition": "A group of people working together for a purpose.",
+        "example": "The organization helps animals find homes."
+      },
+      {
+        "word": "conference",
+        "definition": "A large meeting where people share information.",
+        "example": "Scientists met at a conference to share their research."
+      },
+      {
+        "word": "environment",
+        "definition": "The air, water, land, and living things around us.",
+        "example": "We should keep our environment clean."
+      },
+      {
+        "word": "respect",
+        "definition": "A feeling of care and admiration for someone or something.",
+        "example": "She showed respect for the old tree."
+      },
+      {
+        "word": "troubled",
+        "definition": "Worried or upset.",
+        "example": "He felt troubled by the bad news."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Jane Goodall used her fame to protect chimpanzees, forests, and the environment, and she taught young people to help.",
+          "Jane stayed at Gombe for the rest of her life without leaving.",
+          "Chimpanzees are not in danger.",
+          "Roots & Shoots is a farm."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes her work as an activist and teacher after her research."
+      },
+      {
+        "question": "Why did Jane stop only watching chimpanzees and start traveling and speaking?",
+        "options": [
+          "She learned that chimpanzees were disappearing and wanted to help protect them.",
+          "She was tired of the forest.",
+          "She wanted to become rich.",
+          "She lost her notebook."
+        ],
+        "correctIndex": 0,
+        "explanation": "The 1986 conference news troubled her, and she decided she could not stay quietly in the forest."
+      },
+      {
+        "question": "Why did the Jane Goodall Institute help villagers as well as chimpanzees?",
+        "options": [
+          "To help the animals, she also had to help the people living near them.",
+          "Villagers were paid to leave.",
+          "Villagers wanted to study chimpanzees.",
+          "The institute wanted to build a city."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the institute worked with villagers to build schools and improve farms."
+      },
+      {
+        "question": "What does \"environment\" mean in \"help people, animals, and the environment\"?",
+        "options": [
+          "The air, water, land, and living things around us",
+          "A kind of school",
+          "A group of villagers",
+          "A loud noise"
+        ],
+        "correctIndex": 0,
+        "explanation": "Roots & Shoots projects, like planting trees, help the natural world."
+      },
+      {
+        "question": "What is the theme of this biography?",
+        "options": [
+          "One person who follows curiosity and never gives up can make a lasting difference.",
+          "Animals are better than people.",
+          "Science is easy.",
+          "Only famous people can help the world."
+        ],
+        "correctIndex": 0,
+        "explanation": "The ending ties Jane's curiosity, hard work, and persistence to the changes she made."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 5,
+    "recap": "Jane saw David Greybeard make and use a tool, which changed what scientists believed. She also learned that chimpanzees show love, sadness, and personality. Her work made her famous, and in 1965 she earned a doctoral degree from Cambridge."
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
