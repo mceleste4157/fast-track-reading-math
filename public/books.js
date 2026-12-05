@@ -12,7 +12,13 @@ const BOOKS = [
   { id: 'hurricanes', title: 'Hurricane Science', kind: '🌀 True facts', emoji: '🌀', color: '#2563eb',
     blurb: 'How a hurricane forms, what is inside one, how scientists track it, and how a family gets ready.' },
   { id: 'mae-jemison', title: 'Mae Jemison: Reaching for the Stars', kind: '🚀 True story', emoji: '🚀', color: '#dc2626',
-    blurb: 'The true story of a girl who loved the night sky and grew up to become an astronaut.' }
+    blurb: 'The true story of a girl who loved the night sky and grew up to become an astronaut.' },
+  { id: 'everglades', title: 'River of Grass: The Everglades', kind: '🐊 True facts', emoji: '🐊', color: '#16a34a',
+    blurb: 'Explore Florida’s slow, wide river of grass: its habitats, animals, seasons, and how people are working to save it.' },
+  { id: 'robot-club', title: 'Marcus and the Robot Club', kind: '🤖 School story', emoji: '🤖', color: '#ea580c',
+    blurb: 'Marcus joins the robotics club. His robot will not roll, his team is upset, and he has to learn what really makes a good engineer.' },
+  { id: 'wright-brothers', title: 'Wilbur and Orville Wright: Dreamers of Flight', kind: '✈️ True story', emoji: '✈️', color: '#ca8a04',
+    blurb: 'The true story of two bicycle makers from Ohio who figured out how to fly, from a toy helicopter to Kitty Hawk.' }
 ];
 
 // The chapters of a book, in order. `stories` can be the full STORIES list or STORIES_META.

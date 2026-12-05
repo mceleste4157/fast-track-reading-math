@@ -2,7 +2,7 @@
 // HTML: network-first (always fresh after deploys)
 // JS/CSS/other assets: cache-first (fast loads)
 // Offline: core pages + stories/math data + Firebase SDK pre-cached
-const CACHE = 'fast-track-v38';
+const CACHE = 'fast-track-v39';
 const STATIC_ASSETS = [
   // Core data
   '/stories-meta.js',

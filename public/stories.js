@@ -31379,6 +31379,1608 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     "recap": "In 1987, Mae was chosen to be an astronaut out of about two thousand applicants. She trained to be a mission specialist, learning about the space shuttle and practicing weightlessness, and she waited several years for her first mission."
   },
 
+  // ── NEW ── everglades-1
+  {
+    "id": "everglades-1",
+    "title": "River of Grass: The Everglades · Ch. 1: A River You Cannot See Move",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 351,
+    "readTimeMin": 2,
+    "text": "Imagine a river so wide that you cannot see across it, and so slow that you cannot see it move. That is the Everglades, a huge **wetland** in southern Florida. The water is only a few feet deep in most places, and it spreads out like a thin sheet over the land. People call it a \"river of grass.\"\n\nThe water starts far to the north. In central Florida, rain fills lakes and streams that flow south into Lake Okeechobee, a very large lake. When the lake is full, water spills over its southern edge and begins a long trip. It **creeps** across the land for about a hundred miles before it reaches the salty water of Florida Bay, at the tip of the state. The flow is so **gentle** that a leaf floating on the surface hardly seems to move at all.\n\nThe \"grass\" in the river of grass is mostly sawgrass. It grows in thick, tall patches that wave in the wind like fields of wheat. Sawgrass is not truly a grass. Its leaves have tiny sharp teeth along the edges, like the blade of a saw, which is how it got its name. A person who pushes through it can end up with scratched arms and legs.\n\nThe Everglades is also a **habitat** for thousands of kinds of living things. Alligators, turtles, fish, snakes, and birds all make their homes in it. Many of them live nowhere else in the United States.\n\nFor a long time, many people did not understand how special this place was. They saw the Everglades as a swampy wasteland that was good for nothing. Then, in 1947, an author named Marjory Stoneman Douglas published a book called The Everglades: River of Grass. She explained that this was a living, moving river, and that it deserved **protection**. Her book helped change how people thought. In that same year, Everglades National Park was created.\n\nDouglas spent much of her long life speaking up for the Everglades. She lived to be 108 years old, and she kept working to save the wetland almost until the end.",
+    "vocabulary": [
+      {
+        "word": "wetland",
+        "definition": "An area of land that is covered with shallow water or has very wet soil.",
+        "example": "Herons and frogs live in the wetland."
+      },
+      {
+        "word": "creeps",
+        "definition": "Moves very slowly and quietly.",
+        "example": "The fog creeps over the hills in the morning."
+      },
+      {
+        "word": "gentle",
+        "definition": "Soft and mild, not rough or strong.",
+        "example": "A gentle breeze moved the curtains."
+      },
+      {
+        "word": "habitat",
+        "definition": "The natural place where an animal or plant lives.",
+        "example": "A pond is a good habitat for frogs."
+      },
+      {
+        "word": "protection",
+        "definition": "Keeping something safe from harm.",
+        "example": "The park gives protection to rare animals."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this chapter?",
+        "options": [
+          "The Everglades is a wide, slow, grassy river that is home to many living things and deserves protection.",
+          "Sawgrass is a type of wheat.",
+          "Lake Okeechobee is in Georgia.",
+          "Marjory Stoneman Douglas was a park ranger."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the Everglades, its wildlife, and why it should be protected."
+      },
+      {
+        "question": "Which choice shows the correct order of the water’s trip?",
+        "options": [
+          "Rain in central Florida, then Lake Okeechobee, then across the Everglades, then Florida Bay",
+          "Florida Bay, then the Everglades, then Lake Okeechobee, then rain",
+          "Lake Okeechobee, then rain, then Florida Bay, then the Everglades",
+          "Rain, then Florida Bay, then Lake Okeechobee, then the Everglades"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rain fills lakes and streams that flow into Lake Okeechobee, then water spills south through the Everglades to Florida Bay."
+      },
+      {
+        "question": "Why is sawgrass called \"sawgrass\"?",
+        "options": [
+          "Its leaves have tiny sharp teeth like the blade of a saw.",
+          "It is cut with saws.",
+          "It grows in the shape of a saw.",
+          "It makes a sawing sound in the wind."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says its leaves have tiny sharp teeth along the edges, like a saw blade."
+      },
+      {
+        "question": "What does the author mean by calling the Everglades a \"river of grass\"?",
+        "options": [
+          "It is a wide, slow stream of shallow water with grass growing in it.",
+          "It is a river made of grass clippings.",
+          "It is a river only for lawn mowers.",
+          "It is a very fast river."
+        ],
+        "correctIndex": 0,
+        "explanation": "The phrase describes a sheet of slow-moving water full of sawgrass."
+      },
+      {
+        "question": "How did Marjory Stoneman Douglas’s book change people’s thinking?",
+        "options": [
+          "It helped people see the Everglades as a special living river instead of a useless swamp.",
+          "It made people want to drain the water.",
+          "It said the Everglades was dangerous.",
+          "It was about Lake Okeechobee only."
+        ],
+        "correctIndex": 0,
+        "explanation": "Her book explained that the Everglades deserved protection, and it helped change opinions."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 1
+  },
+
+  // ── NEW ── everglades-2
+  {
+    "id": "everglades-2",
+    "title": "River of Grass: The Everglades · Ch. 2: A Puzzle of Habitats",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 345,
+    "readTimeMin": 2,
+    "text": "From the sky, the Everglades might look like one flat, green field. But if you walked through it, you would find many different habitats, all fitted together like the pieces of a puzzle. A change of only a few inches in height can mean a completely different group of plants and animals.\n\nThe most famous habitat is the sawgrass **prairie**. A prairie is a large, open area with few trees. Here, sawgrass grows as far as you can see, with shallow water around its roots. Wading birds hunt for fish and frogs in the open sunshine.\n\nIn some places, the ground dips into a bowl filled with deeper soil and water. Bald cypress trees grow there. The trees in the middle of the bowl grow tallest because their roots have the most to feed on, while the trees around the edges stay shorter. Seen from far away, the group looks like a rounded **dome**. These are called cypress domes.\n\nWhere the land rises just a little, the ground stays dry. Trees can grow on these small islands, and they form thick, shady forests called **hammocks**. Hammocks may be home to tree frogs, snakes, and many kinds of birds. They also give animals a place to **shelter** when floodwaters rise.\n\nEven higher ground is covered with pine trees. These pinelands have rocky soil and need fire every few years to stay healthy.\n\nAlong the coast, where the freshwater meets the sea, grow the mangroves. Mangrove trees have tangled, arching roots that look like stilts. The roots hold the trees up in soft mud and rushing tides. They also catch bits of soil and slow down waves during storms. Under the water, the roots make a safe **nursery** for baby fish, crabs, and shrimp, where small animals can hide from bigger ones until they are grown.\n\nEach habitat depends on the others. Water from the prairies flows into the mangroves, and the fish that grow up in the mangroves feed the birds and animals of the whole region. Take away one piece, and the whole puzzle changes.",
+    "vocabulary": [
+      {
+        "word": "prairie",
+        "definition": "A large, open area of flat or rolling land covered with grass.",
+        "example": "Tall grass waved across the prairie."
+      },
+      {
+        "word": "dome",
+        "definition": "A rounded, bowl-shaped top, like half of a ball.",
+        "example": "The roof of the building was a dome."
+      },
+      {
+        "word": "hammocks",
+        "definition": "Small islands of trees on higher ground in a wetland.",
+        "example": "Panthers rest in the shade of the hammocks."
+      },
+      {
+        "word": "shelter",
+        "definition": "A place that protects from weather or danger.",
+        "example": "The birds found shelter in the trees."
+      },
+      {
+        "word": "nursery",
+        "definition": "A safe place where young plants or animals grow up.",
+        "example": "The mangroves are a nursery for baby fish."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "The Everglades is made of several different habitats that fit together and depend on each other.",
+          "The Everglades has only one kind of plant.",
+          "Mangroves are the most dangerous trees.",
+          "Pine trees grow only in water."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes different habitats and how they work together."
+      },
+      {
+        "question": "Why do cypress domes look like domes?",
+        "options": [
+          "The trees in the middle grow tallest and the trees at the edges stay shorter.",
+          "The trees are planted in a circle.",
+          "The trees are cut to that shape.",
+          "The trees grow only on hills."
+        ],
+        "correctIndex": 0,
+        "explanation": "Deeper soil in the middle of the bowl helps the middle trees grow taller than the others."
+      },
+      {
+        "question": "What does \"nursery\" mean in \"a safe nursery for baby fish, crabs, and shrimp\"?",
+        "options": [
+          "A safe place where young animals can grow up",
+          "A store that sells plants",
+          "A school for fish",
+          "A hospital for crabs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Small animals hide among the roots until they are grown."
+      },
+      {
+        "question": "Why do mangrove trees have arching roots like stilts?",
+        "options": [
+          "The roots hold the trees up in soft mud and tides.",
+          "The roots help the trees swim.",
+          "The roots keep the trees warm.",
+          "The roots make the trees look pretty."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the roots hold the trees up in soft mud and rushing tides."
+      },
+      {
+        "question": "How are hammocks different from the sawgrass prairie?",
+        "options": [
+          "Hammocks are higher, drier forests, while the prairie is open and wet with few trees.",
+          "Hammocks have no trees, but the prairie is a forest.",
+          "Hammocks are in the ocean, but the prairie is in the sky.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 0,
+        "explanation": "Hammocks are shady tree islands on higher ground; the prairie is open, shallow, and filled with sawgrass."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 2,
+    "recap": "The Everglades is a wide, shallow river of slow water and sawgrass in southern Florida. Water flows from Lake Okeechobee toward Florida Bay. Author Marjory Stoneman Douglas helped people see that it deserved protection."
+  },
+
+  // ── NEW ── everglades-3
+  {
+    "id": "everglades-3",
+    "title": "River of Grass: The Everglades · Ch. 3: Who Lives in the Glades",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 349,
+    "readTimeMin": 2,
+    "text": "The Everglades is full of wildlife, and many of the animals have found clever ways to live in a place that is wet for part of the year and dry for the rest.\n\nThe American alligator is the best-known resident. During the dry months, when water disappears from much of the wetland, alligators use their snouts and tails to dig deep holes. The holes fill with water and stay wet. Soon fish, turtles, snakes, and birds **gather** there to drink and to find food. Many animals **depend** on these \"gator holes\" to survive until the rains come back. This is why scientists sometimes call the alligator a helper of the whole wetland.\n\nThe Everglades is also the only place in the world where both alligators and crocodiles live. They look alike, but there are clues to tell them apart. Alligators have wide, rounded snouts and mostly live in **freshwater**. Crocodiles have narrower, pointed snouts and are often found near salty water along the coast. American crocodiles are shy and are rarely seen.\n\nHigh above the water, wading birds stalk the shallows. The roseate spoonbill has a flat, spoon-shaped bill that it swings from side to side to sift tiny animals out of the water. Its feathers are bright pink, and the color comes from the tiny shrimp and other animals it eats. The snail kite, a hawk-like bird, has a long, **curved** beak that is perfect for pulling apple snails out of their shells.\n\nThe Florida panther is one of the rarest animals in the country. This large, tawny cat hunts deer and other animals at night. It is **endangered**, which means it is in danger of disappearing forever. Fewer than three hundred are thought to live in the wild.\n\nAlong the coast, gentle manatees glide through the warm water. These large, slow mammals eat sea grass and often rise to the surface to breathe.\n\nEvery animal has a role to play. If the water changes, or a habitat disappears, the animals that live there must find a new place to live, or they may not survive at all.",
+    "vocabulary": [
+      {
+        "word": "gather",
+        "definition": "To come together in one place.",
+        "example": "The kids gather at the gate every morning."
+      },
+      {
+        "word": "depend",
+        "definition": "To need something or someone in order to live or succeed.",
+        "example": "Plants depend on water to grow."
+      },
+      {
+        "word": "freshwater",
+        "definition": "Water that is not salty, such as a river or a pond.",
+        "example": "Frogs live in freshwater ponds."
+      },
+      {
+        "word": "curved",
+        "definition": "Bent in a smooth, rounded way.",
+        "example": "The bird had a curved beak."
+      },
+      {
+        "word": "endangered",
+        "definition": "In danger of dying out completely.",
+        "example": "The panther is an endangered animal."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do scientists sometimes call the alligator a \"helper\" of the wetland?",
+        "options": [
+          "Its gator holes keep water in the dry season so other animals can survive.",
+          "It cleans the water with its teeth.",
+          "It builds nests for birds.",
+          "It scares away all the predators."
+        ],
+        "correctIndex": 0,
+        "explanation": "Other animals depend on the water in gator holes during the dry months."
+      },
+      {
+        "question": "Which detail best helps you tell an alligator from a crocodile?",
+        "options": [
+          "An alligator has a wide, rounded snout, and a crocodile has a narrower, pointed one.",
+          "An alligator can swim, and a crocodile cannot.",
+          "An alligator is pink, and a crocodile is green.",
+          "An alligator lives in trees."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text describes the snout shapes as a clue."
+      },
+      {
+        "question": "What does \"endangered\" mean in \"It is endangered\"?",
+        "options": [
+          "It is in danger of disappearing forever.",
+          "It is very large.",
+          "It is always hungry.",
+          "It lives on the coast."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains that it is in danger of disappearing forever."
+      },
+      {
+        "question": "Why is the roseate spoonbill pink?",
+        "options": [
+          "The tiny shrimp and other animals it eats give its feathers color.",
+          "It is born pink.",
+          "It dyes itself with flowers.",
+          "The sun turns its feathers pink."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the color comes from the tiny animals it eats."
+      },
+      {
+        "question": "What can you infer about the snail kite’s curved beak?",
+        "options": [
+          "It is a tool that helps the bird get snails out of their shells.",
+          "It is only for decoration.",
+          "It makes the bird fly faster.",
+          "It is used to dig gator holes."
+        ],
+        "correctIndex": 0,
+        "explanation": "The beak is described as perfect for pulling apple snails from their shells."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 3,
+    "recap": "The Everglades has many habitats: sawgrass prairies, cypress domes, hammocks, pinelands, and mangroves. They depend on one another, like the pieces of a puzzle."
+  },
+
+  // ── NEW ── everglades-4
+  {
+    "id": "everglades-4",
+    "title": "River of Grass: The Everglades · Ch. 4: Wet Season, Dry Season",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 302,
+    "readTimeMin": 2,
+    "text": "The Everglades has two main seasons, and they are very different from each other. Almost everything about life in the wetland follows their rhythm.\n\nThe wet season lasts from about May to October. The days are hot and sticky, and nearly every afternoon, great thunderstorms roll across the sky. Rain falls in heavy sheets. The water level rises and spreads, covering the prairies and filling the ponds. In this season, fish and frogs **scatter** across the huge, flooded land, and the wading birds, who need shallow water to hunt, have a hard time finding food because the fish are spread out over so much water.\n\nThe dry season lasts from about November to April. The weather is cooler and sunny, with little rain. The water slowly shrinks, drying up shallow ponds. Fish, turtles, and other animals are **trapped** in shrinking pools. For a hungry wading bird, this is a **feast**. A wood stork, for example, can snap up fish from a crowded pool in seconds. It makes sense that these birds build their nests and raise their chicks during the dry season, when food is easiest to catch.\n\nAnother part of the Everglades **cycle** is fire. During the dry season, lightning sometimes strikes the dry sawgrass and starts a fire. That may sound terrible, but fire is a normal and helpful part of the wetland. A fire clears away dead plants and returns **nutrients** to the soil. Sawgrass has deep roots below the water line, so the plants soon grow back, fresh and green. Pine trees need the heat of a fire to release their seeds.\n\nEach season brings changes, but together they form a cycle that has repeated for thousands of years. When people change the way water moves, they change the rhythm that so many animals and plants depend on.",
+    "vocabulary": [
+      {
+        "word": "scatter",
+        "definition": "To spread out in many directions.",
+        "example": "The pigeons scatter when children run."
+      },
+      {
+        "word": "trapped",
+        "definition": "Caught in a place and unable to get out.",
+        "example": "The fish were trapped in a small pool."
+      },
+      {
+        "word": "feast",
+        "definition": "A very large, delicious meal.",
+        "example": "The birds had a feast of tiny fish."
+      },
+      {
+        "word": "cycle",
+        "definition": "A series of events that happens again and again in the same order.",
+        "example": "The seasons are a natural cycle."
+      },
+      {
+        "word": "nutrients",
+        "definition": "Substances that plants and animals need in order to grow and stay healthy.",
+        "example": "Soil gets nutrients from rotting leaves."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "The wet and dry seasons shape how plants and animals live in the Everglades.",
+          "Fires should always be stopped.",
+          "Wood storks never build nests.",
+          "The Everglades has only one season."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes how both seasons affect life in the wetland."
+      },
+      {
+        "question": "Why do wood storks nest in the dry season?",
+        "options": [
+          "Fish are trapped in shrinking pools, so food is easy to catch for their chicks.",
+          "The weather is too cold for chicks in summer.",
+          "They are afraid of thunderstorms.",
+          "There are no fish in the wet season."
+        ],
+        "correctIndex": 0,
+        "explanation": "The dry season concentrates the fish in small pools, making a feast for the birds."
+      },
+      {
+        "question": "What is one way that fire helps the Everglades?",
+        "options": [
+          "It clears dead plants and returns nutrients to the soil.",
+          "It makes the water saltier.",
+          "It destroys all the sawgrass forever.",
+          "It scares away alligators."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says fire clears dead plants and returns nutrients; sawgrass grows back."
+      },
+      {
+        "question": "What does \"scatter\" mean in \"fish and frogs scatter across the huge, flooded land\"?",
+        "options": [
+          "Spread out in many directions",
+          "Hide in one place",
+          "Fall asleep",
+          "Swim in a straight line"
+        ],
+        "correctIndex": 0,
+        "explanation": "During the wet season, animals spread out over the flooded land."
+      },
+      {
+        "question": "How are the wet season and dry season different?",
+        "options": [
+          "The wet season is hot with daily storms and rising water, and the dry season is cooler and sunny with shrinking water.",
+          "The wet season is cold and snowy, and the dry season has hurricanes.",
+          "The wet season has no rain, and the dry season has all the rain.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text contrasts the two seasons."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 4,
+    "recap": "Alligators dig gator holes that hold water in the dry months. Spoonbills, snail kites, panthers, crocodiles, and manatees all depend on the Everglades, and some of them are endangered."
+  },
+
+  // ── NEW ── everglades-5
+  {
+    "id": "everglades-5",
+    "title": "River of Grass: The Everglades · Ch. 5: Saving the River",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 309,
+    "readTimeMin": 2,
+    "text": "Today the Everglades is much smaller than it once was. To understand why, we have to look at what happened to the water.\n\nIn the early 1900s, many people thought the wetland was wasted space. They wanted the land for farms and towns. So workers dug long **canals** and built walls called levees to **drain** the water and send it to the ocean. It worked. Fields and cities grew where the wetland had been, including many of the places where people in South Florida live today.\n\nBut draining the water had serious side effects. Without enough water, the wetland dried up. Fires burned too hot. Salt water crept into places where it had never been. The wading birds that once darkened the sky in huge flocks lost their feeding grounds, and their numbers dropped greatly. Today, about half of the original Everglades is gone.\n\nMany people have worked to save what is left. Everglades National Park, created in 1947, protects a large part of the wetland. In 2000, leaders approved a plan to **restore** the flow of water. The plan includes removing some walls, filling some canals, and sending clean water back across the land the way nature once did. It is one of the largest projects of its kind in the world, and it will take many years to finish.\n\nThe Everglades faces another problem: **invasive** animals. Some people bought pet Burmese pythons and later let them go in the wild. The snakes **thrived** in the warm, wet habitat, and they eat many native animals, including rabbits and birds. Scientists and trained hunters work to find and remove them.\n\nOrdinary people can help, too. They can save water, never release a pet into the wild, and visit the parks to learn. Marjory Stoneman Douglas believed the Everglades was worth fighting for. Today, thousands of people agree with her.",
+    "vocabulary": [
+      {
+        "word": "drain",
+        "definition": "To make water flow out of a place.",
+        "example": "They drained the pond to fix the dam."
+      },
+      {
+        "word": "canals",
+        "definition": "Long, narrow channels dug in the ground to carry water.",
+        "example": "The city has canals that carry rainwater to the ocean."
+      },
+      {
+        "word": "restore",
+        "definition": "To bring something back to the way it was before.",
+        "example": "Workers will restore the old building."
+      },
+      {
+        "word": "invasive",
+        "definition": "Spreading into a place where it does not belong and causing harm.",
+        "example": "Invasive plants crowd out the native ones."
+      },
+      {
+        "word": "thrived",
+        "definition": "Grew or lived very well.",
+        "example": "The garden thrived after the spring rain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "People changed the Everglades by draining it, and now many are working to restore and protect what is left.",
+          "The Everglades has always been the same size.",
+          "Pythons are the only problem in Florida.",
+          "Canals are the best way to protect wildlife."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains the damage from draining and the efforts to save the wetland."
+      },
+      {
+        "question": "Why did workers dig canals and build levees in the early 1900s?",
+        "options": [
+          "To drain the water so the land could be used for farms and towns",
+          "To make a place for boats to race",
+          "To bring water in from the ocean",
+          "To protect the wading birds"
+        ],
+        "correctIndex": 0,
+        "explanation": "People wanted the land for farms and towns."
+      },
+      {
+        "question": "What is one effect of draining the water?",
+        "options": [
+          "The wetland dried up and wading birds lost feeding grounds.",
+          "More fish came to the Everglades.",
+          "The rainy season ended.",
+          "Sawgrass stopped growing everywhere in the world."
+        ],
+        "correctIndex": 0,
+        "explanation": "Birds lost their feeding grounds and their numbers dropped."
+      },
+      {
+        "question": "What does \"invasive\" mean in \"invasive animals\"?",
+        "options": [
+          "Spreading into a place where they do not belong and causing harm",
+          "Very small",
+          "Native to the area",
+          "Friendly and helpful"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pythons released into the wild harm native animals."
+      },
+      {
+        "question": "Which sentence best states the author’s point of view?",
+        "options": [
+          "The Everglades is valuable and worth protecting.",
+          "The Everglades should be drained to build more towns.",
+          "People cannot do anything to help.",
+          "Wetlands are not important."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter ends by saying the Everglades is worth fighting for."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 5,
+    "recap": "The Everglades has a wet season (May to October) and a dry season (November to April). Animals and plants have adapted to the cycle of rising and shrinking water, and fire is a normal, helpful part of the wetland."
+  },
+
+  // ── NEW ── robot-club-1
+  {
+    "id": "robot-club-1",
+    "title": "Marcus and the Robot Club · Ch. 1: The Sign-Up Sheet",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 386,
+    "readTimeMin": 3,
+    "text": "Marcus Bell had been staring at the sign-up sheet for three whole minutes. It hung on the wall outside the cafeteria, and at the top, in bright blue letters, it said: AFTER-SCHOOL ROBOTICS CLUB. Underneath, only six names had been written. There was room for twelve.\n\nMarcus loved to build things. At home, his bedroom was a jungle of cardboard bridges, tape-wrapped towers, and one very wobbly catapult. He had never built a robot, though. Robots had motors and wires and computer code, and Marcus wasn't sure he was clever enough for any of that.\n\n\"You're going to sign it, right?\" asked a voice behind him.\n\nIt was Priya Nair, who sat two desks over in Mr. Alvarez's class. She could solve a puzzle faster than anyone Marcus knew. \"I'm signing up for sure,\" she said. \"I want to learn to write code for a robot.\"\n\nMarcus took a deep breath and picked up the pencil. His handwriting looked small and **nervous** next to Priya's big, round letters. But he wrote his name anyway.\n\nOn Monday, the club met in Mr. Alvarez's classroom. Tables were pushed together, and on each one sat a box of parts: gears, wheels, sensors, a tiny battery pack, and a small computer brain called a controller. Marcus felt his heart bump like a drum.\n\n\"Welcome, engineers,\" said Mr. Alvarez, tapping the whiteboard. \"In three weeks, we will hold the school Robot Showcase. Your **challenge** is to build a robot that can roll across the table, pick up a foam ball, and drop it into a bin. You will work in teams of three.\"\n\nMarcus's team was Priya and a boy named Dean Fox. Dean had a grin as wide as a banana and a habit of talking about how good he was. \"My robot at home can climb stairs,\" Dean **announced**. \"This will be easy.\"\n\nMarcus sank a little in his seat. Priya gave him an **encouraging** smile. \"We'll be fine,\" she whispered. \"You build, I'll code, and Dean can, um, hold the instruction book.\"\n\nMarcus laughed. Then he opened the box and began to sort the parts into neat rows. Whatever happened, he was **determined** to do his best. For the first time in a long while, he felt that same flutter he used to feel before a big adventure.",
+    "vocabulary": [
+      {
+        "word": "nervous",
+        "definition": "Worried or a little afraid about something that is going to happen.",
+        "example": "She felt nervous before the spelling bee."
+      },
+      {
+        "word": "challenge",
+        "definition": "A task that is hard and tests your skills.",
+        "example": "Climbing the tall wall was a real challenge."
+      },
+      {
+        "word": "announced",
+        "definition": "Said something loudly or officially so that everyone could hear.",
+        "example": "The principal announced the winners."
+      },
+      {
+        "word": "encouraging",
+        "definition": "Giving someone hope, support, or confidence.",
+        "example": "The coach gave him an encouraging smile."
+      },
+      {
+        "word": "determined",
+        "definition": "Having made a firm decision to do something and not give up.",
+        "example": "She was determined to finish the race."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the setting at the beginning of the chapter?",
+        "options": [
+          "The wall outside the school cafeteria, where Marcus looks at a sign-up sheet",
+          "A robot factory",
+          "Marcus’s bedroom at night",
+          "A science museum"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter opens with Marcus staring at the sign-up sheet outside the cafeteria."
+      },
+      {
+        "question": "Why did Marcus hesitate to sign up for the robotics club?",
+        "options": [
+          "He had never built a robot and wasn’t sure he was clever enough.",
+          "He did not like Priya.",
+          "The club was full.",
+          "He was afraid of Mr. Alvarez."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says robots had motors, wires, and code, and Marcus wasn’t sure he was clever enough."
+      },
+      {
+        "question": "The author says \"his heart bump like a drum.\" What does this tell you about how Marcus felt?",
+        "options": [
+          "He was excited and nervous.",
+          "He was sleepy.",
+          "He was angry.",
+          "He was bored."
+        ],
+        "correctIndex": 0,
+        "explanation": "A pounding heart shows strong feelings like excitement and nervousness."
+      },
+      {
+        "question": "What can you infer about Dean from the way he talks?",
+        "options": [
+          "He likes to brag about himself.",
+          "He is shy.",
+          "He does not like robots.",
+          "He is afraid of the challenge."
+        ],
+        "correctIndex": 0,
+        "explanation": "He announces that his robot can climb stairs and says this will be easy."
+      },
+      {
+        "question": "What does the word \"determined\" mean in \"he was determined to do his best\"?",
+        "options": [
+          "Firmly decided not to give up",
+          "Very tired",
+          "Confused",
+          "Silly"
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus made up his mind to try as hard as he could."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 1
+  },
+
+  // ── NEW ── robot-club-2
+  {
+    "id": "robot-club-2",
+    "title": "Marcus and the Robot Club · Ch. 2: The Robot That Would Not Roll",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 335,
+    "readTimeMin": 2,
+    "text": "By Friday, the team had built a robot. It had four wheels, a long metal arm, and a small claw on the end. Marcus had named it Clank, because that was the noise it made when it moved.\n\n\"Time for the first test,\" said Priya, setting her laptop on the table. She tapped a key. The robot's motors buzzed. Clank **lurched** forward about six inches, spun in a slow circle, and stopped with a sad little beep.\n\nDean howled with laughter. \"It does the cha-cha!\"\n\nMarcus felt his face go hot. He had spent hours on that robot. \"It's the code,\" he said quickly. \"The wheels are fine. I built them perfectly.\"\n\nPriya's eyebrows shot up. \"My code is fine,\" she said. \"I tested it three times on the **simulator**.\"\n\n\"Then why did it spin?\"\n\n\"Maybe because your wheels aren't lined up straight!\"\n\nThey **glared** at each other across the table. Dean slid his chair away from the argument and began to whistle. Mr. Alvarez, who was helping another team, looked over, but he said nothing.\n\nThey tried again. Clank rolled a few inches and spun again. Then, on the third try, the claw dropped off completely and **clattered** to the floor.\n\nMarcus was **frustrated**. His throat felt tight. Everyone else's robots were moving. Across the room, one team's robot rolled in a perfect straight line and picked up a ball on the first try.\n\nWhen the bell rang, Priya packed up her laptop without a word. Marcus carried Clank back to the shelf, set it down carefully, and stared at the crooked claw.\n\nAt home that night, he could not stop thinking about it. He ate dinner quickly, then went to his room and stared at the ceiling. He told himself it was not his fault. The code was bad. Priya was wrong. But a small voice in his head asked, \"What if you're the one who's wrong?\"\n\nHe pushed that thought away. He had a plan instead. He would fix Clank by himself.",
+    "vocabulary": [
+      {
+        "word": "lurched",
+        "definition": "Moved suddenly and unsteadily.",
+        "example": "The bus lurched forward and stopped."
+      },
+      {
+        "word": "glared",
+        "definition": "Stared at someone in an angry way.",
+        "example": "He glared at the boy who took his seat."
+      },
+      {
+        "word": "frustrated",
+        "definition": "Feeling upset because you cannot do or fix something.",
+        "example": "She felt frustrated when the puzzle would not fit."
+      },
+      {
+        "word": "simulator",
+        "definition": "A computer program that copies how something real works.",
+        "example": "Pilots practice in a flight simulator."
+      },
+      {
+        "word": "clattered",
+        "definition": "Made a loud noise by hitting a hard surface.",
+        "example": "The spoon clattered on the floor."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Marcus and Priya argue?",
+        "options": [
+          "Each of them blamed the other for the robot’s problem.",
+          "They both wanted to name the robot.",
+          "Dean took their parts.",
+          "Mr. Alvarez told them to stop."
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus blamed the code and Priya blamed the wheels."
+      },
+      {
+        "question": "Which detail shows that Marcus felt embarrassed when Dean laughed?",
+        "options": [
+          "His face went hot.",
+          "He fell asleep.",
+          "He left the room.",
+          "He started laughing."
+        ],
+        "correctIndex": 0,
+        "explanation": "A hot face is a sign of embarrassment."
+      },
+      {
+        "question": "What does the small voice in Marcus’s head ask at the end of the chapter?",
+        "options": [
+          "Whether he might be the one who is wrong",
+          "Whether he should quit the club",
+          "Whether Dean is right",
+          "Whether Priya is angry"
+        ],
+        "correctIndex": 0,
+        "explanation": "The small voice asks, \"What if you're the one who's wrong?\""
+      },
+      {
+        "question": "What does \"frustrated\" mean in \"Marcus was frustrated\"?",
+        "options": [
+          "Upset because he could not make something work",
+          "Very proud",
+          "Sleepy",
+          "Curious"
+        ],
+        "correctIndex": 0,
+        "explanation": "His robot was not working, and he felt tight and upset."
+      },
+      {
+        "question": "What does Marcus decide to do at the end of the chapter?",
+        "options": [
+          "Fix Clank by himself",
+          "Quit the club",
+          "Ask Priya for help",
+          "Build a new robot with Dean"
+        ],
+        "correctIndex": 0,
+        "explanation": "He says he will fix Clank by himself."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 2,
+    "recap": "Marcus Bell signed up for the robotics club, even though he was nervous. His team is Priya, who loves coding, and Dean, who brags. Their challenge: build a robot that can pick up a foam ball and drop it in a bin before the Showcase in three weeks."
+  },
+
+  // ── NEW ── robot-club-3
+  {
+    "id": "robot-club-3",
+    "title": "Marcus and the Robot Club · Ch. 3: Working Alone",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 356,
+    "readTimeMin": 2,
+    "text": "On Saturday morning, Marcus set up a workbench in the garage. He unscrewed the wheels, polished the gears, and lined up every wire. He worked all day, skipping lunch and ignoring the soccer game outside.\n\nBy evening, he was sure he had solved it. He put the batteries in and held his breath. Clank rolled forward in a straight line, perfectly, all the way across the garage floor. Marcus pumped his fist. \"Yes!\"\n\nHe had not used Priya's code at all. Instead, he had written a few simple commands himself, using the book. They were not fancy, but they worked. Marcus felt like a **genius**.\n\nOn Monday, he carried Clank into class like a trophy. \"I fixed it,\" he announced. \"Watch.\"\n\nClank rolled across the table in a straight line. Dean clapped. Marcus smiled until the robot reached the foam ball. The arm swung down, squeezed, and lifted. Then the arm **drooped**, slowly, like a tired flower, and the ball dropped to the floor.\n\n\"The arm is too heavy for the motor,\" said Priya quietly.\n\n\"It's fine,\" Marcus said, a little too **sharply**. \"I'll fix it.\"\n\n\"I could help with the code—\"\n\n\"I don't need your code,\" he **snapped**. \"I did it myself.\"\n\nThe words hung in the air. Priya's face went pink, and she turned back to her notebook. Dean looked at his shoes. Marcus felt a pinch in his stomach, but he told himself that he was only being **honest**.\n\nAfter the club, Mr. Alvarez asked Marcus to stay. He handed him a small piece of paper. On it, in neat handwriting, was a single line: \"The best tool an engineer has is not the answer. It is the question.\"\n\n\"What does this mean?\" Marcus asked.\n\n\"It means you might be so busy proving that you're right that you've stopped asking what's wrong,\" said Mr. Alvarez gently. \"Engineers do not build alone. They listen. And they fix a problem by understanding it first.\"\n\nMarcus read the paper twice. Then he looked across the room at Priya, who was packing her bag with her head down. His stomach pinched again. This time, he understood why.",
+    "vocabulary": [
+      {
+        "word": "genius",
+        "definition": "A person who is extremely smart or skilled.",
+        "example": "The inventor was a genius with machines."
+      },
+      {
+        "word": "drooped",
+        "definition": "Bent or hung downward because of weakness or weight.",
+        "example": "The flowers drooped without water."
+      },
+      {
+        "word": "sharply",
+        "definition": "In a harsh or angry way.",
+        "example": "He spoke sharply to his little brother."
+      },
+      {
+        "word": "snapped",
+        "definition": "Said something quickly in an angry way.",
+        "example": "She snapped at her friend when she was tired."
+      },
+      {
+        "word": "honest",
+        "definition": "Telling the truth.",
+        "example": "An honest person does not lie or cheat."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Clank’s arm droop after lifting the ball?",
+        "options": [
+          "The arm was too heavy for the motor.",
+          "The battery was missing.",
+          "Dean pushed it.",
+          "The ball was too big."
+        ],
+        "correctIndex": 0,
+        "explanation": "Priya says the arm is too heavy for the motor."
+      },
+      {
+        "question": "What does the simile \"like a tired flower\" tell you about the arm?",
+        "options": [
+          "It slowly bent downward as if it had no strength left.",
+          "It was beautiful.",
+          "It grew from a seed.",
+          "It smelled sweet."
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison shows the arm slowly drooping."
+      },
+      {
+        "question": "Why did Marcus’s stomach \"pinch\" after he snapped at Priya?",
+        "options": [
+          "He felt guilty about hurting her feelings.",
+          "He was hungry.",
+          "He was sick.",
+          "He was excited."
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus knew somewhere that he had been unkind."
+      },
+      {
+        "question": "What does Mr. Alvarez mean by \"The best tool an engineer has is not the answer. It is the question.\"?",
+        "options": [
+          "Asking good questions helps you understand a problem so you can fix it.",
+          "Engineers should never know any answers.",
+          "Questions are only for tests.",
+          "Tools are not important."
+        ],
+        "correctIndex": 0,
+        "explanation": "He tells Marcus to stop proving he is right and start asking what is wrong."
+      },
+      {
+        "question": "How does Marcus change by the end of the chapter?",
+        "options": [
+          "He starts to understand that working alone and blaming others was a mistake.",
+          "He decides to quit the club.",
+          "He becomes angry at Mr. Alvarez.",
+          "He decides he is the best engineer."
+        ],
+        "correctIndex": 0,
+        "explanation": "He looks at Priya and understands why his stomach pinches."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 3,
+    "recap": "Clank, the team’s robot, spun in circles and dropped its claw. Marcus and Priya blamed each other. Marcus was frustrated and decided to fix Clank by himself."
+  },
+
+  // ── NEW ── robot-club-4
+  {
+    "id": "robot-club-4",
+    "title": "Marcus and the Robot Club · Ch. 4: One Change at a Time",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 348,
+    "readTimeMin": 2,
+    "text": "The next morning, Marcus found Priya at her locker. His mouth felt as dry as paper.\n\n\"I'm sorry,\" he **blurted** out. \"I was **rude**, and I blamed you when I should have been listening. Your code was never the problem. I think the wheels were not lined up. And now the arm is too heavy, and I don't know how to fix it.\"\n\nPriya looked at him for a moment. Then she smiled, just a little. \"Thanks,\" she said. \"I'm sorry I said your wheels were crooked in front of everyone. I was upset, too.\"\n\n\"Can we try again?\" Marcus asked. \"Together?\"\n\n\"I'd like that.\"\n\nAfter school, the three of them gathered around Clank. Even Dean, who usually talked more than he worked, pulled his chair close. \"Okay,\" he said. \"What's the plan?\"\n\n\"We change one thing at a time,\" said Priya. \"If we change everything at once, we'll never know what helped.\"\n\nMarcus nodded. That was smart. In his first try, he had **adjusted** the wheels, the code, and the claw all at the same time, which meant he never knew which fix worked.\n\nFirst, they swapped the heavy metal arm for a lighter plastic one. Priya tested it. The arm lifted the ball without drooping. \"One problem down,\" she said.\n\nNext, they noticed that the claw let go too early. Dean spotted the reason: a loose screw. He tightened it, and the ball stayed in the claw for the whole trip across the table.\n\n\"Hey, good catch!\" said Marcus.\n\nDean looked surprised, then pleased. \"I'm not just a talker, you know,\" he said with a grin.\n\nBy Thursday, the team had a **routine**. Marcus built, Priya wrote code, and Dean checked every test and wrote down the results in a notebook. Each time something failed, they asked questions: What happened? What changed? What should we try next?\n\nOn Friday, Clank rolled to the ball, grabbed it, carried it across the table, and dropped it right into the bin. Priya let out a happy **squeal**. Marcus felt like he could fly.\n\n\"We did it,\" whispered Marcus. \"Together.\"",
+    "vocabulary": [
+      {
+        "word": "blurted",
+        "definition": "Said something suddenly without thinking first.",
+        "example": "He blurted out the answer before the teacher finished."
+      },
+      {
+        "word": "rude",
+        "definition": "Not polite; unkind in the way you act or speak.",
+        "example": "It is rude to interrupt someone."
+      },
+      {
+        "word": "adjusted",
+        "definition": "Changed something slightly to make it work better.",
+        "example": "He adjusted the seat so he could reach the pedals."
+      },
+      {
+        "word": "routine",
+        "definition": "A regular way of doing things.",
+        "example": "Brushing teeth is part of her morning routine."
+      },
+      {
+        "word": "squeal",
+        "definition": "A loud, high sound, often from excitement.",
+        "example": "The baby gave a happy squeal."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Marcus do at the beginning of the chapter that shows he has changed?",
+        "options": [
+          "He apologizes to Priya.",
+          "He builds a new robot.",
+          "He quits the club.",
+          "He argues with Dean."
+        ],
+        "correctIndex": 0,
+        "explanation": "He tells Priya he is sorry for being rude and blaming her."
+      },
+      {
+        "question": "Why does Priya suggest changing only one thing at a time?",
+        "options": [
+          "So they can tell which change actually helped.",
+          "Because they were running out of time.",
+          "Because Dean was tired.",
+          "Because the rules say so."
+        ],
+        "correctIndex": 0,
+        "explanation": "If you change everything at once, you will not know what worked."
+      },
+      {
+        "question": "What did Dean find that helped the team?",
+        "options": [
+          "A loose screw that made the claw let go too early",
+          "A missing wheel",
+          "A broken sensor",
+          "A wrong line of code"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dean spotted the loose screw and tightened it."
+      },
+      {
+        "question": "What can you infer about Dean from this chapter?",
+        "options": [
+          "He is more helpful than he first seemed.",
+          "He does not care about robots.",
+          "He is the best coder on the team.",
+          "He is angry at Marcus."
+        ],
+        "correctIndex": 0,
+        "explanation": "Dean notices the problem, records the tests, and says he is not just a talker."
+      },
+      {
+        "question": "What is the theme of this chapter?",
+        "options": [
+          "Teamwork and listening help people solve problems.",
+          "Robots are always easy to build.",
+          "Winning is the only thing that matters.",
+          "It is best to work alone."
+        ],
+        "correctIndex": 0,
+        "explanation": "The team succeeds when they listen and work together."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 4,
+    "recap": "Marcus fixed Clank’s wheels on his own, but the arm was too heavy. He snapped at Priya when she offered help. Mr. Alvarez reminded him that good engineers ask questions and work with others, and Marcus realized he had been unkind."
+  },
+
+  // ── NEW ── robot-club-5
+  {
+    "id": "robot-club-5",
+    "title": "Marcus and the Robot Club · Ch. 5: Showcase Day",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "The gym buzzed like a beehive on the day of the Robot Showcase. Tables lined the walls, and each table held a robot. Parents, teachers, and kids wandered from one to the next. A judge from the nearby high school's engineering team walked around with a clipboard.\n\nMarcus's stomach was full of butterflies. Clank sat on the table, its lighter arm folded neatly. The team had made a small sign: CLANK: BUILT BY MARCUS, PRIYA, AND DEAN.\n\n\"Next up, Team Clank,\" called Mr. Alvarez.\n\nPriya pressed the key. Clank rolled forward. It grabbed the ball, lifted it, and rolled toward the bin. Everyone held their breath.\n\nThen, halfway across, Clank stopped. The motor gave a **faint** hum, and nothing else. The crowd went quiet.\n\n\"The battery!\" whispered Dean. \"We never charged it this morning.\"\n\nMarcus's heart sank to his shoes. All that work, and it would end like this? He could feel his old frustration rising. For a second, he wanted to blame someone.\n\nBut he remembered Mr. Alvarez's note. He took a breath and asked a question instead. \"Okay. What do we have?\"\n\n\"A **spare** battery in my bag,\" said Dean.\n\n\"And thirty seconds on the clock,\" said Priya.\n\nMarcus swapped the battery with quick, **steady** hands. Priya restarted the program. Clank whirred and began to roll again. It carried the ball across the table, **hovered** for a moment, and dropped it into the bin with a soft plop.\n\nThe room burst into **applause**. Priya hugged Dean, and Dean hugged Marcus, which made Marcus laugh so hard that he almost dropped the battery.\n\nThe judge stepped forward with her clipboard. \"I loved watching your team solve a problem in real time,\" she said. \"That is exactly what engineers do. You get the Problem-Solver Award.\"\n\nMarcus held the little ribbon in his hands. He did not care that it was not the first place. What mattered was that he had learned something bigger than building robots.\n\nOn the way home, Priya asked, \"What did you learn?\"\n\nMarcus thought for a moment. \"A mistake isn't the end of the story,\" he said. \"It's a clue to the next page.\"",
+    "vocabulary": [
+      {
+        "word": "faint",
+        "definition": "Weak or hard to hear or see.",
+        "example": "We heard a faint knock on the door."
+      },
+      {
+        "word": "applause",
+        "definition": "Clapping by an audience to show they enjoyed something.",
+        "example": "The singer received loud applause."
+      },
+      {
+        "word": "hovered",
+        "definition": "Stayed in the air in one place.",
+        "example": "The hummingbird hovered near the flower."
+      },
+      {
+        "word": "steady",
+        "definition": "Calm and not shaking; firm.",
+        "example": "She used steady hands to pour the juice."
+      },
+      {
+        "word": "spare",
+        "definition": "Extra and kept in case it is needed.",
+        "example": "We keep a spare tire in the trunk."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What problem happens during the team’s demonstration?",
+        "options": [
+          "The robot stops halfway because the battery is not charged.",
+          "The ball falls out of the bin.",
+          "Priya forgets her laptop.",
+          "The judge leaves."
+        ],
+        "correctIndex": 0,
+        "explanation": "Dean says they never charged the battery that morning."
+      },
+      {
+        "question": "How does Marcus act differently when the problem happens than he did in Chapter 2?",
+        "options": [
+          "He asks a question and works with his team instead of blaming someone.",
+          "He gets angry at Priya.",
+          "He walks away.",
+          "He laughs at the problem."
+        ],
+        "correctIndex": 0,
+        "explanation": "He remembers Mr. Alvarez’s note and asks, \"What do we have?\""
+      },
+      {
+        "question": "What does the simile \"buzzed like a beehive\" tell you about the gym?",
+        "options": [
+          "It was busy and noisy with many people moving around.",
+          "It was full of bees.",
+          "It was very quiet.",
+          "It was empty."
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison to a beehive shows lots of noise and activity."
+      },
+      {
+        "question": "Why did the judge give the team the Problem-Solver Award?",
+        "options": [
+          "They solved a problem quickly and worked together under pressure.",
+          "They had the biggest robot.",
+          "They finished first.",
+          "They never had a problem."
+        ],
+        "correctIndex": 0,
+        "explanation": "The judge says she loved watching them solve a problem in real time."
+      },
+      {
+        "question": "What is the theme of the whole story?",
+        "options": [
+          "Mistakes can teach us something, and listening and teamwork lead to success.",
+          "The fastest robot always wins.",
+          "Never ask for help.",
+          "Dean is the best builder."
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus says a mistake is a clue to the next page; he learns to listen and work with others."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 5,
+    "recap": "Marcus apologized to Priya, and the team learned to change one thing at a time. Dean spotted a loose screw, and Priya tested a lighter arm. By Friday, Clank could pick up the ball and drop it in the bin."
+  },
+
+  // ── NEW ── wright-brothers-1
+  {
+    "id": "wright-brothers-1",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 1: Two Brothers in Dayton",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 360,
+    "readTimeMin": 2,
+    "text": "Today, millions of people fly in airplanes every day. But about a hundred and twenty years ago, no one had ever flown in one. The two men who changed that were brothers named Wilbur and Orville Wright.\n\nWilbur was born in 1867 in Indiana, and Orville was born four years later, in 1871, in Dayton, Ohio. They grew up in a family that loved books, ideas, and questions. Their father, Milton, was a church leader who traveled often. Their mother, Susan, was clever with tools and machines, and she could build or fix almost anything around the house. She even made toys for her children.\n\nOne day in 1878, when Wilbur was about eleven and Orville was about seven, their father came home from a trip with a surprise. In his hand was a small toy made of cork, bamboo, and paper. A rubber band was wound inside it. Milton let go, and the toy flew up to the ceiling, **whirling** like a helicopter.\n\nThe boys were **amazed**. They played with it until it broke. Then they built their own copies, and they began to wonder if a much bigger machine could carry a person into the sky. That was the start of a lifelong dream.\n\nAs they grew older, the brothers became **skilled** workers. They started a small business printing newspapers, and Orville even built his own printing press from scraps. Then, in the 1890s, bicycles became **popular** all over the country. Wilbur and Orville opened a bicycle shop in Dayton, where they repaired and sold bicycles. Soon they were designing and building their own.\n\nWorking with bicycles taught them important lessons. A bicycle is a machine that rider and machine must **balance** together. The brothers learned how to build things light but strong, and how a rider can control a machine by leaning and steering.\n\nNeither brother had gone to college. But they were curious and determined, and they were willing to work as hard as it took. They shared everything, including their ideas, and they never stopped asking how things worked.\n\nIn the back room of the bicycle shop, a new dream was about to take shape.",
+    "vocabulary": [
+      {
+        "word": "whirling",
+        "definition": "Spinning around quickly.",
+        "example": "The leaves were whirling in the wind."
+      },
+      {
+        "word": "amazed",
+        "definition": "Very surprised and impressed.",
+        "example": "The children were amazed by the magic trick."
+      },
+      {
+        "word": "skilled",
+        "definition": "Having the ability to do something well because of practice or training.",
+        "example": "A skilled carpenter built the table."
+      },
+      {
+        "word": "popular",
+        "definition": "Liked or enjoyed by many people.",
+        "example": "Soccer is a popular sport."
+      },
+      {
+        "word": "balance",
+        "definition": "To keep steady without falling over.",
+        "example": "She learned to balance on one foot."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "The Wright brothers’ childhood and early work with machines helped prepare them for their dream of flight.",
+          "The Wright brothers were born in the same year.",
+          "Bicycles are better than airplanes.",
+          "Their father built the first airplane."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the toy helicopter, their skills, and the bicycle shop that prepared them."
+      },
+      {
+        "question": "What event started the brothers’ dream of flying?",
+        "options": [
+          "Their father gave them a toy helicopter powered by a rubber band.",
+          "They saw a bird fly.",
+          "They read a newspaper story.",
+          "They built a kite."
+        ],
+        "correctIndex": 0,
+        "explanation": "They were amazed by the toy and wondered whether a bigger machine could carry a person."
+      },
+      {
+        "question": "Which choice lists the events in the correct order?",
+        "options": [
+          "The toy helicopter, a printing business, the bicycle shop",
+          "The bicycle shop, the toy helicopter, a printing business",
+          "A printing business, the bicycle shop, the toy helicopter",
+          "The bicycle shop, a printing business, the toy helicopter"
+        ],
+        "correctIndex": 0,
+        "explanation": "The toy came in 1878, then the printing business, then the bicycle shop in the 1890s."
+      },
+      {
+        "question": "How did working with bicycles help the brothers later?",
+        "options": [
+          "They learned about balance, control, and building things light but strong.",
+          "They made money to buy an airplane.",
+          "They learned to fix cars.",
+          "They became professional racers."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the bicycle work taught them about building light and strong machines and controlling by leaning."
+      },
+      {
+        "question": "What does the word \"skilled\" mean in \"the brothers became skilled workers\"?",
+        "options": [
+          "Good at something because of practice",
+          "Very tall",
+          "Always angry",
+          "Lazy"
+        ],
+        "correctIndex": 0,
+        "explanation": "They built printing presses and bicycles."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 1
+  },
+
+  // ── NEW ── wright-brothers-2
+  {
+    "id": "wright-brothers-2",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 2: Learning from Birds",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 370,
+    "readTimeMin": 2,
+    "text": "In 1896, Wilbur read some exciting and sad news. A German inventor named Otto Lilienthal had died in a crash while flying a **glider**, a light aircraft that has no engine. Lilienthal had made hundreds of flights, and the Wrights **admired** him greatly. His death made Wilbur curious about the problem of flight.\n\nSoon the brothers were hooked. They wanted to learn everything they could. In 1899, Wilbur wrote a letter to the Smithsonian Institution, a famous museum and research center in Washington, D.C. He asked for any information on flying. The Smithsonian sent back some books and articles, and the brothers read them **eagerly**.\n\nWhat they discovered surprised them. Many inventors were working on flying machines. Some thought the hardest part was building a strong engine. Others focused on making wings that lifted high into the air. But Wilbur and Orville believed that the biggest problem was something else: **control**. A pilot had to be able to steer, to balance, and to keep the machine level, or it would tumble out of the sky.\n\nIn his letter, Wilbur wrote that he believed flight was possible. He did not yet know how, but he knew where to start. He watched birds.\n\nWilbur spent hours watching buzzards **soar** above the fields near Dayton. He noticed that a bird does not keep its wings stiff and still. When it wants to turn, it twists the tips of its wings. One wing tilts up, the other tilts down, and the bird leans smoothly into the turn.\n\nOne day in the bicycle shop, Wilbur was holding a long, thin cardboard box that had held an inner tube for a bicycle tire. Without thinking, he twisted the two ends in opposite directions. The top and bottom of the box bent the same way a bird's wings might. Wilbur had an idea. What if the wings of a flying machine could twist, too?\n\nThey called this idea wing warping. To test it, the brothers built a small kite with a five-foot wingspan, and they added strings so that they could twist its wings from the ground. The kite worked. It tilted and turned just as they had planned.\n\nNow the brothers were ready for something bigger.",
+    "vocabulary": [
+      {
+        "word": "glider",
+        "definition": "A light aircraft with no engine that floats on the wind.",
+        "example": "The glider drifted down the hill."
+      },
+      {
+        "word": "admired",
+        "definition": "Respected and liked someone very much.",
+        "example": "She admired her grandmother’s kindness."
+      },
+      {
+        "word": "eagerly",
+        "definition": "With great interest and excitement.",
+        "example": "The kids eagerly opened the box."
+      },
+      {
+        "word": "control",
+        "definition": "The ability to make something go where you want.",
+        "example": "A driver needs control of the car."
+      },
+      {
+        "word": "soar",
+        "definition": "To fly high in the air without moving the wings much.",
+        "example": "Eagles soar over the mountain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What did Wilbur and Orville believe was the biggest problem to solve in order to fly?",
+        "options": [
+          "Control",
+          "Speed",
+          "Color",
+          "Weight of the pilot"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says they believed control was the most important problem."
+      },
+      {
+        "question": "What caused Wilbur’s idea for wing warping?",
+        "options": [
+          "Watching birds and twisting a cardboard box",
+          "Reading about a hot-air balloon",
+          "Talking to his mother",
+          "Flying a toy helicopter"
+        ],
+        "correctIndex": 0,
+        "explanation": "He saw birds twist their wingtips and twisted a bicycle-tire box in the shop."
+      },
+      {
+        "question": "Why did Wilbur write to the Smithsonian Institution?",
+        "options": [
+          "To get information about flying",
+          "To sell a bicycle",
+          "To ask for money",
+          "To invite them to Dayton"
+        ],
+        "correctIndex": 0,
+        "explanation": "He asked for any information on flying."
+      },
+      {
+        "question": "What does the word \"control\" mean in this chapter?",
+        "options": [
+          "The ability to steer and balance an aircraft",
+          "A kind of engine",
+          "A place to land",
+          "A type of wing"
+        ],
+        "correctIndex": 0,
+        "explanation": "The brothers thought a pilot needed to steer, balance, and keep the machine level."
+      },
+      {
+        "question": "What is the author’s main purpose in describing the box and the kite?",
+        "options": [
+          "To show how the brothers turned an idea into a test",
+          "To teach how to make a kite",
+          "To describe the Smithsonian",
+          "To tell a funny story"
+        ],
+        "correctIndex": 0,
+        "explanation": "The box gave Wilbur an idea and the kite tested it."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 2,
+    "recap": "Wilbur and Orville grew up in Ohio. A toy helicopter from their father sparked a dream of flying. They ran a printing business and a bicycle shop, where they learned about balance, control, and building light but strong machines."
+  },
+
+  // ── NEW ── wright-brothers-3
+  {
+    "id": "wright-brothers-3",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 3: The Windy Place",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 351,
+    "readTimeMin": 2,
+    "text": "To test their ideas, the brothers needed a place with strong, steady winds, soft ground for landing, and plenty of space. Wilbur wrote to the Weather Bureau to ask where such a place might be found. The answer: Kitty Hawk, a tiny village on the Outer Banks of North Carolina.\n\nIn September 1900, Wilbur traveled by train and boat to Kitty Hawk. Orville soon joined him. Getting there was not easy. The area was **remote**, with sand dunes, sea grass, and very few people. The brothers lived in a tent, and clouds of mosquitoes bothered them day and night. Storms blew sand into their food and onto their blankets.\n\nBut the wind was just what they needed. Their first glider was flown mostly like a kite, with ropes held from the ground, and it showed promise. The next year, in 1901, the brothers returned with a bigger glider. This time they hoped for great things.\n\nThe results were a **disappointment**. The glider did not lift as much as they had expected. It sometimes dipped suddenly and refused to turn properly. They were confused, because they had trusted the tables of numbers that earlier scientists, including Lilienthal, had published to calculate lift.\n\nWilbur felt so **discouraged** that he told Orville that people would not fly for another fifty years. They went home to Dayton feeling beaten.\n\nBut the brothers did not give up. They began to suspect that the old tables might be wrong. They decided to test it themselves. In the back room of the bicycle shop, they built a simple wind tunnel, a long wooden box with a fan at one end. The fan blew air through the box, and inside they could place small wing shapes to see how well each one lifted.\n\nFor weeks, the brothers tested more than two hundred shapes of tiny metal wings. They wrote down every result. Slowly, they discovered that the old numbers were **mistaken**. With their own **data**, they could design a better wing.\n\nIt was a turning point. The brothers had not just built a flying machine; they had become scientists.",
+    "vocabulary": [
+      {
+        "word": "remote",
+        "definition": "Far away from towns and other people.",
+        "example": "They lived in a remote cabin in the mountains."
+      },
+      {
+        "word": "disappointment",
+        "definition": "The sad feeling you get when things do not turn out as you hoped.",
+        "example": "The cancelled trip was a big disappointment."
+      },
+      {
+        "word": "discouraged",
+        "definition": "Having lost hope or confidence.",
+        "example": "He felt discouraged after losing the game."
+      },
+      {
+        "word": "data",
+        "definition": "Facts and numbers collected through testing or study.",
+        "example": "The scientist wrote down the data from each test."
+      },
+      {
+        "word": "mistaken",
+        "definition": "Wrong or incorrect.",
+        "example": "She was mistaken about the time of the party."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Wilbur and Orville go to Kitty Hawk?",
+        "options": [
+          "It had steady winds, soft sand, and open space for testing gliders.",
+          "It had a bicycle factory.",
+          "It was close to Dayton.",
+          "It had many other inventors."
+        ],
+        "correctIndex": 0,
+        "explanation": "The Weather Bureau suggested Kitty Hawk because of its steady winds and soft sand."
+      },
+      {
+        "question": "Why were the brothers disappointed after the 1901 glider tests?",
+        "options": [
+          "The glider did not lift as much as expected and would not turn properly.",
+          "The glider flew too high.",
+          "The glider was too fast.",
+          "They lost the glider in the sea."
+        ],
+        "correctIndex": 0,
+        "explanation": "The glider’s results did not match the old tables of numbers."
+      },
+      {
+        "question": "What did the brothers discover with their wind tunnel?",
+        "options": [
+          "The old tables of numbers were wrong, and they could create better wing designs.",
+          "Fans make planes fly.",
+          "Metal wings are the best.",
+          "They needed a bigger tent."
+        ],
+        "correctIndex": 0,
+        "explanation": "Their own testing showed that the earlier data was mistaken."
+      },
+      {
+        "question": "What does the phrase \"a turning point\" mean in the last paragraph?",
+        "options": [
+          "A moment when things begin to change in an important way",
+          "A place where a road turns",
+          "A part of a wing",
+          "A type of test"
+        ],
+        "correctIndex": 0,
+        "explanation": "The tests changed them from builders into scientists and led to success."
+      },
+      {
+        "question": "What can you infer about the Wright brothers from this chapter?",
+        "options": [
+          "They did not give up, even when a plan failed.",
+          "They quit after the first failure.",
+          "They trusted others’ numbers without checking.",
+          "They were afraid of the wind."
+        ],
+        "correctIndex": 0,
+        "explanation": "After feeling discouraged, they built a wind tunnel to find the real answer."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 3,
+    "recap": "After reading about Otto Lilienthal and writing to the Smithsonian, Wilbur decided that control was the biggest problem in flying. Watching birds and twisting a box gave him the idea of wing warping, which the brothers tested on a small kite."
+  },
+
+  // ── NEW ── wright-brothers-4
+  {
+    "id": "wright-brothers-4",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 4: Engine and Propeller",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 373,
+    "readTimeMin": 2,
+    "text": "Armed with their new data, Wilbur and Orville built a better glider in 1902. Its wings were longer and narrower, and it had a **movable** **rudder** in back to help it turn. When they returned to Kitty Hawk that fall, the glider flew far better than before. Over several weeks, the brothers made about a thousand glides, each one longer and smoother than the last.\n\nBy now, they had solved the problem of control. A pilot could tilt the wings, steer with the rudder, and move a small front wing up and down to point the nose higher or lower. That set of controls became the model for nearly every airplane that followed.\n\nNow the Wrights were ready for the next big step: adding power. They needed an engine light enough to be carried by the airplane, yet strong enough to push it through the air. They wrote to several engine makers, but none of them had one that fit.\n\nSo the brothers decided to build their own. They asked Charlie Taylor, the **mechanic** in their bicycle shop, for help. Taylor had never built an airplane engine before, but he was handy and willing to try. In only about six weeks, he built a small four-cylinder engine out of aluminum, one of the lightest metals. It produced only about twelve horsepower, which is not much, but it was enough.\n\nNext came a surprising **challenge**: the **propeller**. Everyone assumed that propellers were like ship screws, and that there was a simple rule for making them. But there was not. The brothers realized that a propeller is really a spinning wing. As it turns, it pushes the air backward and the airplane forward. They used what they had learned in the wind tunnel to design their own, and they carved them out of wood.\n\nThe brothers connected the engine to two propellers, which were turned by long bicycle-style chains. The two propellers spun in opposite directions, which kept the machine from twisting.\n\nBy the fall of 1903, the machine was complete. It was called the Flyer. It was made of spruce wood and cloth, and it weighed about 600 pounds without the pilot on board. All it needed now was a long stretch of wind.",
+    "vocabulary": [
+      {
+        "word": "movable",
+        "definition": "Able to be moved.",
+        "example": "The chair has a movable cushion."
+      },
+      {
+        "word": "rudder",
+        "definition": "A flat piece at the back of a boat or plane that helps steer it.",
+        "example": "The pilot moved the rudder to turn."
+      },
+      {
+        "word": "mechanic",
+        "definition": "A person who fixes or builds machines.",
+        "example": "The mechanic repaired the truck."
+      },
+      {
+        "word": "propeller",
+        "definition": "A set of spinning blades that pushes a plane or boat forward.",
+        "example": "The propeller spun faster as the plane took off."
+      },
+      {
+        "word": "challenge",
+        "definition": "Something difficult that tests your skills.",
+        "example": "Building the engine was a challenge."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this chapter?",
+        "options": [
+          "The brothers solved the problems of control, engine, and propeller by designing and building their own parts.",
+          "Charlie Taylor invented the airplane.",
+          "Engines are heavy.",
+          "The glider was a failure."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains how they perfected the glider and built an engine and propellers."
+      },
+      {
+        "question": "Why did the Wrights build their own engine?",
+        "options": [
+          "None of the engine makers had one light enough and strong enough.",
+          "They wanted to save money.",
+          "They disliked engine makers.",
+          "Charlie Taylor demanded it."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says they wrote to several engine makers, but none had a fitting engine."
+      },
+      {
+        "question": "The author says a propeller is \"really a spinning wing.\" What does this mean?",
+        "options": [
+          "A propeller pushes air like a wing does, to move the plane forward.",
+          "A propeller has feathers.",
+          "A propeller is made of cloth.",
+          "A propeller never moves."
+        ],
+        "correctIndex": 0,
+        "explanation": "The brothers used their wing data to design propellers."
+      },
+      {
+        "question": "Why did the two propellers spin in opposite directions?",
+        "options": [
+          "To keep the machine from twisting",
+          "To make the engine louder",
+          "To save fuel",
+          "To look more beautiful"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says this kept the machine from twisting."
+      },
+      {
+        "question": "Which detail best shows that Charlie Taylor was important to the project?",
+        "options": [
+          "He built the engine in about six weeks.",
+          "He was a bicycle mechanic.",
+          "He lived in Dayton.",
+          "He had never built an airplane engine."
+        ],
+        "correctIndex": 0,
+        "explanation": "He built a light aluminum engine in only about six weeks, which the Flyer needed."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 4,
+    "recap": "At Kitty Hawk in 1900 and 1901, the brothers’ gliders did not work as well as expected. Back in Dayton, they built a wind tunnel and tested more than two hundred wing shapes. They found that the old tables of numbers were wrong."
+  },
+
+  // ── NEW ── wright-brothers-5
+  {
+    "id": "wright-brothers-5",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 5: Twelve Seconds",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 379,
+    "readTimeMin": 3,
+    "text": "The morning of December 17, 1903, was cold and windy at Kitty Hawk. Puddles were frozen, and the wind blew at more than twenty miles per hour. It was strong enough to be dangerous, but the brothers had waited a long time. They hung a **signal** flag on the building, and a few men from a nearby lifesaving station came to help and watch.\n\nThree days earlier, Wilbur had won a coin toss to decide who would fly first. Unfortunately, that first try had failed, and the Flyer was damaged. Now, after repairs, it was Orville's turn.\n\nOrville lay on the lower wing and **gripped** the controls. The engine **sputtered**, and the propellers spun. The Flyer rolled down a wooden track, and, at 10:35 in the morning, it lifted into the air.\n\nWilbur ran alongside, holding the wing. A photographer had been asked to squeeze the bulb of a camera at the right moment. The picture he took became one of the most famous photographs in history. It shows the Flyer a few feet above the sand, with Wilbur running at its side.\n\nThe flight lasted only twelve seconds, and the Flyer traveled one hundred twenty feet, which is less than the length of a modern jumbo jet. But it was the first time in history that a machine carrying a person had taken off by its own power, flown in a **controlled** way, and landed safely.\n\nThe brothers took turns, and they flew three more times that day. The fourth and final flight was Wilbur's. It lasted fifty-nine seconds, and the Flyer traveled eight hundred fifty-two feet. Then a **gust** of wind flipped the machine over and broke it, and the flying was done for the day.\n\nThat evening, the brothers sent a telegram to their father at home in Dayton. At first, few newspapers believed the news, and hardly anyone saw it happen.\n\nBut the world soon learned how much had changed. Wilbur died in 1912, and Orville lived until 1948. Both men lived long enough to see airplanes carry people across oceans. In 1969, astronauts took a small piece of fabric from the Flyer's wing to the Moon. The original Flyer is now displayed in the Smithsonian, the same institution that Wilbur wrote to years before.",
+    "vocabulary": [
+      {
+        "word": "signal",
+        "definition": "A sign or movement used to send a message.",
+        "example": "The flag was a signal to start the race."
+      },
+      {
+        "word": "sputtered",
+        "definition": "Made a series of weak popping sounds.",
+        "example": "The old engine sputtered and stopped."
+      },
+      {
+        "word": "gripped",
+        "definition": "Held on tightly.",
+        "example": "He gripped the rope with both hands."
+      },
+      {
+        "word": "controlled",
+        "definition": "Directed or steered the way the person wanted.",
+        "example": "The pilot made a controlled landing."
+      },
+      {
+        "word": "gust",
+        "definition": "A sudden, strong rush of wind.",
+        "example": "A gust of wind blew his hat away."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "On December 17, 1903, the Wright brothers made the first successful powered, controlled flights, which changed the world.",
+          "The Wright brothers took a boat trip.",
+          "Wilbur and Orville quarreled over who would fly first.",
+          "The Flyer was invented in 1969."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter tells about the flights at Kitty Hawk and their importance."
+      },
+      {
+        "question": "Which choice puts the events in order?",
+        "options": [
+          "Orville made the first flight, Wilbur made the last flight, then a gust broke the Flyer.",
+          "A gust broke the Flyer, Wilbur flew, then Orville flew.",
+          "Wilbur made the first flight, a gust broke the Flyer, then Orville flew.",
+          "The Flyer went to the Moon, then Orville flew."
+        ],
+        "correctIndex": 0,
+        "explanation": "Orville flew first for twelve seconds, and Wilbur’s fourth flight ended with a gust of wind."
+      },
+      {
+        "question": "What makes the 12-second flight so important?",
+        "options": [
+          "It was the first time a machine carrying a person took off by its own power, flew in a controlled way, and landed safely.",
+          "It was the longest flight ever.",
+          "It crossed an ocean.",
+          "It was the first time anyone saw a bird."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains that it was the first controlled, powered flight with a person."
+      },
+      {
+        "question": "What does the word \"gust\" mean in \"a gust of wind\"?",
+        "options": [
+          "A sudden, strong rush of wind",
+          "A gentle breeze",
+          "A kind of storm cloud",
+          "A warm breeze"
+        ],
+        "correctIndex": 0,
+        "explanation": "It flipped the Flyer over."
+      },
+      {
+        "question": "Why does the author mention the Moon and the Smithsonian at the end?",
+        "options": [
+          "To show how the Wrights’ work still matters long after 1903",
+          "To prove that the Moon is near",
+          "To describe a museum visit",
+          "To compare it to a bicycle"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Flyer’s fabric traveled to the Moon, and the Flyer is displayed in the Smithsonian."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 5,
+    "recap": "In 1902, the Wrights’ new glider flew about a thousand times and showed that they had solved the problem of control. With mechanic Charlie Taylor, they built a light engine, and they designed spinning propellers. By fall 1903, their powered Flyer was ready."
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
