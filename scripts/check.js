@@ -144,6 +144,40 @@ try {
   if (empty.days !== 0 || !/No practice/.test(empty.tips[0])) fail('weekly-summary', 'a week with no activity should say so');
 } catch (e) { fail('weekly-summary', 'could not test weekly-summary.js: ' + e.message); }
 
+// 2f. Today's Reading Mission (mission.js): the story it picks must match how recent quizzes went, tasks tick off
+//     from saved data, and the bonus only unlocks when everything is done.
+try {
+  const ctx = { window: {} }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'mission.js')), ctx, { filename: 'mission.js' });
+  const M = ctx.window.Mission;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('mission', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const P = (a, b, t) => ({ storyId: 's' + t, quizScore: a, quizTotal: b, completedAt: t });
+  eq('strong quizzes -> challenge', M.difficultyFrom([P(5, 5, 1), P(5, 5, 2), P(4, 5, 3)]).label, 'Challenge');
+  eq('middling quizzes -> just right', M.difficultyFrom([P(4, 5, 1), P(3, 5, 2)]).label, 'Just right');
+  eq('weak quizzes -> warm-up', M.difficultyFrom([P(1, 5, 1), P(2, 5, 2), P(2, 5, 3)]).label, 'Warm-up');
+  eq('only the newest 5 count', M.difficultyFrom([P(0, 5, 1), P(0, 5, 2), P(5, 5, 3), P(5, 5, 4), P(5, 5, 5), P(5, 5, 6), P(5, 5, 7)]).label, 'Challenge');
+  eq('new reader -> just right', M.difficultyFrom([]).label, 'Just right');
+  const stories = [{ id: 'easy', rg: 2, level: 'emerging' }, { id: 'fit', title: 'The Fit', rg: 4, level: 'grade4' }, { id: 'hard', rg: 5.2, level: 'grade5' }, { id: 'read', rg: 4, level: 'grade4' }, { id: 'ch', rg: 4, level: 'challenge' }];
+  const first = () => 0;
+  eq('picks closest to grade', M.pickStory(stories, { read: 1 }, 4, { delta: 0 }, first).id, 'fit');
+  eq('challenge goes a grade up', M.pickStory(stories, { read: 1, fit: 1 }, 4, { delta: 1 }, first).id, 'hard');
+  eq('warm-up goes easier', M.pickStory(stories, { read: 1 }, 4, { delta: -2 }, first).id, 'easy');
+  eq('never picks read or challenge-level', [M.pickStory(stories, { easy: 1, fit: 1, hard: 1, read: 1 }, 4, { delta: 0 }, first)], [null]);
+  const skills = [{ id: 'a', emoji: 'x', title: 'A' }, { id: 'b', emoji: 'y', title: 'B' }];
+  eq('next skill = weakest tried, after untried', M.nextSkill(skills, { a: { c: 1, t: 8 } }).id, 'b');
+  eq('next skill = weakest when all tried', M.nextSkill(skills, { a: { c: 7, t: 8 }, b: { c: 2, t: 8 } }).id, 'b');
+  const day = Date.UTC(2026, 11, 10, 15), today = '2026-12-10';
+  const base = { today, grade: 4, stories, skills, rand: first };
+  let m = M.build(Object.assign({ progress: [P(4, 5, day - 9e8)], stats: { wordStats: { w: { m: 1, s: 0 } } } }, base));
+  eq('three tasks, none done', [m.tasks.map(t => t.id), m.doneCount, m.complete], [['skill', 'story', 'words'], 0, false]);
+  m = M.build(Object.assign({ progress: [P(4, 5, day - 9e8), { storyId: 'fit', quizScore: 4, quizTotal: 5, completedAt: day }], stats: { lastSkillDate: today, wordPracticeDate: today, wordStats: { w: { m: 1, s: 1 } } } }, base));
+  eq('all done today -> complete', [m.doneCount, m.complete], [3, true]);
+  eq('done story shows the story actually read', [m.tasks.find(t => t.id === 'story').title, m.tasks.find(t => t.id === 'story').sub.slice(0, 10)], ['The Fit', 'Read today']);
+  m = M.build(Object.assign({ progress: [], stats: { lastSkillDate: today } }, base));
+  eq('no missed words -> no spelling task', m.tasks.some(t => t.id === 'words'), false);
+  eq('bonus already claimed flag', M.build(Object.assign({ progress: [], stats: { missionBonusDate: today } }, base)).bonusClaimed, true);
+} catch (e) { fail('mission', 'could not test mission.js: ' + e.message); }
+
 // 3. Stories + the files derived from them.
 let STORIES = [];
 try { STORIES = evalIn(path.join(pub, 'stories.js'), 'STORIES'); } catch (e) { fail('stories', 'could not load stories.js: ' + e.message); }

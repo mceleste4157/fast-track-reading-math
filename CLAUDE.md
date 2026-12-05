@@ -88,6 +88,11 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - `weekly-summary.js` (`buildWeeklySummary`) builds the parent's "Week in Review" card in parent.html from Progress, MathProgress,
   StudentActivity (type 'skills') and StudentStats. Pure function; tested in scripts/check.js (section 2e).
 
+## Daily mission
+- `mission.js` (`Mission.build`) builds the home screen's "Today's Reading Mission" (skill round + adaptive story + spelling words).
+  Done-today state comes from saved data: StudentStats.lastSkillDate / wordPracticeDate and today's Progress docs. Bonus XP (25) is
+  claimed once per day via StudentStats.missionBonusDate (+ skillsXp/totalXp increments). Tested in scripts/check.js (section 2f).
+
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal
 - Can read `Suggestions` collection (enforced in Firestore rules)

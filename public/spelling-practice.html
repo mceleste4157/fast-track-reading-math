@@ -204,6 +204,9 @@
         + '<button class="primary-btn" id="again">' + (todo.length ? 'Practice again' : 'Back to my list') + '</button><a class="primary-btn" style="background:var(--purple-soft);color:var(--purple);" href="spelling.html">Back to Spelling</a></div>';
       document.getElementById('again').onclick = () => { todo.length ? start() : home(); };
       WordTracker.flush();
+      if (asked) firebase.firestore().collection('StudentStats').doc(profile.readerId)
+        .set({ wordPracticeDate: new Date().toISOString().slice(0, 10), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch(() => {});   // lets Today's Mission on the home screen tick off "spelling words"
     }
 
     WordTracker.load(profile.readerId).then(s => { stats = s; home(); });
