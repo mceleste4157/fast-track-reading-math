@@ -1,8 +1,8 @@
-// FAST Track — Service Worker v44
+// FAST Track — Service Worker v45
 // HTML: network-first (always fresh after deploys)
 // JS/CSS/other assets: cache-first (fast loads)
 // Offline: core pages + stories/math data + Firebase SDK pre-cached
-const CACHE = 'fast-track-v44';
+const CACHE = 'fast-track-v45';
 const STATIC_ASSETS = [
   // Core data
   '/stories-meta.js',

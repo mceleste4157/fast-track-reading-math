@@ -429,7 +429,7 @@
         if (window.MathCourse && MathCourse.appliesTo(grade)) {
           courseLink = '<a href="math-course.html" class="browse-toggle" style="border-style:solid">📘 Open the Grade 4 Math Course map</a>';
           if (!focusMode) {
-            const cs = MathCourse.status(mathProgress);
+            const cs = MathCourse.status(mathProgress, { unlockAll: profile.courseUnlockAll === true });
             if (cs.next) {
               const n = cs.next, cu = cs.units[n.unitIndex], isCp = n.kind === 'checkpoint';
               heroHtml = `<div class="up-next">
@@ -568,6 +568,7 @@
         profile.dailyMathMinutes = MATH_LIMIT_MINS;
         profile.videosEnabled    = data.videosEnabled !== false;
         profile.mathFocus        = data.mathFocus || '';
+        profile.courseUnlockAll  = data.courseUnlockAll === true;
         TEST_MODE = data.dailyTestMode || 'off';
         profile.dailyTestMode = TEST_MODE; profile.dailyTestPass = data.dailyTestPass || 80; profile.dailyTestQuestions = data.dailyTestQuestions || 10;
         localStorage.setItem('readerProfile', JSON.stringify(profile));

@@ -129,10 +129,11 @@
       } else {
         const db = firebase.firestore();
         const progress = {};
+        let unlockAll = profile.courseUnlockAll === true;   // parent setting; refreshed from Firestore below
         const ratioOf = p => ((p.quizScore ?? p.starsEarned) || 0) / (p.quizTotal || 8);
 
         function render() {
-          const st = MathCourse.status(progress);
+          const st = MathCourse.status(progress, { unlockAll });
           const pct = Math.round(100 * st.lessonsDone / st.lessonsTotal);
           const setLink = id => 'math-quiz.html?set=' + id;
           const chipFor = l => l.done ? '<span class="chip done">✓ Got it</span>' : l.tried ? `<span class="chip some">⭐ ${l.got}/${l.total}</span>` : '<span class="chip">New</span>';
@@ -154,7 +155,7 @@
 
           const unitsHtml = st.units.map(x => {
             const u = x.unit, locked = x.state === 'later';
-            const chip = x.done ? '<span class="chip done">✓ Complete</span>' : x.state === 'current' ? '<span class="chip cur">▶ You are here</span>' : '<span class="chip">Up later</span>';
+            const chip = x.done ? '<span class="chip done">✓ Complete</span>' : x.state === 'current' ? '<span class="chip cur">▶ You are here</span>' : x.state === 'open' ? '<span class="chip">Open</span>' : '<span class="chip">Up later</span>';
             const lessons = x.lessons.map((l, i) => {
               const isNext = st.next && st.next.kind === 'lesson' && st.next.setId === l.id;
               const cls = 'lesson' + (l.done || x.done ? ' done' : '') + (isNext ? ' next' : '') + (locked ? ' locked' : '');
@@ -202,6 +203,12 @@
         }
 
         render();
+        if (profile.profileDocId) db.collection('StudentProfiles').doc(profile.profileDocId).get().then(d => {
+          if (d && d.exists) {
+            const on = d.data().courseUnlockAll === true;
+            if (on !== unlockAll) { unlockAll = on; profile.courseUnlockAll = on; localStorage.setItem('readerProfile', JSON.stringify(profile)); render(); }
+          }
+        }).catch(() => {});
         db.collection('MathProgress').where('readerId', '==', profile.readerId).get().then(snap => {
           snap.forEach(d => {
             const data = d.data();

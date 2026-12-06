@@ -435,6 +435,9 @@ try {
   eq('new child: first lesson', [st.next.kind, st.next.setId, st.next.unitIndex], ['lesson', C.UNITS[0].lessons[0], 0]);
   eq('new child: nothing done', [st.unitsDone, st.lessonsDone, st.benchmarksMastered], [0, 0, 0]);
   eq('states: current/later', [st.units[0].state, st.units[1].state], ['current', 'later']);
+  { const ua = C.status({}, { unlockAll: true });
+    eq('unlockAll: later units open, next unchanged', [ua.units[0].state, ua.units[1].state, ua.units[11].state, ua.next.setId, ua.unlockAll], ['current', 'open', 'open', C.UNITS[0].lessons[0], true]);
+    eq('default is not unlockAll', [C.status({}).unlockAll, C.status({}, {}).units[1].state], [false, 'later']); }
   const u1 = C.UNITS[0], prog = {};
   prog[u1.lessons[0]] = p(5);                    // 5 of 8 is under 75%: still the next lesson
   eq('under 75% is not done', C.status(prog).next.setId, u1.lessons[0]);

@@ -508,6 +508,15 @@
         </div>
 
         <div class="form-group">
+          <label for="f-course-unlock">Grade 4 course: unit locks</label>
+          <select id="f-course-unlock" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+            <option value="off">In order — later units unlock as they finish earlier ones (recommended)</option>
+            <option value="on">Unlock all units — they can open any unit or lesson at any time</option>
+          </select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;line-height:1.4;">Only affects the Grade 4 Math Course map. “Up next” still follows the order.</div>
+        </div>
+
+        <div class="form-group">
           <label for="f-help-videos">Help videos in Math</label>
           <select id="f-help-videos" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
             <option value="on" selected>On — show the “Watch a video” button on long division</option>
@@ -686,6 +695,7 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 6, 2026', label: 'Latest Update', items: [
+        { icon: '🔓', title: 'Unlock all units in the Grade 4 Math Course', text: 'In a child\'s settings there is a new choice, "Grade 4 course: unit locks". Set it to "Unlock all units" and every unit and lesson on the course map is open, so your child can jump to any topic. The Math Zone "Up next" lesson still follows the order, and the setting only affects the course map. Switch it back to "In order" any time.' },
         { icon: '📘', title: 'New: a structured Grade 4 Math Course', text: 'Math now follows a clear course for Grade 4, built on the 39 official Florida B.E.S.T. Grade 4 math benchmarks. There are 12 units in the order a 4th-grade class learns them (place value and rounding, multiplication, division, equations and problem solving, factors and patterns, two fractions units, decimals and money, measurement and time, angles, area and perimeter, data). Each unit has 2 to 5 lessons and then a 12-question Checkpoint (80% to pass). A lesson counts at 75%. The Math Zone now shows one clear "Up next" lesson, and a course map shows every unit, each lesson, the "I can" skills it teaches and what is done. Your child can "test out" of a unit they already know. There are 18 new practice sets (new numbers every time) that fill gaps the old sets missed: comparing and rounding big numbers, multiplying 3-digit by 2-digit, estimating, true/false equations, prime and composite numbers, equivalent fractions, mixed numbers, fractions times whole numbers, decimals and money, unit conversions, measuring angles, rectangles, and data plots. The Parent View has a new Grade 4 Math Course section with unit progress, skills mastered by strand, and the skills that need more practice. The old topic list is still in the Math Zone for extra practice.' }
       ] },
       { date: 'December 5, 2026', items: [
@@ -1354,6 +1364,7 @@
               videosEnabled:     kid.videosEnabled !== false,
               easierStories:     kid.easierStories === true,
               mathFocus:         kid.mathFocus || '',
+              courseUnlockAll:   kid.courseUnlockAll === true,
               triviaMinStories:  kid.triviaMinStories  || '5',
               readAloudMode:     kid.readAloudMode || (kid.readAloudEnabled === false ? 'off' : 'on'),
               readingTimerMode:  kid.readingTimerMode  || 'full',
@@ -1468,6 +1479,7 @@
       document.getElementById('f-help-videos').value  = child.videosEnabled === false ? 'off' : 'on';
       document.getElementById('f-easy-stories').value = child.easierStories === true ? 'on' : 'off';
       document.getElementById('f-math-focus').value   = child.mathFocus || '';
+      document.getElementById('f-course-unlock').value = child.courseUnlockAll === true ? 'on' : 'off';
       document.getElementById('f-trivia-min').value     = child.triviaMinStories || '5';
       document.getElementById('f-read-aloud').value     = child.readAloudMode || (child.readAloudEnabled === false ? 'off' : 'on');
       document.getElementById('f-reading-timer').value = child.readingTimerMode || 'full';
@@ -1515,6 +1527,7 @@
       document.getElementById('f-help-videos').value   = 'on';
       document.getElementById('f-easy-stories').value  = 'off';
       document.getElementById('f-math-focus').value    = '';
+      document.getElementById('f-course-unlock').value = 'off';
       document.getElementById('f-screen-mins').value   = '60';
       document.getElementById('f-message').value       = '';
       document.querySelectorAll('#days-chips input[name="day"]').forEach(cb => { cb.checked = true; });
@@ -1556,6 +1569,7 @@
       const videosEnabled     = document.getElementById('f-help-videos').value !== 'off';
       const easierStories     = document.getElementById('f-easy-stories').value === 'on';
       const mathFocus         = document.getElementById('f-math-focus').value;
+      const courseUnlockAll   = document.getElementById('f-course-unlock').value === 'on';
       const triviaMinStories = document.getElementById('f-trivia-min').value;
       const readAloudMode    = document.getElementById('f-read-aloud').value;
       const readingTimerMode = document.getElementById('f-reading-timer').value;
@@ -1587,6 +1601,7 @@
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,
           mathFocus:         mathFocus,
+          courseUnlockAll:   courseUnlockAll,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
           readingTimerMode:  readingTimerMode,
@@ -1624,6 +1639,7 @@
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,
           mathFocus:         mathFocus,
+          courseUnlockAll:   courseUnlockAll,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
           readingTimerMode:  readingTimerMode,

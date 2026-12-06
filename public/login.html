@@ -453,7 +453,8 @@
         dailyMathMinutes:  kid.dailyMathMinutes  ?? 10,
         videosEnabled:     kid.videosEnabled !== false,
         easierStories:     kid.easierStories === true,
-        mathFocus:         kid.mathFocus || ''
+        mathFocus:         kid.mathFocus || '',
+        courseUnlockAll:   kid.courseUnlockAll === true
       }));
       window.location.href = 'index.html';
     }

@@ -177,8 +177,9 @@
     return ((p.quizScore !== undefined ? p.quizScore : p.starsEarned) || 0) / total;
   }
 
-  function status(progress) {
+  function status(progress, opts) {
     progress = progress || {};
+    var unlockAll = !!(opts && opts.unlockAll);
     var firstOpen = -1, lessonsDone = 0, lessonsAll = 0;
     var units = UNITS.map(function (u, ui) {
       var cpRatio = ratioOf(progress, u.checkpointId), cpDone = cpRatio !== null && cpRatio >= PASS_AT;
@@ -196,7 +197,7 @@
       return { unit: u, index: ui, lessons: lessons, lessonsDone: doneCount, allLessonsDone: allDone,
         checkpoint: { id: u.checkpointId, done: cpDone, ratio: cpRatio, score: cpRatio === null ? null : Math.round(cpRatio * 100), tried: cpRatio !== null, ready: allDone }, done: unitDone };
     });
-    units.forEach(function (x) { x.state = x.done ? 'done' : x.index === firstOpen ? 'current' : 'later'; });
+    units.forEach(function (x) { x.state = x.done ? 'done' : x.index === firstOpen ? 'current' : unlockAll ? 'open' : 'later'; });
 
     var next = null;
     if (firstOpen >= 0) {
@@ -226,7 +227,7 @@
     });
     var masteredCount = Object.keys(bm).filter(function (c) { return bm[c].state === 'mastered'; }).length;
 
-    return { units: units, next: next, benchmarks: bm, current: firstOpen, finished: firstOpen < 0,
+    return { unlockAll: unlockAll, units: units, next: next, benchmarks: bm, current: firstOpen, finished: firstOpen < 0,
       unitsDone: units.filter(function (x) { return x.done; }).length, lessonsDone: lessonsDone, lessonsTotal: lessonsAll, benchmarksMastered: masteredCount, benchmarksTotal: Object.keys(bm).length };
   }
 
