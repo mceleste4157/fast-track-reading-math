@@ -184,6 +184,8 @@
   <script src="math-topics.js"></script>
   <script src="division-engine.js"></script>
   <script src="math-practice.js"></script>
+  <script src="math-grade4.js"></script>
+  <script src="math-course.js"></script>
   <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
@@ -206,7 +208,7 @@
     // Grade-filtered math sets
     const grade = parseInt(profile.gradeLevel) || 4;
     const GRADE_MATH_SETS = MATH_SETS.filter(s =>
-      Array.isArray(s.grades) && s.grades.includes(grade)
+      Array.isArray(s.grades) && s.grades.includes(grade) && !s.checkpoint   // unit Checkpoints live on the course map
     );
 
     const MATH_UNLOCK_KEY   = 'mathUnlocked_' + profile.readerId;
@@ -422,6 +424,34 @@
             </div>` : '';
         }
 
+        // Grade 4 guided course (math-course.js): unless a parent chose a weekly focus, the course says what is next.
+        let courseLink = '';
+        if (window.MathCourse && MathCourse.appliesTo(grade)) {
+          courseLink = '<a href="math-course.html" class="browse-toggle" style="border-style:solid">📘 Open the Grade 4 Math Course map</a>';
+          if (!focusMode) {
+            const cs = MathCourse.status(mathProgress);
+            if (cs.next) {
+              const n = cs.next, cu = cs.units[n.unitIndex], isCp = n.kind === 'checkpoint';
+              heroHtml = `<div class="up-next">
+                  <div class="up-label">⭐ Up next · Unit ${cu.unit.n} of ${cs.units.length}: ${cu.unit.title}</div>
+                  <div class="up-main"><div class="up-emoji">${n.emoji}</div>
+                    <div><div class="up-title">${n.title}</div>
+                    <div class="up-meta">${isCp ? 'Unit Checkpoint · ' + MathCourse.CP_QUESTIONS + ' questions' : 'Lesson ' + n.lessonNumber + ' of ' + n.lessons}</div></div></div>
+                  <a class="up-btn" href="math-quiz.html?set=${n.setId}">${isCp ? 'Start the Checkpoint →' : "Let's go →"}</a>
+                </div>`;
+              const rest = cu.lessons.filter(l => !l.done && l.id !== n.setId).slice(0, 3);
+              guideHtml = `<div class="path-section">
+                  <div class="path-head"><span>📘 Unit ${cu.unit.n}: ${cu.unit.title}</span><span>${cu.lessonsDone} of ${cu.lessons.length} lessons · ${cs.unitsDone} of ${cs.units.length} units done</span></div>
+                  ${rest.map(l => `<a href="math-quiz.html?set=${l.id}" class="path-row"><span class="path-emoji">${l.emoji}</span><span class="path-title">${l.title}</span>${l.tried ? `<span class="path-chip some">⭐ ${l.got}/${l.total}</span>` : '<span class="path-chip">Next lessons</span>'}</a>`).join('')}
+                  ${!isCp ? '<div class="path-row" style="opacity:0.75"><span class="path-emoji">🏁</span><span class="path-title">Unit Checkpoint</span><span class="path-chip">after the lessons</span></div>' : ''}
+                </div>`;
+            } else {
+              heroHtml = '<div class="up-done">🎉 You finished the whole Grade 4 Math Course! Pick anything below to keep your skills sharp.</div>';
+              guideHtml = '';
+            }
+          }
+        }
+
         // Everything else stays available, but tucked away so it isn't the first thing a child sees.
         const topics = [...new Set(GRADE_MATH_SETS.map(s => s.topic))];
         if (activeTopic !== 'all' && !topics.includes(activeTopic)) activeTopic = 'all';
@@ -478,6 +508,7 @@
           </div>
           ${heroHtml}
           ${guideHtml}
+          ${courseLink}
           <div class="total-xp-bar">
             <div>
               <div class="total-xp-num">+${totalMathXp} XP</div>

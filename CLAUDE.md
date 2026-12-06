@@ -44,7 +44,7 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Deploy rules with: `firebase deploy --only firestore:rules` (hosting deploys automatically from main).
 - Test rules locally: `npm run test:rules` (Firestore emulator; needs Java). Checks: `npm run check`.
 - Derived data: `public/stories-meta.js` and `public/stories-vocab.js` are generated from `stories.js` — run `npm run build:data`
-  after editing stories (check.js fails if they're stale). Practice sets that are "new every time" live in `math-practice.js`.
+  after editing stories (check.js fails if they're stale). Practice sets that are "new every time" live in `math-practice.js` (older topics) and `math-grade4.js` (Grade 4 course).
 
 ## Code conventions
 - Firebase SDK loaded via `/__/firebase/10.0.0/*.js` (hosting auto-config)
@@ -101,6 +101,18 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
   Results go to `ptHistory` (last 20: {id,d,c,n,pct,s,k:{skill:[right,total]}}); +20 XP once a day (`ptXpDate`). To add a test, copy the shape of an existing one; skill ids come from skills-data.js.
 - **Talk About It** (`discussion.js`): 3 questions per chapter (check.js requires them for every chapter) and 3 general questions for other stories. Shown in parent.html and as one random question on results.html.
 - parent.html has "Test Prep" and "Talk About It" sections. check.js section 2h tests all of this.
+
+## Grade 4 Math Course
+- `math-course.js` (`MathCourse`) is the course map: 12 `UNITS` in teaching order, each with ordered `lessons` (practice-set ids) and a unit Checkpoint (set id `cp-<unit id>`, 12 questions sampled from the unit's lessons, 80% to pass).
+  A lesson is "done" at 75% (same rule as math.html's "mastered"). `MathCourse.status(bestPerSet)` is a pure function returning units/lessons/next item/benchmark mastery; a unit is done only by passing its Checkpoint (kids can "test out" of any unit).
+  No new collection: it reads the existing `MathProgress` docs (best score per `setId`), so no rules change.
+- Every lesson is tagged with the official Florida B.E.S.T. Grade 4 benchmarks (39 codes in `MathCourse.BENCHMARKS`, each with a kid-friendly "I can" statement). New `g4-*` sets carry `benchmarks`; older sets are tagged in `EXISTING_BM`.
+  check.js section 2i fails if a benchmark is not taught by any lesson, a lesson is missing, or a Checkpoint does not build 12 clean questions.
+- `math-grade4.js` holds 18 "new every time" Grade 4 sets (ids `g4-*`, 8 questions each, worked steps on every question) written to fill benchmark gaps. `scripts/test-grade4.js` (run by check.js) rebuilds every set many times and re-derives each answer from the question text, so a
+  new generator needs a matching `case` in that test (it fails on question shapes it cannot recognise).
+- Pages: `math-course.html` (course map; later units are locked but any unit can be tested out), `math.html` (the "Up next" hero follows the course for Grade 4 unless a parent set a weekly focus; Checkpoints are hidden from the topic grid), `math-results.html` (course card: lesson done / unit complete / next),
+  `parent.html` ("Grade 4 Math Course" section: units, skills by strand, weakest skills). The course only applies to Grade 4 profiles (`MathCourse.appliesTo`).
+- Add a lesson: write the set (or generator), add its id to a unit in `UNITS`, give it benchmark tags, add the file to sw.js/index.html if it is new, run `npm run check`, bump the sw.js cache name.
 
 ## Spelling list
 - `word-tracker.js` records vocabulary words a child misses into `StudentStats.wordStats` ({ word: {m: misses, s: right in a row, t: date} }).

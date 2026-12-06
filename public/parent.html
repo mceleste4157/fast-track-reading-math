@@ -331,6 +331,13 @@
         <div id="talk-box"><div class="loading">Loading…</div></div>
       </div>
 
+      <!-- Grade 4 Math Course -->
+      <div class="section">
+        <div class="section-title">📘 Grade 4 Math Course</div>
+        <div class="section-sub">12 units in teaching order, built on the 39 Florida B.E.S.T. Grade 4 math benchmarks. A lesson counts at 75%; a unit is finished by passing its Checkpoint (80%).</div>
+        <div id="course-box"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Math Coverage -->
       <div class="section">
         <div class="section-title">Math Topic Coverage</div>
@@ -387,6 +394,10 @@
   <script src="stories-meta.js"></script>
   <script>const STORIES = STORIES_META; // summary data only (no story text) — see scripts/build-data.js</script>
   <script src="math-data.js"></script>
+  <script src="division-engine.js"></script>
+  <script src="math-practice.js"></script>
+  <script src="math-grade4.js"></script>
+  <script src="math-course.js"></script>
   <script src="skills-data.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
@@ -847,7 +858,8 @@
             bestPerTopic[data.setId] = data;
           }
         });
-        const mathTopicsDone = Object.keys(bestPerTopic).filter(id => !/^practice-/.test(id)).length;
+        const MATH_FIXED = MATH_SETS.filter(s => !s.dynamic && !s.checkpoint);   // the hand-written sets the old totals were built on
+        const mathTopicsDone = Object.keys(bestPerTopic).filter(id => !/^(practice-|g4-|cp-)/.test(id)).length;
 
         // Sort math history newest-first
         mathDocs.sort((a, b) => {
@@ -863,7 +875,7 @@
 
         // ── Summary cards ────────────────────────────────────────────────────
         const totalStories = STORIES.length;
-        const totalMath    = MATH_SETS.length;
+        const totalMath    = MATH_FIXED.length;
         document.getElementById('sum-xp').textContent         = totalXp + ' XP';
         document.getElementById('sum-level').textContent      = level.emoji + ' ' + level.name;
         document.getElementById('sum-read-stars').textContent = '⭐ ' + readStars;
@@ -962,7 +974,7 @@
 
         // ── Math coverage ─────────────────────────────────────────────────────
         const mcEl = document.getElementById('math-coverage');
-        mcEl.innerHTML = MATH_SETS.map(s => {
+        mcEl.innerHTML = MATH_FIXED.map(s => {
           const prog = bestPerTopic[s.id];
           if (prog) {
             return `<div class="cov-card" style="border-left:3px solid var(--blue)">
@@ -984,6 +996,50 @@
             </div>`;
           }
         }).join('');
+
+        // ── Grade 4 Math Course ───────────────────────────────────────────────
+        (function courseSection() {
+          const box = document.getElementById('course-box');
+          if (!box) return;
+          if (!window.MathCourse) { box.innerHTML = ''; return; }
+          if (!MathCourse.appliesTo(parseInt(profileData.gradeLevel) || 4)) {
+            box.innerHTML = '<div class="empty-state">The guided math course is built for Grade 4. This child\'s math practice is in the topic list below.</div>';
+            return;
+          }
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const st = MathCourse.status(bestPerTopic);
+          const pct = Math.round(100 * st.lessonsDone / st.lessonsTotal);
+          let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#2563eb;">${st.unitsDone} / ${st.units.length}</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">UNITS DONE</div></div>
+              <div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#2563eb;">${st.lessonsDone} / ${st.lessonsTotal}</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">LESSONS DONE</div></div>
+              <div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#2563eb;">${st.benchmarksMastered} / ${st.benchmarksTotal}</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">SKILLS MASTERED</div></div>
+            </div>
+            <div style="height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:14px;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#2563eb,#10b981);"></div></div>`;
+          html += st.next ? `<div style="font-size:0.9rem;margin-bottom:14px;"><b>Up next:</b> Unit ${st.units[st.next.unitIndex].unit.n} — ${esc(st.next.title)} ${st.next.kind === 'lesson' ? '(lesson ' + st.next.lessonNumber + ' of ' + st.next.lessons + ')' : ''}</div>`
+                              : '<div style="font-size:0.9rem;margin-bottom:14px;"><b>🎉 Course finished.</b> Every unit Checkpoint is passed.</div>';
+          html += st.units.map(x => {
+            const state = x.done ? '✅ Checkpoint passed (' + x.checkpoint.score + '%)' : x.checkpoint.tried ? 'Checkpoint best ' + x.checkpoint.score + '%' : x.state === 'current' ? '▶ In progress' : 'Not started';
+            const lessonScores = x.lessons.map(l => l.tried ? l.got + '/' + l.total : '–').join(' · ');
+            return `<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f1f5f9;${x.state === 'later' && !x.lessonsDone ? 'opacity:0.65;' : ''}">
+                <div style="font-size:1.3rem;width:30px;text-align:center;">${x.unit.emoji}</div>
+                <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:0.92rem;">Unit ${x.unit.n}: ${esc(x.unit.title)}</div>
+                <div style="font-size:0.78rem;color:#6b7280;">${x.lessonsDone}/${x.lessons.length} lessons · ${lessonScores}</div></div>
+                <div style="font-size:0.78rem;font-weight:700;color:${x.done ? '#065f46' : '#6b7280'};text-align:right;">${state}</div></div>`;
+          }).join('');
+          // Skills by strand, and the weakest ones to work on
+          const bms = Object.values(st.benchmarks);
+          html += '<div style="margin-top:16px;font-weight:800;font-size:0.95rem;">Skills by strand</div>';
+          html += Object.keys(MathCourse.STRANDS).map(code => {
+            const list = bms.filter(b => b.strand === code), m = list.filter(b => b.state === 'mastered').length, l = list.filter(b => b.state === 'learning').length;
+            return `<div style="display:flex;align-items:center;gap:10px;padding:5px 0;font-size:0.85rem;"><div style="width:170px;font-weight:600;">${MathCourse.STRANDS[code]}</div>
+              <div style="flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;display:flex;"><div style="width:${100 * m / list.length}%;background:#10b981;"></div><div style="width:${100 * l / list.length}%;background:#fbbf24;"></div></div>
+              <div style="width:56px;text-align:right;color:#6b7280;">${m}/${list.length}</div></div>`;
+          }).join('');
+          const weak = bms.filter(b => b.n && b.pct !== null && b.pct < 70 && b.state !== 'mastered').sort((a, b) => a.pct - b.pct).slice(0, 5);
+          if (weak.length) html += '<div style="margin-top:14px;font-weight:800;font-size:0.95rem;">Needs more practice</div>' + weak.map(b =>
+            `<div style="font-size:0.85rem;line-height:1.45;padding:5px 0;border-top:1px solid #f1f5f9;">${esc(b.text)} <span style="color:#6b7280;">(${b.code.replace('MA.4.', '')} · ${b.pct}% so far)</span></div>`).join('');
+          box.innerHTML = html;
+        })();
 
         // ── Math history table ────────────────────────────────────────────────
         const mtbody = document.getElementById('math-tbody');

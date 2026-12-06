@@ -1422,14 +1422,14 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/miss-tracker.js', '/fluency.js', '/discussion.js', '/practice-tests.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/math-grade4.js', '/math-course.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/miss-tracker.js', '/fluency.js', '/discussion.js', '/practice-tests.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
         '/__/firebase/init.js',
         '/index.html','/login.html','/library.html','/read.html',
         '/quiz.html','/results.html','/progress.html',
-        '/math.html','/math-quiz.html','/math-results.html','/skills.html','/skills-quiz.html','/spelling-practice.html',
+        '/math.html','/math-quiz.html','/math-results.html','/math-course.html','/skills.html','/skills-quiz.html','/spelling-practice.html',
         '/spelling.html','/vocab.html','/vocab-game.html',
         '/trivia.html','/typing.html','/typing-practice.html','/story-type.html',
         '/paired-read.html','/spelling-quiz.html','/flashcards.html',
@@ -1444,7 +1444,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v43'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v44'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

@@ -389,6 +389,82 @@ try {
   if (DS.forStory(STORIES.find(s => !s.book)).length !== 3) fail('discussion', 'general questions should be 3 long');
 } catch (e) { fail('test-prep', 'could not test the test-prep modules: ' + e.message); }
 
+// 2i. The Grade 4 Math Course (math-course.js): every official benchmark is taught, every lesson is a real Grade 4 set,
+//     the unit Checkpoints build 12 good questions, and "what's next" follows the course.
+try {
+  const ctx = { window: {}, Math, Object, Error, Array, String, Number, Function }; ctx.window = ctx; vm.createContext(ctx);
+  vm.runInContext(read(path.join(pub, 'math-data.js')), ctx);
+  ctx.window.DivisionEngine = require(path.join(pub, 'division-engine.js'));
+  for (const f of ['math-practice.js', 'math-grade4.js', 'math-course.js']) vm.runInContext(read(path.join(pub, f)), ctx);
+  const C = ctx.MathCourse, sets = vm.runInContext('MATH_SETS', ctx);
+  const byId = Object.fromEntries(sets.map(x => [x.id, x]));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('math-course', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const codes = Object.keys(C.BENCHMARKS);
+  if (codes.length !== 39) fail('math-course', `expected the 39 Grade 4 benchmarks, found ${codes.length}`);
+  codes.forEach(c => { if (!/^MA\.4\.(NSO|AR|FR|M|GR|DP)\.\d\.\d$/.test(c)) fail('math-course', `bad benchmark code ${c}`); });
+  const taught = new Set(), usedSets = {};
+  C.UNITS.forEach(u => {
+    if (!u.title || !u.emoji || !u.blurb || !/^#[0-9a-f]{6}$/i.test(u.color)) fail('math-course', `unit ${u.id}: missing title/emoji/blurb/color`);
+    if (u.lessons.length < 2) fail('math-course', `unit ${u.id}: needs at least 2 lessons`);
+    u.lessons.forEach(id => {
+      const set = byId[id];
+      if (!set) return fail('math-course', `unit ${u.id}: lesson "${id}" is not a practice set`);
+      if (!set.grades.includes(4)) fail('math-course', `lesson ${id} is not a Grade 4 set`);
+      if (set.checkpoint) fail('math-course', `lesson ${id} is a checkpoint`);
+      if (usedSets[id]) fail('math-course', `lesson ${id} is in both ${usedSets[id]} and ${u.id}`); usedSets[id] = u.id;
+      const bm = C.benchmarksOfSet(id);
+      if (!bm.length) fail('math-course', `lesson ${id} has no benchmarks`);
+      bm.forEach(b => { if (!C.BENCHMARKS[b]) fail('math-course', `lesson ${id}: unknown benchmark ${b}`); taught.add(b); });
+    });
+    const cp = byId[u.checkpointId];
+    if (!cp || !cp.checkpoint) return fail('math-course', `unit ${u.id}: checkpoint set missing`);
+    const qs = cp.questions;
+    if (qs.length !== C.CP_QUESTIONS) fail('math-course', `${cp.id}: expected ${C.CP_QUESTIONS} questions, got ${qs.length}`);
+    if (new Set(qs.map(q => q.question + '|' + q.options.join('|'))).size !== qs.length) fail('math-course', `${cp.id}: duplicate questions`);
+    qs.forEach(q => {
+      if (!q.question || q.options.length !== 4 || new Set(q.options).size !== 4 || !(q.correctIndex >= 0 && q.correctIndex < 4) || !q.steps || !q.steps.length) fail('math-course', `${cp.id}: malformed question "${q.question}"`);
+      if (/least common multiple|\bLCM\b|common denominator|\bMEAN\b/i.test(q.question)) fail('math-course', `${cp.id}: off-grade question "${q.question}"`);
+    });
+  });
+  codes.forEach(c => { if (!taught.has(c)) fail('math-course', `benchmark ${c} is not taught by any lesson`); });
+  C.UNITS.forEach(u => { const id = u.id; if (!/^u\d+$/.test(id)) fail('math-course', `bad unit id ${id}`); });
+
+  // "What's next" follows the course
+  const p = (score, total = 8) => ({ quizScore: score, quizTotal: total });
+  let st = C.status({});
+  eq('new child: first lesson', [st.next.kind, st.next.setId, st.next.unitIndex], ['lesson', C.UNITS[0].lessons[0], 0]);
+  eq('new child: nothing done', [st.unitsDone, st.lessonsDone, st.benchmarksMastered], [0, 0, 0]);
+  eq('states: current/later', [st.units[0].state, st.units[1].state], ['current', 'later']);
+  const u1 = C.UNITS[0], prog = {};
+  prog[u1.lessons[0]] = p(5);                    // 5 of 8 is under 75%: still the next lesson
+  eq('under 75% is not done', C.status(prog).next.setId, u1.lessons[0]);
+  prog[u1.lessons[0]] = p(6);                    // 6 of 8 = 75%: done
+  eq('75% is done', C.status(prog).next.setId, u1.lessons[1]);
+  u1.lessons.forEach(id => { prog[id] = p(8); });
+  st = C.status(prog);
+  eq('all lessons done: checkpoint is next', [st.next.kind, st.next.setId, st.units[0].checkpoint.ready], ['checkpoint', u1.checkpointId, true]);
+  prog[u1.checkpointId] = p(9, 12);              // 75% is under the 80% pass mark
+  eq('checkpoint under 80%', [C.status(prog).units[0].done, C.status(prog).next.setId], [false, u1.checkpointId]);
+  prog[u1.checkpointId] = p(10, 12);             // 83%: passed
+  st = C.status(prog);
+  eq('checkpoint passed: next unit', [st.units[0].state, st.units[1].state, st.next.unitIndex, st.next.setId], ['done', 'current', 1, C.UNITS[1].lessons[0]]);
+  const test = { [C.UNITS[2].checkpointId]: p(11, 12) };   // testing out of unit 3 does not skip units 1 and 2
+  st = C.status(test);
+  eq('test out of a later unit', [st.units[2].state, st.next.unitIndex, st.units[2].lessons.every(l => !l.done)], ['done', 0, true]);
+  eq('test out credits the unit\'s benchmarks', C.UNITS[2].benchmarks.every(b => st.benchmarks[b].state === 'mastered' || st.benchmarks[b].lessons > st.benchmarks[b].done), true);
+  const all = {}; C.UNITS.forEach(u => { u.lessons.forEach(id => { all[id] = p(8); }); all[u.checkpointId] = p(12, 12); });
+  st = C.status(all);
+  eq('whole course finished', [st.finished, st.next, st.unitsDone, st.benchmarksMastered], [true, null, 12, 39]);
+  eq('grade gate', [C.appliesTo(4), C.appliesTo('4'), C.appliesTo(3), C.appliesTo(5)], [true, true, false, false]);
+} catch (e) { fail('math-course', 'could not run the course checks: ' + e.message); }
+
+// 2j. The Grade 4 "new every time" practice sets: build them repeatedly and re-verify every answer key.
+{
+  const { spawnSync } = require('child_process');
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'test-grade4.js'), '60'], { encoding: 'utf8' });
+  if (r.status !== 0) fail('grade4-sets', (r.stderr || r.stdout || 'test-grade4.js failed').trim());
+}
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));
