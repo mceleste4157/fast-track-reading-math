@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluency Practice – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --amber-soft: #fef3c7;
+      --green: #10b981; --green-soft: #d1fae5;
+      --red: #ef4444; --red-soft: #fee2e2;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.05rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-spacer { min-width: 60px; }
+    .page { max-width: 680px; margin: 0 auto; padding: 20px 16px 70px; }
+
+    .card { background: var(--surface); border-radius: 22px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 26px 22px; text-align: center; margin-bottom: 16px; }
+    .card .big-emoji { font-size: 3.4rem; }
+    .card h2 { font-size: 1.45rem; margin: 8px 0 8px; }
+    .card p { color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .rules { text-align: left; background: var(--purple-soft); border-radius: 14px; padding: 12px 16px 12px 34px; margin: 14px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+    .big { font-size: 3rem; font-weight: 800; color: var(--purple); margin: 4px 0 0; line-height: 1.1; }
+    .big-sub { color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .chip { display: inline-block; background: var(--amber-soft); color: #92400e; font-weight: 800; padding: 6px 16px; border-radius: 99px; margin: 6px 4px 10px; }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn { display: block; padding: 14px; border-radius: 12px; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1rem; border: none; cursor: pointer; text-align: center; }
+    .btn.primary { background: var(--purple); color: #fff; }
+    .btn.secondary { background: var(--purple-soft); color: var(--purple); }
+    .btn.go { background: var(--green); color: #fff; font-size: 1.15rem; padding: 16px; }
+    .btn.stop { background: var(--red); color: #fff; font-size: 1.15rem; padding: 16px; }
+    .btn:hover { filter: brightness(1.06); }
+
+    .pick-head { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 18px 4px 8px; text-align: left; }
+    .pick { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--surface); border: 2px solid transparent; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; font-family: inherit; color: var(--text); box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    .pick:hover { border-color: var(--purple); }
+    .pick .em { font-size: 1.7rem; }
+    .pick .t { font-weight: 700; flex: 1; font-size: 0.97rem; }
+    .pick .w { font-size: 0.8rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+    .passage { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 22px 20px; font-size: 1.28rem; line-height: 1.85; text-align: left; margin-bottom: 14px; }
+    .passage p { margin-bottom: 14px; }
+    .passage h3 { font-size: 1rem; color: var(--purple); margin-bottom: 10px; }
+    .timer-bar { position: sticky; top: 56px; z-index: 5; background: var(--green-soft); color: #064e3b; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
+    .timer-bar .time { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+
+    .stepper { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 14px 0; }
+    .stepper button { width: 54px; height: 54px; border-radius: 50%; border: none; background: var(--purple-soft); color: var(--purple); font-size: 1.8rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .stepper .n { font-size: 2.6rem; font-weight: 800; min-width: 70px; }
+    .rate-row { display: flex; gap: 10px; margin: 12px 0; }
+    .rate { flex: 1; padding: 12px 6px; border-radius: 12px; border: 2px solid #e5e7eb; background: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; color: var(--text); }
+    .rate .e { display: block; font-size: 1.7rem; }
+    .rate.sel { border-color: var(--purple); background: var(--purple-soft); }
+    .hist { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 110px; margin: 10px 0 4px; }
+    .hist .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .hist .bar { width: 34px; border-radius: 8px 8px 0 0; background: #c4b5fd; min-height: 4px; }
+    .hist .col.now .bar { background: var(--purple); }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+    .sum-line { background: var(--purple-soft); border-radius: 14px; padding: 12px 14px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 14px; text-align: left; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="prep.html" class="nav-back">← Test Prep</a>
+    <div class="nav-title">🎙️ Fluency Practice</div>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <div class="page" id="page-content">
+    <div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>
+  </div>
+
+  <script src="app-errors.js"></script>
+  <script src="stories.js?v=20260705"></script>
+  <script src="fluency.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+
+    const db = firebase.firestore();
+    const today = new Date().toISOString().slice(0, 10);
+    const page = document.getElementById('page-content');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const byId = {}; STORIES.forEach(s => { byId[s.id] = s; });
+    const XP = 10, MIN_SECS = 15;
+
+    let stats = {}, log = [], story = null, startMs = 0, secs = 0, tick = null, errors = 0, rating = 0, words = 0;
+
+    db.collection('StudentStats').doc(profile.readerId).get().catch(() => null).then(sdoc => {
+      stats = sdoc && sdoc.exists ? sdoc.data() : {};
+      log = stats.fluencyLog || [];
+      menu();
+    });
+
+    const plain = s => String(s.text || '').replace(/\*\*/g, '');
+    const paras = s => plain(s).split(/\n\n+/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+    const pickBtn = s => '<button class="pick" data-id="' + esc(s.id) + '"><span class="em">' + (s.coverEmoji || '📖') + '</span><span class="t">' + esc(s.title) + '</span><span class="w">' + s.wordCount + ' words</span></button>';
+
+    // ── Menu ───────────────────────────────────────────────────────────────────
+    function menu() {
+      const S = Fluency.summary(log), B = Fluency.benchmark(today);
+      const sg = Fluency.suggest(STORIES, stats.completedStoryIds || [], 6);
+      let top;
+      if (S) {
+        top = '<div class="card"><div class="big-emoji">🎙️</div><h2>Your reading speed</h2><div class="big">' + S.last + '</div><div class="big-sub">words correct per minute (last reading)</div>'
+          + '<p>Best: <b>' + S.best + '</b> · Average of the last 3: <b>' + S.avg3 + '</b>' + (S.n > 1 ? ' · Change since your first: <b>' + (S.change >= 0 ? '+' : '') + S.change + '</b>' : '') + '</p>'
+          + '<p class="note">A typical 4th grader reads about ' + B.target + ' words correct per minute in the ' + B.season + '. This is one guide, not a grade.</p></div>';
+      } else {
+        top = '<div class="card"><div class="big-emoji">🎙️</div><h2>Fluency Practice</h2><p>Fluent readers read smoothly, at a good speed, and with expression. That makes understanding easier, and it helps on the FAST test, which has a lot of reading.</p>'
+          + '<ol class="rules"><li>Pick a passage and read it <b>out loud</b> to a grown-up.</li><li>Tap Start, read, and tap Done.</li><li>The grown-up counts words you missed or skipped.</li><li>Read the same passage again to beat your speed!</li></ol></div>';
+      }
+      page.innerHTML = top
+        + (sg.reread.length ? '<div class="pick-head">🔁 Read again (stories you finished)</div>' + sg.reread.map(pickBtn).join('') : '')
+        + '<div class="pick-head">🆕 New passages</div>' + (sg.fresh.length ? sg.fresh.map(pickBtn).join('') : '<div class="note">You have read all the short passages. Pick one above to read again!</div>');
+      page.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => choose(b.dataset.id)));
+    }
+
+    // ── Passage ────────────────────────────────────────────────────────────────
+    function choose(id) {
+      story = byId[id]; if (!story) return;
+      words = plain(story).split(/\s+/).filter(Boolean).length;
+      errors = 0; rating = 0; secs = 0;
+      const prev = Fluency.forPassage(log, id);
+      const canSpeak = !!window.speechSynthesis;
+      page.innerHTML = '<div class="card"><div class="big-emoji">' + (story.coverEmoji || '📖') + '</div><h2>' + esc(story.title) + '</h2><p>' + words + ' words' + (prev.length ? ' · you have read this ' + prev.length + ' time' + (prev.length === 1 ? '' : 's') + ' (last: ' + prev[prev.length - 1].c + ' words per minute)' : '') + '</p>'
+        + '<p class="note">Read a few lines to yourself first. When you tap <b>Start</b>, read the whole passage out loud to a grown-up, smoothly, like you are telling a friend.</p>'
+        + '<div class="btn-row">' + (canSpeak ? '<button class="btn secondary" id="listen">🔊 Listen to it first</button>' : '') + '<button class="btn go" id="start">▶ Start reading</button><button class="btn secondary" id="back">Pick a different passage</button></div></div>';
+      document.getElementById('start').addEventListener('click', begin);
+      document.getElementById('back').addEventListener('click', () => { stopSpeech(); menu(); });
+      const l = document.getElementById('listen');
+      if (l) l.addEventListener('click', () => {
+        if (window.speechSynthesis.speaking) { stopSpeech(); l.textContent = '🔊 Listen to it first'; return; }
+        const u = new SpeechSynthesisUtterance(plain(story)); u.rate = 0.9; u.onend = () => { l.textContent = '🔊 Listen to it first'; };
+        window.speechSynthesis.speak(u); l.textContent = '⏹ Stop';
+      });
+    }
+    function stopSpeech() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+
+    function begin() {
+      stopSpeech();
+      startMs = Date.now();
+      page.innerHTML = '<div class="timer-bar"><span>⏱️ Reading…</span><span class="time" id="clock">0:00</span></div>'
+        + '<div class="passage"><h3>' + esc(story.title) + '</h3>' + paras(story) + '</div>'
+        + '<div class="btn-row"><button class="btn stop" id="done">⏹ Done reading</button></div>';
+      const clock = document.getElementById('clock');
+      tick = setInterval(() => { const s = Math.round((Date.now() - startMs) / 1000); clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 500);
+      document.getElementById('done').addEventListener('click', done);
+      window.scrollTo(0, 0);
+    }
+
+    function done() {
+      clearInterval(tick);
+      secs = Math.round((Date.now() - startMs) / 1000);
+      if (secs < MIN_SECS) {
+        page.innerHTML = '<div class="card"><div class="big-emoji">🤔</div><h2>That was very quick</h2><p>Reading ' + words + ' words in ' + secs + ' seconds is faster than anyone can read out loud. Let\'s try again and read the whole passage.</p><div class="btn-row"><button class="btn primary" id="retry">Try again</button></div></div>';
+        document.getElementById('retry').addEventListener('click', () => choose(story.id));
+        return;
+      }
+      scoring();
+    }
+
+    // ── Grown-up scoring ───────────────────────────────────────────────────────
+    function scoring() {
+      page.innerHTML = '<div class="card"><div class="big-emoji">👂</div><h2>Grown-up check</h2>'
+        + '<p>Time: <b>' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + '</b>. How many words were <b>missed, skipped, or needed help</b>?</p>'
+        + '<div class="stepper"><button id="minus" aria-label="One fewer">−</button><div class="n" id="n">' + errors + '</div><button id="plus" aria-label="One more">+</button></div>'
+        + '<p>How did it sound?</p>'
+        + '<div class="rate-row"><button class="rate" data-r="1"><span class="e">😬</span>Choppy</button><button class="rate" data-r="2"><span class="e">🙂</span>Some stumbles</button><button class="rate" data-r="3"><span class="e">😀</span>Smooth</button></div>'
+        + '<div class="btn-row"><button class="btn primary" id="save" disabled>See my score</button></div></div>';
+      const n = document.getElementById('n'), save = document.getElementById('save');
+      document.getElementById('minus').addEventListener('click', () => { errors = Math.max(0, errors - 1); n.textContent = errors; });
+      document.getElementById('plus').addEventListener('click', () => { errors = Math.min(words, errors + 1); n.textContent = errors; });
+      page.querySelectorAll('.rate').forEach(b => b.addEventListener('click', () => {
+        rating = +b.dataset.r; page.querySelectorAll('.rate').forEach(x => x.classList.toggle('sel', x === b)); save.disabled = false;
+      }));
+      save.addEventListener('click', finish);
+    }
+
+    function finish() {
+      const c = Fluency.wcpm(words, errors, secs), B = Fluency.benchmark(today);
+      const prev = Fluency.forPassage(log, story.id);
+      const entry = { d: today, id: story.id, w: words, s: secs, e: errors, c, r: rating };
+      log = Fluency.addEntry(log, entry);
+      const FV = firebase.firestore.FieldValue;
+      const xp = stats.fluencyXpDate === today ? 0 : XP;
+      const rec = { fluencyLog: log, lastUpdated: FV.serverTimestamp() };
+      if (xp) { rec.fluencyXpDate = today; rec.skillsXp = FV.increment(xp); rec.totalXp = FV.increment(xp); stats.fluencyXpDate = today; }
+      const saved = db.collection('StudentStats').doc(profile.readerId).set(rec, { merge: true });
+      const all = prev.concat([entry]).slice(-6);
+      const max = Math.max.apply(null, all.map(e => e.c).concat([B.target]));
+      const hist = '<div class="hist">' + all.map((e, i) => '<div class="col' + (i === all.length - 1 ? ' now' : '') + '"><span>' + e.c + '</span><div class="bar" style="height:' + Math.max(4, Math.round(e.c / max * 80)) + 'px"></div></div>').join('') + '</div>';
+      const beat = prev.length && c > prev[prev.length - 1].c;
+      page.innerHTML = '<div class="card"><div class="big-emoji">' + (beat ? '🎉' : '👏') + '</div><h2>' + (beat ? 'Faster than last time!' : 'Nice reading!') + '</h2>'
+        + '<div class="big">' + c + '</div><div class="big-sub">words correct per minute</div>'
+        + '<p>' + words + ' words · ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + ' · ' + Fluency.accuracy(words, errors) + '% accurate</p>'
+        + (xp ? '<div class="chip">⭐ +' + xp + ' XP</div>' : '')
+        + (all.length > 1 ? '<div class="note">This passage, each time you read it:</div>' + hist : '')
+        + '<div class="sum-line">' + esc(Fluency.comment(c, errors, words, B.target)) + '</div>'
+        + '<div class="btn-row"><button class="btn primary" id="again">🔁 Read this passage again</button><button class="btn secondary" id="other">Pick another passage</button><a class="btn secondary" href="prep.html">Test Prep</a></div>'
+        + '<div class="note" id="note">Saving…</div></div>';
+      document.getElementById('again').addEventListener('click', () => choose(story.id));
+      document.getElementById('other').addEventListener('click', menu);
+      saved.then(() => { const n = document.getElementById('note'); if (n) n.textContent = '✅ Saved'; })
+        .catch(err => { console.error('fluency save failed:', err); const n = document.getElementById('note'); if (n) n.textContent = '⚠️ Could not save. Check your internet and ask a grown-up.'; });
+    }
+
+    }
+  </script>
+</body>
+</html>

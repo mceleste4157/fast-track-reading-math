@@ -105,6 +105,7 @@
     .module-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
     .module-card.reading { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; }
     .module-card.typing  { background: linear-gradient(135deg, #0891b2, #0e7490); color: #fff; }
+    .module-card.skills  { background: linear-gradient(135deg, #db2777, #f97316); color: #fff; }
     .module-card.math-open { background: linear-gradient(135deg, #2563eb, #10b981); color: #fff; }
     .module-card.math-locked { background: #f3f4f6; color: #6b7280; cursor: default; }
     .module-card.math-locked:hover { transform: none; box-shadow: 0 4px 20px rgba(0,0,0,0.10); }
@@ -117,6 +118,33 @@
       padding: 7px 14px; font-size: 0.9rem; font-weight: 700; flex-shrink: 0;
     }
     .module-card.math-locked .mod-badge { background: #e5e7eb; color: #9ca3af; }
+
+    /* TODAY'S MISSION */
+    .mission { width: 100%; max-width: 480px; background: var(--surface); border-radius: var(--radius); box-shadow: 0 4px 20px rgba(124,58,237,0.14); border: 2px solid #ddd6fe; padding: 16px 18px 14px; margin-bottom: 16px; }
+    .mission-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .mission-head h3 { font-size: 1.05rem; font-weight: 800; flex: 1; }
+    .mission-count { font-size: 0.8rem; font-weight: 800; color: var(--purple); background: var(--purple-soft); padding: 3px 10px; border-radius: 99px; }
+    .mission-task { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-top: 1px solid var(--border); text-decoration: none; color: inherit; }
+    .mission-task:hover { background: rgba(124,58,237,0.05); }
+    .mission-task .check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #d1d5db; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #fff; }
+    .mission-task.done .check { background: var(--green, #10b981); border-color: var(--green, #10b981); }
+    .mission-task.done .mt-title { text-decoration: line-through; opacity: 0.6; }
+    .mt-emoji { font-size: 1.6rem; flex-shrink: 0; }
+    .mt-body { flex: 1; min-width: 0; }
+    .mt-title { font-weight: 800; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mt-sub { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+    .mt-badge { font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; flex-shrink: 0; }
+    .mt-badge.Challenge { background: #fee2e2; color: #991b1b; }
+    .mt-badge.Warm-up { background: #dbeafe; color: #1e40af; }
+    .mt-badge.Just { background: #d1fae5; color: #065f46; }
+    .mission-bonus { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: 0.85rem; font-weight: 700; text-align: center; }
+    .mission-bonus.got { background: #d1fae5; color: #065f46; }
+    .goal-card { border-color: #a7f3d0; box-shadow: 0 4px 20px rgba(16,185,129,0.16); }
+    .goal-card.done { border-color: #34d399; background: #f0fdf4; }
+    .goal-card .mission-count { color: #047857; background: #d1fae5; }
+    .goal-bar { height: 7px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .goal-bar > div { height: 100%; background: linear-gradient(90deg, #10b981, #2563eb); border-radius: 99px; }
+    .mission-task.locked { opacity: 0.55; }
 
     /* LEVEL LADDER */
     .level-ladder {
@@ -249,6 +277,12 @@
         </div>
       </div>
 
+      <!-- Daily goal (parent-set reading time + test) -->
+      <div class="mission goal-card" id="daily-goal" style="display:none;"></div>
+
+      <!-- Today's mission -->
+      <div class="mission" id="mission" style="display:none;"></div>
+
       <!-- Core learning activities -->
       <div class="module-grid">
         <a href="library.html" id="reading-card" class="module-card reading">
@@ -256,6 +290,22 @@
           <div class="mod-body">
             <div class="mod-title">Reading Library</div>
             <div class="mod-sub" id="reading-sub">30 stories • vocab warm-up • quizzes</div>
+          </div>
+          <div class="mod-badge">Go! →</div>
+        </a>
+        <a href="skills.html" class="module-card skills">
+          <div class="mod-icon">🧠</div>
+          <div class="mod-body">
+            <div class="mod-title">Reading Skills</div>
+            <div class="mod-sub">Short practice on FAST test skills</div>
+          </div>
+          <div class="mod-badge">Go! →</div>
+        </a>
+        <a href="prep.html" class="module-card skills" id="prep-card">
+          <div class="mod-icon">🎯</div>
+          <div class="mod-body">
+            <div class="mod-title">Test Prep</div>
+            <div class="mod-sub" id="prep-sub">Fix My Misses • Fluency • FAST practice tests</div>
           </div>
           <div class="mod-badge">Go! →</div>
         </a>
@@ -391,6 +441,10 @@
     }
   </script>
   <script src="stories-meta.js"></script>
+  <script src="books.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="mission.js"></script>
+  <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -437,7 +491,7 @@
     (function() {
       const grade = parseInt(profile.gradeLevel) || 4;
       const eligible = (typeof STORIES_META !== 'undefined') ? STORIES_META.filter(s =>
-        isRecommendedForGrade(s, grade)) : [];
+        !s.book && isRecommendedForGrade(s, grade)) : [];
       if (!eligible.length) return;
       const dayNum = Math.floor(Date.now() / 86400000);
       const story = eligible[dayNum % eligible.length];
@@ -850,6 +904,66 @@
       clearTimeout(_loadingTimeout);
       const sd = statsSnap.exists ? statsSnap.data() : {};
 
+      // ── Today's Reading Mission ─────────────────────────────────────────────
+      // Skill round + a story picked from recent quiz scores + spelling words. Finishing all gives a once-a-day bonus.
+      (function () {
+        const box = document.getElementById('mission');
+        if (!box || typeof Mission === 'undefined') return;
+        const escHtmlIdx = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const todayIso = new Date().toISOString().slice(0, 10);
+        db.collection('Progress').where('readerId', '==', profile.readerId).get().then(snap => {
+          const progress = []; snap.forEach(d => progress.push(d.data()));
+          const M = Mission.build({ today: todayIso, grade: parseInt(profile.gradeLevel) || 4, stories: STORIES_META, progress, stats: sd, skills: SKILLS });
+          if (!M.tasks.length) return;
+          box.innerHTML = '<div class="mission-head"><span style="font-size:1.4rem;">🎯</span><h3>Today\'s Mission</h3><span class="mission-count">' + M.doneCount + ' / ' + M.tasks.length + '</span></div>'
+            + M.tasks.map(t => '<a class="mission-task' + (t.done ? ' done' : '') + '" href="' + t.href + '"><span class="check">' + (t.done ? '✓' : '') + '</span><span class="mt-emoji">' + t.emoji + '</span>'
+              + '<span class="mt-body"><div class="mt-title">' + escHtmlIdx(t.title) + '</div><div class="mt-sub">' + escHtmlIdx(t.sub) + '</div></span>'
+              + (t.badge ? '<span class="mt-badge ' + t.badge.split(' ')[0] + '">' + t.badge + '</span>' : '') + '</a>').join('')
+            + '<div class="mission-bonus' + ((M.complete || M.bonusClaimed) ? ' got' : '') + '" id="mission-bonus">'
+            + ((M.complete || M.bonusClaimed) ? '🎉 Mission complete! +' + M.bonusXp + ' bonus XP' : '⭐ Finish all ' + M.tasks.length + ' for +' + M.bonusXp + ' bonus XP') + '</div>';
+          box.style.display = 'block';
+          if (M.complete && !M.bonusClaimed && localStorage.getItem('missionBonus_' + profile.readerId) !== todayIso) {
+            localStorage.setItem('missionBonus_' + profile.readerId, todayIso);   // once per day on this device
+            db.collection('StudentStats').doc(profile.readerId).set({
+              missionBonusDate: todayIso,
+              skillsXp: firebase.firestore.FieldValue.increment(M.bonusXp), totalXp: firebase.firestore.FieldValue.increment(M.bonusXp),
+              lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true }).catch(reportSaveError('mission bonus'));
+          }
+        }).catch(err => console.warn('mission not loaded:', err && err.message));
+      })();
+
+      // ── Daily Goal ──────────────────────────────────────────────────────────
+      // The parent picks reading minutes + a test (typed or multiple choice) + the score that counts. Done = both.
+      (function () {
+        const box = document.getElementById('daily-goal');
+        if (!box || typeof DailyGoal === 'undefined') return;
+        const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const todayIso = new Date().toISOString().slice(0, 10);
+        if (sd.goalDoneDate === todayIso) { try { localStorage.setItem('goalDone_' + profile.readerId, todayIso); } catch (e) {} }
+        const G = DailyGoal.status({ profile, secs: DailyGoal.readSecsToday(profile.readerId, todayIso), stats: sd, today: todayIso });
+        if (!G.enabled) return;
+        const label = m => m === 60 ? '1 hour' : m === 90 ? '1½ hours' : m === 120 ? '2 hours' : m + ' minutes';
+        const rows = [];
+        if (G.mins) rows.push({ done: G.timeMet, emoji: '📖', title: 'Read for ' + label(G.mins), href: 'library.html',
+          sub: '<div>' + G.minsDone + ' of ' + G.mins + ' min today</div><div class="goal-bar"><div style="width:' + G.pctTime + '%"></div></div>' });
+        if (G.testNeeded) rows.push({ done: G.testDone, locked: !G.timeMet && !G.testDone, emoji: '📝', title: 'Pass the Daily Check', href: 'daily-test.html',
+          sub: G.testDone ? 'Passed today' + (G.lastPct != null ? ' (' + G.lastPct + '%)' : '') : (G.timeMet ? G.nq + ' questions · ' + (G.mode === 'type' ? 'type your answers' : 'multiple choice') + ' · ' + G.pass + '% or higher' : 'Opens after your reading') });
+        const doneN = rows.filter(r => r.done).length;
+        box.className = 'mission goal-card' + (G.done ? ' done' : '');
+        box.innerHTML = '<div class="mission-head"><span style="font-size:1.4rem;">🎯</span><h3>Daily Goal</h3>'
+          + (G.streak > 1 ? '<span class="mission-count">🔥 ' + G.streak + ' days</span>' : '<span class="mission-count">' + doneN + ' / ' + rows.length + '</span>') + '</div>'
+          + rows.map(r => '<a class="mission-task' + (r.done ? ' done' : '') + (r.locked ? ' locked' : '') + '" href="' + r.href + '"><span class="check">' + (r.done ? '✓' : '') + '</span><span class="mt-emoji">' + r.emoji + '</span>'
+            + '<span class="mt-body"><div class="mt-title">' + esc2(r.title) + '</div><div class="mt-sub">' + r.sub + '</div></span></a>').join('')
+          + '<div class="mission-bonus' + (G.done ? ' got' : '') + '">' + (G.done ? '🎉 Daily goal complete! You\'re done for today.' : '⭐ Finish ' + (rows.length - doneN === 1 ? 'this' : 'both') + ' to be done for the day (+' + DailyGoal.GOAL_XP + ' XP)') + '</div>';
+        box.style.display = 'block';
+        // A reading-only goal has no test to finish, so it is recorded here the first time it is met each day.
+        if (G.done && !G.testNeeded && sd.goalDoneDate !== todayIso && localStorage.getItem('goalDoneSaved_' + profile.readerId) !== todayIso) {
+          localStorage.setItem('goalDoneSaved_' + profile.readerId, todayIso);
+          DailyGoal.markDone(db, profile.readerId, sd, todayIso, null).catch(reportSaveError('daily goal'));
+        }
+      })();
+
       // All aggregated values come from StudentStats (written by results/math-results pages)
       const readStars     = sd.readStars     || 0;
       const bestReadScore = sd.bestReadScore || 0;
@@ -943,7 +1057,7 @@
       (function() {
         const grade = parseInt(profile.gradeLevel) || 4;
         const completedIds = new Set(sd.completedStoryIds || []);
-        const gradeStories = STORIES_META.filter(s => isRecommendedForGrade(s, grade));
+        const gradeStories = STORIES_META.filter(s => !s.book && isRecommendedForGrade(s, grade));
         const gradeTotal     = gradeStories.length;
         const gradeCompleted = gradeStories.filter(s => completedIds.has(s.id)).length;
         const gradePct = gradeTotal > 0 ? Math.min(100, Math.round((gradeCompleted / gradeTotal) * 100)) : 0;
@@ -992,13 +1106,30 @@
         document.getElementById('monthly-challenge-wrap').style.display = 'block';
       })();
 
+      // ── Continue your chapter book (next unread chapter of a book that has been started) ──
+      (function() {
+        if (typeof BOOKS === 'undefined') return;
+        const doneIds = new Set(sd.completedStoryIds || []);
+        const lastBook = ((STORIES_META.find(s => s.id === sd.lastStoryId) || {}).book) || '';
+        const open = BOOKS.map(b => ({ b: b, st: bookStatus(STORIES_META, b.id, id => doneIds.has(id)) }))
+          .filter(x => x.st.started && !x.st.finished);
+        if (!open.length) return;
+        const pick = open.filter(x => x.b.id === lastBook)[0] || open[0];
+        const next = pick.st.next;
+        const banner = document.createElement('div');
+        banner.style.cssText = 'width:100%;max-width:480px;margin-bottom:16px;background:var(--surface);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid #0ea5e9;';
+        banner.innerHTML = '<div style="font-size:1.8rem;flex-shrink:0;">' + pick.b.emoji + '</div><div style="flex:1;min-width:0;"><div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#0369a1;margin-bottom:2px;">Your book · chapter ' + next.chapter + ' of ' + pick.st.total + '</div><div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + pick.b.title + '</div></div><a href="read.html?story=' + next.id + '" style="flex-shrink:0;padding:8px 14px;background:#0ea5e9;color:#fff;border-radius:9px;font-size:0.82rem;font-weight:700;text-decoration:none;">Read →</a>';
+        const moduleGrid = document.querySelector('.module-grid');
+        if (moduleGrid) moduleGrid.before(banner);
+      })();
+
       // ── Continue reading banner (uses lastStoryId cached in StudentStats) ──────
       (function() {
         const lastStoryId = sd.lastStoryId;
         const lastReadDate = sd.lastReadDate || '';
         if (!lastStoryId || lastReadDate === new Date().toISOString().slice(0,10)) return;
         const story = STORIES_META.find(s => s.id === lastStoryId);
-        if (!story) return;
+        if (!story || story.book) return;   // chapter books get their own "Continue your book" card below
         const banner = document.createElement('div');
         banner.style.cssText = 'width:100%;max-width:480px;margin-bottom:16px;background:var(--surface);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--purple);';
         banner.innerHTML = `<div style="font-size:1.8rem;flex-shrink:0;">${story.coverEmoji}</div><div style="flex:1;min-width:0;"><div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--purple);margin-bottom:2px;">Continue Reading</div><div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${story.title}</div></div><a href="read.html?story=${story.id}" style="flex-shrink:0;padding:8px 14px;background:var(--purple);color:#fff;border-radius:9px;font-size:0.82rem;font-weight:700;text-decoration:none;">Read →</a>`;
@@ -1293,18 +1424,19 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/miss-tracker.js', '/fluency.js', '/discussion.js', '/practice-tests.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
         '/__/firebase/init.js',
         '/index.html','/login.html','/library.html','/read.html',
         '/quiz.html','/results.html','/progress.html',
-        '/math.html','/math-quiz.html','/math-results.html',
+        '/math.html','/math-quiz.html','/math-results.html','/skills.html','/skills-quiz.html','/spelling-practice.html',
         '/spelling.html','/vocab.html','/vocab-game.html',
         '/trivia.html','/typing.html','/typing-practice.html','/story-type.html',
         '/paired-read.html','/spelling-quiz.html','/flashcards.html',
         '/fill-in-blank.html','/unscramble.html','/memory-match.html','/vocab-bank.html',
+        '/prep.html','/review.html','/fluency.html','/practice-test.html','/daily-test.html',
         '/parent-portal.html',
       ];
 
@@ -1314,7 +1446,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v24'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v43'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

@@ -70,8 +70,61 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 | `MathProgress`    | Math quiz results |
 | `TypingProgress`  | Typing lesson results |
 | `StudentStats`    | Streak, badges, weekly counts |
-| `StudentActivity` | Activity log (story/math completions) |
+| `StudentActivity` | Activity log (story/math/skills completions) |
 | `Suggestions`     | Parent suggestions (admin-only read) |
+
+## Reading Skills Coach
+- `skills.html` (hub) + `skills-quiz.html` (rounds). Content: `skills-data.js` (13 FAST grade-4 skills + the three question banks),
+  `skills-literary.js` and `skills-informational.js` (passage rounds); `skills-more.js`, `skills-poetry.js`, `skills-extra.js` and `skills-extra2.js` add more rounds/questions
+  on top (they must load after the first three, and every skills file must be in check.js section 2c, sw.js, index.html and both skills pages).
+  Passage markup also supports `- ` bullet and `1. ` numbered list blocks. All original text; `scripts/check.js` validates keys.
+- Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
+  results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
+
+## Chapter books
+- A chapter is an ordinary story in `stories.js` with extra fields `book` (id from `public/books.js`), `chapter` (1, 2, 3…) and, for chapters 2+, `recap` ("Last time…").
+  Everything else (quiz, results, XP, vocab, Daily Check) treats it like any story. `books.js` holds `BOOKS` (title, blurb, emoji, color) plus `bookChapters`/`bookStatus`.
+  `build-data.js` copies `book`/`chapter` into `stories-meta.js`. Chapters are hidden from the normal Library grids, Surprise Me, Story of the Day, the daily mission and the
+  results-page suggestions (`!s.book`); they live on the Library's "Chapter Books" shelf, where chapter n+1 opens once chapter n has a Progress doc. index.html shows a
+  "Your book" card; results.html shows "Next chapter" / "You finished the book". check.js section 3b validates books. No new collection, so no rules change.
+- Add a book: write chapters with `book`/`chapter`/`recap` (5 questions + 3-5 vocab words each), add them with the scratchpad add-stories tool (chapters use ~150 wpm for readTimeMin),
+  add the book to `BOOKS`, run `npm run build:data`, bump the sw.js cache name.
+
+## Test prep (Fix My Misses, Fluency, Practice Tests, Talk About It)
+- `prep.html` is the hub (home screen card "Test Prep"). No new collections: everything lives on `StudentStats`.
+- **Fix My Misses** (`review.html`, `miss-tracker.js`): `missedQs["<storyId>#<qIndex>"] = {m, s, t, d}` (misses, right-in-a-row, last date, next review date). A miss is due the next day, one right answer pushes
+  it 3 days out, two in a row (on different days) = fixed. Recorded from results.html (first-try wrong), daily-test.html and the review page itself. The first visit reads old `Progress` answers once (`missBackfill`).
+  The page also drills spelling-list words (`wordStats`) as "What does ___ mean?" cards. Review XP: 3 per first-try right answer, once a day (`reviewXpDate`).
+- **Fluency** (`fluency.html`, `fluency.js`): child reads a short story passage aloud, a grown-up counts missed words; `fluencyLog` keeps the last 40 readings {d,id,w,s,e,c,r}. WCPM = (words - missed) / minutes.
+  Grade-4 median norms (94/112/123 fall/winter/spring) are only a guide. +10 XP once a day (`fluencyXpDate`). No microphone is used.
+- **Practice tests** (`practice-test.html`, `practice-tests.js`): 7 tests x 2 passages x 5 items (mc, two-part A/B, choose-two); a `## Heading` line in a passage shows as a section heading. Part B options must be word-for-word from the passage (check.js enforces it).
+  Results go to `ptHistory` (last 20: {id,d,c,n,pct,s,k:{skill:[right,total]}}); +20 XP once a day (`ptXpDate`). To add a test, copy the shape of an existing one; skill ids come from skills-data.js.
+- **Talk About It** (`discussion.js`): 3 questions per chapter (check.js requires them for every chapter) and 3 general questions for other stories. Shown in parent.html and as one random question on results.html.
+- parent.html has "Test Prep" and "Talk About It" sections. check.js section 2h tests all of this.
+
+## Spelling list
+- `word-tracker.js` records vocabulary words a child misses into `StudentStats.wordStats` ({ word: {m: misses, s: right in a row, t: date} }).
+  Recorded from story quizzes (via results.html), spelling.html, spelling-quiz.html, fill-in-blank.html and vocab-game.html.
+  A word is on the list while m > 0 and s < 3. `spelling-practice.html` drills the list; parent.html shows it. No rules change needed.
+
+## Weekly summary
+- `weekly-summary.js` (`buildWeeklySummary`) builds the parent's "Week in Review" card in parent.html from Progress, MathProgress,
+  StudentActivity (type 'skills') and StudentStats. Pure function; tested in scripts/check.js (section 2e).
+
+## Daily mission
+- `mission.js` (`Mission.build`) builds the home screen's "Today's Reading Mission" (skill round + adaptive story + spelling words).
+  Done-today state comes from saved data: StudentStats.lastSkillDate / wordPracticeDate and today's Progress docs. Bonus XP (25) is
+  claimed once per day via StudentStats.missionBonusDate (+ skillsXp/totalXp increments). Tested in scripts/check.js (section 2f).
+
+## Daily goal
+- Parent sets, per child: `dailyReadMinutes`, `dailyTestMode` ('off'|'type'|'choice'), `dailyTestPass` (default 80), `dailyTestQuestions` (default 10).
+  `daily-goal.js` (`DailyGoal`) holds the pure logic (settings, status, typed-answer grading, question picking, streak); tested in scripts/check.js section 2g.
+- Reading seconds live in localStorage (`readTimeSecs_<readerId>`, written by read.html, visible-time only); stories opened today in `goalStories_<readerId>`.
+  `daily-test.html` asks questions from those stories (topped up from recently finished ones) and, on a pass, writes StudentStats
+  `goalDoneDate/goalStreak/goalStreakDate/goalLastPct/goalHistory.<date>` (+30 XP once per day through skillsXp/totalXp). math.html stays locked until
+  the reading minutes and the test are done. index.html shows the Daily Goal card; weekly-summary.js counts days met.
+- Typed-answer tracking: daily-test.html keeps `StudentStats.typedStats` {n, ok, bad, unclear, fallback} and the last 15 un-gradable answers in
+  `typedSamples`; parent.html shows the unclear rate (`DailyGoal.typedSummary`). Use it to decide whether the grader needs to be smarter.
 
 ## Admin email
 - `celeste1311@gmail.com` — sees all suggestions in parent portal

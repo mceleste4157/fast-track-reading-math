@@ -24847,6 +24847,9742 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     ]
   },
 
+  // ── NEW ── lemonade-stand-mix-up
+  {
+    "id": "lemonade-stand-mix-up",
+    "title": "The Lemonade Stand Mix-Up",
+    "topic": "fiction",
+    "coverEmoji": "🍋",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 283,
+    "readTimeMin": 1,
+    "text": "Priya and her cousin Dev set up a lemonade stand on the corner of Palm Street. They had a pitcher, a stack of paper cups, and a sign that said LEMONADE 50¢. By noon the sun was blazing, and the line was long.\n\n\"This is going to make us rich!\" Dev said, counting the coins in the jar.\n\nPriya poured a cup for a woman in a green hat. The woman handed her a five-dollar bill. Priya gave her four dollars and fifty cents in **change**. Then she looked in the cash box and gasped. Under the bills was a **crumpled** ten-dollar bill. It had not come from any of their customers. It was folded small, as if someone had dropped it by accident.\n\n\"Finders keepers,\" Dev whispered. \"We earned it.\"\n\nPriya frowned. A few minutes earlier she had seen a man in a blue cap who looked **frantic**. He had been patting his pockets and staring at the ground. \"I don't think it's ours,\" she said. \"That man looked really upset.\"\n\n\"He's gone now,\" said Dev.\n\n\"Then we'll watch for him,\" Priya said. She wrote a new line on the sign: LOST SOMETHING? ASK US.\n\nTwenty minutes later, the man in the blue cap came hurrying back, out of breath. \"I dropped my lunch money,\" he said. Priya asked how much it was and what kind of bill. When he answered correctly, she handed over the ten dollars.\n\nThe man smiled so widely that his eyes crinkled. \"Thank you. You two are **honest**. I'll take three lemonades, and you keep the change.\"\n\nDev looked at the coins in his hand and grinned **sheepishly**. \"Okay,\" he admitted. \"That felt better than finders keepers.\"",
+    "vocabulary": [
+      {
+        "word": "change",
+        "definition": "The coins and small bills a seller gives back when you pay with more money than something costs.",
+        "example": "She got two dollars in change after paying with a five-dollar bill."
+      },
+      {
+        "word": "crumpled",
+        "definition": "Squeezed or folded into wrinkles.",
+        "example": "He found a crumpled note at the bottom of his backpack."
+      },
+      {
+        "word": "frantic",
+        "definition": "Very worried and rushing around because something is wrong.",
+        "example": "The frantic girl searched everywhere for her lost puppy."
+      },
+      {
+        "word": "honest",
+        "definition": "Telling the truth and doing the right thing, even when no one is watching.",
+        "example": "The honest boy returned the wallet he found."
+      },
+      {
+        "word": "sheepishly",
+        "definition": "In an embarrassed way because you know you did something wrong.",
+        "example": "He sheepishly admitted that he had eaten the last cookie."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the best theme of this story?",
+        "options": [
+          "Lemonade is the best way to earn money.",
+          "Cousins should always agree.",
+          "Being honest is the right choice, even when no one would know.",
+          "It is important to count your money carefully."
+        ],
+        "correctIndex": 2,
+        "explanation": "Priya returns the money even though she could have kept it, and Dev learns that being honest feels better. That lesson is the theme."
+      },
+      {
+        "question": "Why did Priya think the ten-dollar bill belonged to the man in the blue cap?",
+        "options": [
+          "He told her he had lost it before he left.",
+          "She remembered him searching his pockets and looking worried.",
+          "It was in his lemonade cup.",
+          "Dev told her it was his."
+        ],
+        "correctIndex": 1,
+        "explanation": "Priya had seen him patting his pockets and staring at the ground, which made her think he had lost something."
+      },
+      {
+        "question": "In the story, what does the word \"frantic\" mean?",
+        "options": [
+          "very worried and in a hurry",
+          "calm and happy",
+          "sleepy and slow",
+          "angry at a friend"
+        ],
+        "correctIndex": 0,
+        "explanation": "He was patting his pockets and staring at the ground. Those clues show he was very worried and rushing."
+      },
+      {
+        "question": "How does Dev change from the beginning to the end of the story?",
+        "options": [
+          "He stops wanting to sell lemonade.",
+          "He goes from wanting to keep the money to feeling good about giving it back.",
+          "He becomes angry at Priya.",
+          "He decides to count the coins again."
+        ],
+        "correctIndex": 1,
+        "explanation": "At first Dev says \"Finders keepers\", but at the end he admits that returning the money \"felt better\"."
+      },
+      {
+        "question": "Why did Priya add a new line to the sign?",
+        "options": [
+          "So customers would buy more lemonade.",
+          "So the man who lost the money would know to ask them.",
+          "So Dev would stop arguing.",
+          "To list a lower price."
+        ],
+        "correctIndex": 1,
+        "explanation": "The sign \"LOST SOMETHING? ASK US\" helped the man who lost the money find out that they had it."
+      }
+    ]
+  },
+
+  // ── NEW ── nico-and-the-kayak
+  {
+    "id": "nico-and-the-kayak",
+    "title": "Nico and the Kayak",
+    "topic": "fiction",
+    "coverEmoji": "🛶",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 297,
+    "readTimeMin": 1,
+    "text": "Nico paddled his kayak into the **mangrove** tunnel just after lunch. Overhead, tangled roots arched like the ribs of a giant whale, and green light **flickered** on the water. Dad had paddled this trail many times. Today he was waiting at the dock with a book, and Nico was proud to be exploring on his own for the first time.\n\nHe spotted a little blue heron, then a school of silver minnows, then a crab climbing a root. He lost track of time. When he finally turned back, the water seemed lower. His paddle scraped bottom. The kayak slid to a stop in the mud.\n\n\"The tide,\" Nico whispered. That morning Dad had explained that the **tide** goes in and out about twice a day. Right now it was going out, and the tunnel was draining like a bathtub.\n\nNico's heart pounded. He could try to push the kayak, but the mud was deep and sticky. He could shout, but Dad was too far away. Then he remembered Dad's other rule: When you are not sure, stop and think.\n\nNico took a deep breath and **studied** the roots. They were wet up to a dark line about knee-high. That line showed how far the water had risen at high tide. The water had been that high before, and it would come back. All he had to do was wait safely and be ready.\n\nHe tied the kayak to a thick root, sat still, and counted the minutes. About an hour later, the water crept in around the **hull**, whispering through the roots. The kayak lifted free. Nico paddled back toward the sunlight, where Dad was waving from the dock.\n\n\"What took you so long?\" Dad laughed.\n\n\"I learned how the tide works,\" Nico said. \"The hard way.\"",
+    "vocabulary": [
+      {
+        "word": "mangrove",
+        "definition": "A tree that grows in salty water along the coast and has tangled roots above the water.",
+        "example": "Small fish hide in the roots of the mangrove."
+      },
+      {
+        "word": "flickered",
+        "definition": "Shone with an unsteady light that went on and off quickly.",
+        "example": "The candle flickered in the breeze."
+      },
+      {
+        "word": "tide",
+        "definition": "The rising and falling of the ocean water along the shore.",
+        "example": "At low tide, the beach was covered with shells."
+      },
+      {
+        "word": "hull",
+        "definition": "The main body of a boat that sits in the water.",
+        "example": "Water slapped against the hull of the boat."
+      },
+      {
+        "word": "studied",
+        "definition": "Looked at something carefully to understand it.",
+        "example": "She studied the map before choosing a path."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What problem does Nico face in the story?",
+        "options": [
+          "He drops his paddle in the water.",
+          "His kayak gets stuck in mud when the tide goes out.",
+          "He cannot find the dock.",
+          "A heron chases him."
+        ],
+        "correctIndex": 1,
+        "explanation": "The tide went out, the water got shallow, and the kayak \"slid to a stop in the mud\"."
+      },
+      {
+        "question": "What does the dark line on the roots tell Nico?",
+        "options": [
+          "The roots are very old.",
+          "The tide will never come back.",
+          "The water had reached that high before, so it would rise again.",
+          "A crab lives there."
+        ],
+        "correctIndex": 2,
+        "explanation": "The line showed how high the water went at high tide, so Nico figured the tide would return."
+      },
+      {
+        "question": "Which sentence best states the theme of the story?",
+        "options": [
+          "Staying calm and thinking carefully can solve a problem.",
+          "Kayaks are dangerous.",
+          "Kids should never paddle alone.",
+          "Mangroves are the best place to explore."
+        ],
+        "correctIndex": 0,
+        "explanation": "Nico does not panic. He stops, thinks, and uses what he knows to get out of trouble."
+      },
+      {
+        "question": "In the story, what does \"flickered\" mean?",
+        "options": [
+          "stayed completely still",
+          "shone and moved with an unsteady light",
+          "turned dark",
+          "made a loud noise"
+        ],
+        "correctIndex": 1,
+        "explanation": "Light coming through leaves moves and changes. Flickered tells how the light looked on the water."
+      },
+      {
+        "question": "Which detail best shows that Nico is proud at the start?",
+        "options": [
+          "He saw a heron and some minnows.",
+          "He paddled into the tunnel just after lunch.",
+          "He was proud to be exploring on his own for the first time.",
+          "His dad was reading a book."
+        ],
+        "correctIndex": 2,
+        "explanation": "The narrator tells us directly that Nico felt proud to explore alone."
+      }
+    ]
+  },
+
+  // ── NEW ── night-the-power-went-out
+  {
+    "id": "night-the-power-went-out",
+    "title": "The Night the Power Went Out",
+    "topic": "character",
+    "coverEmoji": "🔦",
+    "coverColor": "#fde68a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 240,
+    "readTimeMin": 1,
+    "text": "When the storm knocked out the power, Marcus **groaned**. His tablet screen went black. The television clicked off. Even the refrigerator stopped humming.\n\n\"This is the worst night ever,\" he said.\n\nMom set a battery lantern in the middle of the living room floor. Grandma Rosa pulled out a deck of cards. His little sister Lucia dragged blankets from the hall closet and built a fort between the couch and the chair.\n\n\"There's nothing to do,\" Marcus **muttered**. He crossed his arms.\n\nGrandma began **shuffling**. \"When I was your age, the lights went out all the time in my village. Do you know what we did? We told stories until we fell asleep.\"\n\n\"Tell one!\" Lucia begged, crawling into the fort.\n\nSo Grandma told about the day a goat wandered into her school and ate the teacher's hat. Lucia laughed so hard she got the hiccups. Mom told about her first time riding a bus alone. Even Marcus **chuckled**, though he tried to hide it. Then Grandma dealt the cards, and they played Go Fish by lantern light while rain tapped on the windows.\n\nHours passed before anyone noticed. At ten o'clock the lights flickered back on. The refrigerator hummed. The television **blared** a commercial. Marcus looked at the bright screen. For the first time all night, he wished it were off.\n\n\"Can we turn the lantern back on?\" he asked.\n\nHis family laughed, and Mom clicked off the lamp.",
+    "vocabulary": [
+      {
+        "word": "groaned",
+        "definition": "Made a low sound to show you are unhappy or annoyed.",
+        "example": "He groaned when he saw how much homework he had."
+      },
+      {
+        "word": "muttered",
+        "definition": "Said something quietly, usually in an unhappy way.",
+        "example": "She muttered under her breath about the rain."
+      },
+      {
+        "word": "chuckled",
+        "definition": "Laughed quietly.",
+        "example": "Grandpa chuckled at the funny cartoon."
+      },
+      {
+        "word": "blared",
+        "definition": "Made a very loud sound.",
+        "example": "The horn blared as the truck passed by."
+      },
+      {
+        "word": "shuffling",
+        "definition": "Mixing up playing cards by sliding them over one another.",
+        "example": "He kept shuffling the cards before each game."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the theme of this story?",
+        "options": [
+          "Storms are scary.",
+          "Spending time together can be better than using screens.",
+          "Grandmothers know many card games.",
+          "Lanterns work better than lamps."
+        ],
+        "correctIndex": 1,
+        "explanation": "Marcus starts out upset but has a great time with his family. At the end he wishes the screen were off. The lesson is that time together can matter more than screens."
+      },
+      {
+        "question": "How does Marcus feel at the beginning, and how does he feel at the end?",
+        "options": [
+          "happy at first, then bored",
+          "annoyed at first, then glad to be with his family",
+          "scared at first, then angry",
+          "sleepy at first, then excited about a game"
+        ],
+        "correctIndex": 1,
+        "explanation": "He groans and mutters at first, but by the end he does not want the lights back on."
+      },
+      {
+        "question": "In the story, what does the word \"muttered\" mean?",
+        "options": [
+          "shouted proudly",
+          "sang",
+          "said quietly in an unhappy way",
+          "whispered a secret"
+        ],
+        "correctIndex": 2,
+        "explanation": "Marcus crossed his arms and said \"There's nothing to do\". He was unhappy, so muttered means he spoke quietly and grumpily."
+      },
+      {
+        "question": "Which event is the turning point in the story?",
+        "options": [
+          "The storm knocks out the power.",
+          "Grandma Rosa begins telling stories.",
+          "Lucia builds a blanket fort.",
+          "The lights come back on."
+        ],
+        "correctIndex": 1,
+        "explanation": "Once Grandma begins telling stories, the family starts laughing and Marcus begins to enjoy the evening."
+      },
+      {
+        "question": "Why does Marcus wish the screen were off at the end?",
+        "options": [
+          "It was too bright and loud compared to the cozy evening he had enjoyed.",
+          "His tablet was broken.",
+          "He was too tired to watch TV.",
+          "He did not like commercials."
+        ],
+        "correctIndex": 0,
+        "explanation": "After a fun night together, the bright, noisy screen felt less special than the lantern and the stories."
+      }
+    ]
+  },
+
+  // ── NEW ── grandpas-fishing-rule
+  {
+    "id": "grandpas-fishing-rule",
+    "title": "Grandpa's Fishing Rule",
+    "topic": "character",
+    "coverEmoji": "🎣",
+    "coverColor": "#bae6fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 251,
+    "readTimeMin": 1,
+    "text": "Every Saturday morning, Grandpa and I fished off the old wooden pier. He had one **strict** rule, and he said it every single time: \"Take only what you need, and thank the water.\"\n\nI used to roll my eyes. Thank the water? That seemed silly. I just wanted to catch the biggest fish.\n\nOne Saturday, I hooked something heavy. I **reeled** and reeled until my arms burned. Up came a huge redfish, shining like a new copper penny. \"Look at it!\" I cried. \"I'll show everyone at school!\"\n\nGrandpa measured it against the ruler painted on the pier. His face went quiet. \"This one is over the **limit**,\" he said. \"Fish this big have to go back. They're the ones that lay the most eggs. If we keep too many of them, there won't be any more redfish.\"\n\nI felt my chest tighten. \"But it's my biggest ever.\"\n\n\"I know,\" Grandpa said gently. \"That's why it matters.\"\n\nI held the fish in the water until it kicked free and disappeared. For a moment I felt a sting of **disappointment**. Then I watched its copper tail flash in the green water, and something warm replaced the sting.\n\n\"Thank you,\" I whispered to the water.\n\nGrandpa smiled, squeezed my shoulder, and **baited** my hook again.\n\nThe next Saturday I did not catch anything. I did not mind. Grandpa had taught me that the best part of fishing is not the catch. It is being a good part of the place where you fish.",
+    "vocabulary": [
+      {
+        "word": "reeled",
+        "definition": "Pulled in a fishing line by turning the handle on a reel.",
+        "example": "She reeled in the line slowly."
+      },
+      {
+        "word": "limit",
+        "definition": "The most that is allowed.",
+        "example": "There is a limit of two cookies per person."
+      },
+      {
+        "word": "disappointment",
+        "definition": "A sad feeling when something you hoped for does not happen.",
+        "example": "His disappointment showed when the game was canceled."
+      },
+      {
+        "word": "baited",
+        "definition": "Put food on a hook to attract a fish.",
+        "example": "Dad baited the hook with a small shrimp."
+      },
+      {
+        "word": "strict",
+        "definition": "Very firm about rules that must be followed.",
+        "example": "The coach was strict about being on time."
+      }
+    ],
+    "questions": [
+      {
+        "question": "From whose point of view is this story told?",
+        "options": [
+          "Grandpa, in the first person",
+          "The narrator (a grandchild), in the first person",
+          "An outside narrator, in the third person",
+          "The redfish, in the first person"
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator uses \"I\" and \"my\" and tells about Grandpa. It is told by the grandchild in first person."
+      },
+      {
+        "question": "Why does Grandpa say the fish must go back?",
+        "options": [
+          "It is too small to eat.",
+          "It is over the size limit, and large fish lay the most eggs.",
+          "Grandpa does not like redfish.",
+          "The pier is closed."
+        ],
+        "correctIndex": 1,
+        "explanation": "Grandpa explains that big fish lay the most eggs, so returning them helps keep fish in the water."
+      },
+      {
+        "question": "How does the narrator feel after letting the fish go?",
+        "options": [
+          "only angry",
+          "a little disappointed at first, then warm and good inside",
+          "embarrassed",
+          "bored"
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator feels \"a sting of disappointment\" and then \"something warm\" replaces it."
+      },
+      {
+        "question": "Which sentence best states the theme?",
+        "options": [
+          "The biggest fish is always the best.",
+          "Doing the right thing for nature can matter more than winning.",
+          "Fishing is only for grandparents.",
+          "You should never go fishing on Saturdays."
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator gives up the biggest fish ever caught to protect the fish population. The lesson is about respecting nature."
+      },
+      {
+        "question": "What does the simile \"shining like a new copper penny\" describe?",
+        "options": [
+          "the sound of the fish",
+          "the color and shine of the fish",
+          "the weight of the fish",
+          "the price of the fish"
+        ],
+        "correctIndex": 1,
+        "explanation": "A new copper penny is shiny and orange-brown. The simile tells how the redfish looked in the sun."
+      }
+    ]
+  },
+
+  // ── NEW ── why-the-heron-stands-on-one-leg
+  {
+    "id": "why-the-heron-stands-on-one-leg",
+    "title": "Why the Heron Stands on One Leg",
+    "topic": "folktale",
+    "coverEmoji": "🦩",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 279,
+    "readTimeMin": 1,
+    "text": "Long ago, when the marsh was new, Heron was the proudest bird in the water. She had silver-blue feathers and legs as tall as cattails. \"No one is finer than I am,\" she told the other birds. She **strutted** past the frogs and turtles without saying hello. And whenever she hunted, she splashed and stomped and bragged, \"Watch how quickly I catch my fish!\"\n\nBut the fish were not fooled. They darted away from her **thrashing** legs and hid in the weeds. Every day Heron went hungry. Every day she told herself the fish were simply too slow to be caught.\n\nOne morning Old Turtle, who spent his days sunning quietly on a log, called out. \"Heron, I have watched you for many seasons. May I tell you something?\"\n\n\"What could a slow turtle teach me?\" Heron huffed.\n\n\"Only what I have learned by sitting still,\" said Turtle. \"Fish run from noise. They ignore what does not move.\"\n\nHeron wanted to scoff. But her belly ached with hunger. **Reluctantly**, she stood in the **shallows**. She lifted one leg and tucked it against her feathers. She did not splash. She did not brag. She only watched the water.\n\nMinutes passed. A minnow glided close. Then another. Quick as a blink, Heron's neck shot out, and she caught her first fish in many days.\n\n\"You were right,\" she said, bowing her head to Turtle. \"I thought being proud meant being loud. But the wise bird is the one who listens and waits.\"\n\nAnd that is why, to this very day, herons stand patiently on one leg in the shallows. They remember that **humility** and patience catch more than boasting ever could.",
+    "vocabulary": [
+      {
+        "word": "strutted",
+        "definition": "Walked in a proud way, showing off.",
+        "example": "The rooster strutted across the yard."
+      },
+      {
+        "word": "thrashing",
+        "definition": "Moving wildly and roughly.",
+        "example": "The thrashing fish splashed water everywhere."
+      },
+      {
+        "word": "reluctantly",
+        "definition": "Slowly and unwillingly, because you do not really want to.",
+        "example": "He reluctantly turned off the game and went to bed."
+      },
+      {
+        "word": "shallows",
+        "definition": "A part of a river, lake, or sea where the water is not deep.",
+        "example": "The children waded in the shallows."
+      },
+      {
+        "word": "humility",
+        "definition": "Not thinking you are better than others.",
+        "example": "The champion showed humility when she thanked her teammates."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the theme of this folktale?",
+        "options": [
+          "Fish are hard to catch.",
+          "Patience and humility are wiser than bragging.",
+          "Turtles are faster than herons.",
+          "Birds should not hunt."
+        ],
+        "correctIndex": 1,
+        "explanation": "Heron learns that being quiet, patient, and humble works better than being proud and loud."
+      },
+      {
+        "question": "Why did the fish swim away from Heron at first?",
+        "options": [
+          "They were hiding from Turtle.",
+          "She was splashing, stomping, and bragging.",
+          "She was too small to catch them.",
+          "They were sleeping."
+        ],
+        "correctIndex": 1,
+        "explanation": "Turtle says fish run from noise, and Heron was making a lot of it with her thrashing legs."
+      },
+      {
+        "question": "In the story, what does \"reluctantly\" mean?",
+        "options": [
+          "quickly and happily",
+          "angrily",
+          "slowly, because she did not really want to",
+          "quietly and sadly"
+        ],
+        "correctIndex": 2,
+        "explanation": "Heron wanted to scoff at Turtle but was hungry, so she did what he said without wanting to."
+      },
+      {
+        "question": "\"Quick as a blink\" is an example of which kind of figurative language?",
+        "options": [
+          "simile",
+          "metaphor",
+          "idiom",
+          "hyperbole"
+        ],
+        "correctIndex": 0,
+        "explanation": "It compares Heron's speed to a blink using the word \"as\". That is a simile."
+      },
+      {
+        "question": "This folktale explains why something is the way it is. What does it explain?",
+        "options": [
+          "why turtles sit on logs",
+          "why herons stand on one leg in the shallows",
+          "why fish live in marshes",
+          "why marshes dry up"
+        ],
+        "correctIndex": 1,
+        "explanation": "The last paragraph says \"that is why, to this very day, herons stand patiently on one leg\"."
+      }
+    ]
+  },
+
+  // ── NEW ── how-a-bill-becomes-a-law
+  {
+    "id": "how-a-bill-becomes-a-law",
+    "title": "How a Bill Becomes a Law",
+    "topic": "civics",
+    "coverEmoji": "🏛️",
+    "coverColor": "#e0e7ff",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 290,
+    "readTimeMin": 1,
+    "text": "Every law in the United States starts as an idea. Maybe someone thinks a school crosswalk needs a bright flashing light. How does that idea travel all the way to becoming a law? It follows a step-by-step path through Congress.\n\n**Step 1: The idea becomes a bill.** A member of Congress writes the idea down as a **bill** and introduces it. A bill is a written plan for a new law. Most bills can start in either the House of Representatives or the Senate. Together, these two groups are called **chambers** of Congress.\n\n**Step 2: The committee.** The bill is sent to a small **committee**, a group of members who study one topic. They may listen to experts, change the wording, and then vote. If the committee says no, the bill usually stops here. If it says yes, the bill moves on.\n\n**Step 3: The vote.** Next, the whole **chamber** debates the bill and votes. To pass, the bill needs a **majority**, which means more than half of the votes.\n\n**Step 4: The other chamber.** Now the bill goes to the other chamber, which repeats the same steps. If the second chamber changes the bill, both chambers must agree on one final version.\n\n**Step 5: The President.** When Congress passes the bill, it goes to the President. The President can sign it, and then it becomes law. Or the President can **veto** it, which means saying no. Even then, a bill still has a chance. If two-thirds of each chamber vote to pass it again, the veto is overridden and the bill becomes law anyway.\n\nNot many bills make it all the way. But the long path helps make sure many people look at a law before it affects everyone.",
+    "vocabulary": [
+      {
+        "word": "bill",
+        "definition": "A written plan for a new law that is suggested to Congress.",
+        "example": "The bill would add more bike lanes to the city."
+      },
+      {
+        "word": "chamber",
+        "definition": "One of the two groups that make up Congress, the House or the Senate.",
+        "example": "The Senate is one chamber of Congress."
+      },
+      {
+        "word": "committee",
+        "definition": "A small group of people chosen to study a topic and make recommendations.",
+        "example": "A committee studied the plan before the vote."
+      },
+      {
+        "word": "majority",
+        "definition": "More than half of a group.",
+        "example": "A majority of the class wanted pizza for the party."
+      },
+      {
+        "word": "veto",
+        "definition": "To refuse to approve a bill so it cannot become law.",
+        "example": "The President decided to veto the bill."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "The President is the most powerful person in government.",
+          "A bill follows a step-by-step path through Congress before it can become a law.",
+          "Every idea for a law becomes a law.",
+          "Committees write all of the laws."
+        ],
+        "correctIndex": 1,
+        "explanation": "The whole passage explains the steps a bill takes. That path is the central idea."
+      },
+      {
+        "question": "How is this passage mostly organized?",
+        "options": [
+          "by comparing two groups",
+          "in sequence, with steps in order",
+          "with a problem and a solution",
+          "as a list of opinions"
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer labels Step 1 through Step 5 and tells what happens in order."
+      },
+      {
+        "question": "What happens right after a committee votes yes on a bill?",
+        "options": [
+          "The President signs it.",
+          "The whole chamber debates and votes on it.",
+          "It becomes a law.",
+          "The bill goes back to the person who wrote it."
+        ],
+        "correctIndex": 1,
+        "explanation": "Step 3 follows the committee: the whole chamber debates and votes."
+      },
+      {
+        "question": "What does \"veto\" mean in this passage?",
+        "options": [
+          "to say no to a bill",
+          "to write a bill",
+          "to count votes",
+          "to join a committee"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says veto means saying no."
+      },
+      {
+        "question": "How can a bill become law even if the President vetoes it?",
+        "options": [
+          "The President changes his mind later.",
+          "Two-thirds of each chamber vote to pass it again.",
+          "The committee votes again.",
+          "It cannot become a law."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a veto can be overridden if two-thirds of each chamber vote to pass the bill again."
+      }
+    ]
+  },
+
+  // ── NEW ── why-do-we-have-seasons
+  {
+    "id": "why-do-we-have-seasons",
+    "title": "Why Do We Have Seasons?",
+    "topic": "science",
+    "coverEmoji": "🍂",
+    "coverColor": "#fed7aa",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 288,
+    "readTimeMin": 1,
+    "text": "Many people think summer happens because Earth is closer to the Sun, and winter happens because Earth is farther away. It sounds sensible, but it is not true. In fact, Earth is a little closer to the Sun in early January, when it is winter for people in Florida!\n\nThe real cause of the seasons is Earth's **tilt**. Earth does not spin straight up and down. It leans, like a spinning top that is a little crooked, by about 23.5 degrees. As Earth travels once around the Sun, a trip called its **orbit** that takes one year, the tilt stays pointed in the same direction in space.\n\nThis means that during part of the year, the Northern **Hemisphere** (the top half of Earth, where Florida is) leans toward the Sun. The Sun's rays hit it more **directly**, and the days are longer. More hours of strong sunlight make the weather warm. That is summer.\n\nSix months later, the Northern Hemisphere leans away from the Sun. The rays come in at a lower angle and spread out, and the days are shorter. Less sunlight means colder weather. That is winter. Spring and fall happen in between, when neither half leans very far toward or away from the Sun.\n\nThe tilt also means that the two halves of Earth have opposite seasons. When children in Florida are enjoying summer vacation, children in Australia, in the Southern Hemisphere, are wearing winter coats.\n\nNear the **equator**, the imaginary line around the middle of Earth, the Sun's rays are strong all year long. Places there stay warm and have little change between seasons.\n\nSo the next time the days grow shorter, remember: it is not distance but tilt that is changing your weather.",
+    "vocabulary": [
+      {
+        "word": "tilt",
+        "definition": "To lean or slant to one side.",
+        "example": "The globe has a tilt, just like Earth does."
+      },
+      {
+        "word": "orbit",
+        "definition": "The path one object takes as it moves around another, such as Earth around the Sun.",
+        "example": "The Moon's orbit takes about a month."
+      },
+      {
+        "word": "hemisphere",
+        "definition": "One half of Earth, such as the northern or southern half.",
+        "example": "Florida is in the Northern Hemisphere."
+      },
+      {
+        "word": "equator",
+        "definition": "The imaginary line around the middle of Earth, halfway between the North and South Poles.",
+        "example": "It is hot all year at the equator."
+      },
+      {
+        "word": "directly",
+        "definition": "In a straight line, without bending or turning.",
+        "example": "The sunlight shone directly on the desk."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the passage?",
+        "options": [
+          "Earth is closer to the Sun in summer.",
+          "Earth's tilt, not its distance from the Sun, causes the seasons.",
+          "Australia has the best weather.",
+          "The Sun gets hotter and colder through the year."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage first clears up the common mistake about distance and then explains that tilt is the real cause."
+      },
+      {
+        "question": "What does the passage say about a common idea?",
+        "options": [
+          "It is true because Earth is closer to the Sun in July.",
+          "It is not true because Earth is a little closer to the Sun in early January.",
+          "It is true for Australia only.",
+          "It was proven by Florida scientists."
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer says the idea sounds sensible but is not true, since Earth is closer to the Sun in January."
+      },
+      {
+        "question": "Why is it summer when the Northern Hemisphere leans toward the Sun?",
+        "options": [
+          "The Sun is bigger.",
+          "The Sun's rays hit more directly and days are longer.",
+          "Earth stops moving.",
+          "The Moon blocks the cold."
+        ],
+        "correctIndex": 1,
+        "explanation": "Leaning toward the Sun gives more direct light and longer days, so it gets warmer."
+      },
+      {
+        "question": "What is the season in Australia when it is summer in Florida?",
+        "options": [
+          "summer",
+          "spring",
+          "winter",
+          "fall"
+        ],
+        "correctIndex": 2,
+        "explanation": "The two hemispheres lean in opposite directions, so their seasons are opposite."
+      },
+      {
+        "question": "Why is there little change between seasons near the equator?",
+        "options": [
+          "The Sun's rays are strong there all year.",
+          "It is always winter there.",
+          "Earth does not tilt there.",
+          "The ocean cools the air."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says near the equator the Sun's rays are strong all year long, so places stay warm."
+      }
+    ]
+  },
+
+  // ── NEW ── honey-bee-or-wasp
+  {
+    "id": "honey-bee-or-wasp",
+    "title": "Honey Bee or Wasp? How to Tell Them Apart",
+    "topic": "science",
+    "coverEmoji": "🐝",
+    "coverColor": "#fef08a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 275,
+    "readTimeMin": 1,
+    "text": "A yellow-and-black insect buzzes near your picnic. Is it a honey bee or a wasp? Many people cannot tell, but the two insects are quite different. Learning how to tell them apart helps us understand why both matter.\n\n**What they share.** Honey bees and wasps are both insects. Each has six legs, four wings, and three body parts. Both can sting. Both live in groups called **colonies**, and both are often yellow and black.\n\n**How they look.** A honey bee is rounded and covered in tiny hairs, so it looks fuzzy. It is usually golden brown with dark stripes. A wasp has a smooth, shiny body and a very narrow \"waist\" between its middle and its back end. Its bright yellow and black stripes look sharp and clear.\n\n**What they eat.** Honey bees eat **nectar**, the sweet liquid inside flowers, and they carry pollen from flower to flower. This helps plants make seeds and fruit. We say that bees **pollinate** plants. Many wasps, on the other hand, are **predators**. They hunt caterpillars, flies, and other insects to feed their young. That helps keep garden **pests** under control.\n\n**How they sting.** A honey bee's stinger has tiny barbs, like the barbs on a fishhook. When it stings a person or another large animal, the stinger usually stays behind, and the bee dies. Most wasps have smooth stingers, so they can sting more than once.\n\n**Why it matters.** Neither insect is a villain. Bees give us honey and help grow much of our food. Wasps protect plants by eating pests. If you stay calm and do not swat at them, either one will usually leave you alone.",
+    "vocabulary": [
+      {
+        "word": "nectar",
+        "definition": "The sweet liquid made by flowers that bees and other insects drink.",
+        "example": "The hummingbird sipped nectar from the red flower."
+      },
+      {
+        "word": "pollinate",
+        "definition": "To carry pollen from one flower to another so plants can make seeds and fruit.",
+        "example": "Bees pollinate apple blossoms in the spring."
+      },
+      {
+        "word": "predators",
+        "definition": "Animals that hunt and eat other animals.",
+        "example": "Hawks and owls are predators."
+      },
+      {
+        "word": "pests",
+        "definition": "Insects or animals that harm crops or bother people.",
+        "example": "Ladybugs eat pests that harm garden plants."
+      },
+      {
+        "word": "colonies",
+        "definition": "Large groups of animals that live and work together.",
+        "example": "Ants live in colonies under the ground."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main purpose of this passage?",
+        "options": [
+          "to persuade readers to stay away from all insects",
+          "to explain how honey bees and wasps are alike and different",
+          "to tell a story about a picnic",
+          "to teach how to make honey"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains what bees and wasps share, how they differ, and why both matter."
+      },
+      {
+        "question": "Which text structure does the writer mainly use?",
+        "options": [
+          "sequence",
+          "problem and solution",
+          "compare and contrast",
+          "cause and effect"
+        ],
+        "correctIndex": 2,
+        "explanation": "The writer tells how the insects are alike (\"What they share\") and how they differ (looks, food, stings)."
+      },
+      {
+        "question": "Which detail would help you tell a honey bee from a wasp by sight?",
+        "options": [
+          "A honey bee is fuzzy and rounded; a wasp is smooth with a narrow waist.",
+          "Both have six legs.",
+          "Both live in colonies.",
+          "Both can sting."
+        ],
+        "correctIndex": 0,
+        "explanation": "Only differences help tell them apart. The passage says honey bees look fuzzy and wasps look smooth with a narrow waist."
+      },
+      {
+        "question": "In this passage, what does \"pollinate\" mean?",
+        "options": [
+          "to hunt other insects",
+          "to carry pollen between flowers so plants can make seeds and fruit",
+          "to make honey",
+          "to build a nest"
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer explains it right after the word: bees carry pollen from flower to flower and plants make seeds and fruit."
+      },
+      {
+        "question": "How are many wasps helpful to people?",
+        "options": [
+          "They make honey.",
+          "They pollinate every flower.",
+          "They eat pests that harm plants.",
+          "They scare other insects away with noise."
+        ],
+        "correctIndex": 2,
+        "explanation": "Many wasps are predators that hunt insects like caterpillars, which helps keep garden pests under control."
+      }
+    ]
+  },
+
+  // ── NEW ── how-we-hear
+  {
+    "id": "how-we-hear",
+    "title": "How We Hear: A Sound's Journey",
+    "topic": "science",
+    "coverEmoji": "👂",
+    "coverColor": "#fbcfe8",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 263,
+    "readTimeMin": 1,
+    "text": "A dog barks across the street. In less than a second, you know it is a dog, and you even know which way to look. How does a sound in the air become something your brain understands? The answer is a short journey through your ear.\n\nEvery sound starts with a **vibration**, a very fast back-and-forth movement. A barking dog's voice shakes the air, and the shaking spreads out in waves, like ripples on a pond.\n\n**The outer ear.** The part of your ear that you can see is shaped like a funnel. It collects sound waves and sends them into your ear canal.\n\n**The eardrum.** At the end of the canal is a thin, tight piece of skin called the **eardrum**. When sound waves reach it, it vibrates like the top of a drum.\n\n**The tiny bones.** The eardrum moves three tiny bones, the smallest in your whole body. They pass the vibrations along and make them stronger.\n\n**The cochlea.** The vibrations then reach the **cochlea**, a snail-shaped tube filled with fluid. Inside are thousands of tiny hair cells. As the fluid moves, the hair cells bend and turn the movement into electrical **signals**.\n\n**The nerve and the brain.** The signals race along a **nerve** to the brain. The brain sorts them out and tells you: \"That is a dog barking!\"\n\nIt is important to protect your ears. Very loud sounds can damage the hair cells in the cochlea, and the body does not grow new ones. That is why people wear ear protection near loud machines and turn the music down.",
+    "vocabulary": [
+      {
+        "word": "vibration",
+        "definition": "A very fast back-and-forth movement.",
+        "example": "You can feel the vibration of a guitar string when you touch it."
+      },
+      {
+        "word": "eardrum",
+        "definition": "A thin, tight piece of skin inside the ear that vibrates when sound hits it.",
+        "example": "Sound waves make your eardrum vibrate."
+      },
+      {
+        "word": "cochlea",
+        "definition": "A snail-shaped, fluid-filled tube in the inner ear that helps turn sound into signals for the brain.",
+        "example": "The cochlea contains thousands of tiny hair cells."
+      },
+      {
+        "word": "signals",
+        "definition": "Messages sent from one place to another, such as electrical messages to the brain.",
+        "example": "Nerves send signals to the brain."
+      },
+      {
+        "word": "nerve",
+        "definition": "A bundle of fibers that carries messages between the brain and the body.",
+        "example": "A nerve carries signals from the ear to the brain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the passage?",
+        "options": [
+          "Dogs bark very loudly.",
+          "Hearing happens when sound travels through parts of the ear and signals reach the brain.",
+          "The eardrum is the most important part of the body.",
+          "Loud music is good for the ears."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage follows a sound through the ear and to the brain."
+      },
+      {
+        "question": "What happens right after sound waves reach the eardrum?",
+        "options": [
+          "The brain tells you what the sound is.",
+          "The eardrum vibrates and moves three tiny bones.",
+          "The cochlea sends a signal.",
+          "The outer ear collects the sound."
+        ],
+        "correctIndex": 1,
+        "explanation": "The eardrum vibrates, and it moves the three tiny bones. The brain comes at the end."
+      },
+      {
+        "question": "What do the hair cells in the cochlea do?",
+        "options": [
+          "They keep the ear warm.",
+          "They turn movement into electrical signals.",
+          "They hold the eardrum in place.",
+          "They make sounds."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the hair cells bend and turn the movement into electrical signals."
+      },
+      {
+        "question": "In the passage, what is a \"vibration\"?",
+        "options": [
+          "a quiet sound",
+          "a fast back-and-forth movement",
+          "a part of the ear",
+          "a kind of nerve"
+        ],
+        "correctIndex": 1,
+        "explanation": "The writer defines it right after the word as \"a very fast back-and-forth movement\"."
+      },
+      {
+        "question": "Why is it important to protect your ears from very loud sounds?",
+        "options": [
+          "Loud sounds can damage hair cells, and the body does not grow new ones.",
+          "Loud sounds make the eardrum thicker.",
+          "Loud sounds make the cochlea grow.",
+          "Loud sounds only matter to dogs."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says loud sounds can damage the hair cells and the body does not grow new ones."
+      }
+    ]
+  },
+
+  // ── NEW ── ben-franklin-problem-solver
+  {
+    "id": "ben-franklin-problem-solver",
+    "title": "Ben Franklin: Inventor and Problem Solver",
+    "topic": "biography",
+    "coverEmoji": "⚡",
+    "coverColor": "#fef3c7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 296,
+    "readTimeMin": 1,
+    "text": "Benjamin Franklin was born in Boston in 1706, one of seventeen children in a busy family. He loved to read, but his family could not afford to keep him in school past the age of ten. So he went to work, first in his father's candle shop and later as a printer. Whenever he could, he kept reading and learning on his own.\n\nFranklin had a special habit. When he noticed a problem, he asked, \"How could I fix this?\" That habit led to many useful ideas.\n\nWhen he grew up, Franklin wanted to read more books but could not afford them. In 1731, he and his friends started a library in Philadelphia where members shared their books. It is one of the first lending libraries in America and the idea spread to other towns.\n\nFranklin was also an **inventor**. He designed a stove that gave off more heat with less smoke. He noticed that his glasses were awkward because he needed one pair to read and another to see far away, so he **invented** glasses with two kinds of lenses in one frame, now called bifocals.\n\nHe was fascinated by lightning. In 1752, he studied how electricity behaves and suggested that a pointed metal rod on top of a building could safely guide lightning into the ground. This **lightning rod** protected homes from fires, and it is still used today.\n\nFranklin never **patented** his inventions. A patent would have given him the sole right to sell them. He believed that useful ideas should be shared so everyone could **benefit**.\n\nFranklin also helped write the Declaration of Independence and helped form the new country. He died in 1790 at the age of 84. People still remember him as a curious thinker who turned problems into solutions.",
+    "vocabulary": [
+      {
+        "word": "inventor",
+        "definition": "A person who thinks up and makes something new.",
+        "example": "The inventor built a machine that sorts mail."
+      },
+      {
+        "word": "invented",
+        "definition": "Made or thought up something for the first time.",
+        "example": "Franklin invented bifocal glasses."
+      },
+      {
+        "word": "lightning rod",
+        "definition": "A metal rod on top of a building that guides lightning safely into the ground.",
+        "example": "The lightning rod kept the barn safe during the storm."
+      },
+      {
+        "word": "patented",
+        "definition": "Got an official paper giving only you the right to make and sell your invention.",
+        "example": "She patented her new kind of toy."
+      },
+      {
+        "word": "benefit",
+        "definition": "To be helped or to gain something good.",
+        "example": "Everyone in town can benefit from a new library."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "Benjamin Franklin was the first printer in America.",
+          "Franklin was a curious problem solver whose ideas helped many people.",
+          "Lightning is dangerous.",
+          "Franklin did not like school."
+        ],
+        "correctIndex": 1,
+        "explanation": "Each paragraph shows Franklin noticing a problem and creating a solution that helped others."
+      },
+      {
+        "question": "Which invention solved the problem of needing two pairs of glasses?",
+        "options": [
+          "the lightning rod",
+          "the stove",
+          "bifocals",
+          "the library"
+        ],
+        "correctIndex": 2,
+        "explanation": "Franklin put two kinds of lenses in one frame to solve the problem of needing two pairs of glasses."
+      },
+      {
+        "question": "What does it mean that Franklin \"never patented his inventions\"?",
+        "options": [
+          "He did not invent anything.",
+          "He did not keep the sole right to sell them, so others could use them.",
+          "He forgot to write them down.",
+          "He sold them for high prices."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that a patent would have given him the sole right to sell the inventions, but he wanted ideas to be shared."
+      },
+      {
+        "question": "How did the library Franklin and his friends started work?",
+        "options": [
+          "Members shared their books.",
+          "Only the richest people could use it.",
+          "It only held Franklin's books.",
+          "It was open only on weekends."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says it was a library \"where members shared their books\"."
+      },
+      {
+        "question": "What is the author's perspective on Franklin?",
+        "options": [
+          "The author thinks he was lucky.",
+          "The author admires him as a curious thinker who solved problems.",
+          "The author thinks he was careless.",
+          "The author thinks his ideas were not useful."
+        ],
+        "correctIndex": 1,
+        "explanation": "Words like \"special habit\", \"useful ideas\", and \"curious thinker\" show the author admires Franklin."
+      }
+    ]
+  },
+
+  // ── NEW ── avas-big-bike
+  {
+    "id": "avas-big-bike",
+    "title": "Ava's Big Bike",
+    "topic": "character",
+    "coverEmoji": "🚲",
+    "coverColor": "#fecaca",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 169,
+    "readTimeMin": 1,
+    "text": "Ava got a new bike for her birthday. It was red and shiny. It had a little silver bell.\n\n\"Let's ride!\" said Dad.\n\nAva sat on the seat and put her feet on the **pedals**. She pushed. The bike **wobbled**. Then it tipped over. Ava fell on the soft grass.\n\n\"Ouch!\" she said. She felt like **quitting**.\n\n\"Falling is part of learning,\" said Dad. \"Try again.\"\n\nAva picked up the bike. She took a deep breath. She pushed again. This time she went two feet before she tipped over.\n\n\"That was better!\" said Dad.\n\nAva tried again. And again. Each time, she rode a little farther. After a while, her legs felt **steady**. The bike stopped wobbling.\n\n\"I'm doing it!\" Ava shouted. She rang her bell and rode all the way down the sidewalk.\n\nDad **cheered** and clapped. Ava smiled so big her cheeks hurt.\n\nThat night, Ava told her mom, \"I fell down a lot. But I did not give up.\"\n\n\"I am proud of you,\" said Mom.",
+    "vocabulary": [
+      {
+        "word": "pedals",
+        "definition": "The parts of a bike that you push with your feet to make it go.",
+        "example": "She pushed the pedals hard to go up the hill."
+      },
+      {
+        "word": "wobbled",
+        "definition": "Moved from side to side in a shaky way.",
+        "example": "The tall stack of blocks wobbled and fell."
+      },
+      {
+        "word": "steady",
+        "definition": "Not shaky; staying balanced.",
+        "example": "Hold the ladder steady while I climb."
+      },
+      {
+        "word": "cheered",
+        "definition": "Shouted happily to show you are glad.",
+        "example": "The crowd cheered when the team scored."
+      },
+      {
+        "word": "quitting",
+        "definition": "Stopping something before it is done.",
+        "example": "He thought about quitting the game, but he kept playing."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this story?",
+        "options": [
+          "Bikes are red and shiny.",
+          "Ava learns to ride her bike by trying again and again.",
+          "Dad likes to ride bikes.",
+          "Ava does not like her birthday."
+        ],
+        "correctIndex": 1,
+        "explanation": "Ava falls many times but keeps trying until she can ride. That is the main idea."
+      },
+      {
+        "question": "What did Ava do after she fell the first time?",
+        "options": [
+          "She went home.",
+          "She gave the bike to Dad.",
+          "She picked up the bike and tried again.",
+          "She rang the bell and cried."
+        ],
+        "correctIndex": 2,
+        "explanation": "The story says Ava picked up the bike and took a deep breath."
+      },
+      {
+        "question": "What does \"steady\" mean in this story?",
+        "options": [
+          "shaky",
+          "not wobbling",
+          "loud",
+          "very fast"
+        ],
+        "correctIndex": 1,
+        "explanation": "After her legs felt steady, the bike stopped wobbling. So steady means not shaky."
+      },
+      {
+        "question": "What happened right after Ava rang her bell?",
+        "options": [
+          "She fell on the grass.",
+          "She rode all the way down the sidewalk.",
+          "She told Mom about her day.",
+          "Dad gave her the bike."
+        ],
+        "correctIndex": 1,
+        "explanation": "She shouted \"I'm doing it!\", rang her bell, and rode down the sidewalk."
+      },
+      {
+        "question": "What lesson can you learn from this story?",
+        "options": [
+          "Do not try new things.",
+          "Only ride bikes on grass.",
+          "If you keep trying, you can get better.",
+          "Mom is always proud."
+        ],
+        "correctIndex": 2,
+        "explanation": "Ava did not give up, and she got better each time she tried."
+      }
+    ]
+  },
+
+  // ── NEW ── max-and-the-class-fish
+  {
+    "id": "max-and-the-class-fish",
+    "title": "Max and the Class Fish",
+    "topic": "character",
+    "coverEmoji": "🐠",
+    "coverColor": "#bae6fd",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 190,
+    "readTimeMin": 1,
+    "text": "Max loved the class fish. Its name was Bubbles. Bubbles was orange with a white spot on her tail.\n\nOn Friday, Ms. Lee said, \"Max, you get to take Bubbles home for the **weekend**. Remember, she needs food every day. Give her only a **pinch**.\"\n\nMax carried the bowl home very **carefully**. He set it on his desk.\n\nOn Saturday morning, Max was in a hurry. His friend Eli was coming over. He ran out to play and forgot about Bubbles.\n\nThat night, Max looked at the bowl. Bubbles was at the top of the water. She looked **hungry**.\n\n\"Oh no!\" said Max. \"I forgot!\"\n\nHe gave Bubbles a tiny pinch of food. She swam up and ate it. Max felt bad.\n\n\"I am sorry, Bubbles,\" he said. He made a sign and put it on the bowl. It said, \"FEED BUBBLES!\"\n\nOn Sunday, Max fed her in the morning and again at night. He did not forget.\n\nOn Monday, he told Ms. Lee what had happened. \"I forgot once,\" he said. \"But I fixed it.\"\n\nMs. Lee smiled. \"Thank you for telling the truth. That shows you are **responsible**.\"",
+    "vocabulary": [
+      {
+        "word": "carefully",
+        "definition": "In a slow way so nothing gets broken or hurt.",
+        "example": "She carried the full glass carefully."
+      },
+      {
+        "word": "hungry",
+        "definition": "Wanting food.",
+        "example": "The hungry puppy ate all of its dinner."
+      },
+      {
+        "word": "pinch",
+        "definition": "A very small amount you hold between two fingers.",
+        "example": "Add a pinch of salt."
+      },
+      {
+        "word": "responsible",
+        "definition": "Doing what you are supposed to do and taking care of things.",
+        "example": "A responsible boy feeds the dog every day."
+      },
+      {
+        "word": "weekend",
+        "definition": "Saturday and Sunday.",
+        "example": "We go to the park on the weekend."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Max forget to feed Bubbles on Saturday morning?",
+        "options": [
+          "He did not like fish.",
+          "He was in a hurry to go play with Eli.",
+          "Ms. Lee told him not to.",
+          "The fish was asleep."
+        ],
+        "correctIndex": 1,
+        "explanation": "Max was in a hurry because Eli was coming over, so he ran out to play."
+      },
+      {
+        "question": "What did Max do to make sure he did not forget again?",
+        "options": [
+          "He gave the fish to Eli.",
+          "He made a sign that said \"FEED BUBBLES!\"",
+          "He gave her a lot of food.",
+          "He took her back to school."
+        ],
+        "correctIndex": 1,
+        "explanation": "He put a sign on the bowl to remind himself."
+      },
+      {
+        "question": "What does \"responsible\" mean?",
+        "options": [
+          "taking care of things and doing your job",
+          "being very loud",
+          "being in a hurry",
+          "being afraid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Max fixed his mistake and took care of the fish, which shows he is responsible."
+      },
+      {
+        "question": "What did Max tell Ms. Lee on Monday?",
+        "options": [
+          "That he lost Bubbles.",
+          "That he forgot to feed Bubbles once but fixed it.",
+          "That the fish was sick.",
+          "That he wants a new pet."
+        ],
+        "correctIndex": 1,
+        "explanation": "Max told the truth about forgetting and said he fixed it."
+      },
+      {
+        "question": "Why did Ms. Lee thank Max?",
+        "options": [
+          "He told the truth.",
+          "He gave her a gift.",
+          "He painted the fish bowl.",
+          "He brought a new fish."
+        ],
+        "correctIndex": 0,
+        "explanation": "She said, \"Thank you for telling the truth.\""
+      }
+    ]
+  },
+
+  // ── NEW ── the-rainy-day-picnic
+  {
+    "id": "the-rainy-day-picnic",
+    "title": "The Rainy Day Picnic",
+    "topic": "character",
+    "coverEmoji": "🧺",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 169,
+    "readTimeMin": 1,
+    "text": "Nina and her brother Omar had a plan. They would have a **picnic** in the park on Saturday. Mom made sandwiches. Dad packed a red blanket. Nina packed a bag of grapes.\n\nOn Saturday morning, Nina looked out the window. Dark clouds filled the sky. Then rain began to fall. Drip, drip, drip.\n\n\"No!\" said Omar. \"Our picnic is **ruined**!\"\n\nNina felt sad too. She watched the rain for a long time. Then she had an idea.\n\n\"Wait,\" she said. \"We can still have a picnic. We can have it inside!\"\n\nOmar **frowned**. \"Inside?\"\n\n\"Why not?\" said Nina. \"We have the blanket. We have the food.\"\n\nThey **spread** the red blanket on the living room floor. They set out the sandwiches and the grapes. Dad turned on soft music. Mom brought lemonade.\n\nOutside, the rain tapped on the window. Inside, it was warm and **cozy**.\n\n\"This is even better than the park,\" said Omar. \"No ants!\"\n\nNina laughed. \"Sometimes plans change,\" she said. \"But we can still have fun.\"",
+    "vocabulary": [
+      {
+        "word": "picnic",
+        "definition": "A meal eaten outside, or on a blanket, instead of at a table.",
+        "example": "We ate our picnic under a big tree."
+      },
+      {
+        "word": "ruined",
+        "definition": "Spoiled so it cannot be what you wanted.",
+        "example": "The rain ruined our plans."
+      },
+      {
+        "word": "spread",
+        "definition": "Opened something out flat.",
+        "example": "He spread the map on the table."
+      },
+      {
+        "word": "cozy",
+        "definition": "Warm, soft, and comfortable.",
+        "example": "The cozy room had a warm fire."
+      },
+      {
+        "word": "frowned",
+        "definition": "Made an unhappy look by turning your mouth down.",
+        "example": "She frowned when she saw the broken toy."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did the picnic have to change?",
+        "options": [
+          "They forgot the food.",
+          "It started to rain.",
+          "Omar was sick.",
+          "The park was closed."
+        ],
+        "correctIndex": 1,
+        "explanation": "Dark clouds came and rain began to fall, so they could not go to the park."
+      },
+      {
+        "question": "What was Nina's idea?",
+        "options": [
+          "To go to the park anyway",
+          "To have the picnic inside",
+          "To cancel the picnic",
+          "To eat at a restaurant"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nina said, \"We can still have a picnic. We can have it inside!\""
+      },
+      {
+        "question": "What does \"ruined\" mean in this story?",
+        "options": [
+          "made better",
+          "spoiled",
+          "finished early",
+          "cleaned up"
+        ],
+        "correctIndex": 1,
+        "explanation": "Omar thought the rain spoiled their plan."
+      },
+      {
+        "question": "Why did Omar say this picnic was better than the park?",
+        "options": [
+          "There were no ants.",
+          "There was no food.",
+          "He did not like grapes.",
+          "The park was too far."
+        ],
+        "correctIndex": 0,
+        "explanation": "He joked \"No ants!\" because ants are often at outdoor picnics."
+      },
+      {
+        "question": "What is the lesson of this story?",
+        "options": [
+          "Never plan anything.",
+          "When plans change, you can still find a way to have fun.",
+          "Rain is bad.",
+          "Picnics are only for parks."
+        ],
+        "correctIndex": 1,
+        "explanation": "Nina says sometimes plans change but you can still have fun."
+      }
+    ]
+  },
+
+  // ── NEW ── the-red-crayon
+  {
+    "id": "the-red-crayon",
+    "title": "The Red Crayon",
+    "topic": "character",
+    "coverEmoji": "🖍️",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 194,
+    "readTimeMin": 1,
+    "text": "Tomás was drawing a big red fire truck. He needed the red crayon, but it was almost **gone**. It was just a tiny **stub**.\n\nThen he saw a new girl, Mei, at the next table. She was drawing a red apple. She had the other red crayon.\n\nTomás wanted it. He reached over and took it.\n\n\"Hey!\" said Mei. \"I was using that.\"\n\n\"I need it more,\" said Tomás. \"My fire truck is bigger.\"\n\nMei's lip **trembled**. She did not say anything. She looked down at her paper.\n\nTomás looked at the red crayon in his hand. He looked at Mei's apple. It was only half red. Suddenly his tummy felt funny. He had not been **fair**.\n\n\"I'm sorry,\" he said. \"That was not nice. Here.\"\n\nMei took the crayon. Then she smiled a little.\n\n\"We can **share**,\" she said. \"You take the tip. I'll take the bottom.\"\n\nThey broke the crayon in half. Tomás colored his truck. Mei colored her apple.\n\nWhen they were done, they put their drawings side by side. A red truck and a red apple. Tomás grinned.\n\n\"Do you want to be my friend?\" he asked.\n\n\"Yes!\" said Mei.",
+    "vocabulary": [
+      {
+        "word": "trembled",
+        "definition": "Shook a little because of a strong feeling.",
+        "example": "His hands trembled when he was nervous."
+      },
+      {
+        "word": "fair",
+        "definition": "Treating everyone the same way and playing by the rules.",
+        "example": "It is fair to take turns on the swing."
+      },
+      {
+        "word": "stub",
+        "definition": "A small piece that is left after the rest is used up.",
+        "example": "He wrote with a tiny pencil stub."
+      },
+      {
+        "word": "share",
+        "definition": "To let someone else use part of what you have.",
+        "example": "Please share your toys with your friend."
+      },
+      {
+        "word": "gone",
+        "definition": "Used up or not there anymore.",
+        "example": "The cookies were all gone."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Tomás take the red crayon from Mei?",
+        "options": [
+          "Because she gave it to him.",
+          "Because his crayon was almost gone and he wanted to finish his fire truck.",
+          "Because the teacher told him to.",
+          "Because it was his crayon."
+        ],
+        "correctIndex": 1,
+        "explanation": "His red crayon was just a stub, so he took Mei's."
+      },
+      {
+        "question": "How did Mei feel when Tomás took the crayon?",
+        "options": [
+          "happy",
+          "sad",
+          "sleepy",
+          "silly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Her lip trembled and she looked down at her paper. She felt sad."
+      },
+      {
+        "question": "What does \"trembled\" mean?",
+        "options": [
+          "shook a little",
+          "jumped high",
+          "smiled big",
+          "stood still"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her lip shook a little because she was sad."
+      },
+      {
+        "question": "How did Tomás fix the problem?",
+        "options": [
+          "He drew something else.",
+          "He said sorry and they shared the crayon.",
+          "He told the teacher.",
+          "He threw the crayon away."
+        ],
+        "correctIndex": 1,
+        "explanation": "He apologized, and they broke the crayon in half to share it."
+      },
+      {
+        "question": "What did Tomás and Mei become at the end?",
+        "options": [
+          "enemies",
+          "friends",
+          "teachers",
+          "neighbors"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tomás asked \"Do you want to be my friend?\" and Mei said yes."
+      }
+    ]
+  },
+
+  // ── NEW ── zoe-and-the-big-slide
+  {
+    "id": "zoe-and-the-big-slide",
+    "title": "Zoe and the Big Slide",
+    "topic": "character",
+    "coverEmoji": "🛝",
+    "coverColor": "#fde68a",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 175,
+    "readTimeMin": 1,
+    "text": "The park had a new slide. It was tall and blue and **twisty**. All the kids lined up to try it.\n\nZoe stood at the bottom and looked up. It was very, very high. Her tummy felt **fluttery**.\n\n\"Come on, Zoe!\" called her friend Ben from the top. \"It's so fun!\"\n\nZoe shook her head. \"Maybe later,\" she said.\n\nShe watched the other kids slide down. They laughed and **squealed**. Whoosh! They landed in the sand with big smiles.\n\n\"They look happy,\" Zoe thought.\n\nHer big sister Lena came over. \"Are you scared?\" she asked.\n\n\"A little,\" said Zoe.\n\n\"It's okay to be scared,\" said Lena. \"Let's do it together. I'll go first, and you can come right behind me.\"\n\nZoe took a breath. She climbed one step. Then another. At the top, she held the **rail** tight.\n\nLena slid down. \"Your turn!\" she called.\n\nZoe closed her eyes. She pushed off. Whoosh! The wind blew her hair. She landed in the sand.\n\n\"Again!\" she shouted.\n\nShe had been **brave**, even though she was scared.",
+    "vocabulary": [
+      {
+        "word": "fluttery",
+        "definition": "Shaky and jumpy, like butterflies moving inside you.",
+        "example": "Her tummy felt fluttery before the show."
+      },
+      {
+        "word": "squealed",
+        "definition": "Made a high, happy sound.",
+        "example": "The kids squealed with joy at the water park."
+      },
+      {
+        "word": "brave",
+        "definition": "Able to do something even when you feel afraid.",
+        "example": "The brave boy went to the dentist."
+      },
+      {
+        "word": "twisty",
+        "definition": "Full of turns and curves.",
+        "example": "We drove on a twisty road up the hill."
+      },
+      {
+        "word": "rail",
+        "definition": "A bar you can hold onto.",
+        "example": "Hold the rail when you go up the stairs."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Zoe say \"Maybe later\"?",
+        "options": [
+          "She did not like the park.",
+          "She was a little scared of the high slide.",
+          "She was too tired.",
+          "She wanted a snack."
+        ],
+        "correctIndex": 1,
+        "explanation": "Zoe looked up and her tummy felt fluttery. She was scared."
+      },
+      {
+        "question": "How did Lena help Zoe?",
+        "options": [
+          "She told her to go home.",
+          "She went first and let Zoe come right behind her.",
+          "She pushed Zoe down the slide.",
+          "She took a picture."
+        ],
+        "correctIndex": 1,
+        "explanation": "Lena said, \"I'll go first, and you can come right behind me.\""
+      },
+      {
+        "question": "What does \"squealed\" mean?",
+        "options": [
+          "made a happy, high sound",
+          "whispered",
+          "went to sleep",
+          "ran away"
+        ],
+        "correctIndex": 0,
+        "explanation": "The kids laughed and squealed because they were having fun."
+      },
+      {
+        "question": "What did Zoe say after she slid down?",
+        "options": [
+          "\"Never again!\"",
+          "\"Again!\"",
+          "\"I want to go home.\"",
+          "\"It is too cold.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Zoe loved it and shouted \"Again!\""
+      },
+      {
+        "question": "What does this story teach?",
+        "options": [
+          "Slides are dangerous.",
+          "Being brave means trying even when you feel scared.",
+          "Big sisters know everything.",
+          "Parks are loud."
+        ],
+        "correctIndex": 1,
+        "explanation": "The last line says Zoe was brave even though she was scared."
+      }
+    ]
+  },
+
+  // ── NEW ── jadas-new-school
+  {
+    "id": "jadas-new-school",
+    "title": "Jada's New School",
+    "topic": "character",
+    "coverEmoji": "🎒",
+    "coverColor": "#ddd6fe",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 198,
+    "readTimeMin": 1,
+    "text": "On Monday, Jada walked into her new school. Her heart was **thumping**. She did not know anyone.\n\nHer teacher, Mr. Park, showed her to a desk. \"Class, this is Jada,\" he said. \"Please say hello.\"\n\n\"Hello, Jada,\" said the class. Jada gave a tiny wave.\n\nAt lunch, Jada sat at the end of a long table. She **nibbled** her sandwich. Everyone around her was talking and laughing. She felt **lonely**.\n\nThen a girl with a purple backpack sat down. \"Hi. I'm Priya,\" she said. \"Do you like drawing?\"\n\nJada looked up. \"I love drawing,\" she said.\n\n\"Me too!\" said Priya. \"Want to draw at **recess**? I have extra paper.\"\n\nAt recess, they sat under a tree and drew animals. Priya drew a horse. Jada drew a dog with a floppy ear. They showed each other their pictures.\n\n\"You are really good!\" said Priya.\n\nBy the end of the day, Jada did not feel lonely anymore. She felt **hopeful**.\n\nWhen her mom picked her up, Jada said, \"School was scary at first. But I made a friend.\"\n\n\"I'm so happy,\" said Mom. \"What helped?\"\n\n\"Priya said hi first,\" said Jada. \"Tomorrow, I want to say hi to someone new.\"",
+    "vocabulary": [
+      {
+        "word": "nibbled",
+        "definition": "Ate in small, slow bites.",
+        "example": "The mouse nibbled a piece of cheese."
+      },
+      {
+        "word": "lonely",
+        "definition": "Feeling sad because you are alone or have no friends nearby.",
+        "example": "He felt lonely on the first day at camp."
+      },
+      {
+        "word": "hopeful",
+        "definition": "Feeling that good things might happen.",
+        "example": "She was hopeful that she would win."
+      },
+      {
+        "word": "thumping",
+        "definition": "Beating hard with a heavy sound.",
+        "example": "His heart was thumping after the race."
+      },
+      {
+        "word": "recess",
+        "definition": "A break from class when children can play.",
+        "example": "We play tag at recess."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did Jada feel at lunch?",
+        "options": [
+          "excited",
+          "lonely",
+          "angry",
+          "silly"
+        ],
+        "correctIndex": 1,
+        "explanation": "She sat alone while everyone talked. The story says she felt lonely."
+      },
+      {
+        "question": "How did Priya and Jada become friends?",
+        "options": [
+          "They had the same backpack.",
+          "Priya said hi and they both liked drawing.",
+          "Mr. Park told them to.",
+          "They sat next to each other in class."
+        ],
+        "correctIndex": 1,
+        "explanation": "Priya came over, said hi, and asked if Jada liked drawing."
+      },
+      {
+        "question": "What does \"nibbled\" mean?",
+        "options": [
+          "ate in small bites",
+          "threw away",
+          "dropped on the floor",
+          "shared"
+        ],
+        "correctIndex": 0,
+        "explanation": "Jada was nervous and sad, so she ate slowly in small bites."
+      },
+      {
+        "question": "How did Jada feel at the end of the day?",
+        "options": [
+          "lonely",
+          "hopeful",
+          "scared",
+          "bored"
+        ],
+        "correctIndex": 1,
+        "explanation": "The story says she did not feel lonely anymore and felt hopeful."
+      },
+      {
+        "question": "What does Jada plan to do tomorrow?",
+        "options": [
+          "Stay home",
+          "Say hi to someone new",
+          "Sit alone",
+          "Change schools"
+        ],
+        "correctIndex": 1,
+        "explanation": "She says, \"Tomorrow, I want to say hi to someone new.\""
+      }
+    ]
+  },
+
+  // ── NEW ── how-birds-build-nests
+  {
+    "id": "how-birds-build-nests",
+    "title": "How Birds Build Nests",
+    "topic": "science",
+    "coverEmoji": "🪺",
+    "coverColor": "#d9f99d",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 210,
+    "readTimeMin": 1,
+    "text": "A **nest** is a bird's home. It is a safe place for eggs and baby birds. But not all nests look the same. Birds build nests in many different ways.\n\nA robin builds a round nest shaped like a cup. First, it gathers grass and **twigs**. Then it uses mud to hold them together. Last, it **lines** the inside with soft grass. The mud dries hard, like glue.\n\nAn osprey builds a huge nest. It uses big sticks, and it builds high up in a tall tree or on a pole. The nest can be as wide as a bathtub! Ospreys come back to the same nest every year and add more sticks.\n\nA tiny hummingbird builds the smallest nest. It is only about as big as a walnut shell. The hummingbird uses spider **silk** to hold the nest together. Spider silk is sticky and stretchy. As the baby birds grow, the nest stretches too.\n\nSome birds do not build a nest at all. A killdeer lays its eggs right on the ground in a small dip with some pebbles.\n\nBirds do not learn to build nests from a teacher. They are born knowing how. Their parents work hard to keep the eggs warm and safe until the babies **hatch**.",
+    "vocabulary": [
+      {
+        "word": "nest",
+        "definition": "A home that a bird makes to lay eggs and raise babies.",
+        "example": "The bird built a nest in the tree."
+      },
+      {
+        "word": "twigs",
+        "definition": "Small, thin branches.",
+        "example": "We picked up twigs for the campfire."
+      },
+      {
+        "word": "silk",
+        "definition": "A thin, sticky thread made by a spider.",
+        "example": "The spider spun silk to make a web."
+      },
+      {
+        "word": "hatch",
+        "definition": "To break out of an egg.",
+        "example": "The chicks hatch after three weeks."
+      },
+      {
+        "word": "lines",
+        "definition": "Covers the inside of something with a layer.",
+        "example": "The bird lines its nest with soft feathers."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Robins are the best builders.",
+          "Birds build different kinds of nests in different ways.",
+          "Hummingbirds eat spiders.",
+          "Ospreys live in bathtubs."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage tells about robins, ospreys, hummingbirds, and killdeer, who each build nests in their own way."
+      },
+      {
+        "question": "What does a robin use to hold its nest together?",
+        "options": [
+          "spider silk",
+          "mud",
+          "glue from a store",
+          "feathers"
+        ],
+        "correctIndex": 1,
+        "explanation": "A robin uses mud, which dries hard like glue."
+      },
+      {
+        "question": "Why does a hummingbird's nest stretch?",
+        "options": [
+          "It is made with spider silk, which is stretchy.",
+          "It is made of rubber.",
+          "It is built on a pole.",
+          "It is very big."
+        ],
+        "correctIndex": 0,
+        "explanation": "Spider silk is sticky and stretchy, so the nest stretches as the babies grow."
+      },
+      {
+        "question": "Which bird does not build a nest?",
+        "options": [
+          "robin",
+          "osprey",
+          "hummingbird",
+          "killdeer"
+        ],
+        "correctIndex": 3,
+        "explanation": "A killdeer lays its eggs on the ground in a small dip."
+      },
+      {
+        "question": "How do birds learn to build nests?",
+        "options": [
+          "A teacher shows them.",
+          "They are born knowing how.",
+          "They read books.",
+          "They watch people build houses."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says they are born knowing how."
+      }
+    ]
+  },
+
+  // ── NEW ── how-fish-breathe
+  {
+    "id": "how-fish-breathe",
+    "title": "How Do Fish Breathe?",
+    "topic": "science",
+    "coverEmoji": "🐟",
+    "coverColor": "#a5f3fc",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 214,
+    "readTimeMin": 1,
+    "text": "You breathe air. When you take a breath, air goes into your **lungs**. Your body uses a gas in the air called **oxygen**. Every animal needs oxygen to live.\n\nBut fish live in water. They cannot breathe air the way we do. So how do they get oxygen?\n\nFish have special body parts called **gills**. Gills are on each side of a fish's head. If you look closely at a fish, you can see them. They look like thin, red **slits**.\n\nWater has a little bit of oxygen in it. A fish takes in water through its mouth. Then the fish pushes the water over its gills. The gills pull the oxygen out of the water and move it into the fish's **blood**. Then the fish pushes the water out the sides of its body.\n\nFish do this again and again, all day and all night. You can see a fish's mouth open and close when it is breathing.\n\nIf a fish is taken out of water, its gills cannot work well. The thin gills stick together in the air, and the fish cannot get enough oxygen. That is why a fish needs to stay in water.\n\nSome animals use gills their whole lives. Others, like baby frogs, use gills when they are young.",
+    "vocabulary": [
+      {
+        "word": "oxygen",
+        "definition": "A gas in air and water that animals need to breathe.",
+        "example": "We need oxygen to live."
+      },
+      {
+        "word": "gills",
+        "definition": "Body parts that let fish take oxygen from water.",
+        "example": "The fish breathes through its gills."
+      },
+      {
+        "word": "lungs",
+        "definition": "The body parts that take in air when you breathe.",
+        "example": "Your lungs fill with air when you breathe in."
+      },
+      {
+        "word": "slits",
+        "definition": "Long, thin cuts or openings.",
+        "example": "The cat looked through the slits in the fence."
+      },
+      {
+        "word": "blood",
+        "definition": "The red liquid that carries things around the body.",
+        "example": "Your blood carries oxygen to your body."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the passage?",
+        "options": [
+          "Fish are red.",
+          "Fish use gills to get oxygen from water.",
+          "Frogs live in the ocean.",
+          "People breathe through gills."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains how gills help fish breathe."
+      },
+      {
+        "question": "Where are a fish's gills?",
+        "options": [
+          "on its tail",
+          "on each side of its head",
+          "inside its mouth only",
+          "on its belly"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says gills are on each side of a fish's head."
+      },
+      {
+        "question": "What does a fish do first when it breathes?",
+        "options": [
+          "It takes in water through its mouth.",
+          "It swims to the top.",
+          "It closes its gills.",
+          "It pushes water out the sides."
+        ],
+        "correctIndex": 0,
+        "explanation": "A fish takes in water through its mouth, then pushes it over its gills, then out the sides."
+      },
+      {
+        "question": "Why can a fish not breathe well out of water?",
+        "options": [
+          "The air is too cold.",
+          "Its gills stick together and cannot get enough oxygen.",
+          "It is too sleepy.",
+          "It cannot see."
+        ],
+        "correctIndex": 1,
+        "explanation": "The gills stick together in the air, so the fish cannot get enough oxygen."
+      },
+      {
+        "question": "What does \"oxygen\" mean?",
+        "options": [
+          "a kind of fish",
+          "a gas that animals need to breathe",
+          "a part of the ocean",
+          "a type of food"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says oxygen is a gas in the air that every animal needs."
+      }
+    ]
+  },
+
+  // ── NEW ── alligator-or-crocodile
+  {
+    "id": "alligator-or-crocodile",
+    "title": "Alligator or Crocodile?",
+    "topic": "florida-nature",
+    "coverEmoji": "🐊",
+    "coverColor": "#86efac",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 204,
+    "readTimeMin": 1,
+    "text": "Florida is a special place. It is the only place in the United States where **alligators** and **crocodiles** both live. They look alike. But they are not the same.\n\nLook at the nose. An **alligator** has a wide, round nose, shaped like the letter U. A **crocodile** has a longer, pointy nose, shaped like the letter V.\n\nLook at the color. An alligator is dark, usually black or very dark gray. A crocodile is lighter, more tan or gray-green.\n\nLook at the teeth. When an alligator closes its mouth, you can mostly see its top teeth only. When a crocodile closes its mouth, you can see some teeth on the bottom, too.\n\nThink about where they live. Alligators live in **freshwater**, like lakes, rivers, and swamps. Crocodiles can live in salty water. In Florida, crocodiles live in the south, near the coast.\n\nAlligators are much more common in Florida. There are more than a million of them! There are only about two thousand American crocodiles. Crocodiles are shy and **rare**, and they are protected.\n\nBoth of these animals are **reptiles**. They both lay eggs, and they both are good swimmers. If you see one in the wild, stay far away and never feed it.",
+    "vocabulary": [
+      {
+        "word": "alligator",
+        "definition": "A large reptile with a wide, U-shaped nose that lives in fresh water.",
+        "example": "The alligator rested in the sun."
+      },
+      {
+        "word": "crocodile",
+        "definition": "A large reptile with a long, V-shaped nose that can live in salty water.",
+        "example": "The crocodile swam near the coast."
+      },
+      {
+        "word": "freshwater",
+        "definition": "Water that is not salty.",
+        "example": "Lakes are freshwater."
+      },
+      {
+        "word": "rare",
+        "definition": "Not found very often.",
+        "example": "A blue lobster is rare."
+      },
+      {
+        "word": "reptiles",
+        "definition": "Cold-blooded animals with scaly skin, such as snakes and lizards.",
+        "example": "Turtles and snakes are reptiles."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is special about Florida?",
+        "options": [
+          "It has no alligators.",
+          "It is the only place in the U.S. with both alligators and crocodiles.",
+          "It has only crocodiles.",
+          "It has no rivers."
+        ],
+        "correctIndex": 1,
+        "explanation": "The first paragraph says this."
+      },
+      {
+        "question": "Which nose shape does an alligator have?",
+        "options": [
+          "V-shaped",
+          "U-shaped",
+          "square",
+          "round like a ball"
+        ],
+        "correctIndex": 1,
+        "explanation": "An alligator has a wide, round nose shaped like a U."
+      },
+      {
+        "question": "Where do crocodiles in Florida live?",
+        "options": [
+          "in the north",
+          "in the south, near the coast",
+          "only in lakes",
+          "in the desert"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says crocodiles live in the south, near the coast."
+      },
+      {
+        "question": "Which is true?",
+        "options": [
+          "There are more crocodiles than alligators in Florida.",
+          "There are more alligators than crocodiles in Florida.",
+          "There are no crocodiles in Florida.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 1,
+        "explanation": "There are more than a million alligators and only about two thousand crocodiles."
+      },
+      {
+        "question": "What does \"rare\" mean?",
+        "options": [
+          "not found very often",
+          "very loud",
+          "very big",
+          "dangerous"
+        ],
+        "correctIndex": 0,
+        "explanation": "There are only a few hundred crocodiles, so they are rare."
+      }
+    ]
+  },
+
+  // ── NEW ── life-of-a-pumpkin
+  {
+    "id": "life-of-a-pumpkin",
+    "title": "The Life of a Pumpkin",
+    "topic": "science-life-cycles",
+    "coverEmoji": "🎃",
+    "coverColor": "#fdba74",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 189,
+    "readTimeMin": 1,
+    "text": "Every fall, pumpkins sit in fields, on porches, and in stores. But how does a pumpkin grow? A pumpkin has a **life cycle**. That means it goes through steps, again and again.\n\nIt begins with a seed. A farmer plants a pumpkin seed in the ground in late spring. The soil must be warm. The seed gets water from the rain.\n\nAfter a few days, the seed **sprouts**. A tiny green shoot pushes up through the soil. Roots grow down to drink water.\n\nNext, the plant grows long **vines**. A pumpkin vine can stretch across the ground like a long green snake. Big, bumpy leaves grow along the vine and catch sunlight.\n\nBy **midsummer**, yellow flowers open on the vine. Bees visit the flowers. They carry **pollen** from flower to flower. This helps the plant make pumpkins.\n\nAfter a flower dies, a small green pumpkin begins to grow where it was. It gets bigger and bigger all summer. In the fall, it turns orange and is ready to pick.\n\nInside the pumpkin are many seeds. If someone plants one of these seeds, the life cycle starts all over again.",
+    "vocabulary": [
+      {
+        "word": "life cycle",
+        "definition": "The steps a living thing goes through as it grows and makes new life.",
+        "example": "A butterfly has a life cycle with four stages."
+      },
+      {
+        "word": "sprouts",
+        "definition": "Begins to grow, with a small green shoot coming out of a seed.",
+        "example": "The bean sprouts in a few days."
+      },
+      {
+        "word": "vines",
+        "definition": "Long stems that grow along the ground or up a fence.",
+        "example": "The vines climbed the wall."
+      },
+      {
+        "word": "pollen",
+        "definition": "A yellow dust made by flowers that helps plants make seeds.",
+        "example": "Pollen covered the bee's legs."
+      },
+      {
+        "word": "midsummer",
+        "definition": "The middle of the summer.",
+        "example": "It is very hot in midsummer."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the first step in a pumpkin's life cycle?",
+        "options": [
+          "a flower opens",
+          "a seed is planted",
+          "the pumpkin turns orange",
+          "the vine grows"
+        ],
+        "correctIndex": 1,
+        "explanation": "The life cycle begins with a seed."
+      },
+      {
+        "question": "What happens right after the seed sprouts?",
+        "options": [
+          "Roots grow down and a green shoot comes up.",
+          "The pumpkin turns orange.",
+          "The farmer picks it.",
+          "Bees come to the flowers."
+        ],
+        "correctIndex": 0,
+        "explanation": "After the seed sprouts, a shoot pushes up and roots grow down."
+      },
+      {
+        "question": "How do bees help the pumpkin plant?",
+        "options": [
+          "They eat the leaves.",
+          "They carry pollen from flower to flower.",
+          "They water the plant.",
+          "They dig the soil."
+        ],
+        "correctIndex": 1,
+        "explanation": "Bees carry pollen, which helps the plant make pumpkins."
+      },
+      {
+        "question": "What does \"vines\" mean?",
+        "options": [
+          "long stems that grow along the ground",
+          "tiny seeds",
+          "orange flowers",
+          "big rocks"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says a pumpkin vine can stretch across the ground like a snake."
+      },
+      {
+        "question": "Why does the life cycle start over?",
+        "options": [
+          "Pumpkins have seeds inside that can be planted.",
+          "Farmers use new seeds from the store only.",
+          "Bees plant the seeds.",
+          "The vines turn into seeds."
+        ],
+        "correctIndex": 0,
+        "explanation": "Inside the pumpkin are many seeds that can grow into new plants."
+      }
+    ]
+  },
+
+  // ── NEW ── fireflies-bugs-that-glow
+  {
+    "id": "fireflies-bugs-that-glow",
+    "title": "Fireflies: Bugs That Glow",
+    "topic": "science",
+    "coverEmoji": "✨",
+    "coverColor": "#fef9c3",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 212,
+    "readTimeMin": 1,
+    "text": "On a warm summer night, tiny lights blink in the dark. They are fireflies! Fireflies are also called lightning bugs. But they are not flies, and they are not bugs. They are **beetles**.\n\nA firefly makes its own light. Inside its body, a firefly mixes a special **chemical** with oxygen. This makes light. The light is cool. It does not burn you. You can catch a firefly in your hand and feel no heat at all.\n\nWhy do fireflies glow? They use light to talk. Each kind of firefly has its own **pattern**. One kind may flash two quick flashes. Another may make one long, slow glow. A male firefly flies and flashes. A female firefly sits in the grass and flashes back. This is how they find each other.\n\nFireflies begin life as eggs. Then they hatch into **larvae**. Many firefly larvae glow, too. They are sometimes called glowworms. They live in the ground and eat small snails and worms. After a time, the larva turns into an adult firefly.\n\nAdult fireflies live only a few weeks. They come out in late spring and summer.\n\nSadly, there are fewer fireflies now. Bright lights at night make it hard for them to see each other's **signals**. Turning off outdoor lights can help.",
+    "vocabulary": [
+      {
+        "word": "beetles",
+        "definition": "Insects with hard wing covers.",
+        "example": "A ladybug is a kind of beetle."
+      },
+      {
+        "word": "larvae",
+        "definition": "Young insects that look like worms before they become adults.",
+        "example": "Butterfly larvae are called caterpillars."
+      },
+      {
+        "word": "pattern",
+        "definition": "Something that repeats in the same way.",
+        "example": "The shirt had a pattern of stripes."
+      },
+      {
+        "word": "chemical",
+        "definition": "A substance that can mix with other things to make something new.",
+        "example": "The chemical made the water change color."
+      },
+      {
+        "word": "signals",
+        "definition": "Messages sent by sound, light, or movement.",
+        "example": "Fireflies use light signals to find each other."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What are fireflies really?",
+        "options": [
+          "flies",
+          "beetles",
+          "bees",
+          "stars"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says they are not flies and not bugs. They are beetles."
+      },
+      {
+        "question": "Why do fireflies glow?",
+        "options": [
+          "to keep warm",
+          "to talk to each other and find each other",
+          "to scare people",
+          "to see in the water"
+        ],
+        "correctIndex": 1,
+        "explanation": "They use light patterns to find each other."
+      },
+      {
+        "question": "What is true about a firefly's light?",
+        "options": [
+          "It is hot.",
+          "It is cool and does not burn you.",
+          "It comes from the sun.",
+          "It only happens in winter."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the light is cool, so you feel no heat."
+      },
+      {
+        "question": "What does \"larvae\" mean?",
+        "options": [
+          "young insects that look like worms",
+          "adult fireflies",
+          "eggs",
+          "flowers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fireflies hatch from eggs as larvae and later become adults."
+      },
+      {
+        "question": "How can people help fireflies?",
+        "options": [
+          "Catch them in jars.",
+          "Turn off outdoor lights.",
+          "Feed them bread.",
+          "Make more noise."
+        ],
+        "correctIndex": 1,
+        "explanation": "Bright lights make it hard for fireflies to see each other's signals."
+      }
+    ]
+  },
+
+  // ── NEW ── why-we-need-sleep
+  {
+    "id": "why-we-need-sleep",
+    "title": "Why Do We Need Sleep?",
+    "topic": "human-body",
+    "coverEmoji": "😴",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "2-3",
+    "level": "emerging",
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordCount": 228,
+    "readTimeMin": 1,
+    "text": "Every night, you go to bed and close your eyes. Hours go by and you do not move much. Does your body just stop? No! While you sleep, your body and brain are busy.\n\nFirst, sleep gives your body a chance to **rest** and fix itself. Muscles that were tired from playing can **heal**. Your body also grows more while you are asleep. That is why kids need a lot of sleep.\n\nSecond, sleep helps your brain. When you are awake, your brain learns many new things. While you sleep, your brain **sorts** through what you learned. It helps you remember things, like the words on your spelling list or the rules of a game.\n\nThird, sleep helps you feel good. When you do not sleep enough, you may feel **cranky** or sad. It can be hard to pay **attention** at school. You may make more mistakes. When you sleep well, you feel happy and ready to learn.\n\nHow much sleep does a kid need? Most kids between 6 and 12 years old need 9 to 12 hours each night. Here are some ways to sleep well. Go to bed at the same time each night. Turn off screens an hour before bed. Keep your room dark and quiet.\n\nSo tonight, when you pull up your blanket, remember that your body and brain have important work to do.",
+    "vocabulary": [
+      {
+        "word": "rest",
+        "definition": "To stop working or playing so your body can get strength back.",
+        "example": "I need to rest after the long walk."
+      },
+      {
+        "word": "heal",
+        "definition": "To get better after being hurt or tired.",
+        "example": "The cut will heal in a few days."
+      },
+      {
+        "word": "cranky",
+        "definition": "In a bad mood and easily upset.",
+        "example": "The baby was cranky because she was tired."
+      },
+      {
+        "word": "sorts",
+        "definition": "Puts things into groups or in order.",
+        "example": "She sorts her socks by color."
+      },
+      {
+        "word": "attention",
+        "definition": "Careful watching or listening.",
+        "example": "Pay attention to the teacher."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Kids should never go to bed.",
+          "Sleep is important because it helps your body and brain.",
+          "Dreams are always happy.",
+          "Only adults need sleep."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage gives three reasons why sleep matters."
+      },
+      {
+        "question": "What does your brain do while you sleep?",
+        "options": [
+          "It turns off completely.",
+          "It sorts through what you learned.",
+          "It makes you hungry.",
+          "It makes you taller."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says your brain sorts through what you learned and helps you remember."
+      },
+      {
+        "question": "What can happen when you do not get enough sleep?",
+        "options": [
+          "You may feel cranky and find it hard to pay attention.",
+          "You will grow faster.",
+          "You will become stronger.",
+          "Nothing happens."
+        ],
+        "correctIndex": 0,
+        "explanation": "Not enough sleep can make you feel cranky or sad and make it hard to pay attention."
+      },
+      {
+        "question": "How much sleep do most kids ages 6 to 12 need?",
+        "options": [
+          "3 to 5 hours",
+          "6 to 8 hours",
+          "9 to 12 hours",
+          "14 to 16 hours"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says 9 to 12 hours each night."
+      },
+      {
+        "question": "Which is a way to sleep well?",
+        "options": [
+          "Watch a screen right before bed.",
+          "Go to bed at the same time every night.",
+          "Keep the room bright and loud.",
+          "Eat a big meal at midnight."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage suggests going to bed at the same time, turning off screens, and keeping the room dark and quiet."
+      }
+    ]
+  },
+
+  // ── NEW ── coral-reefs-living-city
+  {
+    "id": "coral-reefs-living-city",
+    "title": "Coral Reefs: Cities Under the Sea",
+    "topic": "science-ocean",
+    "coverEmoji": "🪸",
+    "coverColor": "#fda4af",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 245,
+    "readTimeMin": 1,
+    "text": "A coral reef looks like a garden of rocks and colorful plants, but it is really a busy city under the sea. Coral reefs cover less than one percent of the ocean floor, yet about one quarter of all ocean animals depend on them.\n\nThe builders of a reef are tiny animals called coral **polyps**. Each polyp is smaller than a pea. It attaches itself to a rock and makes a hard **skeleton** of limestone around its body. When polyps die, their skeletons stay behind, and new polyps build on top of them. Over thousands of years, these layers grow into a huge reef.\n\nInside the polyps live even tinier living things called algae. The algae make food from sunlight and share it with the coral, and in return the coral gives the algae a safe home. This teamwork gives coral its bright colors.\n\nA reef is a perfect **habitat** for fish, crabs, turtles, and sea stars. Small fish hide in the nooks and crannies, and larger fish hunt along the edges.\n\nCoral reefs are also **fragile**. If the water becomes too warm, the polyps push out their algae and turn white. This is called coral **bleaching**. Pollution and careless boats can also harm a reef.\n\nFlorida has the only living coral barrier reef in the continental United States. It stretches along the Keys for about 350 miles. Divers, scientists, and volunteers work together to protect it so that this underwater city can keep growing.",
+    "vocabulary": [
+      {
+        "word": "polyps",
+        "definition": "Tiny soft-bodied animals that build coral reefs.",
+        "example": "Millions of polyps live together in one coral colony."
+      },
+      {
+        "word": "skeleton",
+        "definition": "A hard frame that supports or protects an animal’s body.",
+        "example": "A coral polyp makes a limestone skeleton around itself."
+      },
+      {
+        "word": "habitat",
+        "definition": "The natural place where a plant or animal lives.",
+        "example": "A pond is a good habitat for frogs."
+      },
+      {
+        "word": "fragile",
+        "definition": "Easy to break or harm.",
+        "example": "The fragile glass cracked when it fell."
+      },
+      {
+        "word": "bleaching",
+        "definition": "Losing color and turning white.",
+        "example": "The sun’s bleaching had turned the fence nearly white."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this article?",
+        "options": [
+          "Coral reefs are fragile habitats built by tiny animals that many sea creatures need.",
+          "Fish are the biggest animals in the ocean.",
+          "Divers should live underwater.",
+          "Algae are more important than coral."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article explains how reefs are built, who lives there, and why they need protection."
+      },
+      {
+        "question": "How are coral reefs built?",
+        "options": [
+          "Polyps make hard skeletons, and new polyps build on top of old ones.",
+          "Fish carry rocks to the same place.",
+          "Waves pile up sand over time.",
+          "Divers plant them."
+        ],
+        "correctIndex": 0,
+        "explanation": "The second paragraph says polyps make skeletons and new polyps grow on top of them."
+      },
+      {
+        "question": "What does the word fragile mean in the article?",
+        "options": [
+          "strong",
+          "easy to harm",
+          "colorful",
+          "very large"
+        ],
+        "correctIndex": 1,
+        "explanation": "The next sentences describe warm water and pollution harming the reef, so fragile means easy to harm."
+      },
+      {
+        "question": "What causes coral bleaching?",
+        "options": [
+          "Too much food",
+          "Water that becomes too warm",
+          "Cold currents",
+          "Too many fish"
+        ],
+        "correctIndex": 1,
+        "explanation": "The article says warm water makes polyps push out their algae and turn white."
+      },
+      {
+        "question": "How does the author mainly organize the information?",
+        "options": [
+          "By telling a story about one diver",
+          "By comparing two oceans",
+          "By explaining how a reef forms, who lives there, and what threatens it",
+          "By listing opinions about swimming"
+        ],
+        "correctIndex": 2,
+        "explanation": "Each paragraph gives a different piece of information about reefs."
+      }
+    ]
+  },
+
+  // ── NEW ── how-volcanoes-erupt
+  {
+    "id": "how-volcanoes-erupt",
+    "title": "How a Volcano Erupts",
+    "topic": "earth-science",
+    "coverEmoji": "🌋",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 240,
+    "readTimeMin": 1,
+    "text": "Under your feet, Earth is made of layers. The outer layer, the **crust**, is thin and rocky, like the skin of an apple. Beneath it lies a hot layer where rock is so heated that some of it melts. This melted rock is called **magma**.\n\nMagma is lighter than the solid rock around it, so it slowly rises. It collects in a huge chamber underground. Gas is trapped inside the magma, and pressure builds, just as it does inside a shaken bottle of soda.\n\nWhen the pressure becomes too great, the magma pushes up through a crack called a **vent** and bursts out of the volcano. This is an **eruption**. Once magma reaches the surface, we call it lava. Some lava flows slowly like thick syrup, and some explodes into the sky as ash and hot rock.\n\nNot all volcanoes are the same. Kilauea in Hawaii erupts gently, and lava streams slowly down its sides. Other volcanoes erupt with a mighty blast that can be heard for hundreds of miles.\n\nMany volcanoes sit along the edges of the huge plates that make up Earth's crust. A famous circle of volcanoes around the Pacific Ocean is known as the Ring of Fire.\n\nA volcano that has not erupted for a very long time is called **dormant**, which means \"sleeping.\" Scientists watch volcanoes closely with instruments that measure shaking and gas, so they can warn people if an eruption may be near.",
+    "vocabulary": [
+      {
+        "word": "crust",
+        "definition": "The thin, rocky outer layer of Earth.",
+        "example": "Mountains are part of Earth’s crust."
+      },
+      {
+        "word": "magma",
+        "definition": "Melted rock that is underground.",
+        "example": "Magma collected in a chamber beneath the volcano."
+      },
+      {
+        "word": "vent",
+        "definition": "An opening where something can escape.",
+        "example": "Smoke came out of the vent at the top."
+      },
+      {
+        "word": "eruption",
+        "definition": "A sudden bursting out, as of lava, ash, and gas from a volcano.",
+        "example": "The eruption sent ash high into the sky."
+      },
+      {
+        "word": "dormant",
+        "definition": "Quiet for now, but able to become active again.",
+        "example": "The dormant volcano has not erupted in 200 years."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Hawaii has the best beaches.",
+          "Volcanoes erupt when melted rock and gas build pressure and burst out.",
+          "Ash is the most dangerous part of an eruption.",
+          "Soda bottles can explode."
+        ],
+        "correctIndex": 1,
+        "explanation": "The article explains what causes eruptions and the different kinds of volcanoes."
+      },
+      {
+        "question": "Why does the author compare magma to a shaken bottle of soda?",
+        "options": [
+          "To show that pressure builds up inside until it bursts out",
+          "To describe the taste of lava",
+          "To tell how to open bottles",
+          "To show that volcanoes are fizzy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Both have gas trapped inside that builds pressure."
+      },
+      {
+        "question": "What is the difference between magma and lava?",
+        "options": [
+          "Magma is cold and lava is hot.",
+          "Magma is underground, and lava is magma that has reached the surface.",
+          "Lava is under the ground, and magma is on top.",
+          "There is no difference."
+        ],
+        "correctIndex": 1,
+        "explanation": "The article says that once magma reaches the surface we call it lava."
+      },
+      {
+        "question": "What does dormant mean in this article?",
+        "options": [
+          "Very large",
+          "Sleeping or not active right now",
+          "Dangerous",
+          "Underwater"
+        ],
+        "correctIndex": 1,
+        "explanation": "The author gives the meaning right after it: “sleeping.”"
+      },
+      {
+        "question": "Why do scientists watch volcanoes with instruments?",
+        "options": [
+          "To make eruptions happen",
+          "To warn people if an eruption may be near",
+          "To sell lava",
+          "To measure the ocean"
+        ],
+        "correctIndex": 1,
+        "explanation": "The last paragraph says they measure shaking and gas so they can warn people."
+      }
+    ]
+  },
+
+  // ── NEW ── harriet-tubman-courage
+  {
+    "id": "harriet-tubman-courage",
+    "title": "Harriet Tubman: A Brave Guide to Freedom",
+    "topic": "biography",
+    "coverEmoji": "🌟",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 251,
+    "readTimeMin": 1,
+    "text": "Harriet Tubman was born into slavery in Maryland around 1822. As a child, she worked long hours and was often treated cruelly. She dreamed of a life in which she could make her own choices.\n\nIn 1849, Harriet decided to escape. She traveled at night, following the North Star and hiding by day. After many days she reached Pennsylvania, a free state. She was free, but she could not forget the family she had left behind.\n\nHarriet joined a secret **network** of people who helped enslaved people escape to freedom. It was called the Underground Railroad. It was not a real railroad. The \"**conductors**\" were guides who led travelers along hidden paths, and the \"stations\" were safe homes where they could rest.\n\nHarriet became one of the most famous conductors. She returned to the South about thirteen times and led around seventy people to freedom, including members of her own family. The journeys were **dangerous**, and slaveholders offered rewards for her capture. But she was clever and careful. She traveled in winter, when nights were long, and she used songs as secret signals.\n\nDuring the Civil War, Harriet served the Union as a nurse, a scout, and a spy. In 1863 she helped lead a raid in South Carolina that freed more than 700 people.\n\nLater in her life, Harriet worked to help others, including women who wanted the right to vote. She lived until 1913. Today she is remembered for her **courage** and her **determination** to help others find freedom.",
+    "vocabulary": [
+      {
+        "word": "network",
+        "definition": "A group of people or things connected to work together.",
+        "example": "A network of neighbors helped after the storm."
+      },
+      {
+        "word": "conductors",
+        "definition": "People who guide or lead others, such as on a journey.",
+        "example": "The conductors led travelers along the hidden path."
+      },
+      {
+        "word": "dangerous",
+        "definition": "Likely to cause harm.",
+        "example": "Swimming in a storm is dangerous."
+      },
+      {
+        "word": "courage",
+        "definition": "The strength to do something brave even when you are afraid.",
+        "example": "It took courage to speak in front of the whole school."
+      },
+      {
+        "word": "determination",
+        "definition": "Not giving up, even when something is hard.",
+        "example": "Her determination helped her finish the race."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Harriet Tubman used courage and determination to find freedom and help others.",
+          "The North Star is the brightest star.",
+          "Maryland is a southern state.",
+          "The railroad was invented in 1849."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article tells how Harriet escaped, led others to freedom, and kept helping people."
+      },
+      {
+        "question": "What was the Underground Railroad?",
+        "options": [
+          "A train that ran under the ground",
+          "A secret network of people and safe places that helped enslaved people escape",
+          "A road across Maryland",
+          "A school for children"
+        ],
+        "correctIndex": 1,
+        "explanation": "The article says it was not a real railroad, but a network of guides and safe homes."
+      },
+      {
+        "question": "Which sentence from the article shows how Harriet kept herself safe on her trips?",
+        "options": [
+          "“She traveled in winter, when nights were long, and she used songs as secret signals.”",
+          "“Harriet Tubman was born into slavery in Maryland around 1822.”",
+          "“She lived until 1913.”",
+          "“Today she is remembered for her courage.”"
+        ],
+        "correctIndex": 0,
+        "explanation": "Long winter nights and secret songs were ways she avoided being caught."
+      },
+      {
+        "question": "What does the word network mean in paragraph 3?",
+        "options": [
+          "A fishing net",
+          "A group of connected people who work together",
+          "A very long road",
+          "A television show"
+        ],
+        "correctIndex": 1,
+        "explanation": "The paragraph describes many people working together as conductors and station keepers."
+      },
+      {
+        "question": "Which detail BEST shows that Harriet was brave?",
+        "options": [
+          "She went back into danger about thirteen times to help others.",
+          "She was born in Maryland.",
+          "She lived until 1913.",
+          "She followed the North Star."
+        ],
+        "correctIndex": 0,
+        "explanation": "Returning to dangerous places many times to rescue others is a clear sign of courage."
+      }
+    ]
+  },
+
+  // ── NEW ── rainforest-four-layers
+  {
+    "id": "rainforest-four-layers",
+    "title": "The Four Layers of the Rainforest",
+    "topic": "science-biomes",
+    "coverEmoji": "🌴",
+    "coverColor": "#86efac",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 240,
+    "readTimeMin": 1,
+    "text": "A tropical rainforest is warm and wet all year long. It rains almost every day, and the air feels like a steamy bathroom. About half of the world's kinds of plants and animals live in rainforests, even though they cover only a small part of Earth.\n\nScientists divide a rainforest into four layers, and each layer is its own world.\n\nAt the very top is the **emergent** layer. A few giant trees poke out above the rest, reaching more than 200 feet tall. Eagles and monkeys live here, where the sun is bright and the wind blows.\n\nBelow that is the **canopy**, a thick roof of leaves and branches. The canopy is so **dense** that it blocks most of the sunlight. Most rainforest animals, including toucans, sloths, and tree frogs, live in this layer. Some never come down to the ground.\n\nThe third layer is the understory. It is dim and **humid**. Small trees, vines, and large leaves grow here, searching for scraps of light. Jaguars sometimes rest on its branches.\n\nLast is the forest floor. Only about two percent of sunlight reaches it, so it is dark and quiet. Fallen leaves **decompose** quickly in the warm, damp air, and the nutrients go back into the soil. Insects, fungi, and large animals such as tapirs live here.\n\nEach layer depends on the others. If people cut down the tall trees, the animals and plants in every layer are in danger.",
+    "vocabulary": [
+      {
+        "word": "emergent",
+        "definition": "Rising up above the others; coming out into view.",
+        "example": "The emergent trees stood far above the rest of the forest."
+      },
+      {
+        "word": "canopy",
+        "definition": "The top layer of branches and leaves in a forest.",
+        "example": "Sunlight barely reached the ground through the canopy."
+      },
+      {
+        "word": "dense",
+        "definition": "Packed closely together; thick.",
+        "example": "The dense fog made it hard to see the road."
+      },
+      {
+        "word": "humid",
+        "definition": "Full of moisture; damp.",
+        "example": "The humid air made my hair curl."
+      },
+      {
+        "word": "decompose",
+        "definition": "To slowly break down and rot.",
+        "example": "Fallen leaves decompose and become part of the soil."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Toucans are the best flyers.",
+          "A rainforest has four layers, and each has its own plants and animals.",
+          "Rain is bad for plants.",
+          "Jaguars live in trees."
+        ],
+        "correctIndex": 1,
+        "explanation": "The article describes each of the four layers and what lives there."
+      },
+      {
+        "question": "Why is it so dark on the forest floor?",
+        "options": [
+          "There are no plants.",
+          "The dense canopy blocks most of the sunlight.",
+          "It is always night in the rainforest.",
+          "The soil is black."
+        ],
+        "correctIndex": 1,
+        "explanation": "The canopy is a thick roof of leaves that blocks most of the light."
+      },
+      {
+        "question": "Which layer is the tallest?",
+        "options": [
+          "The emergent layer",
+          "The canopy",
+          "The understory",
+          "The forest floor"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says a few giant trees poke out above the rest in the emergent layer."
+      },
+      {
+        "question": "What does dense mean in the article?",
+        "options": [
+          "Packed closely together",
+          "Very far apart",
+          "Very bright",
+          "Very dry"
+        ],
+        "correctIndex": 0,
+        "explanation": "A canopy that blocks most sunlight must be thick and packed together."
+      },
+      {
+        "question": "What is the text structure of this article?",
+        "options": [
+          "Problem and solution",
+          "Description of each part, one layer at a time",
+          "A story about one explorer",
+          "Cause and effect only"
+        ],
+        "correctIndex": 1,
+        "explanation": "The author takes each layer in turn from top to bottom and describes it."
+      }
+    ]
+  },
+
+  // ── NEW ── panama-canal-shortcut
+  {
+    "id": "panama-canal-shortcut",
+    "title": "The Panama Canal: A Giant Shortcut",
+    "topic": "history",
+    "coverEmoji": "🚢",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 261,
+    "readTimeMin": 1,
+    "text": "Imagine you are sailing from New York to San Francisco in the early 1900s. There is no direct water route across North America. Your ship must sail all the way around the southern tip of South America, a trip of about 13,000 miles that takes weeks.\n\nPeople dreamed of a **shortcut**. The land at Panama is only about 50 miles wide, and the Atlantic and Pacific Oceans are on either side of it. If a **canal**, a man-made waterway, could be dug through, ships could pass between the oceans in a day.\n\nWork on the Panama Canal began in 1904. It was one of the hardest building jobs ever tried. Workers had to cut through mountains, clear thick jungle, and deal with heavy rains. Many workers also became ill from diseases carried by mosquitoes. Doctors finally discovered how to protect workers by draining standing water where the mosquitoes bred.\n\nAnother problem was that the land is not flat. The middle of the canal is about 85 feet higher than the oceans. The **engineers** solved this with giant water-filled chambers called **locks**. A ship enters a lock, and the lock fills with water, lifting the ship like an elevator. Then it sails into the next section. At the other end, locks lower the ship back to sea level.\n\nThe canal opened in August 1914. It cut about 8,000 miles from the trip between the coasts, saving ships weeks of travel. Today, thousands of ships still cross Panama each year, and the canal remains a great example of human **ingenuity** and hard work.",
+    "vocabulary": [
+      {
+        "word": "shortcut",
+        "definition": "A quicker way to get somewhere.",
+        "example": "We took a shortcut across the field to get home faster."
+      },
+      {
+        "word": "canal",
+        "definition": "A waterway dug by people so boats can travel.",
+        "example": "The canal connects the two lakes."
+      },
+      {
+        "word": "engineers",
+        "definition": "People who plan and design buildings, machines, or roads.",
+        "example": "Engineers designed the bridge to hold heavy trucks."
+      },
+      {
+        "word": "locks",
+        "definition": "Chambers on a canal that fill and drain to raise or lower ships.",
+        "example": "The boat waited in the locks while the water rose."
+      },
+      {
+        "word": "ingenuity",
+        "definition": "Cleverness in solving problems.",
+        "example": "It took ingenuity to build a bridge in such a steep valley."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did people want to build the Panama Canal?",
+        "options": [
+          "To make a shortcut so ships could pass between oceans without sailing around South America",
+          "To make a new lake",
+          "To stop the rain",
+          "To build a city"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says ships had to sail about 13,000 miles around South America, so people wanted a shortcut."
+      },
+      {
+        "question": "What problem did the land’s height cause, and how did engineers solve it?",
+        "options": [
+          "The land was higher than the oceans, so they built locks that lift and lower ships.",
+          "The land was flat, so they dug it deeper.",
+          "The land was too narrow, so they widened it.",
+          "The land was frozen, so they melted it."
+        ],
+        "correctIndex": 0,
+        "explanation": "The middle is about 85 feet higher than the oceans, so locks raise and lower ships like an elevator."
+      },
+      {
+        "question": "Which sentence tells how workers were protected from disease?",
+        "options": [
+          "“Doctors finally discovered how to protect workers by draining standing water where the mosquitoes bred.”",
+          "“Work on the Panama Canal began in 1904.”",
+          "“The canal opened in August 1914.”",
+          "“Many workers also became ill.”"
+        ],
+        "correctIndex": 0,
+        "explanation": "Draining standing water stopped the mosquitoes from breeding."
+      },
+      {
+        "question": "What does the word ingenuity mean in the last paragraph?",
+        "options": [
+          "Great speed",
+          "Cleverness at solving problems",
+          "Lack of skill",
+          "A kind of boat"
+        ],
+        "correctIndex": 1,
+        "explanation": "The canal was built by clever solutions to hard problems like the height of the land."
+      },
+      {
+        "question": "How did the canal change travel between the coasts?",
+        "options": [
+          "It cut about 8,000 miles from the trip and saved weeks.",
+          "It made trips longer.",
+          "It closed the oceans.",
+          "It stopped all ships from crossing."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says the canal cut about 8,000 miles from the trip."
+      }
+    ]
+  },
+
+  // ── NEW ── edison-many-tries
+  {
+    "id": "edison-many-tries",
+    "title": "Thomas Edison and the Light Bulb",
+    "topic": "science-inventors",
+    "coverEmoji": "💡",
+    "coverColor": "#fde68a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 263,
+    "readTimeMin": 1,
+    "text": "Before the late 1800s, most homes were lit by candles or oil lamps. They were smoky, dim, and sometimes dangerous. Many inventors wanted to make a safe light that worked with **electricity**.\n\nOne of the most famous was Thomas Edison. As a boy, he loved to experiment. Later he opened a **laboratory** in Menlo Park, New Jersey, where he and a team of workers tested new ideas every day.\n\nThe key part of a light bulb is a thin thread inside called a **filament**. When electricity flows through the filament, it glows. The problem was that early filaments burned out in seconds. Edison needed a material that would glow for a long time without burning up.\n\nHe and his team tested thousands of materials, including cotton thread, paper, and even hair. Each time, they recorded what happened and tried something else. Some people told Edison he was wasting his time. He kept going. He believed that each failure showed him something that would not work, which brought him closer to something that would.\n\nIn 1879, a thread of carbonized cotton glowed for more than thirteen hours, a big step forward. Soon after, his team tried carbonized bamboo, which glowed for more than a thousand hours. Before long, Edison's light bulbs were being used in homes and offices.\n\nEdison was **persistent**. He was not the only person who worked on the light bulb, and he did not do it alone, but his hard work helped bring light to millions of people. In his lifetime he earned more than a thousand **patents** for his inventions.",
+    "vocabulary": [
+      {
+        "word": "electricity",
+        "definition": "A form of energy that powers lights and machines.",
+        "example": "Electricity flows through the wires in the walls."
+      },
+      {
+        "word": "filament",
+        "definition": "The thin wire inside a light bulb that glows.",
+        "example": "The filament burned out, so the bulb went dark."
+      },
+      {
+        "word": "laboratory",
+        "definition": "A room or building where scientists do experiments.",
+        "example": "The scientist worked in the laboratory all day."
+      },
+      {
+        "word": "persistent",
+        "definition": "Continuing to try even when it is hard.",
+        "example": "The persistent boy kept practicing until he could do it."
+      },
+      {
+        "word": "patents",
+        "definition": "Official papers that give an inventor the right to be the only one to make an invention.",
+        "example": "She received patents for her three inventions."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Edison’s hard work and many tries helped bring electric light to people.",
+          "Candles are better than light bulbs.",
+          "Hair makes the best filament.",
+          "New Jersey is the best state for inventing."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article is about how Edison kept trying until he made a lasting light bulb."
+      },
+      {
+        "question": "Why did early light bulbs fail?",
+        "options": [
+          "The filaments burned out in seconds.",
+          "No one had electricity.",
+          "The bulbs were too heavy.",
+          "People did not want light."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says early filaments burned out in seconds."
+      },
+      {
+        "question": "What does persistent mean?",
+        "options": [
+          "Keeps trying even when it is hard",
+          "Gives up easily",
+          "Very tall",
+          "Very young"
+        ],
+        "correctIndex": 0,
+        "explanation": "Edison kept testing materials even after many failures."
+      },
+      {
+        "question": "Why does the author say Edison was not the only person who worked on the light bulb?",
+        "options": [
+          "To be fair and show that many people helped invent it",
+          "To say Edison was not important",
+          "To make the story funnier",
+          "To describe New Jersey"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author wants to give an accurate picture. Many people helped."
+      },
+      {
+        "question": "Which detail BEST shows Edison’s attitude toward failure?",
+        "options": [
+          "He believed each failure showed him something that would not work.",
+          "He opened a laboratory in Menlo Park.",
+          "He earned more than a thousand patents.",
+          "Homes used candles and oil lamps."
+        ],
+        "correctIndex": 0,
+        "explanation": "He saw failures as helpful steps toward a solution."
+      }
+    ]
+  },
+
+  // ── NEW ── tornado-safety
+  {
+    "id": "tornado-safety",
+    "title": "Tornadoes: What They Are and How to Stay Safe",
+    "topic": "science-weather",
+    "coverEmoji": "🌪️",
+    "coverColor": "#cbd5e1",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 269,
+    "readTimeMin": 1,
+    "text": "A tornado is a spinning column of air that reaches from a storm cloud to the ground. Tornadoes can be only a few feet wide or more than a mile wide. Their winds can spin faster than 200 miles per hour, strong enough to lift cars and tear roofs off houses.\n\nMost tornadoes form during thunderstorms. When warm, moist air meets cool, dry air, the warm air rises quickly. If the winds at different heights blow in different directions, the rising air can begin to **rotate**. As it spins faster, a **funnel** shaped cloud can reach down toward the ground. It becomes a tornado when it touches the earth.\n\nTornadoes can happen almost anywhere, but they are most common in the middle of the United States, in an area nicknamed \"Tornado Alley.\" Florida has tornadoes, too, often during thunderstorms and hurricanes.\n\nScientists rate tornadoes on a scale from 0 to 5, based on the damage they cause. A weak tornado may break tree branches. A powerful one can destroy entire neighborhoods.\n\nBecause tornadoes are so dangerous, it is important to know what to do. A tornado **watch** means that a tornado could form, so you should be ready. A tornado **warning** means one has been seen or shown on radar, and you should take cover at once.\n\nGo to the lowest floor of a **sturdy** building, such as a basement. If there is no basement, go to a small inside room, like a bathroom or closet, away from windows. Cover your head and neck with your arms or a pillow. Having a plan ahead of time can save lives.",
+    "vocabulary": [
+      {
+        "word": "rotate",
+        "definition": "To spin around a center point.",
+        "example": "The Earth rotates once every day."
+      },
+      {
+        "word": "funnel",
+        "definition": "A shape that is wide at the top and narrow at the bottom.",
+        "example": "The funnel cloud was wide at the top and narrow near the ground."
+      },
+      {
+        "word": "watch",
+        "definition": "An alert that conditions are right for something dangerous to happen.",
+        "example": "A storm watch means a storm may be coming."
+      },
+      {
+        "word": "warning",
+        "definition": "A message that something dangerous is happening or about to happen.",
+        "example": "The warning told everyone to take cover."
+      },
+      {
+        "word": "sturdy",
+        "definition": "Strong and solidly built.",
+        "example": "The sturdy table did not wobble."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main purpose of this article?",
+        "options": [
+          "To explain what tornadoes are and how to stay safe",
+          "To tell a funny story about a storm",
+          "To persuade readers to move to Florida",
+          "To describe a trip to a beach"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article gives facts about tornadoes and then safety steps."
+      },
+      {
+        "question": "What is the difference between a tornado watch and a tornado warning?",
+        "options": [
+          "A watch means a tornado could form, and a warning means one has been seen or is shown on radar.",
+          "A watch means a tornado is over, and a warning means it is starting.",
+          "There is no difference.",
+          "A watch is for hurricanes only."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article explains that a watch is “could form” and a warning is “take cover at once.”"
+      },
+      {
+        "question": "Where is the safest place to take shelter during a tornado?",
+        "options": [
+          "Near a window",
+          "In a car",
+          "The lowest floor or a small inside room away from windows",
+          "On the roof"
+        ],
+        "correctIndex": 2,
+        "explanation": "The last paragraph tells readers to go to the lowest floor or an inside room without windows."
+      },
+      {
+        "question": "What does rotate mean in paragraph 2?",
+        "options": [
+          "Spin around",
+          "Fall down",
+          "Freeze",
+          "Disappear"
+        ],
+        "correctIndex": 0,
+        "explanation": "The air begins to spin, which is why a funnel shape forms."
+      },
+      {
+        "question": "How does the author organize the second paragraph?",
+        "options": [
+          "As a sequence of how a tornado forms",
+          "As a comparison of two storms",
+          "As a list of opinions",
+          "As a problem and solution"
+        ],
+        "correctIndex": 0,
+        "explanation": "It explains the steps that lead to a tornado, one after another."
+      }
+    ]
+  },
+
+  // ── NEW ── animal-camouflage
+  {
+    "id": "animal-camouflage",
+    "title": "Hide and Seek in the Wild: Camouflage",
+    "topic": "life-science",
+    "coverEmoji": "🦎",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 232,
+    "readTimeMin": 1,
+    "text": "In nature, hiding can mean the difference between life and death. Many animals have a special skill for it called **camouflage**. Camouflage is a color, shape, or pattern that helps an animal blend in with its **surroundings**.\n\nCamouflage helps in two ways. A **predator**, an animal that hunts other animals, uses it to sneak up on its meal without being seen. The animal being hunted, called the **prey**, uses it to hide.\n\nThe stick insect looks so much like a twig that birds fly right past it. A flounder, a flat fish, can change the color and pattern of its skin to match the sandy sea floor. When it settles down, you can hardly see it at all.\n\nSome animals change with the seasons. The Arctic hare has brown-gray fur in summer, when the ground is bare, and grows white fur in winter, so it is nearly invisible in the snow.\n\nChameleons are famous for changing colors, but most of the time they change because of mood, light, and temperature, not just to hide.\n\nCamouflage is an example of an **adaptation**, a feature that helps a living thing survive in its environment. Animals with better camouflage live longer and have more babies, and over many generations the skill becomes even stronger.\n\nThe next time you walk outdoors, look closely at the trees and the ground. Something might be looking back at you.",
+    "vocabulary": [
+      {
+        "word": "camouflage",
+        "definition": "Colors, shapes, or patterns that help something blend in with its surroundings.",
+        "example": "The frog’s green skin is perfect camouflage among the leaves."
+      },
+      {
+        "word": "predator",
+        "definition": "An animal that hunts other animals for food.",
+        "example": "The hawk is a predator that hunts mice."
+      },
+      {
+        "word": "prey",
+        "definition": "An animal that is hunted by another animal for food.",
+        "example": "The rabbit is prey for the fox."
+      },
+      {
+        "word": "adaptation",
+        "definition": "A feature or behavior that helps a living thing survive.",
+        "example": "Thick fur is an adaptation for living in the cold."
+      },
+      {
+        "word": "surroundings",
+        "definition": "Everything around a person, animal, or place.",
+        "example": "The chameleon matched its surroundings."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Camouflage helps animals survive by letting them blend in.",
+          "Chameleons are the only animals that hide.",
+          "Birds are good at finding insects.",
+          "Winter is the best season."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article gives several examples of animals that use camouflage to survive."
+      },
+      {
+        "question": "How does camouflage help a predator?",
+        "options": [
+          "It lets the predator sneak up on prey without being seen.",
+          "It makes the predator slower.",
+          "It makes the predator louder.",
+          "It scares prey away."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says predators use camouflage to approach without being seen."
+      },
+      {
+        "question": "Why does the Arctic hare change color?",
+        "options": [
+          "To match the snow in winter and the ground in summer",
+          "Because it is hungry",
+          "Because it is angry",
+          "To keep warm in summer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Its fur changes with the seasons to help it blend in."
+      },
+      {
+        "question": "What does the word adaptation mean?",
+        "options": [
+          "A feature that helps a living thing survive",
+          "A kind of weather",
+          "A hunting trip",
+          "A type of food"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article defines it right after the word."
+      },
+      {
+        "question": "What fact about chameleons does the author correct?",
+        "options": [
+          "That they change color mainly to hide",
+          "That they live in trees",
+          "That they eat insects",
+          "That they have long tongues"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author says chameleons mostly change color because of mood, light, and temperature."
+      }
+    ]
+  },
+
+  // ── NEW ── jackie-robinson-first
+  {
+    "id": "jackie-robinson-first",
+    "title": "Jackie Robinson: A Brave First",
+    "topic": "american-history",
+    "coverEmoji": "⚾",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 239,
+    "readTimeMin": 1,
+    "text": "For many years, baseball in America was **segregated**. Black players were not allowed to play in the major leagues with white players. They played in separate leagues, even though many were just as talented.\n\nIn 1947, that changed. Branch Rickey, the leader of the Brooklyn Dodgers, wanted to give a Black player a chance. He chose Jackie Robinson, a **gifted** athlete who had starred in four sports in college.\n\nRickey knew Jackie would face terrible **prejudice** from fans and even other players. He needed someone who was not only a great player but also strong enough to stay calm. Jackie agreed to promise that he would not fight back with angry words or fists. It was one of the hardest promises anyone could make.\n\nOn April 15, 1947, Jackie stepped onto the field for the Dodgers. Some people shouted cruel things at him. Some opposing players tried to hurt him. But Jackie kept his promise and let his playing speak for him.\n\nAnd he played brilliantly. He stole bases, hit well, and fielded superbly. At the end of the season, he was named **Rookie** of the Year. Slowly, fans and other players came to respect him, and other teams began signing Black players, too.\n\nJackie's **courage** changed baseball and helped change the country. In 1997, fifty years after his first game, every team in the major leagues **retired** his number, 42, so that no one will wear it again.",
+    "vocabulary": [
+      {
+        "word": "segregated",
+        "definition": "Kept apart by race or group.",
+        "example": "Many schools were segregated until the 1950s."
+      },
+      {
+        "word": "prejudice",
+        "definition": "An unfair dislike of people because of their race or group.",
+        "example": "He worked to fight prejudice in his town."
+      },
+      {
+        "word": "gifted",
+        "definition": "Having a special talent.",
+        "example": "The gifted musician played three instruments."
+      },
+      {
+        "word": "rookie",
+        "definition": "A player in their first year in a sport.",
+        "example": "The rookie scored the winning run."
+      },
+      {
+        "word": "retired",
+        "definition": "Taken out of use so no one else can use it.",
+        "example": "The team retired the star player’s jersey."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Jackie Robinson’s courage helped change baseball and the country.",
+          "The Dodgers always won.",
+          "Baseball is the best sport.",
+          "Number 42 is lucky."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article tells how Jackie faced prejudice and changed baseball."
+      },
+      {
+        "question": "Why did Branch Rickey choose Jackie Robinson?",
+        "options": [
+          "He was a great player and strong enough to stay calm.",
+          "He was the tallest player.",
+          "He was Rickey’s cousin.",
+          "He asked for the job."
+        ],
+        "correctIndex": 0,
+        "explanation": "Rickey needed a talented player who could handle unfair treatment calmly."
+      },
+      {
+        "question": "What does segregated mean in the first paragraph?",
+        "options": [
+          "Kept apart",
+          "Very popular",
+          "Paid well",
+          "Made of wood"
+        ],
+        "correctIndex": 0,
+        "explanation": "Black and white players could not play together, so they were kept apart."
+      },
+      {
+        "question": "Which sentence from the article shows how Jackie answered cruel treatment?",
+        "options": [
+          "“Jackie kept his promise and let his playing speak for him.”",
+          "“Some people shouted cruel things at him.”",
+          "“He was named Rookie of the Year.”",
+          "“Baseball in America was segregated.”"
+        ],
+        "correctIndex": 0,
+        "explanation": "He did not fight back; he answered by playing well."
+      },
+      {
+        "question": "Why was Jackie Robinson’s number retired by every team in 1997?",
+        "options": [
+          "To honor him and what he did for baseball",
+          "Because the number was unlucky",
+          "Because he asked them to",
+          "Because the teams ran out of numbers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Retiring a number is a way to show lasting honor and respect."
+      }
+    ]
+  },
+
+  // ── NEW ── kennedy-space-center
+  {
+    "id": "kennedy-space-center",
+    "title": "Florida’s Gateway to Space: Kennedy Space Center",
+    "topic": "space",
+    "coverEmoji": "🚀",
+    "coverColor": "#a5b4fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 257,
+    "readTimeMin": 1,
+    "text": "On Florida's east coast, on a piece of land called Merritt Island, stands one of the most famous places in the world: the Kennedy Space Center. For more than sixty years, rockets carrying **astronauts** and spacecraft have lifted off from here.\n\nWhy Florida? The location was chosen for good reasons. It is far south, where Earth spins faster, which gives rockets a small extra push. It also sits beside the ocean, so rockets can fly eastward over water. If a rocket has a problem, it will fall into the sea, far from people.\n\nSome of the biggest moments in history began here. In July 1969, the Apollo 11 rocket **launched** from the center, carrying the astronauts who became the first people to walk on the Moon. Later, from 1981 to 2011, the space shuttles blasted off from here, carrying astronauts and parts of the International Space Station into **orbit**.\n\nAt the center stands the Vehicle **Assembly** Building, one of the largest buildings in the world by volume. It is so tall that rockets can be put together inside while standing upright. Then a huge machine called a crawler moves the rocket slowly to the launch pad.\n\nThe space center shares its land with a national wildlife **refuge**, where alligators, manatees, and hundreds of kinds of birds live. Visitors can see a rocket and an alligator on the same day.\n\nToday, new rockets are being built and launched from Florida. Scientists plan missions to the Moon and Mars, and Kennedy Space Center will play a part in them.",
+    "vocabulary": [
+      {
+        "word": "launched",
+        "definition": "Sent into the air or space.",
+        "example": "The rocket launched at sunrise."
+      },
+      {
+        "word": "orbit",
+        "definition": "The path an object takes as it travels around a planet or star.",
+        "example": "The space station is in orbit around Earth."
+      },
+      {
+        "word": "assembly",
+        "definition": "The putting together of parts to make something.",
+        "example": "The assembly of the model took an hour."
+      },
+      {
+        "word": "refuge",
+        "definition": "A protected place for animals or people.",
+        "example": "The park is a refuge for wildlife."
+      },
+      {
+        "word": "astronauts",
+        "definition": "People who are trained to travel into space.",
+        "example": "The astronauts floated inside the space station."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of the article?",
+        "options": [
+          "Kennedy Space Center in Florida has been an important place for launching rockets and exploring space.",
+          "Alligators are good at building rockets.",
+          "Astronauts live in Florida.",
+          "Rockets are the fastest cars."
+        ],
+        "correctIndex": 0,
+        "explanation": "The article explains why the center is in Florida and what has happened there."
+      },
+      {
+        "question": "Why was Florida chosen for rocket launches?",
+        "options": [
+          "It is far south and beside the ocean, which is safer and gives rockets a push.",
+          "It has the tallest mountains.",
+          "It is the coldest place.",
+          "There are no storms."
+        ],
+        "correctIndex": 0,
+        "explanation": "The second paragraph gives these two reasons."
+      },
+      {
+        "question": "Which event is described as happening in July 1969?",
+        "options": [
+          "The launch of Apollo 11 to the Moon",
+          "The last shuttle flight",
+          "The building of the Vehicle Assembly Building",
+          "The start of the space station"
+        ],
+        "correctIndex": 0,
+        "explanation": "The third paragraph says Apollo 11 launched in July 1969."
+      },
+      {
+        "question": "What does the word refuge mean in this article?",
+        "options": [
+          "A protected place where animals can live safely",
+          "A kind of rocket",
+          "A very tall building",
+          "A type of spacecraft"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article mentions a wildlife refuge where alligators, manatees, and birds live."
+      },
+      {
+        "question": "Which detail shows that the center is still important today?",
+        "options": [
+          "New rockets are being built and launched from Florida for missions to the Moon and Mars.",
+          "It is on Merritt Island.",
+          "It shares land with a refuge.",
+          "The Vehicle Assembly Building is very tall."
+        ],
+        "correctIndex": 0,
+        "explanation": "The last paragraph says it will play a part in future missions."
+      }
+    ]
+  },
+
+  // ── NEW ── blue-spring-1
+  {
+    "id": "blue-spring-1",
+    "title": "The Mystery at Blue Spring · Ch. 1: A Camera Goes Missing",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 429,
+    "readTimeMin": 3,
+    "text": "Maya pressed her nose against the car window. The road was lined with tall palm trees, and the morning air felt cool for Florida. It was January, and Grandpa Gus had promised her something special.\n\n\"Manatees,\" he said, tapping the steering wheel. \"Every winter, hundreds of them swim into Blue Spring to stay warm. The spring water stays the same temperature all year, so it is like a giant bathtub.\"\n\n\"I hope we see a baby one,\" said her little brother Theo, who was bouncing in his seat.\n\nAt the park, a **ranger** in a green uniform waved from the boardwalk. Her name tag read RANGER ORTIZ. She was pacing back and forth, and she did not look happy.\n\n\"Is something wrong?\" asked Grandpa Gus.\n\nRanger Ortiz sighed. \"I am afraid so. We have a special camera strapped to a post by the water. It takes a picture every ten minutes, and it helps us count the manatees and check that they are healthy. When I came to work this morning, the camera was gone.\"\n\n\"Gone?\" Maya said. \"Like someone took it?\"\n\n\"I do not know,\" said the ranger. \"That camera cost a lot of money, and it holds a whole winter of pictures.\"\n\nMaya felt a tingle of excitement. She loved puzzles, and this was a real **mystery**. She pulled a small notebook and a pencil from her backpack. On the first page she wrote: THE CASE OF THE MISSING CAMERA.\n\n\"Can we help?\" she asked.\n\nRanger Ortiz smiled for the first time. \"Detectives are always welcome. But remember the rule of this park: look closely, but never touch the **wildlife**, and never go past the ropes.\"\n\n\"We promise,\" said Maya and Theo together.\n\nThey walked down the boardwalk to the spot where the camera used to be. A gray wooden post stood at the edge of the water. A blue strap with a metal buckle lay in the dirt beside it, and a few scratches ran across the wood.\n\n\"Somebody pulled the camera off,\" said Theo.\n\n\"Maybe,\" said Maya. \"Or maybe something did. We should not guess yet. First we need **clues**.\" She wrote down: 1. Open buckle. 2. Scratches on the post.\n\nBelow them, a large gray shape **drifted** through the clear blue water. It was a manatee, as big as a small boat, moving as slowly as a sleepy cloud. Theo gasped.\n\n\"Wow,\" he whispered. \"Now I really want to find that camera.\"\n\nMaya closed her notebook and looked around the park. Somebody, or something, knew what had happened. And she planned to find out.",
+    "vocabulary": [
+      {
+        "word": "mystery",
+        "definition": "Something strange that nobody can explain yet.",
+        "example": "The missing cookies were a mystery."
+      },
+      {
+        "word": "ranger",
+        "definition": "A person who takes care of a park and the wildlife in it.",
+        "example": "The ranger showed us the bird nest."
+      },
+      {
+        "word": "wildlife",
+        "definition": "Animals that live free in nature.",
+        "example": "We saw wildlife on our hike, including deer and herons."
+      },
+      {
+        "word": "clues",
+        "definition": "Pieces of information that help solve a puzzle or mystery.",
+        "example": "The muddy shoes were clues about where he had been."
+      },
+      {
+        "word": "drifted",
+        "definition": "Moved slowly, carried along by water or air.",
+        "example": "The leaf drifted down the stream."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do manatees swim into Blue Spring in the winter?",
+        "options": [
+          "The spring water stays warm all year.",
+          "The ranger feeds them there.",
+          "They like to race the boats.",
+          "The park is closed to people."
+        ],
+        "correctIndex": 0,
+        "explanation": "Grandpa Gus says the spring water stays the same temperature all year, like a giant bathtub."
+      },
+      {
+        "question": "What problem does Ranger Ortiz have at the start of the story?",
+        "options": [
+          "A manatee is lost.",
+          "A camera that counts manatees is missing.",
+          "The boardwalk is broken.",
+          "Her car will not start."
+        ],
+        "correctIndex": 1,
+        "explanation": "The camera strapped to the post had disappeared."
+      },
+      {
+        "question": "In this chapter, what does the word \"clues\" mean?",
+        "options": [
+          "Things that help you solve a puzzle",
+          "Pictures of manatees",
+          "Rules of the park",
+          "Notebooks and pencils"
+        ],
+        "correctIndex": 0,
+        "explanation": "Maya needs clues, like the open buckle and the scratches, to figure out what happened."
+      },
+      {
+        "question": "Maya says, \"We should not guess yet.\" What does this show about her?",
+        "options": [
+          "She is afraid of the water.",
+          "She wants facts before she decides what happened.",
+          "She does not want to help.",
+          "She already knows the answer."
+        ],
+        "correctIndex": 1,
+        "explanation": "A careful detective collects evidence before reaching a conclusion."
+      },
+      {
+        "question": "What happens right after Maya and Theo promise to follow the park rules?",
+        "options": [
+          "They see a baby manatee.",
+          "They walk to the post where the camera used to be.",
+          "They go home.",
+          "Ranger Ortiz finds the camera."
+        ],
+        "correctIndex": 1,
+        "explanation": "They walk down the boardwalk to the spot where the camera used to be."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 1
+  },
+
+  // ── NEW ── blue-spring-2
+  {
+    "id": "blue-spring-2",
+    "title": "The Mystery at Blue Spring · Ch. 2: Clues in the Mud",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 407,
+    "readTimeMin": 3,
+    "text": "Maya knelt beside the wooden post and studied the ground. Theo knelt beside her and tried to look just as serious.\n\n\"A good detective looks at the small things,\" Maya said. \"Everybody else walks right past them.\"\n\nThe dirt near the post was soft and damp. Maya spotted two kinds of marks. The first were large footprints with a zigzag **pattern** on the bottom, the kind a hiking boot leaves behind. The second were tiny, and they were half wiped away by the morning **dew**. Each one had five little toes and looked a bit like a baby's hand.\n\n\"Those are weird,\" said Theo. \"What made them?\"\n\n\"I do not know yet,\" said Maya. She drew both kinds of prints in her notebook. Then she wrote: 3. Big boot prints. 4. Tiny five-toed prints.\n\nNext she picked up the blue strap and turned it over. It was not cut, and it was not torn. The buckle was simply open.\n\n\"Somebody could have unbuckled it,\" said Theo.\n\n\"Or something with clever fingers,\" Maya **murmured**. She added a fifth clue: Strap not broken.\n\nWhile Maya worked, Theo wandered over to a sign beside the boardwalk and read it out loud. \"Manatees eat about one hundred pounds of plants every day. They have to rise to the surface to breathe every few minutes.\" He grinned. \"Reading about manatees is almost as good as seeing them.\"\n\n\"Almost,\" Maya agreed. Then she froze.\n\nA boy about twelve years old was pushing a cart loaded with kayak paddles up the path. He wore hiking boots with a zigzag pattern on the soles. When he saw Maya and Theo staring, he frowned. He grabbed a lumpy canvas bag from the cart, glanced at the post, and **hurried** away behind the boat dock.\n\n\"Did you see that?\" Maya whispered. \"He looked so **suspicious**.\"\n\n\"Maybe he is just in a rush,\" said Theo.\n\n\"Maybe,\" said Maya, \"but those were zigzag boots. And he took that bag like he did not want us to see it.\"\n\nShe flipped to a fresh page in her notebook and wrote in large letters: SUSPECT #1: THE BOY WITH THE BAG.\n\nTheo tugged on her sleeve. \"Maya, we should ask Grandpa before we...\"\n\nBut Maya was already walking toward the dock, her pencil tight in her hand. She had a feeling that she was very close to solving the case. She had no idea she was about to make a mistake.",
+    "vocabulary": [
+      {
+        "word": "pattern",
+        "definition": "A design made of lines or shapes that repeat.",
+        "example": "The shirt had a pattern of blue and white stripes."
+      },
+      {
+        "word": "dew",
+        "definition": "Tiny drops of water that form on grass and ground overnight.",
+        "example": "The grass was wet with dew in the morning."
+      },
+      {
+        "word": "murmured",
+        "definition": "Said something in a very soft, low voice.",
+        "example": "She murmured a secret in her friend’s ear."
+      },
+      {
+        "word": "suspicious",
+        "definition": "Seeming like someone might be doing something wrong.",
+        "example": "The dog was suspicious of the stranger at the gate."
+      },
+      {
+        "word": "hurried",
+        "definition": "Moved or acted quickly.",
+        "example": "He hurried to catch the bus."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which two kinds of marks does Maya find near the post?",
+        "options": [
+          "Bike tracks and hoof prints",
+          "Large boot prints and tiny five-toed prints",
+          "Wet paw prints and wheel tracks",
+          "Shoe prints and manatee flipper marks"
+        ],
+        "correctIndex": 1,
+        "explanation": "She finds big zigzag boot prints and tiny prints with five little toes."
+      },
+      {
+        "question": "Why does Maya think the open strap is important?",
+        "options": [
+          "It shows the strap was cut with scissors.",
+          "It shows the strap was not broken, only unbuckled.",
+          "It shows the camera fell in the water.",
+          "It proves the boy took it."
+        ],
+        "correctIndex": 1,
+        "explanation": "The strap was not cut or torn, so someone or something opened the buckle."
+      },
+      {
+        "question": "Why does Maya decide the boy with the bag is a suspect?",
+        "options": [
+          "He is rude to the ranger.",
+          "He wears zigzag boots and hurries away with a bag.",
+          "He is the only person in the park.",
+          "He tells her he took the camera."
+        ],
+        "correctIndex": 1,
+        "explanation": "The boy’s boots match the big prints, and he hurried away with a bag."
+      },
+      {
+        "question": "What does the word \"suspicious\" mean in this chapter?",
+        "options": [
+          "Very sleepy",
+          "Seeming like he might be doing something wrong",
+          "Friendly and helpful",
+          "Excited about manatees"
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya thinks the boy looks like he might be hiding something."
+      },
+      {
+        "question": "The last paragraph says Maya \"had no idea she was about to make a mistake.\" What does this make the reader expect?",
+        "options": [
+          "Maya will give up detective work.",
+          "Maya’s guess about the boy may turn out to be wrong.",
+          "The camera will fall into the spring.",
+          "Theo will find the camera first."
+        ],
+        "correctIndex": 1,
+        "explanation": "The author warns that Maya’s plan to go after the boy will not go well."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 2,
+    "recap": "Maya, her little brother Theo, and Grandpa Gus visit Blue Spring to see manatees. Ranger Ortiz tells them that a special camera has disappeared from its post, and Maya starts a notebook of clues."
+  },
+
+  // ── NEW ── blue-spring-3
+  {
+    "id": "blue-spring-3",
+    "title": "The Mystery at Blue Spring · Ch. 3: A Wrong Guess",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 429,
+    "readTimeMin": 3,
+    "text": "Maya marched down the dock with Theo trotting behind her. The boy was sitting on an upside-down kayak, holding a cracked paddle and a roll of tape.\n\n\"Excuse me,\" Maya said, in her most serious voice. \"Where were you this morning? Somebody took the ranger's camera, and your boots match the prints by the post.\"\n\nThe boy's face turned red. \"You think I stole a camera? My name is Cody. My mom owns the kayak **rental**, and I am here every morning at six to get the boats ready. I have never touched any camera!\"\n\nMaya felt her stomach twist. She had **accused** someone without enough facts, and she knew it.\n\n\"A boot print is not enough **evidence**,\" Cody went on. He pointed his tape at the rental shop. \"Look. Half the people in this park wear those boots. The gift shop sells them.\"\n\nMaya looked. A tourist by the counter wore zigzag boots. So did a man loading a kayak onto a trailer. Even Ranger Ortiz, walking toward the shop, had the very same pattern on her soles.\n\nMaya's cheeks burned with **embarrassment**. \"I am sorry,\" she said. \"I should have asked questions before I pointed a finger at you.\"\n\nCody's frown slowly faded. \"It is okay. Honestly, I would be curious too. And I might be able to help. Last night, when I locked up the kayaks, I saw something near the picnic tables. It was gray with a striped tail, and it was dragging something shiny and blue.\"\n\n\"A blue strap!\" Theo shouted.\n\n\"And the bag?\" Maya asked quietly.\n\nCody held up the lumpy canvas bag. Inside were a water bottle, a sandwich, and a first-aid kit. \"My lunch,\" he said with a grin. \"That is what you thought was so suspicious.\"\n\nMaya pulled out her notebook and showed him her sketch of the tiny five-toed prints. Cody burst out laughing. \"Those are raccoon **tracks**! They look like little hands because raccoons have long, bendy fingers. One of them stole my whole sandwich last week.\"\n\nBehind the shop hung a poster of animal tracks. Maya compared it to her drawing. The raccoon tracks matched perfectly.\n\nGrandpa Gus, who had been watching from a bench, walked over. \"Maya,\" he said gently, \"a good detective changes her mind when the facts change.\"\n\nMaya nodded. She crossed out SUSPECT #1 and wrote a new line: SUSPECT #2: A RACCOON?\n\n\"But how could a raccoon open a buckle?\" asked Theo.\n\n\"Raccoons are famous for opening latches,\" said Cody. \"Do you want to find out?\"\n\nMaya smiled. \"Let's follow the tracks.\"",
+    "vocabulary": [
+      {
+        "word": "accused",
+        "definition": "Said that someone did something wrong.",
+        "example": "He accused his brother of eating the last cookie."
+      },
+      {
+        "word": "evidence",
+        "definition": "Facts or signs that show something is true.",
+        "example": "The footprints in the snow were evidence that someone had walked there."
+      },
+      {
+        "word": "rental",
+        "definition": "A business that lets you borrow things for a short time for a fee.",
+        "example": "We got our bikes from the bike rental shop."
+      },
+      {
+        "word": "embarrassment",
+        "definition": "The uncomfortable feeling you get when you feel foolish.",
+        "example": "She felt embarrassment when she tripped on the stage."
+      },
+      {
+        "word": "tracks",
+        "definition": "Marks left on the ground by a person or animal.",
+        "example": "We followed the deer tracks through the snow."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Cody say Maya’s boot-print clue is not enough evidence?",
+        "options": [
+          "The prints were too small.",
+          "Many people in the park wear the same kind of boots.",
+          "Cody does not own any boots.",
+          "The prints washed away."
+        ],
+        "correctIndex": 1,
+        "explanation": "Cody points out that half the park wears zigzag boots, including the ranger."
+      },
+      {
+        "question": "What was really inside Cody’s canvas bag?",
+        "options": [
+          "The missing camera",
+          "His lunch, a water bottle, and a first-aid kit",
+          "A blue strap",
+          "Kayak paddles"
+        ],
+        "correctIndex": 1,
+        "explanation": "The lumpy bag held an ordinary lunch and supplies."
+      },
+      {
+        "question": "What does the word \"embarrassment\" mean in this chapter?",
+        "options": [
+          "The uncomfortable feeling of looking foolish",
+          "The excitement of finding a clue",
+          "A feeling of being sleepy",
+          "The fear of animals"
+        ],
+        "correctIndex": 0,
+        "explanation": "Maya’s cheeks burn because she accused Cody without enough facts."
+      },
+      {
+        "question": "What does Grandpa Gus mean by \"a good detective changes her mind when the facts change\"?",
+        "options": [
+          "Detectives should never be sure of anything.",
+          "A detective should follow new facts, even if they prove her first idea wrong.",
+          "Detectives should guess quickly.",
+          "Detectives should not talk to suspects."
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya’s first idea was wrong, so she should follow the new evidence about the raccoon."
+      },
+      {
+        "question": "Which clue connects the raccoon to the missing camera?",
+        "options": [
+          "Cody saw a gray animal with a striped tail dragging something shiny and blue.",
+          "Cody’s kayak was cracked.",
+          "Cody owns a rental shop.",
+          "The tourists wore zigzag boots."
+        ],
+        "correctIndex": 0,
+        "explanation": "The strap was blue, and Cody saw a striped-tail animal dragging something blue."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 3,
+    "recap": "Maya finds two kinds of prints near the post: big zigzag boot prints and tiny five-toed prints. When a boy with zigzag boots hurries away with a bag, she makes him Suspect #1 and heads toward the dock."
+  },
+
+  // ── NEW ── blue-spring-4
+  {
+    "id": "blue-spring-4",
+    "title": "The Mystery at Blue Spring · Ch. 4: The Night Watch",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 348,
+    "readTimeMin": 2,
+    "text": "Maya, Theo, and Cody followed the raccoon tracks along the edge of the woods. Ranger Ortiz and Grandpa Gus came along too. The tracks wandered past the picnic tables, around a trash can, and toward a thick cluster of cypress trees by the spring run.\n\n\"Raccoons are **nocturnal**,\" Ranger Ortiz explained. \"That means they sleep during the day and wake up at night. If one of them has the camera, it will come back to its den after dark.\"\n\n\"So we wait,\" said Maya.\n\n\"So we wait,\" the ranger agreed. \"Quietly.\"\n\nThe sun slid behind the trees, and the park turned gold, then gray, then dark. The five of them sat behind a fallen log with their flashlights switched off. Frogs croaked. Somewhere in the water, a manatee blew a soft breath.\n\nTheo leaned close to Maya. \"How long do we have to be quiet?\" he whispered.\n\n\"As long as it takes,\" Maya whispered back. \"Detectives have to be **patient**.\"\n\nTen minutes passed. Then twenty. Theo's head slowly drooped onto Grandpa Gus's shoulder, and he began to snore.\n\nJust as Maya's legs started to tingle from sitting still, she heard a rustle. A small gray shape waddled out of a **hollow** cypress tree at the water's edge. Its tail was wrapped in black rings, and a dark mask of fur covered its eyes.\n\n\"A raccoon,\" breathed Cody.\n\nThe raccoon sniffed the air, sat up like a tiny person, and **scampered** off into the bushes, probably to hunt for crayfish and berries.\n\nRanger Ortiz tapped Maya's arm. \"Wait until it is far away,\" she whispered. \"We must not scare it.\"\n\nAfter a few minutes, they crept over to the hollow tree. The trunk was split open at the bottom, like a doorway. Maya raised her flashlight and clicked it on, pointing the beam inside.\n\nAt first she saw only dry leaves and shredded bark. Then something **glinted**. A tiny circle of glass flashed back at her, round and shiny, deep inside the hollow.\n\nMaya's heart pounded. \"Ranger Ortiz,\" she whispered. \"I think the camera is looking back at us.\"",
+    "vocabulary": [
+      {
+        "word": "nocturnal",
+        "definition": "Active at night and asleep during the day.",
+        "example": "Owls are nocturnal birds."
+      },
+      {
+        "word": "patient",
+        "definition": "Able to wait calmly without getting upset.",
+        "example": "The patient fisherman waited all afternoon."
+      },
+      {
+        "word": "hollow",
+        "definition": "Empty on the inside.",
+        "example": "The squirrel hid its nuts inside a hollow tree."
+      },
+      {
+        "word": "scampered",
+        "definition": "Ran quickly with light, quick steps.",
+        "example": "The puppy scampered across the yard."
+      },
+      {
+        "word": "glinted",
+        "definition": "Gave off a quick flash of light.",
+        "example": "The coin glinted in the sunlight."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does the group wait until after dark to look for the camera?",
+        "options": [
+          "Raccoons are nocturnal and return to their den at night.",
+          "The park only opens at night.",
+          "Cody works the night shift.",
+          "Manatees only appear at night."
+        ],
+        "correctIndex": 0,
+        "explanation": "Ranger Ortiz explains that nocturnal raccoons sleep by day and wake up at night."
+      },
+      {
+        "question": "What does the word \"patient\" mean in \"Detectives have to be patient\"?",
+        "options": [
+          "Fast and loud",
+          "Able to wait calmly",
+          "Afraid of the dark",
+          "Good at climbing"
+        ],
+        "correctIndex": 1,
+        "explanation": "They must sit quietly and wait for the raccoon without getting restless."
+      },
+      {
+        "question": "Why does Ranger Ortiz tell Maya to wait until the raccoon is far away?",
+        "options": [
+          "She wants the raccoon to take the camera again.",
+          "She does not want to scare the animal.",
+          "She forgot her flashlight.",
+          "She wants to take a nap."
+        ],
+        "correctIndex": 1,
+        "explanation": "She says, \"We must not scare it,\" following the rule of respecting wildlife."
+      },
+      {
+        "question": "What happens to Theo during the long wait?",
+        "options": [
+          "He finds the camera.",
+          "He falls asleep on Grandpa Gus’s shoulder.",
+          "He goes home.",
+          "He scares the raccoon."
+        ],
+        "correctIndex": 1,
+        "explanation": "Theo’s head drooped onto Grandpa Gus’s shoulder and he began to snore."
+      },
+      {
+        "question": "What does the last line, \"I think the camera is looking back at us,\" mean?",
+        "options": [
+          "The camera is alive.",
+          "The camera’s glass lens is shining back in the flashlight beam.",
+          "Theo is awake.",
+          "The raccoon returned."
+        ],
+        "correctIndex": 1,
+        "explanation": "The glint of glass in the hollow is the lens of the missing camera."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 4,
+    "recap": "Cody proves he is not the thief. He saw a raccoon dragging something blue near the picnic tables, and the tiny five-toed prints are raccoon tracks. Maya crosses out her first suspect and decides to follow the tracks."
+  },
+
+  // ── NEW ── blue-spring-5
+  {
+    "id": "blue-spring-5",
+    "title": "The Mystery at Blue Spring · Ch. 5: Case Closed",
+    "topic": "fiction",
+    "coverEmoji": "🔍",
+    "coverColor": "#7dd3fc",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 386,
+    "readTimeMin": 3,
+    "text": "Ranger Ortiz did not reach inside the hollow tree with her bare hands. Instead, she brought a long-handled **grabber** from her truck, the kind rangers use to pick up trash. Very gently, she slid the grabber into the den and lifted out a dusty gray box.\n\n\"The camera!\" cheered Theo, who had woken up just in time. \"We solved the mystery!\"\n\nThe camera was scratched, and the lens was covered with muddy **smudges**, but it was still in one piece. Ranger Ortiz opened the little door on the back and clicked a button. A tiny screen lit up.\n\n\"Let us see what happened,\" she said.\n\nEveryone crowded around. The last pictures were taken just before sunrise. In the first, a raccoon crept up to the post. In the second, it was sniffing the blue strap. In the third, its little black hands were tugging at the buckle. Then the buckle clicked open, and the camera tumbled down. The final picture showed a huge raccoon nose and two bright eyes, pressed right against the lens.\n\nTheo laughed so hard he nearly fell over. \"It is a raccoon selfie!\"\n\n\"And there is more,\" said the ranger, scrolling back through the winter's photos. \"Look at all these manatees. We counted sixty-two in one morning, and there is even a mother with a baby.\"\n\nMaya smiled. Every picture was **proof** that the camera had been doing its job all along.\n\nRanger Ortiz turned to the group. \"I want to thank all of you. Maya, you gathered clues. Cody, your sharp eyes solved the biggest piece. And Theo, you stayed up past your bedtime. That is real detective work.\"\n\nShe reached into her pocket and pulled out three shiny **badges** that said JUNIOR RANGER. Everyone grinned, even Cody.\n\n\"Tomorrow I will mount the camera in a locking box,\" the ranger said. \"No more raccoon thieves.\"\n\nLater, Maya sat on the boardwalk and opened her notebook one last time. She thought about her mistake with Cody and how quickly she had decided he was **guilty**. She had learned that guesses are not the same as evidence, and that saying sorry matters.\n\nShe turned to her very first page, drew a line through MISSING, and wrote: CASE CLOSED.\n\nBelow her, a manatee rolled gently in the warm blue water, as if it agreed.",
+    "vocabulary": [
+      {
+        "word": "grabber",
+        "definition": "A long tool for picking up things that are out of reach.",
+        "example": "He used a grabber to reach the can on the high shelf."
+      },
+      {
+        "word": "smudges",
+        "definition": "Dirty marks left by rubbing.",
+        "example": "There were smudges on the window from small hands."
+      },
+      {
+        "word": "proof",
+        "definition": "Something that shows clearly that a fact is true.",
+        "example": "The photograph was proof that the fish was real."
+      },
+      {
+        "word": "badges",
+        "definition": "Small pins or patches that show a person’s job or achievement.",
+        "example": "The scouts proudly wore their badges."
+      },
+      {
+        "word": "guilty",
+        "definition": "Having done something wrong.",
+        "example": "The puppy looked guilty when the pillow was torn."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did the raccoon end up with the camera?",
+        "options": [
+          "It pulled the camera into the water.",
+          "It opened the buckle with its hands and the camera fell.",
+          "Cody gave it the camera.",
+          "A manatee pushed the camera."
+        ],
+        "correctIndex": 1,
+        "explanation": "The pictures show the raccoon tugging the buckle until it clicked open and the camera tumbled down."
+      },
+      {
+        "question": "What does the word \"proof\" mean in \"Every picture was proof that the camera had been doing its job\"?",
+        "options": [
+          "A guess",
+          "Something that clearly shows a fact is true",
+          "A game",
+          "A rule"
+        ],
+        "correctIndex": 1,
+        "explanation": "The pictures clearly show that the camera kept working."
+      },
+      {
+        "question": "Why does Ranger Ortiz use a grabber instead of her hands?",
+        "options": [
+          "She does not like raccoons.",
+          "It is safer and gentler for her and the animal.",
+          "The grabber is faster.",
+          "Her hands were dirty."
+        ],
+        "correctIndex": 1,
+        "explanation": "Rangers keep a respectful distance from wildlife and use tools to reach safely."
+      },
+      {
+        "question": "What lesson does Maya learn in this story?",
+        "options": [
+          "Never trust a raccoon.",
+          "Guesses are not the same as evidence, and it is important to say sorry.",
+          "Manatees are always friendly.",
+          "Cameras are dangerous."
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya thinks about how she accused Cody and what she learned about facts and apologies."
+      },
+      {
+        "question": "Which detail from the story best supports the idea that Maya is a good detective?",
+        "options": [
+          "She wears a ranger badge.",
+          "She gathers clues and changes her mind when the facts change.",
+          "She never makes a mistake.",
+          "She is afraid of the dark."
+        ],
+        "correctIndex": 1,
+        "explanation": "Maya records evidence, admits her error, and follows the new clues until she solves the case."
+      }
+    ],
+    "book": "blue-spring",
+    "chapter": 5,
+    "recap": "The group waits quietly after dark. A raccoon leaves its den inside a hollow cypress tree, and when Maya shines her flashlight inside, something glints. She thinks she has found the missing camera."
+  },
+
+  // ── NEW ── loggerhead-1
+  {
+    "id": "loggerhead-1",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 1: The Nest on the Beach",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 355,
+    "readTimeMin": 2,
+    "text": "On a warm summer night in Florida, long after the beachgoers have gone home, a large shape rises out of the waves. It is a female **loggerhead** sea turtle. She weighs about 250 pounds, and her shell is around three feet long. She moves slowly and heavily across the sand, because her body was built for swimming, not walking.\n\nWhy has she come ashore? She has a very important job to do. Every two or three years, a mother loggerhead returns to the beach to lay her eggs. This is called nesting. The nesting season in Florida lasts from May through October, and more loggerhead nests are laid on Florida beaches than anywhere else in the United States.\n\nFirst, the turtle climbs above the high tide line, where the sea cannot wash her nest away. She uses her front **flippers** to sweep out a wide, shallow pit and settle her body into it. Then comes the careful part. With her back flippers, which work like two small shovels, she digs a narrow **chamber** in the sand. The hole is about as deep as a person's arm.\n\nNext, she lays her eggs. They are round, white, and about the size of ping-pong balls. Their shells are soft and **leathery**, not hard like a chicken's egg. This keeps them from cracking when they drop. A typical nest holds around 100 eggs. The whole process can take an hour or more.\n\nWhen she is finished, the mother turtle covers the eggs with sand and packs it down. Then she throws more sand across the beach with her flippers to **disguise** the spot. This makes it harder for raccoons, foxes, and crabs to find the eggs. Finally, she drags herself back to the sea.\n\nShe will never see her babies. In fact, she may nest three or four more times this season, laying a new nest about every two weeks. After that, she will swim away and will not return to the beach for another two or three years.\n\nThe eggs are on their own now, warm and hidden under the sand. Their long journey is about to begin.",
+    "vocabulary": [
+      {
+        "word": "loggerhead",
+        "definition": "A large sea turtle with a big head and strong jaws.",
+        "example": "The loggerhead swam slowly past the reef."
+      },
+      {
+        "word": "flippers",
+        "definition": "Wide, flat limbs that help sea animals swim.",
+        "example": "The turtle paddled with its strong flippers."
+      },
+      {
+        "word": "chamber",
+        "definition": "An enclosed space or hollow room.",
+        "example": "The ant dug a chamber deep underground."
+      },
+      {
+        "word": "leathery",
+        "definition": "Tough and bendable like leather.",
+        "example": "The lizard’s leathery skin felt dry."
+      },
+      {
+        "word": "disguise",
+        "definition": "To change how something looks so it is hard to notice.",
+        "example": "The chameleon can disguise itself against a leaf."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "A mother loggerhead comes ashore to dig a nest, lay eggs, and hide them before returning to the sea.",
+          "Sea turtles are slow on land.",
+          "Florida has many beaches.",
+          "Raccoons are the biggest danger to turtles."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains step by step how and why a mother loggerhead nests."
+      },
+      {
+        "question": "What does the word \"leathery\" tell the reader about the turtle’s eggs?",
+        "options": [
+          "The shells are soft and tough, not hard like a chicken egg.",
+          "The eggs are made of leather.",
+          "The eggs are brown.",
+          "The eggs are very heavy."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains the soft, leathery shells keep the eggs from cracking when they drop."
+      },
+      {
+        "question": "Which word best describes how this chapter is organized?",
+        "options": [
+          "In order of what happens, from first to last",
+          "By comparing two animals",
+          "By listing problems and solutions",
+          "By asking questions and answering them"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author uses words like \"first,\" \"next,\" and \"finally\" to show the order of the nesting steps."
+      },
+      {
+        "question": "Why does the mother turtle throw sand across the beach after covering the eggs?",
+        "options": [
+          "To clean her flippers",
+          "To hide the nest from animals that might eat the eggs",
+          "To make a place for her babies to play",
+          "To warm the eggs"
+        ],
+        "correctIndex": 1,
+        "explanation": "She disguises the spot so raccoons, foxes, and crabs have a harder time finding the eggs."
+      },
+      {
+        "question": "How do the mother turtle’s back flippers help her?",
+        "options": [
+          "They work like shovels to dig the egg chamber.",
+          "They help her see in the dark.",
+          "They carry her eggs to the sea.",
+          "They help her fly."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says her back flippers \"work like two small shovels.\""
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 1
+  },
+
+  // ── NEW ── loggerhead-2
+  {
+    "id": "loggerhead-2",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 2: Hatching Day",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 372,
+    "readTimeMin": 2,
+    "text": "For about two months, the eggs lie in the warm, dark sand. Inside each one, a tiny turtle is growing. The temperature of the sand matters a great deal. Warmer sand tends to produce more female turtles, and cooler sand tends to produce more males.\n\nAfter around 55 to 60 days, the eggs begin to wiggle. Each baby uses a tiny, sharp bump on the tip of its nose, called an egg tooth, to cut through its shell. The bump falls off soon after the turtle is born.\n\nThe babies are called **hatchlings**. Each one is only about two inches long, small enough to fit in the palm of your hand. For a day or two, they rest in the nest. Then, working as a team, they wriggle and scrape at the sand around them. Some dig the ceiling, some push down the walls, and some trample the floor. Slowly, the whole group rises toward the surface.\n\nHatchlings usually wait until nighttime to come out. The sand is cooler at night, and there are fewer hungry birds around. Then they pour out of the nest all at once. This is sometimes called a \"boil\" because it looks like the sand is bubbling.\n\nNow the hatchlings face an important task: they must find the ocean. No one has taught them the way. They follow their **instinct**. Nature has taught them to crawl toward the brightest **horizon**, which on a natural beach is the sea, sparkling under moonlight and stars.\n\nBut today there is a problem. Streetlights, hotel signs, and porch lights shine brightly, too. These **artificial** lights can confuse the hatchlings, and they may crawl the wrong way, toward roads and parking lots. That is why many Florida beach towns have special rules during turtle season. Homes near the beach turn off or shield their lights, and everyone is asked to keep the beach dark.\n\n**Volunteers** also help. Every morning of nesting season, they walk the beaches at sunrise to look for tracks and mark new nests with stakes and tape. They protect nests from people and predators, and they check on hatchlings that need help finding the water.\n\nEach tiny turtle that reaches the waves has already survived the first big test.",
+    "vocabulary": [
+      {
+        "word": "hatchlings",
+        "definition": "Baby animals that have just come out of eggs.",
+        "example": "The hatchlings tumbled out of their nest."
+      },
+      {
+        "word": "instinct",
+        "definition": "A natural way of behaving that an animal does without being taught.",
+        "example": "A baby bird’s instinct is to open its beak when it is hungry."
+      },
+      {
+        "word": "horizon",
+        "definition": "The line in the distance where the sky seems to meet the land or sea.",
+        "example": "The sun slowly sank below the horizon."
+      },
+      {
+        "word": "artificial",
+        "definition": "Made by people, not found in nature.",
+        "example": "The room was lit by artificial light."
+      },
+      {
+        "word": "volunteers",
+        "definition": "People who choose to do a job to help without being paid.",
+        "example": "Volunteers cleaned up the beach on Saturday."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does sand temperature affect?",
+        "options": [
+          "Whether hatchlings are male or female",
+          "How big the eggs are",
+          "What color the turtles are",
+          "How many eggs the mother lays"
+        ],
+        "correctIndex": 0,
+        "explanation": "Warmer sand tends to produce more females, and cooler sand tends to produce more males."
+      },
+      {
+        "question": "What is the author’s purpose in describing the \"boil\"?",
+        "options": [
+          "To explain why hatchlings come out of the nest all at once, and what it looks like",
+          "To make readers afraid of the beach",
+          "To show that turtles can swim fast",
+          "To teach how to cook eggs"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author describes how hatchlings emerge together and why people call it a boil."
+      },
+      {
+        "question": "Why can artificial lights be a problem for hatchlings?",
+        "options": [
+          "They make the sand too hot.",
+          "They confuse hatchlings, who may crawl toward the lights instead of the sea.",
+          "They wake the mother turtle.",
+          "They help hatchlings find the ocean faster."
+        ],
+        "correctIndex": 1,
+        "explanation": "Hatchlings crawl toward bright light, so lights on land can lead them the wrong way."
+      },
+      {
+        "question": "In this chapter, what does the word \"instinct\" mean?",
+        "options": [
+          "A tool for digging",
+          "A natural way of acting that no one has to teach",
+          "A very bright light",
+          "A kind of sand"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nature has taught hatchlings to crawl toward the brightest horizon; they do not need lessons."
+      },
+      {
+        "question": "Which detail best shows how people help sea turtles?",
+        "options": [
+          "Volunteers walk the beach at sunrise, mark nests, and protect them.",
+          "Turtles are tagged by scientists in the sea.",
+          "Hatchlings lay their own eggs.",
+          "People feed turtles every day."
+        ],
+        "correctIndex": 0,
+        "explanation": "Volunteers mark new nests with stakes and tape and help protect hatchlings."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 2,
+    "recap": "A mother loggerhead comes ashore on a Florida beach, digs a nest, lays about 100 leathery eggs, covers them with sand, and returns to the sea without ever meeting her babies."
+  },
+
+  // ── NEW ── loggerhead-3
+  {
+    "id": "loggerhead-3",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 3: Race to the Sea",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "The crawl to the water may only last a few minutes, but it is a dangerous trip. Ghost crabs, seagulls, and raccoons hunt along the beach. Hatchlings that reach the surf have escaped the first set of **predators**, but the biggest danger is still waiting in the waves: fish.\n\nThe moment a hatchling touches the water, something remarkable happens. It starts to swim with all its might. Scientists call this a \"swim **frenzy**.\" For the first day or more, the hatchling paddles nonstop with its front flippers, pushing through the waves and swimming straight out to sea. The frenzy carries it away from the shallow water near the shore, where many predators wait.\n\nNext, the hatchling must find a safe place to grow up. Luckily, the ocean has a surprising answer. Out in the open sea, giant floating mats of a brown seaweed called **sargassum** drift along on the currents. A **current** is a steady flow of water, like a river inside the ocean. One of the strongest currents near Florida is the Gulf Stream, which flows north along the coast and then across the Atlantic.\n\nSargassum is like a floating island. Its leaves and tiny air bladders keep it at the surface, where it makes a cozy hiding place. Young turtles tuck themselves into the seaweed and rest. They also find food there, such as small crabs, shrimp, and jellyfish that live among the leaves. The seaweed also gives them shade and keeps them hidden from seabirds above.\n\nEven with such good hiding places, life is hard. For every thousand eggs laid, only about one hatchling is expected to **survive** to adulthood. That might sound sad, but a mother turtle lays many nests over her lifetime, so a few of her babies will make it.\n\nHatchlings that survive will spend years drifting and growing in the open ocean. Scientists sometimes call this period \"the lost years,\" because it has been so hard to find and study the young turtles. They are small, they travel far, and the ocean is enormous.\n\nThe tiny hatchling that raced out to sea is just beginning a trip across a whole ocean.",
+    "vocabulary": [
+      {
+        "word": "predators",
+        "definition": "Animals that hunt other animals for food.",
+        "example": "Hawks and owls are predators of mice."
+      },
+      {
+        "word": "frenzy",
+        "definition": "A wild burst of fast, excited activity.",
+        "example": "The dogs ran in a frenzy when they saw the squirrel."
+      },
+      {
+        "word": "current",
+        "definition": "A steady flow of water or air in one direction.",
+        "example": "The strong current carried the boat downstream."
+      },
+      {
+        "word": "sargassum",
+        "definition": "A floating brown seaweed found in warm ocean water.",
+        "example": "The turtle hid in the sargassum."
+      },
+      {
+        "word": "survive",
+        "definition": "To stay alive despite danger or difficulty.",
+        "example": "Camels can survive for days without water."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a \"swim frenzy\"?",
+        "options": [
+          "A turtle nap that lasts all day",
+          "A burst of nonstop swimming that carries hatchlings away from shore",
+          "A race between two turtles",
+          "A game that turtles play"
+        ],
+        "correctIndex": 1,
+        "explanation": "For a day or more, hatchlings paddle nonstop to get far away from the shallow water near shore."
+      },
+      {
+        "question": "How does sargassum help young sea turtles?",
+        "options": [
+          "It gives them a place to hide, rest, and find food.",
+          "It teaches them to swim.",
+          "It makes them grow faster than all other animals.",
+          "It keeps them warm in winter."
+        ],
+        "correctIndex": 0,
+        "explanation": "The seaweed offers shade, hiding places, and small animals to eat."
+      },
+      {
+        "question": "What does the word \"current\" mean in this chapter?",
+        "options": [
+          "The present time",
+          "A steady flow of water",
+          "A type of fish",
+          "A strong wave"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text defines it as a steady flow of water, like a river inside the ocean."
+      },
+      {
+        "question": "Which statement is supported by the chapter?",
+        "options": [
+          "Most hatchlings survive to become adults.",
+          "Only about one in a thousand hatchlings is expected to survive to adulthood.",
+          "Hatchlings live on beaches for years.",
+          "The Gulf Stream flows south."
+        ],
+        "correctIndex": 1,
+        "explanation": "The author says only about one hatchling for every thousand eggs is expected to survive."
+      },
+      {
+        "question": "Why do scientists call these the \"lost years\"?",
+        "options": [
+          "Because the turtles forget how to swim",
+          "Because young turtles are so hard to find and study in the huge ocean",
+          "Because the turtles lose their shells",
+          "Because nobody counts the years"
+        ],
+        "correctIndex": 1,
+        "explanation": "The young turtles are small and travel far, so scientists struggle to find and study them."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 3,
+    "recap": "After about two months, hatchlings dig out of the nest at night and crawl toward the brightest horizon, which should be the sea. Artificial lights can confuse them, so volunteers and beach towns help protect them."
+  },
+
+  // ── NEW ── loggerhead-4
+  {
+    "id": "loggerhead-4",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 4: Growing Up in the Open Sea",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 342,
+    "readTimeMin": 2,
+    "text": "Year after year, the young loggerhead grows. The ocean currents carry her in a huge loop around the North Atlantic. She may travel past the coast of Europe and Africa before circling back toward North America. This long trip is called a **migration**, and it can cover thousands of miles and take many years.\n\nHow do we know where sea turtles go? Scientists use a special tool. They glue or attach a small **satellite** **transmitter** to the shell of a turtle. The transmitter sends signals to a satellite orbiting Earth, and the satellite sends the turtle's location to a computer. Researchers can then watch a turtle's journey on a map, almost like following a dot across a screen.\n\nAs the turtle grows, she changes what she eats. At first, she snacks on small floating animals. Later, she moves from the open ocean to **coastal** waters near the shore, where the bottom is shallow. This is a big change, and her body is ready for it. A loggerhead gets her name from her large head. Her powerful jaws can crush hard-shelled food such as crabs, clams, and conchs. A hungry loggerhead is a crunchy eater.\n\nEven though she lives in the sea, a loggerhead is not a fish. She is a **reptile**, just like a snake or a lizard. That means she has lungs and must come to the surface to breathe air. When she is active, she comes up every few minutes. When she is resting, she can stay underwater for several hours by slowing down her heartbeat.\n\nOver the years, she keeps getting larger. A hatchling weighs less than an ounce. A grown loggerhead can weigh 200 to 350 pounds. Her shell grows into a strong armor that protects her from most predators, though large sharks can still be a danger.\n\nGrowing up takes a very long time for a sea turtle. Even after years of eating, swimming, and traveling, the loggerhead is still not ready for the big moment she was born to reach. That moment is still decades away.",
+    "vocabulary": [
+      {
+        "word": "migration",
+        "definition": "A long trip that animals make from one place to another, usually each year.",
+        "example": "The birds’ migration took them south for the winter."
+      },
+      {
+        "word": "satellite",
+        "definition": "A machine that circles Earth and sends back information.",
+        "example": "A satellite took pictures of the storm."
+      },
+      {
+        "word": "transmitter",
+        "definition": "A device that sends out signals.",
+        "example": "The transmitter on the collar tracked the wolf."
+      },
+      {
+        "word": "coastal",
+        "definition": "Near the coast, where land meets the sea.",
+        "example": "Coastal towns often have beautiful beaches."
+      },
+      {
+        "word": "reptile",
+        "definition": "A cold-blooded animal with scaly skin, such as a snake or turtle.",
+        "example": "A lizard is a reptile."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How do scientists follow a sea turtle’s journey?",
+        "options": [
+          "They swim beside the turtles for years.",
+          "They attach a satellite transmitter that sends the turtle’s location to a computer.",
+          "They ask fishermen where turtles are.",
+          "They watch from airplanes only."
+        ],
+        "correctIndex": 1,
+        "explanation": "A small transmitter sends signals to a satellite, which sends the location to a computer map."
+      },
+      {
+        "question": "What does the word \"migration\" mean in this chapter?",
+        "options": [
+          "A long trip animals take from one place to another",
+          "A kind of food",
+          "A deep dive",
+          "A type of seaweed"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the long trip around the North Atlantic is a migration."
+      },
+      {
+        "question": "Why is a loggerhead good at eating crabs and clams?",
+        "options": [
+          "She has very powerful jaws that can crush hard shells.",
+          "She can use her flippers like hands.",
+          "She swims faster than crabs.",
+          "She only eats at night."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says her powerful jaws can crush hard-shelled food."
+      },
+      {
+        "question": "Which sentence from the chapter shows that a loggerhead is a reptile?",
+        "options": [
+          "\"A loggerhead gets her name from her large head.\"",
+          "\"She is a reptile, just like a snake or a lizard.\"",
+          "\"She may travel past the coast of Europe and Africa.\"",
+          "\"Her shell grows into a strong armor.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "The author directly states that she is a reptile with lungs, like snakes and lizards."
+      },
+      {
+        "question": "How is this chapter mostly organized?",
+        "options": [
+          "It describes how the turtle grows and changes over time.",
+          "It argues that turtles should be pets.",
+          "It compares loggerheads and sharks.",
+          "It lists rules for visiting beaches."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter follows the turtle as she grows, travels, and changes what she eats."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 4,
+    "recap": "Hatchlings swim furiously away from the beach in a swim frenzy, then hide and feed in floating sargassum seaweed carried by currents like the Gulf Stream. Only about one in a thousand will survive to adulthood."
+  },
+
+  // ── NEW ── loggerhead-5
+  {
+    "id": "loggerhead-5",
+    "title": "Loggerhead: A Sea Turtle’s Journey · Ch. 5: Coming Home",
+    "topic": "science",
+    "coverEmoji": "🐢",
+    "coverColor": "#6ee7b7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 371,
+    "readTimeMin": 2,
+    "text": "After twenty-five to thirty years, the young turtle has finally become an adult. She is strong, large, and ready to nest. Now something amazing happens. She swims thousands of miles back to the part of the coast where she was born.\n\nHow does she find her way? Scientists have an idea. Earth is like a giant magnet, and it has an invisible **magnetic** field that stretches around the planet. Different places on the coast have slightly different magnetic **signatures**. Scientists believe that a baby turtle may remember the feel of the magnetic field at its home beach. Years later, an adult turtle uses that memory like a map to steer back. Scientists are still studying this mystery, and there is more to learn.\n\nWhen she arrives, she waits in the warm water just off the beach. After mating, she crawls out at night to lay her eggs. The **cycle** begins again: a nest, a boil of hatchlings, a rush to the sea, and a long swim around the ocean.\n\nSadly, sea turtles face many dangers. Loggerheads are listed as a **threatened** species, which means they could become endangered if they are not protected. Plastic bags float in the water and look like jellyfish, so turtles sometimes eat them. Fishing nets and lines can trap them. Bright lights on the beach confuse hatchlings. Even beach chairs, toys, and holes dug in the sand can block a turtle from reaching the sea.\n\nFortunately, there are many ways to help. Here are some things anyone can do:\n\n- Turn off or shade bright lights near the beach at night.\n- Fill in any holes and knock down sand castles before you leave.\n- Pick up trash and use less plastic.\n- Never touch a nest or a turtle. Stay far back and keep flashlights off.\n\nBecause of people who care, loggerhead nests in Florida are increasing in many places. Every hatchling that makes it to the sea is a sign that the work is paying off.\n\nThe next time you walk on a Florida beach at dawn and see the faint tracks of a turtle in the sand, remember her long journey. She is home, and a new **generation** is waiting under the sand.",
+    "vocabulary": [
+      {
+        "word": "magnetic",
+        "definition": "Having to do with a magnet’s power to pull or point.",
+        "example": "A compass needle is magnetic and points north."
+      },
+      {
+        "word": "signatures",
+        "definition": "Special marks that make something different from everything else.",
+        "example": "Each bird has its own song, like a signature."
+      },
+      {
+        "word": "cycle",
+        "definition": "A set of events that happens again and again in the same order.",
+        "example": "The water cycle moves water from the sea to the clouds and back."
+      },
+      {
+        "word": "threatened",
+        "definition": "In danger of becoming rare or endangered.",
+        "example": "The threatened bird needs protected nesting spots."
+      },
+      {
+        "word": "generation",
+        "definition": "A group of animals or people born around the same time.",
+        "example": "A new generation of turtles hatched this summer."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do scientists think helps adult turtles find their way back to their home beach?",
+        "options": [
+          "They smell the sand.",
+          "They remember the magnetic feel of the place where they were born.",
+          "They follow ships.",
+          "They follow the moon every night."
+        ],
+        "correctIndex": 1,
+        "explanation": "Scientists think turtles use the magnetic field like a map; they are still studying it."
+      },
+      {
+        "question": "What is the author’s main purpose in the final chapter?",
+        "options": [
+          "To explain how turtles come home and to encourage readers to help protect them",
+          "To describe a new kind of seaweed",
+          "To compare sharks and turtles",
+          "To teach how to build sand castles"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains the return and lists ways people can help."
+      },
+      {
+        "question": "Why are plastic bags dangerous to sea turtles?",
+        "options": [
+          "They look like jellyfish, which turtles eat.",
+          "They make the water too warm.",
+          "They block the sun from the sea.",
+          "They make the sand cold."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says plastic bags float in the water and look like jellyfish."
+      },
+      {
+        "question": "What does the word \"cycle\" mean in \"The cycle begins again\"?",
+        "options": [
+          "A set of events that happens again and again in the same order",
+          "A kind of bicycle",
+          "A loud noise",
+          "A type of storm"
+        ],
+        "correctIndex": 0,
+        "explanation": "The nest, hatchlings, swim, and return happen over and over."
+      },
+      {
+        "question": "Which idea best fits the whole book?",
+        "options": [
+          "A sea turtle’s life is a long journey that depends on both nature and people.",
+          "Hatchlings are strong swimmers.",
+          "Sharks eat turtles.",
+          "Beaches are better at night."
+        ],
+        "correctIndex": 0,
+        "explanation": "The book follows a turtle from nest to ocean to home, and shows that people can protect her."
+      }
+    ],
+    "book": "loggerhead",
+    "chapter": 5,
+    "recap": "Young loggerheads travel in a great loop around the North Atlantic. Scientists track them with satellite transmitters. As they grow, they move to coastal waters and use powerful jaws to eat crabs, clams, and conchs."
+  },
+
+  // ── NEW ── zoe-beans-1
+  {
+    "id": "zoe-beans-1",
+    "title": "Zoe and the Bean Plant Project · Ch. 1: A Big Idea",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 458,
+    "readTimeMin": 3,
+    "text": "The science fair was only three weeks away, and everyone in Mr. Patel's class was talking about it.\n\n\"I'm building a volcano,\" said Kenji.\n\n\"I'm making a lemon battery,\" said Priya.\n\n\"I'm building a robot that can pick up pencils,\" said Brandon, who always **bragged** about his projects before they were finished. \"It will be the best project in the whole school. Zoe, what are you doing?\"\n\nZoe stared at her blank notebook. \"I don't know yet,\" she mumbled.\n\nThat afternoon, she walked to her grandmother's house, which was only two blocks from school. Abuela Rosa was in the backyard, watering her tomato plants. Along the sunny fence, the plants seemed to **thrive**. They were tall, green, and covered with red tomatoes. But under the big mango tree, where it was shady, the tomato plants were small and thin, with just a few yellow leaves.\n\n\"Abuela,\" said Zoe, \"why are those plants so different? You gave them all the same seeds.\"\n\nHer grandmother shrugged. \"I put them there at the same time, mija. I think the sunny spot is better, but I have never really tested it.\"\n\nZoe stopped. A tiny spark of an idea began to glow in her mind. Could she test it? Could she find out whether sunlight really made a difference?\n\nThe next morning, she ran to Mr. Patel's desk. \"I want to do an **experiment** on plants and sunlight,\" she said. \"I will grow seeds in sunny, shady, and dark places and see which grow best.\"\n\nMr. Patel smiled. \"That is a good start. A good experiment begins with a question that can be tested. Can you write it as a question?\"\n\nZoe thought hard. Then she wrote: How does the amount of sunlight change how fast bean seeds grow?\n\n\"Excellent,\" said Mr. Patel. \"Now you need a **hypothesis**. That is your best prediction of what will happen, and why.\"\n\nZoe grinned. \"I think the plants in the sun will grow the tallest, because plants need light to make food.\"\n\n\"A hypothesis is a guess based on what you already know,\" said Mr. Patel. \"The experiment will show whether you were right. And remember, it is fine to be wrong. Scientists learn a lot from surprises.\"\n\nAt lunch, Brandon laughed when he heard her plan. \"Beans? That is the most boring project ever. Mine will have motors and blinking lights.\"\n\nZoe felt her cheeks go warm. But she lifted her chin. She was **curious** about her question, and the answer did not depend on whether anyone else thought it was exciting.\n\nThat night, she wrote the title across the top of a clean page: Does Sunlight Matter? An Experiment by Zoe Rivera.\n\nHer heart thumped. Her very first experiment was about to begin.",
+    "vocabulary": [
+      {
+        "word": "bragged",
+        "definition": "Talked about something in a way that shows too much pride.",
+        "example": "He bragged about winning the race."
+      },
+      {
+        "word": "experiment",
+        "definition": "A careful test to find out if an idea is true.",
+        "example": "We did an experiment to see which paper towel soaks up the most water."
+      },
+      {
+        "word": "hypothesis",
+        "definition": "A smart guess about what will happen, based on what you know.",
+        "example": "My hypothesis is that ice melts faster in the sun."
+      },
+      {
+        "word": "curious",
+        "definition": "Eager to learn or find out about something.",
+        "example": "The curious kitten explored every room."
+      },
+      {
+        "word": "thrive",
+        "definition": "To grow strong and healthy.",
+        "example": "Cactus plants thrive in dry, sunny places."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What gives Zoe the idea for her project?",
+        "options": [
+          "Brandon’s robot",
+          "Her grandmother’s tomato plants, which look very different in sunny and shady spots",
+          "A lemon battery",
+          "A book from the library"
+        ],
+        "correctIndex": 1,
+        "explanation": "Zoe notices that the tomatoes by the sunny fence are tall and healthy, while those in the shade are small."
+      },
+      {
+        "question": "What is a hypothesis, according to Mr. Patel?",
+        "options": [
+          "A fancy word for a prize",
+          "A smart guess about what will happen, based on what you know",
+          "A machine",
+          "A list of materials"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mr. Patel says it is a guess based on what you already know."
+      },
+      {
+        "question": "What is Zoe’s hypothesis?",
+        "options": [
+          "Plants in the sun will grow the tallest because plants need light to make food.",
+          "Plants do not need water.",
+          "Plants in the dark will grow the fastest.",
+          "Brandon’s robot will win."
+        ],
+        "correctIndex": 0,
+        "explanation": "She says that plants in the sun will grow the tallest."
+      },
+      {
+        "question": "How does Zoe respond when Brandon laughs at her project?",
+        "options": [
+          "She gives up and picks a different idea.",
+          "She feels hurt but stays curious about her own question.",
+          "She argues loudly.",
+          "She laughs with him."
+        ],
+        "correctIndex": 1,
+        "explanation": "Her cheeks go warm, but she lifts her chin and keeps her focus on her question."
+      },
+      {
+        "question": "What does the word \"thrive\" most nearly mean in \"the plants seemed to thrive\"?",
+        "options": [
+          "Grow strong and healthy",
+          "Turn yellow",
+          "Die",
+          "Grow upside down"
+        ],
+        "correctIndex": 0,
+        "explanation": "The sunny plants are tall, green, and full of tomatoes, so they are doing very well."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 1
+  },
+
+  // ── NEW ── zoe-beans-2
+  {
+    "id": "zoe-beans-2",
+    "title": "Zoe and the Bean Plant Project · Ch. 2: Seeds in Cups",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 425,
+    "readTimeMin": 3,
+    "text": "On Saturday, Zoe spread everything out on the kitchen table: nine paper cups, a bag of soil, a pack of bean seeds, a ruler, a marker, and her notebook.\n\n\"Nine cups?\" asked her little cousin Mateo, who was visiting. \"That is a lot of cups for beans.\"\n\n\"I need a group of cups for each place,\" Zoe explained. \"Three cups will go in the sunny window. Three will go on the shady bookshelf. Three will go in the dark closet. I use three cups each so that if one seed does not grow, I still have two more to **compare**.\"\n\nShe wrote on each cup with a marker: SUN 1, SUN 2, SUN 3, SHADE 1, and so on. Then she filled every cup with soil, pushed a bean seed in about an inch deep, and sprinkled each one with water.\n\n\"Plants need water too, right?\" asked Mateo.\n\n\"Of course,\" said Zoe. \"I will water them whenever they look dry.\"\n\nHer grandmother, who was drinking tea at the table, raised an eyebrow. \"Mija, do you plan to give each group the same amount of water?\"\n\n\"Sure,\" said Zoe, a little too quickly. \"I will just water them when they look thirsty.\"\n\nIn her notebook, she made a table with the days across the top: Day 1, Day 3, Day 5, and Day 7. Each day, she would **measure** the height of every plant with a ruler and write down the numbers. A scientist's **data** should be neat, she decided, and she used her best handwriting.\n\nBefore she carried the cups away, Mr. Patel's words came back to her. \"In a fair test,\" he had said, \"you change only one thing, and you keep everything else the same. That one thing is called the **variable**.\"\n\nFor Zoe's experiment, the variable was sunlight. She counted on her fingers. The same kind of seed. The same soil. The same cups. The same size. What else? She frowned, then shrugged. She was too excited to worry.\n\nShe set the cups in their places. The sunny cups sat on the windowsill, glowing with morning light. The shady cups sat on a shelf across the room. The last three disappeared into the dark closet, and she shut the door.\n\n\"Now what?\" Mateo asked.\n\n\"Now we wait,\" said Zoe. \"Beans can take a few days to **sprout**.\"\n\nOn Monday, she felt proud as she walked into school. Even Brandon's blinking robot arm could not make her feel less excited. She had a plan, a notebook, and nine small cups full of hope.",
+    "vocabulary": [
+      {
+        "word": "compare",
+        "definition": "To look at things to see how they are alike and different.",
+        "example": "We compared the two kinds of apples."
+      },
+      {
+        "word": "variable",
+        "definition": "The one thing that you change in an experiment.",
+        "example": "In the experiment, the variable was the amount of light."
+      },
+      {
+        "word": "data",
+        "definition": "Facts and numbers collected in an experiment.",
+        "example": "She wrote the data in a table."
+      },
+      {
+        "word": "measure",
+        "definition": "To find the size, length, or amount of something.",
+        "example": "Please measure the length of the desk."
+      },
+      {
+        "word": "sprout",
+        "definition": "To start to grow; a tiny new plant.",
+        "example": "The bean seed will sprout in a few days."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Zoe use three cups in each place?",
+        "options": [
+          "She only had three seeds.",
+          "So she can compare if one seed does not grow.",
+          "Because Mr. Patel told her to.",
+          "She wants to use up the cups."
+        ],
+        "correctIndex": 1,
+        "explanation": "If one seed fails, she still has two to compare."
+      },
+      {
+        "question": "What is the variable in Zoe’s experiment?",
+        "options": [
+          "The amount of sunlight",
+          "The size of the cups",
+          "The type of seed",
+          "The kind of soil"
+        ],
+        "correctIndex": 0,
+        "explanation": "She is testing how sunlight changes how the plants grow."
+      },
+      {
+        "question": "Which detail suggests that Zoe’s experiment may not be fair?",
+        "options": [
+          "She uses the same soil in every cup.",
+          "She says she will water the plants \"whenever they look dry.\"",
+          "She writes names on the cups.",
+          "She plants seeds one inch deep."
+        ],
+        "correctIndex": 1,
+        "explanation": "The sunny cups might dry faster and get watered differently than the dark ones."
+      },
+      {
+        "question": "What does the word \"data\" mean in this chapter?",
+        "options": [
+          "Facts and numbers collected in an experiment",
+          "A kind of plant",
+          "A type of cup",
+          "A test grade"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe plans to measure the plants and write the numbers in a table."
+      },
+      {
+        "question": "Why does Abuela raise her eyebrow?",
+        "options": [
+          "She wants more tea.",
+          "She suspects Zoe may not give each group the same amount of water.",
+          "She thinks beans are silly.",
+          "She is angry at Mateo."
+        ],
+        "correctIndex": 1,
+        "explanation": "She asks if each group will get the same amount of water, hinting at a possible problem."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 2,
+    "recap": "Zoe wonders if sunlight is why her grandmother’s tomato plants look so different. With Mr. Patel’s help, she writes a testable question and a hypothesis for her science fair project. Brandon makes fun of her idea, but she stays curious."
+  },
+
+  // ── NEW ── zoe-beans-3
+  {
+    "id": "zoe-beans-3",
+    "title": "Zoe and the Bean Plant Project · Ch. 3: A Surprise",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 380,
+    "readTimeMin": 3,
+    "text": "By Day 3, the first green shoots had pushed up through the soil. Zoe measured them with her ruler and wrote the numbers carefully. She was **thrilled**.\n\nBy Day 5, however, something was wrong.\n\nThe cups in the sunny window were **wilting**. Their leaves drooped like tired flags, and the soil was cracked and dry. The shady cups looked fine. Even stranger, the three beans in the closet had grown the tallest of all. They were **pale** and thin, with long, floppy stems.\n\nZoe stared at her notebook. \"That is not what I expected at all.\"\n\nShe set the cups on the table and checked the dates. She had watered the shade cups three times that week. But the sunny cups dried out so fast that she had splashed water on them only once, and she had forgotten them completely on the day of a birthday party. And the closet cups? She had watered them only twice, because they never looked dry.\n\nHer stomach sank. \"Oh no,\" she whispered. \"I did not give them the same amount of water.\"\n\nAbuela Rosa walked in carrying a bowl of rice. \"Everything all right, mija?\"\n\n\"My experiment is ruined,\" said Zoe. She pushed her notebook away. \"The sun plants are wilting. I think I messed up. I changed two things: the light and the water. Now I do not know which one caused the problem.\"\n\nAbuela sat beside her. \"You are right. That is called an unfair test. But the experiment is not ruined. It just taught you something.\"\n\n\"It taught me I made a mistake,\" Zoe said **gloomily**.\n\n\"Exactly,\" said Abuela, smiling. \"And what do scientists do after they make a mistake?\"\n\nZoe sighed. \"They learn from it?\"\n\n\"And then?\"\n\n\"They try again.\" She said it slowly, as though she was just hearing the words for the first time.\n\n\"The science fair is still eleven days away,\" said Abuela. \"Do you have enough time?\"\n\nZoe counted on her fingers. Beans sprout in a few days. If she planted new seeds tonight and measured every day, she could have enough data by the fair. She felt **discouraged**, but she also felt a flicker of determination.\n\nShe picked up her marker and flipped to a new page. At the top, she wrote: ATTEMPT #2.",
+    "vocabulary": [
+      {
+        "word": "wilting",
+        "definition": "Becoming weak and drooping because of too little water.",
+        "example": "The flowers were wilting in the heat."
+      },
+      {
+        "word": "pale",
+        "definition": "Light in color; not bright.",
+        "example": "The sick plant had pale leaves."
+      },
+      {
+        "word": "thrilled",
+        "definition": "Very excited and happy.",
+        "example": "She was thrilled to win the ribbon."
+      },
+      {
+        "word": "gloomily",
+        "definition": "In a sad, hopeless way.",
+        "example": "He stared gloomily at the rain."
+      },
+      {
+        "word": "discouraged",
+        "definition": "Feeling less hopeful or confident.",
+        "example": "She felt discouraged after losing the game."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is Zoe’s experiment an unfair test?",
+        "options": [
+          "She forgot the ruler.",
+          "She changed two things, light and water, instead of only one.",
+          "She used too many cups.",
+          "She planted seeds too deep."
+        ],
+        "correctIndex": 1,
+        "explanation": "Because the plants also got different amounts of water, she cannot tell which change caused the results."
+      },
+      {
+        "question": "What did Zoe notice about the closet plants?",
+        "options": [
+          "They did not grow at all.",
+          "They grew tall but were pale and thin.",
+          "They were the greenest plants.",
+          "They were wilting."
+        ],
+        "correctIndex": 1,
+        "explanation": "The closet beans had long, floppy stems and pale color."
+      },
+      {
+        "question": "What does the word \"discouraged\" mean in this chapter?",
+        "options": [
+          "Feeling less hopeful",
+          "Feeling very proud",
+          "Feeling hungry",
+          "Feeling sleepy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe feels let down but still has a flicker of determination."
+      },
+      {
+        "question": "What lesson does Abuela want Zoe to learn?",
+        "options": [
+          "Mistakes can teach you what to do better next time.",
+          "Beans are hard to grow.",
+          "You should never do experiments.",
+          "Always water plants every day."
+        ],
+        "correctIndex": 0,
+        "explanation": "Abuela says the experiment is not ruined; it taught Zoe something."
+      },
+      {
+        "question": "What does Zoe decide to do at the end of the chapter?",
+        "options": [
+          "Quit the science fair",
+          "Start again with a new, fair experiment",
+          "Ask Brandon for help",
+          "Water the closet plants twice"
+        ],
+        "correctIndex": 1,
+        "explanation": "She writes ATTEMPT #2 and plans to plant new seeds tonight."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 3,
+    "recap": "Zoe plants bean seeds in nine cups and puts three in the sun, three in the shade, and three in a dark closet. She plans to water them when they look dry, even though Abuela hints she should give each group the same amount."
+  },
+
+  // ── NEW ── zoe-beans-4
+  {
+    "id": "zoe-beans-4",
+    "title": "Zoe and the Bean Plant Project · Ch. 4: Starting Over",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 377,
+    "readTimeMin": 3,
+    "text": "That night, Zoe planted nine new seeds. This time, she was careful about everything.\n\nShe used the same kind of seeds and the same soil. She picked cups that were exactly the same size. Then she took a measuring cup from the kitchen and put a small sticky note on the counter: ¼ CUP EVERY MORNING. At breakfast each day, before she even brushed her teeth, she poured exactly a quarter cup of water into every cup, no more and no less.\n\n\"That is how you keep things fair,\" she told Mateo over video chat. \"Only the sunlight changes.\"\n\nEach afternoon, she measured the sprouts and added the numbers to her data table. On Day 3, the first beans broke through. By Day 7, the sunny cups had **sturdy**, dark green leaves. The shady plants were a little shorter. And the closet plants were stretching again, tall and pale, like they were searching for light.\n\nOn the same Thursday, Zoe noticed Brandon sitting alone at lunch with his robot on the table. Its arm was stuck, and he looked close to tears.\n\n\"The gears are **jammed**,\" he said without looking up. \"The fair is in four days, and I cannot get it to move.\"\n\nZoe **hesitated**. This was the boy who had called her project boring. But she remembered how it felt when she thought her own experiment had failed. \"Can I look?\" she asked.\n\nShe studied the robot. A small gear was **wedged** against a plastic piece. Zoe thought about what she had learned in her own project: change one thing at a time. \"Try loosening this one screw,\" she suggested, \"and leave everything else alone.\"\n\nBrandon turned the screw a quarter of a turn. The arm swung freely and picked up a pencil with a little click.\n\n\"It works!\" he shouted. Then he looked at Zoe, surprised. \"Thanks. I thought you would be mad at me.\"\n\n\"A little,\" Zoe admitted. \"But the robot is cool.\"\n\nBrandon grinned **sheepishly**. \"Your plants look pretty cool too.\"\n\nBy the end of Day 10, Zoe had finished her last measurement. She had ten days of data in neat rows, and she was ready to make a graph. She could not wait to find out what the numbers would say.",
+    "vocabulary": [
+      {
+        "word": "sturdy",
+        "definition": "Strong and not easily broken.",
+        "example": "The sturdy table held all the books."
+      },
+      {
+        "word": "jammed",
+        "definition": "Stuck so that it cannot move.",
+        "example": "The door was jammed shut."
+      },
+      {
+        "word": "hesitated",
+        "definition": "Paused for a moment before doing something.",
+        "example": "He hesitated before jumping into the cold pool."
+      },
+      {
+        "word": "wedged",
+        "definition": "Pushed tightly into a small space.",
+        "example": "The ball was wedged under the couch."
+      },
+      {
+        "word": "sheepishly",
+        "definition": "In a shy or embarrassed way.",
+        "example": "He sheepishly admitted he had eaten the last cookie."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Zoe do differently in her second experiment?",
+        "options": [
+          "She waters every cup with exactly the same amount each morning.",
+          "She plants fewer seeds.",
+          "She moves all the cups to the closet.",
+          "She skips the data table."
+        ],
+        "correctIndex": 0,
+        "explanation": "She pours a quarter cup into every cup, so that only the sunlight changes."
+      },
+      {
+        "question": "Why does Zoe hesitate before helping Brandon?",
+        "options": [
+          "She does not know how robots work.",
+          "He had called her project boring.",
+          "She is late for class.",
+          "She wants to win."
+        ],
+        "correctIndex": 1,
+        "explanation": "The text says Brandon was the boy who called her project boring."
+      },
+      {
+        "question": "What does the word \"sheepishly\" suggest about how Brandon feels?",
+        "options": [
+          "Proud and loud",
+          "Shy and a little embarrassed",
+          "Angry",
+          "Sleepy"
+        ],
+        "correctIndex": 1,
+        "explanation": "He grins in a shy way because he had made fun of her."
+      },
+      {
+        "question": "How does Zoe’s lesson from her experiment help her fix Brandon’s robot?",
+        "options": [
+          "She remembers to change one thing at a time.",
+          "She remembers how to water plants.",
+          "She remembers a lemon battery.",
+          "She remembers to measure in inches."
+        ],
+        "correctIndex": 0,
+        "explanation": "She tells him to loosen only one screw and leave everything else alone."
+      },
+      {
+        "question": "What does Zoe do at the end of this chapter?",
+        "options": [
+          "She throws away her notebook.",
+          "She finishes measuring and gets ready to make a graph.",
+          "She starts a new experiment.",
+          "She gives up."
+        ],
+        "correctIndex": 1,
+        "explanation": "She has ten days of data and is ready to graph them."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 4,
+    "recap": "Zoe’s first test goes badly. The sunny plants wilt because she watered each group differently, so she changed two things at once. With Abuela’s encouragement, she decides to start over with a fair test."
+  },
+
+  // ── NEW ── zoe-beans-5
+  {
+    "id": "zoe-beans-5",
+    "title": "Zoe and the Bean Plant Project · Ch. 5: Science Fair Day",
+    "topic": "fiction",
+    "coverEmoji": "🌱",
+    "coverColor": "#bef264",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 417,
+    "readTimeMin": 3,
+    "text": "On the morning of the science fair, the school gym was full of trifold boards, blinking lights, and the smell of baking soda from three different volcanoes.\n\nZoe set up her display on a long table. At the top of her board was her question. Below it were her hypothesis, her materials, her steps, and her data table. In the center, she had taped a graph with three bars, one for each group of plants. Beside it she placed her real bean plants in their paper cups.\n\nThe graph showed the **average** height of the plants on Day 10:\n\n- Sun: 11 centimeters\n- Shade: 9 centimeters\n- Dark closet: 16 centimeters\n\nAt first glance, the closet plants looked like the winners. But Zoe had taped a photograph beside the graph, and the plants themselves told a different story. The closet plants were tall but pale and floppy. The sunny plants were shorter but thick, green, and strong.\n\nSoon, two **judges** stopped at her table. One was a woman in a blue jacket, and the other was Mr. Patel.\n\n\"Tell us about your experiment,\" said the woman.\n\nZoe took a breath. \"I asked how the amount of sunlight changes how fast bean seeds grow. I thought the sunny plants would grow tallest. But the closet plants grew tallest. They were pale and weak, though. I think they **stretched** because they were searching for light. The sunny plants were sturdier.\"\n\n\"Interesting,\" said the woman. \"So your hypothesis was not completely right.\"\n\n\"No,\" said Zoe. \"But that is okay. I learned more because I was wrong.\" She explained her mistake from the first try, and how she started over with a fair test, giving every cup exactly the same water. \"Now I know that taller does not always mean healthier.\"\n\nThe judges exchanged a look and smiled. \"That is a very **honest** **conclusion**,\" said the woman.\n\nAt the end of the day, the principal handed out ribbons. Brandon won Best Design for his robot, which picked up pencils without a single jam. He gave Zoe a thumbs-up across the gym.\n\nThen the principal announced the final prize. \"Best Scientific Thinking goes to Zoe Rivera for 'Does Sunlight Matter?'\"\n\nZoe froze. Then Abuela Rosa, standing in the back with her camera, started clapping so loudly that everyone turned around.\n\nZoe held the ribbon in both hands. The prize felt wonderful. But what she was proudest of was something else. She had made a mistake, tried again, and learned the truth.",
+    "vocabulary": [
+      {
+        "word": "average",
+        "definition": "The number you get by adding amounts together and dividing by how many there are.",
+        "example": "The average of 2, 4, and 6 is 4."
+      },
+      {
+        "word": "judges",
+        "definition": "People who decide who wins a contest.",
+        "example": "The judges chose the best science project."
+      },
+      {
+        "word": "honest",
+        "definition": "Truthful; not hiding or changing facts.",
+        "example": "It is honest to say when you made a mistake."
+      },
+      {
+        "word": "conclusion",
+        "definition": "What you decide after thinking about the facts and evidence.",
+        "example": "Her conclusion was that sunlight helps beans grow strong."
+      },
+      {
+        "word": "stretched",
+        "definition": "Grew longer or reached out farther.",
+        "example": "The plant stretched toward the window."
+      }
+    ],
+    "questions": [
+      {
+        "question": "According to the data, which group of plants grew tallest on Day 10?",
+        "options": [
+          "Sun",
+          "Shade",
+          "Dark closet",
+          "They were all the same."
+        ],
+        "correctIndex": 2,
+        "explanation": "The graph says the closet plants averaged 16 centimeters."
+      },
+      {
+        "question": "Why does Zoe say, \"Taller does not always mean healthier\"?",
+        "options": [
+          "The closet plants were tall but pale and weak.",
+          "The sunny plants were taller.",
+          "The shade plants did not grow.",
+          "The plants were all sick."
+        ],
+        "correctIndex": 0,
+        "explanation": "She noticed the tallest plants were thin and floppy, while the shorter sunny plants were sturdy."
+      },
+      {
+        "question": "What does the word \"conclusion\" mean in \"a very honest conclusion\"?",
+        "options": [
+          "What you decide after thinking about the evidence",
+          "The very first step",
+          "A kind of ribbon",
+          "A decoration"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe explained what her data showed, even though it did not match her hypothesis."
+      },
+      {
+        "question": "Which sentence best states the theme of the whole story?",
+        "options": [
+          "Mistakes can help you learn and do better when you try again.",
+          "Bigger projects always win.",
+          "Plants do not need water.",
+          "Robots are better than plants."
+        ],
+        "correctIndex": 0,
+        "explanation": "Zoe learns from her first failed experiment and ends up proud of her honest work."
+      },
+      {
+        "question": "How does Zoe’s relationship with Brandon change during the story?",
+        "options": [
+          "They stay enemies.",
+          "He teases her at first, but she helps him, and they become friendly.",
+          "He wins and she gives up.",
+          "They do the project together."
+        ],
+        "correctIndex": 1,
+        "explanation": "Brandon laughs at her idea at first, then thanks her and gives her a thumbs-up at the fair."
+      }
+    ],
+    "book": "zoe-beans",
+    "chapter": 5,
+    "recap": "Zoe starts over with a fair test and waters every cup with exactly the same amount. She measures her plants for ten days and also helps Brandon fix his stuck robot arm."
+  },
+
+  // ── NEW ── hurricanes-1
+  {
+    "id": "hurricanes-1",
+    "title": "Hurricane Science · Ch. 1: How a Storm Is Born",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 364,
+    "readTimeMin": 2,
+    "text": "Every year, from June 1 to November 30, people in Florida keep an eye on the ocean. This time of year is called **hurricane** season. A hurricane is a huge, spinning storm with powerful winds and heavy rain. But how does such a giant storm get started?\n\nIt begins over warm ocean water. Hurricanes need water that is at least about 80 degrees Fahrenheit. The warm water heats the air just above it, and the heated air also fills with water **vapor**, which is water in the form of a gas. Warm, damp air is lighter than cool air, so it rises.\n\nAs the air rises, it cools, and the water vapor turns back into tiny drops. These drops form clouds and thunderstorms. Meanwhile, the warm air that rose leaves an empty space near the ocean's surface. More warm, damp air rushes in to take its place, and then that air rises too. This keeps happening again and again, like an engine that is fueled by warm water.\n\nBecause Earth is spinning, the winds do not rush straight into the middle. They curve and begin to swirl. At first, the swirl may be small and weak. Many Atlantic hurricanes begin as a **cluster** of thunderstorms moving off the coast of Africa.\n\nScientists use names for the stages of a growing storm:\n\n1. A tropical depression has winds up to 38 miles per hour.\n2. A tropical storm has winds from 39 to 73 miles per hour. At this point, the storm gets a name, such as Ana, Bill, or Claudette.\n3. A hurricane has winds of 74 miles per hour or more.\n\nThe names come from lists made ahead of time. They go in **alphabetical** order, and the lists alternate between girls' and boys' names. Naming storms makes it easier for people to talk about them and stay safe.\n\nNot every tropical storm becomes a hurricane. The storm needs warm water, damp air, and light winds high above it. If the **conditions** change, the storm can fade away.\n\nIn the next chapters, you will learn what a hurricane looks like from the inside, how scientists measure its strength, and how families can get ready.",
+    "vocabulary": [
+      {
+        "word": "hurricane",
+        "definition": "A huge, spinning storm with winds of at least 74 miles per hour.",
+        "example": "The hurricane brought strong winds and heavy rain."
+      },
+      {
+        "word": "vapor",
+        "definition": "Water in the form of a gas, such as steam.",
+        "example": "Water vapor rose from the hot soup."
+      },
+      {
+        "word": "cluster",
+        "definition": "A group of things close together.",
+        "example": "A cluster of grapes hung from the vine."
+      },
+      {
+        "word": "alphabetical",
+        "definition": "Arranged in the order of the letters of the alphabet.",
+        "example": "The books were in alphabetical order."
+      },
+      {
+        "word": "conditions",
+        "definition": "The weather or situation at a certain time.",
+        "example": "The conditions were perfect for a picnic."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do hurricanes need in order to form?",
+        "options": [
+          "Warm ocean water",
+          "Cold, dry air",
+          "Mountains",
+          "Snow"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter says hurricanes begin over ocean water that is at least about 80 degrees."
+      },
+      {
+        "question": "Why does warm, damp air rise?",
+        "options": [
+          "It is lighter than cool air.",
+          "It is heavier than cool air.",
+          "The wind pushes it up.",
+          "The clouds pull it up."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains that warm, damp air is lighter than cool air, so it rises."
+      },
+      {
+        "question": "Which list shows the stages of a growing storm in the correct order?",
+        "options": [
+          "Hurricane, tropical storm, tropical depression",
+          "Tropical depression, tropical storm, hurricane",
+          "Tropical storm, hurricane, tropical depression",
+          "Tropical storm, tropical depression, hurricane"
+        ],
+        "correctIndex": 1,
+        "explanation": "Wind speed increases from tropical depression to tropical storm to hurricane."
+      },
+      {
+        "question": "What does the word \"cluster\" mean in \"a cluster of thunderstorms\"?",
+        "options": [
+          "A single large storm",
+          "A group of things close together",
+          "A kind of cloud",
+          "A strong wind"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many thunderstorms are gathered together in a group."
+      },
+      {
+        "question": "How is this chapter mostly organized?",
+        "options": [
+          "It explains how a hurricane forms, step by step.",
+          "It compares two storms.",
+          "It tells a story about one family.",
+          "It lists the names of every hurricane."
+        ],
+        "correctIndex": 0,
+        "explanation": "The author explains the cause and the stages as the storm forms."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 1
+  },
+
+  // ── NEW ── hurricanes-2
+  {
+    "id": "hurricanes-2",
+    "title": "Hurricane Science · Ch. 2: Inside the Storm",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 359,
+    "readTimeMin": 2,
+    "text": "Imagine you could float high above a hurricane and look down. You would see a giant white pinwheel spinning slowly over the ocean. Some hurricanes are hundreds of miles wide, large enough to cover most of the state of Florida.\n\nIn the very center of the pinwheel is a round, quiet area called the **eye**. In the eye, the winds are light, the sky may be partly clear, and the air feels calm. The eye is usually about 20 to 40 miles across. A person standing in the eye might think that the storm is over, but that would be a mistake. The other half of the storm is still coming.\n\nAround the eye is a thick ring of tall thunderstorm clouds called the **eyewall**. This is the most dangerous part of the hurricane. The strongest winds and the heaviest rain are found here. When a hurricane's eyewall moves over land, the wind can tear off roofs, snap trees, and knock down power lines.\n\nFarther out, long, curved bands of clouds called **rainbands** spiral around the center. Each rainband brings bursts of rain and gusty winds. Between the bands, the weather might calm down for a short time before the next one arrives.\n\nThe hurricane's winds are not the only danger. Water can be even more harmful. A strong hurricane pushes the ocean toward the shore. This rise of seawater is called a storm **surge**. A storm surge can flood streets and homes near the coast, sometimes miles **inland**. It is often the most dangerous part of a hurricane.\n\nA hurricane may also bring heavy rain, which causes flooding far away from the coast. Some hurricanes drop more than a foot of rain in a single day. Hurricanes can even spin off tornadoes.\n\nThe hurricane moves across the ocean like a spinning top that is slowly traveling. Most hurricanes move at about the speed of a bicycle. Because they move so slowly, a storm may take a day or more to pass over a town.\n\nKnowing the parts of a hurricane helps people understand why officials ask coastal families to leave when a big storm is on the way.",
+    "vocabulary": [
+      {
+        "word": "eye",
+        "definition": "The calm center of a hurricane.",
+        "example": "The sky cleared in the eye of the storm."
+      },
+      {
+        "word": "eyewall",
+        "definition": "The ring of strong storms around the eye of a hurricane.",
+        "example": "The eyewall had the strongest winds."
+      },
+      {
+        "word": "rainbands",
+        "definition": "Long, curved lines of clouds and rain that spiral around a hurricane.",
+        "example": "The first rainbands reached the coast at noon."
+      },
+      {
+        "word": "surge",
+        "definition": "A sudden, powerful rise or rush.",
+        "example": "A surge of water flooded the street."
+      },
+      {
+        "word": "inland",
+        "definition": "Away from the coast, toward the middle of the land.",
+        "example": "The storm moved inland and weakened."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the eye of a hurricane like?",
+        "options": [
+          "It has the strongest winds.",
+          "It is a calm, quiet area at the center.",
+          "It is the rainiest part.",
+          "It is the edge of the storm."
+        ],
+        "correctIndex": 1,
+        "explanation": "The chapter says winds are light and the air is calm in the eye."
+      },
+      {
+        "question": "Why would it be a mistake to think the storm is over while you are in the eye?",
+        "options": [
+          "The eye is the largest part.",
+          "The dangerous eyewall will arrive from the other side.",
+          "The eye is full of rain.",
+          "The eye lasts for days."
+        ],
+        "correctIndex": 1,
+        "explanation": "The other half of the storm, including the eyewall, is still coming."
+      },
+      {
+        "question": "What is a storm surge?",
+        "options": [
+          "A rise of seawater pushed toward the shore by the storm",
+          "A kind of thunderstorm",
+          "A strong wind in the eye",
+          "A type of tornado"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author defines it as the rise of seawater that a strong hurricane pushes toward land."
+      },
+      {
+        "question": "What does the word \"inland\" mean in this chapter?",
+        "options": [
+          "Under the water",
+          "Farther away from the coast",
+          "Near the beach",
+          "High in the sky"
+        ],
+        "correctIndex": 1,
+        "explanation": "The surge can flood places miles from the coast."
+      },
+      {
+        "question": "Why does the author compare a hurricane to a pinwheel and a spinning top?",
+        "options": [
+          "To help readers picture the storm’s shape and movement",
+          "To show that hurricanes are toys",
+          "To prove that hurricanes are harmless",
+          "To list the parts of a toy"
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparisons make it easier to imagine how a hurricane spins and travels."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 2,
+    "recap": "Hurricanes form over warm ocean water, where warm, damp air rises and keeps drawing in more air. The spinning storms grow from a tropical depression to a tropical storm, and become a hurricane when their winds reach 74 miles per hour."
+  },
+
+  // ── NEW ── hurricanes-3
+  {
+    "id": "hurricanes-3",
+    "title": "Hurricane Science · Ch. 3: Measuring a Hurricane",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 350,
+    "readTimeMin": 2,
+    "text": "When a storm is on the way, people want to know one thing: How strong is it? To answer, scientists use a tool called the Saffir-Simpson Hurricane Wind Scale. It was created in the 1970s by an engineer named Herbert Saffir and a **meteorologist** named Robert Simpson. A meteorologist is a scientist who studies weather.\n\nThe scale sorts hurricanes into five **categories**. The category depends only on how fast the winds are blowing. A higher number means stronger winds and greater damage.\n\n- Category 1: 74 to 95 miles per hour. Some damage is likely, such as broken tree branches.\n- Category 2: 96 to 110 miles per hour. Roofs, doors, and windows can be damaged, and many trees fall.\n- Category 3: 111 to 129 miles per hour. Serious damage. Power may be out for days or weeks.\n- Category 4: 130 to 156 miles per hour. Severe damage. Entire roofs and walls may fail.\n- Category 5: 157 miles per hour or more. **Catastrophic** damage. Many homes are destroyed.\n\nHurricanes of Category 3, 4, and 5 are called major hurricanes, because they can cause so much destruction.\n\nTo picture how fast that is, remember that cars on a highway go about 70 miles per hour. A Category 5 hurricane has winds more than twice that fast.\n\nThe scale has an important limit. It measures wind only. It does not measure rain or storm surge, even though those can be the most dangerous parts. A Category 1 hurricane that **stalls** over a city can still drop huge amounts of rain and cause deadly floods. That is why **forecasters** give warnings about water, as well as wind.\n\nStorms change too. A hurricane can strengthen quickly over warm water, and it can weaken when it moves over land or cooler water. This is why forecasters check the winds again and again, and why the category you hear on the news can change from morning to night.\n\nA category number is useful, but it is only one piece of information. To stay safe, families need to pay attention to the whole forecast.",
+    "vocabulary": [
+      {
+        "word": "meteorologist",
+        "definition": "A scientist who studies weather.",
+        "example": "The meteorologist explained why it would rain."
+      },
+      {
+        "word": "categories",
+        "definition": "Groups that things are sorted into.",
+        "example": "The library sorts books into categories."
+      },
+      {
+        "word": "catastrophic",
+        "definition": "Causing great damage or harm.",
+        "example": "The flood was catastrophic for the town."
+      },
+      {
+        "word": "stalls",
+        "definition": "Stops moving or makes very little progress.",
+        "example": "The storm stalls over the coast and keeps raining."
+      },
+      {
+        "word": "forecasters",
+        "definition": "People who predict what the weather will be.",
+        "example": "Forecasters said a storm was coming."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does the Saffir-Simpson scale measure?",
+        "options": [
+          "Rainfall",
+          "Wind speed",
+          "Storm surge",
+          "The size of the eye"
+        ],
+        "correctIndex": 1,
+        "explanation": "The chapter says the category depends only on wind speed."
+      },
+      {
+        "question": "Which category begins at 111 miles per hour?",
+        "options": [
+          "Category 2",
+          "Category 3",
+          "Category 4",
+          "Category 5"
+        ],
+        "correctIndex": 1,
+        "explanation": "Category 3 ranges from 111 to 129 miles per hour."
+      },
+      {
+        "question": "Why does the author say the scale has \"an important limit\"?",
+        "options": [
+          "It does not measure rain or storm surge, which can be very dangerous.",
+          "It does not have enough categories.",
+          "It only works in Florida.",
+          "It was made a long time ago."
+        ],
+        "correctIndex": 0,
+        "explanation": "A storm with lower winds can still cause deadly flooding."
+      },
+      {
+        "question": "What does the word \"catastrophic\" mean in Category 5?",
+        "options": [
+          "Slightly annoying",
+          "Causing very great damage",
+          "Quick and quiet",
+          "Cold and wet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many homes are destroyed in a Category 5 hurricane."
+      },
+      {
+        "question": "Why does the author compare a Category 5 hurricane to cars on a highway?",
+        "options": [
+          "To show how fast 157 miles per hour is",
+          "To give driving advice",
+          "To prove cars are dangerous",
+          "To compare roads and storms"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cars go about 70 mph, so the hurricane winds are more than twice as fast."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 3,
+    "recap": "A hurricane has a calm eye, a dangerous eyewall with the strongest winds, and rainbands that spiral around it. Storm surge, the rise of seawater pushed ashore, is often the most dangerous part."
+  },
+
+  // ── NEW ── hurricanes-4
+  {
+    "id": "hurricanes-4",
+    "title": "Hurricane Science · Ch. 4: Hurricane Hunters and Forecasts",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 343,
+    "readTimeMin": 2,
+    "text": "How do people know where a hurricane is going days before it arrives? The answer is a team of scientists, **satellites**, and some very brave pilots.\n\nWeather satellites orbit high above Earth. They take pictures of storms from space, and they watch clouds swirl across the ocean day and night. Satellites are the first to spot a storm starting far out at sea.\n\nBut pictures from above cannot show everything. To learn what is happening inside, scientists send in the Hurricane Hunters. These are special airplanes flown by crews from the National Oceanic and Atmospheric Administration (NOAA) and the Air Force Reserve. The planes fly right into the storm, through the eyewall, and into the calm eye. It can be a bumpy ride!\n\nThe planes carry tools that measure the wind, the air **pressure**, and the temperature. They also drop small devices called dropsondes. A **dropsonde** is a tube with a tiny parachute, and it measures the weather as it falls toward the ocean. Then it sends the measurements back to the plane by radio.\n\nAll of this information goes into powerful computers. The computers use the numbers to make forecast models, which are **predictions** of where the storm will travel. You may see a forecast map with a white \"cone\" on the news. The cone shows where the center of the storm is likely to go. But the cone is not the size of the storm. The wind and rain can reach far outside it, so people outside the cone can still be in danger.\n\nForecasters also use two important words. A hurricane watch means a hurricane is possible within about 48 hours. A hurricane warning means a hurricane is expected within about 36 hours. A watch means it is time to get ready, and a warning means it is time to finish getting ready and follow the advice of local officials.\n\nForecasts of a storm's path have become much more **accurate** over the years, thanks to better satellites, planes, and computers. Even so, storms can surprise us, so careful listening matters.",
+    "vocabulary": [
+      {
+        "word": "satellites",
+        "definition": "Machines that circle Earth and send back information.",
+        "example": "Satellites take pictures of the weather from space."
+      },
+      {
+        "word": "pressure",
+        "definition": "The force of air pressing on things around it.",
+        "example": "Air pressure drops when a storm is coming."
+      },
+      {
+        "word": "dropsonde",
+        "definition": "A weather tool dropped from a plane that measures the storm and sends back data.",
+        "example": "The dropsonde fell through the storm on a tiny parachute."
+      },
+      {
+        "word": "predictions",
+        "definition": "Statements about what will happen in the future.",
+        "example": "Her predictions about the weather were right."
+      },
+      {
+        "word": "accurate",
+        "definition": "Correct and free from mistakes.",
+        "example": "The map was accurate and led us straight to the park."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do the Hurricane Hunters do?",
+        "options": [
+          "They fly planes into hurricanes to measure the storm.",
+          "They chase storms in cars.",
+          "They name the storms.",
+          "They move storms away from land."
+        ],
+        "correctIndex": 0,
+        "explanation": "The planes fly through the eyewall and the eye, using tools to measure wind, pressure, and temperature."
+      },
+      {
+        "question": "What does the \"cone\" on a forecast map show?",
+        "options": [
+          "Where the center of the storm is likely to go",
+          "How wide the storm is",
+          "Where the rain will fall",
+          "Where the hurricane began"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the cone is not the size of the storm; it shows the likely path of the center."
+      },
+      {
+        "question": "What is the difference between a watch and a warning?",
+        "options": [
+          "A watch means a hurricane is possible; a warning means it is expected soon.",
+          "A watch is stronger than a warning.",
+          "They mean the same thing.",
+          "A watch is for rain and a warning is for wind."
+        ],
+        "correctIndex": 0,
+        "explanation": "A watch is about 48 hours away; a warning is about 36 hours away."
+      },
+      {
+        "question": "What does the word \"accurate\" mean in this chapter?",
+        "options": [
+          "Correct and free from mistakes",
+          "Strong and loud",
+          "Very fast",
+          "Hard to read"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modern forecasts of the path are right more often than older ones."
+      },
+      {
+        "question": "What is the main purpose of this chapter?",
+        "options": [
+          "To explain how scientists track and forecast hurricanes",
+          "To argue that hurricanes are not dangerous",
+          "To tell the story of one hurricane",
+          "To teach how to build a weather satellite"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes satellites, planes, computers, and forecast terms."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 4,
+    "recap": "The Saffir-Simpson scale sorts hurricanes into five categories by wind speed, but it does not measure rain or storm surge. Hurricanes can strengthen or weaken quickly, so forecasters keep checking the storm."
+  },
+
+  // ── NEW ── hurricanes-5
+  {
+    "id": "hurricanes-5",
+    "title": "Hurricane Science · Ch. 5: Getting Ready",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#93c5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "Hurricanes are powerful, but knowledge and planning can keep families safe. The best time to get ready is before the storm is on the news. Here is what experts recommend.\n\nFirst, make a family plan. Talk about where you would go if you had to leave your home, how you would stay in touch, and who would take care of pets. Find out if your home is in an **evacuation** zone. An evacuation zone is an area that officials may ask people to leave when a storm is coming, because of the risk of flooding from storm surge. If officials say to leave, the safest choice is to go.\n\nSecond, build an **emergency** kit. Pack the **supplies** you would need if the power goes out and stores are closed:\n\n- Water: at least one gallon per person per day, for three days or more\n- Food that will not spoil, such as canned food and granola bars\n- A flashlight and extra batteries\n- A first-aid kit and any medicines\n- A battery-powered radio\n- Copies of important papers in a waterproof bag\n\nThird, prepare your home. Bring in or tie down anything outside that could blow away, such as chairs and trash cans. If you have windows, cover them with hurricane shutters or boards as officials recommend.\n\nAfter the storm passes, be careful. Stay away from downed power lines and anything touching them. Never drive or walk through floodwater. Just a foot of moving water can float a car, and the water may hide dangers. A popular saying reminds people: \"Turn around, don't drown.\" If you use a **generator** for power, always keep it outside, far from windows, because the fumes can be deadly indoors.\n\nMost important, listen to local officials and stay calm. Remember that houses can be repaired, but people cannot be replaced.\n\nHurricanes are a part of life along the coast, but they do not have to be a surprise. Understanding how they form, how they are measured, and how they are tracked helps everyone make smart choices. With a plan, a kit, and good information, a family can face the season with **confidence**.",
+    "vocabulary": [
+      {
+        "word": "evacuation",
+        "definition": "Leaving a dangerous place to go somewhere safe.",
+        "example": "The evacuation began as soon as the storm was announced."
+      },
+      {
+        "word": "emergency",
+        "definition": "A sudden, serious situation that needs quick action.",
+        "example": "The emergency kit was kept in the closet."
+      },
+      {
+        "word": "supplies",
+        "definition": "Things that are needed for a particular purpose.",
+        "example": "We packed supplies for the camping trip."
+      },
+      {
+        "word": "generator",
+        "definition": "A machine that makes electricity.",
+        "example": "The generator gave power to the house during the blackout."
+      },
+      {
+        "word": "confidence",
+        "definition": "A strong feeling that you can do something well.",
+        "example": "She spoke with confidence in front of the class."
+      }
+    ],
+    "questions": [
+      {
+        "question": "When does the author say is the best time to get ready for a hurricane?",
+        "options": [
+          "Before the storm is on the news",
+          "During the storm",
+          "After the storm passes",
+          "When the power goes out"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter begins, \"The best time to get ready is before the storm is on the news.\""
+      },
+      {
+        "question": "Which item is NOT listed in the emergency kit?",
+        "options": [
+          "A flashlight",
+          "Water for three days",
+          "A television",
+          "Copies of important papers"
+        ],
+        "correctIndex": 2,
+        "explanation": "The kit lists a battery-powered radio, not a television."
+      },
+      {
+        "question": "Why should you \"turn around, don't drown\"?",
+        "options": [
+          "Floodwater can be deeper and stronger than it looks and can hide dangers.",
+          "Floodwater is warm.",
+          "Cars are faster than water.",
+          "It saves gas."
+        ],
+        "correctIndex": 0,
+        "explanation": "Just a foot of moving water can float a car."
+      },
+      {
+        "question": "What does the word \"evacuation\" mean in this chapter?",
+        "options": [
+          "Leaving a dangerous place to go somewhere safer",
+          "A kind of storm",
+          "Packing a kit",
+          "Waiting at home"
+        ],
+        "correctIndex": 0,
+        "explanation": "Officials ask people in evacuation zones to leave because of flood risk."
+      },
+      {
+        "question": "Which statement best expresses the central idea of the whole book?",
+        "options": [
+          "Understanding hurricanes and being prepared helps families stay safe.",
+          "Hurricanes only happen in Florida.",
+          "Hurricane names are chosen alphabetically.",
+          "Satellites are the best weather tool."
+        ],
+        "correctIndex": 0,
+        "explanation": "The book explains how storms form, are measured, and are forecast, then shows how to prepare."
+      }
+    ],
+    "book": "hurricanes",
+    "chapter": 5,
+    "recap": "Satellites and Hurricane Hunter planes collect information, and computers use it to forecast a storm’s path. A watch means a hurricane is possible, and a warning means one is expected soon."
+  },
+
+  // ── NEW ── ember-dragon-1
+  {
+    "id": "ember-dragon-1",
+    "title": "Ember and the Cold Fire · Ch. 1: A Dragon Without Fire",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 394,
+    "readTimeMin": 3,
+    "text": "High in the Gray Mountains, where the clouds drifted like sleepy sheep, there lived a young dragon named Ember. She had shiny green scales, wings as wide as a sailboat's sails, and a tail that swished like a happy cat's. There was only one problem. Ember could not breathe fire.\n\nEvery dragon in the valley could do it. Her older brother Flare could light a campfire with a single sneeze. Her cousin Blaze could roast a whole **bushel** of chestnuts in the time it took to say \"supper.\" Even tiny Cinder, who was still learning to fly, could puff a perfect smoke ring.\n\nBut when Ember opened her mouth and tried, only a puff of cold, white mist came out. It floated in the air for a moment, sparkling like frost, and then it vanished.\n\n\"Cold breath,\" Flare **teased**. \"Maybe you are part snowman.\"\n\nThe other young dragons giggled. Ember's cheeks burned, and she felt as small as a pebble.\n\n\"Be kind,\" said her grandmother, Old Smoke, who watched from a ledge. She was the wisest dragon in the mountains, and her voice **rumbled** like faraway thunder. \"Every dragon grows in her own time.\"\n\n\"But the Midsummer Festival is in one week,\" Ember whispered. \"Every young dragon has to light the Great Torch in front of everyone. What if I cannot do it?\"\n\nOld Smoke did not answer right away. She only blinked her golden eyes slowly. \"Try again tomorrow,\" she said at last.\n\nThat evening, Ember flew down to the edge of the forest, where her best friend Pip lived. Pip was a field mouse the size of her claw. He wore a tiny red scarf and always carried a small stick that he called his sword.\n\n\"You look **glum**, Ember,\" Pip squeaked. \"Did your fire stay away again?\"\n\nEmber nodded. A single tear slid down her **snout** and froze on the ground like a tiny diamond.\n\nPip stared at it. \"Ember, look at that!\"\n\nBut Ember was too sad to look. She curled her tail around herself and watched the sun melt into the mountains, red and orange, like a dragon's breath that did not belong to her.\n\n\"I am a dragon without fire,\" she sighed. \"What good am I?\"\n\nPip had no answer. But he sat beside her until the first stars came out, because that is what good friends do.",
+    "vocabulary": [
+      {
+        "word": "bushel",
+        "definition": "A large basket or measure for fruit or grain.",
+        "example": "The farmer picked a bushel of apples."
+      },
+      {
+        "word": "teased",
+        "definition": "Made fun of someone in a playful or unkind way.",
+        "example": "His brother teased him about his messy hair."
+      },
+      {
+        "word": "rumbled",
+        "definition": "Made a deep, rolling sound.",
+        "example": "The thunder rumbled across the sky."
+      },
+      {
+        "word": "glum",
+        "definition": "Sad and quiet.",
+        "example": "He felt glum when the picnic was canceled."
+      },
+      {
+        "word": "snout",
+        "definition": "The long nose and mouth of an animal.",
+        "example": "The dog pushed its snout into the bag."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is Ember’s problem at the beginning of the story?",
+        "options": [
+          "She is afraid of flying.",
+          "She cannot breathe fire like the other dragons.",
+          "She has lost her friend Pip.",
+          "She does not like the mountains."
+        ],
+        "correctIndex": 1,
+        "explanation": "Only cold, white mist comes out when Ember tries to breathe fire."
+      },
+      {
+        "question": "Which sentence from the chapter contains a simile?",
+        "options": [
+          "\"Ember was a young dragon.\"",
+          "\"Her tail swished like a happy cat’s.\"",
+          "\"Pip was a field mouse.\"",
+          "\"Every dragon in the valley could do it.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "A simile compares two things using \"like\" or \"as.\""
+      },
+      {
+        "question": "What does the phrase \"felt as small as a pebble\" tell the reader about Ember?",
+        "options": [
+          "She is very short.",
+          "She feels embarrassed and unimportant.",
+          "She is playing with stones.",
+          "She wants to be a rock."
+        ],
+        "correctIndex": 1,
+        "explanation": "The comparison shows how tiny and ashamed she feels after being teased."
+      },
+      {
+        "question": "What is the meaning of \"glum\" in \"You look glum, Ember\"?",
+        "options": [
+          "Sad and quiet",
+          "Excited",
+          "Hungry",
+          "Sleepy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pip says this because Ember seems upset that her fire stayed away."
+      },
+      {
+        "question": "What detail does the author include that might be important later in the story?",
+        "options": [
+          "Ember’s cold breath sparkles like frost and a tear freezes into a diamond.",
+          "Pip wears a red scarf.",
+          "Flare can light a campfire with a sneeze.",
+          "Old Smoke has golden eyes."
+        ],
+        "correctIndex": 0,
+        "explanation": "The cold, frosty breath is unusual and may turn out to be useful."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 1
+  },
+
+  // ── NEW ── ember-dragon-2
+  {
+    "id": "ember-dragon-2",
+    "title": "Ember and the Cold Fire · Ch. 2: The Test of the Torch",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 398,
+    "readTimeMin": 3,
+    "text": "For six days, Ember practiced. Every morning she climbed to the highest rock, took the deepest breath she could, and pushed with all her might. And every morning, the same cold mist drifted out of her mouth and hung in the air like a tiny cloud.\n\nOn the sixth day, Pip sat on her nose to cheer her on. \"Pretend you are very, very angry,\" he suggested.\n\nEmber scrunched her face and imagined that someone had stepped on her favorite tail spike. Nothing happened but a **gust** of icy fog, and Pip sneezed.\n\n\"Maybe you should try to be happy instead?\" he asked, wiping his whiskers.\n\nShe tried that too. Still nothing but snow-colored mist. By evening, the grass beneath her feet was covered with sparkling frost.\n\nOn the seventh day, the Midsummer Festival began. The whole valley glowed with lanterns, and dragons gathered from every cave. At the center of the field stood the Great Torch, a pile of dry logs taller than a house. One by one, the young dragons stepped forward and set it **ablaze**.\n\nFlare went first. His fire roared out like a lion, and the logs **crackled** and sparked. The crowd cheered. Blaze went next, and his flames danced in curls of gold. Even tiny Cinder managed a bright little puff that made everyone clap.\n\nThen came Ember's turn. Her heart thumped like a drum. Her knees felt like jelly. Hundreds of eyes were fixed on her.\n\nShe stepped up to the torch and took a long, shaky breath. She closed her eyes and pushed with everything she had.\n\nOut came a whoosh of cold white mist. It swirled around the logs, and tiny **crystals** of ice sparkled on the wood. For a moment, nobody made a sound.\n\nThen someone laughed. Then someone else. Soon, the whole field was filled with giggles.\n\n\"She froze the torch!\" Flare shouted. \"Ember the Ice Dragon!\"\n\nEmber did not wait to hear any more. She spread her wings, leaped into the air, and flew away into the dark, with tears streaming down her face. Behind her, the sound of laughter **faded** like the glow of a dying ember, until all she could hear was the wind.\n\nDown in the field, Old Smoke watched her granddaughter go. She did not laugh. She was looking at the frost on the torch, and her golden eyes were thinking very hard.",
+    "vocabulary": [
+      {
+        "word": "gust",
+        "definition": "A sudden, strong rush of wind.",
+        "example": "A gust of wind blew the hat off his head."
+      },
+      {
+        "word": "ablaze",
+        "definition": "On fire; burning brightly.",
+        "example": "The sky was ablaze with the colors of the sunset."
+      },
+      {
+        "word": "crackled",
+        "definition": "Made short, sharp snapping sounds.",
+        "example": "The campfire crackled and popped."
+      },
+      {
+        "word": "crystals",
+        "definition": "Tiny, hard pieces with flat sides, such as ice or salt.",
+        "example": "Frost left crystals on the window."
+      },
+      {
+        "word": "faded",
+        "definition": "Slowly became weaker or less bright.",
+        "example": "The music faded as we walked away."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Ember fail at the Great Torch?",
+        "options": [
+          "She forgot the rules.",
+          "Only cold mist comes out when she tries to breathe fire.",
+          "The logs were wet.",
+          "She was late to the festival."
+        ],
+        "correctIndex": 1,
+        "explanation": "Her breath is cold, so it freezes the logs instead of lighting them."
+      },
+      {
+        "question": "What does \"Her knees felt like jelly\" show about Ember?",
+        "options": [
+          "She ate too much jelly.",
+          "She was very nervous.",
+          "She was tired from flying.",
+          "She was feeling cold."
+        ],
+        "correctIndex": 1,
+        "explanation": "The simile shows she felt shaky and scared."
+      },
+      {
+        "question": "What is the meaning of \"faded\" in \"the laughter faded like the glow of a dying ember\"?",
+        "options": [
+          "Became louder",
+          "Slowly became weaker until it was gone",
+          "Turned red",
+          "Started to rumble"
+        ],
+        "correctIndex": 1,
+        "explanation": "The sound of laughter grew softer as Ember flew farther away."
+      },
+      {
+        "question": "Which sentence best describes the mood at the end of the chapter?",
+        "options": [
+          "Joyful and proud",
+          "Sad and hopeful because Old Smoke is thinking hard",
+          "Funny and silly",
+          "Angry and loud"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ember is heartbroken, but Old Smoke’s thoughtful look hints that something good may happen."
+      },
+      {
+        "question": "How is the way Flare breathes fire different from the way Ember does?",
+        "options": [
+          "His fire roars like a lion, and her breath is cold mist.",
+          "His fire is cold, and hers is hot.",
+          "He has no fire, and she has lots.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 0,
+        "explanation": "Flare’s fire roared out, but Ember’s breath was a whoosh of cold mist."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 2,
+    "recap": "Ember is a young dragon who cannot breathe fire. Only cold, sparkling mist comes out. Her brother Flare teases her, and with the Midsummer Festival just one week away, she feels ashamed. Only her friend Pip, a field mouse, stays by her side."
+  },
+
+  // ── NEW ── ember-dragon-3
+  {
+    "id": "ember-dragon-3",
+    "title": "Ember and the Cold Fire · Ch. 3: Smoke on the Mountain",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 367,
+    "readTimeMin": 2,
+    "text": "Ember flew until her wings ached. At last she landed on a quiet **ledge** far from the valley and curled up, hiding her face under her tail. The night air was cool, and the stars blinked down like thousands of curious eyes.\n\n\"Ember?\" called a tiny voice. Pip had followed her. He had ridden the whole way on the back of an owl, which had not been his idea. \"I brought you something,\" he said, holding up a little acorn cup of berries.\n\nEmber **sniffled**. \"Everyone laughed at me, Pip.\"\n\n\"Not everyone,\" Pip said. \"I did not. Also, your grandmother did not.\"\n\nBefore Ember could answer, she smelled something strange on the wind. It was sharp and bitter, like burnt toast. She lifted her head. Far across the dark valley, a thin ribbon of orange glowed on the side of the mountain.\n\n\"Pip,\" she whispered. \"That is not a lantern.\"\n\n\"It looks like...\" Pip's whiskers trembled. \"It looks like a fire.\"\n\nIt was. During the festival, a spark from the Great Torch had drifted away on the breeze and landed in the dry grass of Hollow Wood. Now the flames were creeping from tree to tree, hungry and quick. Smoke curled up in thick gray ropes, and the sleepy night rang with the cries of frightened birds.\n\nEmber flapped back to the festival field as fast as she could. The dragons had spotted the **blaze**, too. They were already pouring out of the valley, roaring and flapping.\n\n\"Spray it with fire!\" shouted Flare.\n\n\"Fire will not help,\" Old Smoke said sadly, rising above the crowd. \"Fire only feeds fire. We would make it bigger.\"\n\n\"Then what do we do?\" cried Blaze.\n\nFor once, the clever grandmother had no answer. The dragons circled the forest, **helpless**, while the flames grew taller.\n\nEmber **hovered** at the edge of the group, her heart pounding. She looked at the fire, and then at the cold mist that was still curling from her nose. A small, strange idea sparked in her mind.\n\n\"Pip,\" she whispered, \"what if...\"\n\n\"What if what?\" asked Pip.\n\n\"What if my cold breath is not a mistake?\" Ember said slowly. \"What if it is exactly what we need?\"",
+    "vocabulary": [
+      {
+        "word": "ledge",
+        "definition": "A narrow shelf of rock that sticks out.",
+        "example": "The bird sat on a ledge high above the river."
+      },
+      {
+        "word": "sniffled",
+        "definition": "Breathed in through the nose with short sounds, as if crying.",
+        "example": "She sniffled and wiped her eyes."
+      },
+      {
+        "word": "blaze",
+        "definition": "A large, bright, and fierce fire.",
+        "example": "Firefighters rushed to put out the blaze."
+      },
+      {
+        "word": "helpless",
+        "definition": "Unable to do anything to fix a problem.",
+        "example": "He felt helpless as the boat drifted away."
+      },
+      {
+        "word": "hovered",
+        "definition": "Stayed in the air in one place.",
+        "example": "The hummingbird hovered near the flower."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did the forest fire start?",
+        "options": [
+          "A spark from the Great Torch drifted into dry grass in Hollow Wood.",
+          "Flare lit it on purpose.",
+          "Lightning struck the trees.",
+          "Pip knocked over a lantern."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says a spark drifted away on the breeze and landed in the dry grass."
+      },
+      {
+        "question": "Why does Old Smoke say fire will not help?",
+        "options": [
+          "The dragons are too tired.",
+          "Fire only feeds fire and would make it bigger.",
+          "The fire is too small to bother with.",
+          "The wind is too strong."
+        ],
+        "correctIndex": 1,
+        "explanation": "She explains that spraying fire would make the blaze larger."
+      },
+      {
+        "question": "What does the line \"the stars blinked down like thousands of curious eyes\" mean?",
+        "options": [
+          "The stars were real eyes.",
+          "The stars looked like watchful eyes.",
+          "The stars were falling.",
+          "The stars were loud."
+        ],
+        "correctIndex": 1,
+        "explanation": "The author compares the stars to eyes to make the night feel alive."
+      },
+      {
+        "question": "What does \"helpless\" mean in \"the dragons circled the forest, helpless\"?",
+        "options": [
+          "Unable to do anything about the problem",
+          "Happy to help",
+          "Very hungry",
+          "Very proud"
+        ],
+        "correctIndex": 0,
+        "explanation": "They cannot fight the fire with their own fire."
+      },
+      {
+        "question": "What question does the chapter end with?",
+        "options": [
+          "Whether Ember’s cold breath could be exactly what is needed",
+          "Whether Pip will return home",
+          "Whether Flare will win a prize",
+          "Whether the festival will be held next year"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ember asks, \"What if my cold breath is not a mistake?\""
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 3,
+    "recap": "At the Midsummer Festival, Ember tries to light the Great Torch, but her cold breath only frosts it. The other dragons laugh, and she flies away in tears. Her grandmother, Old Smoke, stays behind studying the frost."
+  },
+
+  // ── NEW ── ember-dragon-4
+  {
+    "id": "ember-dragon-4",
+    "title": "Ember and the Cold Fire · Ch. 4: The Biggest Breath",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 388,
+    "readTimeMin": 3,
+    "text": "Ember took a deep breath and flew toward the fire. Pip **clung** to her scarf like a tiny sailor in a storm.\n\n\"Ember, are you sure?\" he squeaked.\n\n\"No,\" said Ember honestly. \"But nobody else has a plan.\"\n\nThe closer she flew, the hotter the air became. It stung her eyes and made her scales feel like a baking pan. Under her wings, the trees of Hollow Wood glowed like a field of giant candles. Smoke rose up and tickled her throat, and for one second she wanted to turn around and fly home.\n\nThen she remembered the way Flare had laughed. She remembered how it felt to be the dragon who did not belong. She felt her old fear stir inside her like a cold stone.\n\n\"I can't,\" she gasped, hovering above the flames. \"What if it doesn't work? What if they laugh again?\"\n\nPip climbed to her ear. He was so small that she could hardly feel him, but his voice was loud and clear. \"Ember, listen. Last winter, when the lake froze, who skated on it first? Everyone was afraid to try. You were not. You are braver than you think.\"\n\nEmber closed her eyes. She thought about the frost on the grass, and the tear that had turned into a diamond, and the sparkling mist that had **dazzled** her on that very first day. She did not think about being a dragon without fire. She thought about being a dragon with something different.\n\n\"Hold on,\" she said.\n\nShe sucked in the biggest breath of her life, the kind that made her chest **swell** like a hot-air balloon. Then she opened her mouth wide and let it all out.\n\nA great white cloud poured from her jaws. It rolled down onto the trees like a blanket of snow. Where it touched the flames, the fire hissed and **sputtered**, and thick clouds of steam rose up. The flames shrank back, trembling, like animals that had been **scolded**.\n\n\"It is working!\" Pip shouted.\n\nEmber flew in a wide circle around the burning wood, breathing frost with all her strength. The air turned cool. Silver ice sparkled on every branch. And one by one, the orange glows went out.\n\nBelow her, the other dragons stopped flapping, and every one of them looked up. No one was laughing now.",
+    "vocabulary": [
+      {
+        "word": "clung",
+        "definition": "Held on tightly.",
+        "example": "The koala clung to the branch."
+      },
+      {
+        "word": "dazzled",
+        "definition": "Amazed and delighted by something bright or beautiful.",
+        "example": "The fireworks dazzled the crowd."
+      },
+      {
+        "word": "swell",
+        "definition": "To grow bigger or fuller.",
+        "example": "Her lungs swell when she takes a deep breath."
+      },
+      {
+        "word": "sputtered",
+        "definition": "Made weak, popping sounds, as if running out of power.",
+        "example": "The old engine sputtered and stopped."
+      },
+      {
+        "word": "scolded",
+        "definition": "Told off for doing something wrong.",
+        "example": "The puppy looked ashamed after it was scolded."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Ember feel like turning around?",
+        "options": [
+          "The air is hot, the smoke is in her throat, and she is afraid her plan will fail.",
+          "She forgot her scarf.",
+          "She wants to find Flare.",
+          "She is sleepy."
+        ],
+        "correctIndex": 0,
+        "explanation": "The heat and her fear that the others will laugh make her want to flee."
+      },
+      {
+        "question": "What does Pip say to help Ember feel braver?",
+        "options": [
+          "He reminds her that she was the first to skate on the frozen lake.",
+          "He offers her a prize.",
+          "He tells her he will do it instead.",
+          "He promises her fire."
+        ],
+        "correctIndex": 0,
+        "explanation": "Pip says she is braver than she thinks, and gives an example."
+      },
+      {
+        "question": "Which phrase is a metaphor or personification that shows the fire shrinking?",
+        "options": [
+          "\"The flames shrank back, trembling, like animals that had been scolded.\"",
+          "\"Smoke rose up.\"",
+          "\"Ember took a deep breath.\"",
+          "\"The air became hotter.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "The author compares the flames to scolded animals, as if they were alive."
+      },
+      {
+        "question": "What does \"dazzled\" mean in \"the sparkling mist that had dazzled her\"?",
+        "options": [
+          "Amazed her with its beauty",
+          "Frightened her",
+          "Bored her",
+          "Tired her out"
+        ],
+        "correctIndex": 0,
+        "explanation": "She had been amazed by the sparkling mist."
+      },
+      {
+        "question": "What changes in Ember between the start and the end of this chapter?",
+        "options": [
+          "She goes from feeling ashamed of her breath to using it bravely.",
+          "She learns to breathe fire.",
+          "She decides to leave the mountains.",
+          "She becomes angry at Pip."
+        ],
+        "correctIndex": 0,
+        "explanation": "With Pip’s encouragement, she stops seeing her difference as a flaw."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 4,
+    "recap": "A spark from the Great Torch has set Hollow Wood on fire. The dragons cannot fight it, because fire only feeds fire. Ember wonders whether her cold breath, which everyone laughed at, may be just what the forest needs."
+  },
+
+  // ── NEW ── ember-dragon-5
+  {
+    "id": "ember-dragon-5",
+    "title": "Ember and the Cold Fire · Ch. 5: Every Dragon’s Gift",
+    "topic": "fiction",
+    "coverEmoji": "🐉",
+    "coverColor": "#c4b5fd",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 429,
+    "readTimeMin": 3,
+    "text": "When the last glowing spark had gone out, Hollow Wood was silent. Ember landed on a **charred** rock, and all of her strength drained away like water from a leaky bucket. She was so tired that she could hardly lift her head.\n\nThe dragons landed around her in a wide circle. Nobody spoke. Flare stared at the frosty trees, and then at his sister. His mouth hung open.\n\nAt last, Old Smoke stepped forward. Her golden eyes shone. \"Ember,\" she said in her rumbling voice, \"when I saw the frost on the torch, I wondered. Long ago, when I was a young dragon, I heard a story about a dragon with cold breath. The old stories call it the Cold Fire. It is very **rare**. It only appears once in many **generations**.\"\n\n\"The Cold Fire?\" Ember repeated.\n\n\"Our fire can warm a cave, cook a meal, and light a torch,\" said her grandmother. \"But it can also destroy. Your breath can protect. Both gifts are important. A mountain needs both.\"\n\nFlare shuffled forward. His ears drooped, and his wings were tucked tightly against his sides. \"Ember,\" he **mumbled**, \"I am sorry. I laughed because I did not understand. I thought different meant wrong. You saved the whole forest.\"\n\n\"And the birds' nests,\" added Blaze.\n\n\"And my favorite berry patch,\" added Cinder.\n\nEmber felt her cheeks glow with warmth, though it was not from fire. \"Thank you,\" she said softly. \"But I did not do it alone. Pip helped. He reminded me to be brave.\"\n\nAll the dragons turned to look at the little mouse, who was sitting on Ember's snout, his chest puffed out. He gave a tiny bow, and the whole forest rang with cheers.\n\nThe next day, a new festival was held in the clearing, and this time it was held for Ember. The animals of Hollow Wood came out of hiding, and the squirrels brought acorns, and the owls sang. Old Smoke placed a crown of silver leaves on her granddaughter's head. Then Ember lit up the Great Torch in a way no one expected: she gave it a gentle breath, and the logs **glittered** with a thousand tiny crystals, like a tree full of stars.\n\nFrom that day on, whenever a wildfire flickered in the mountains, the dragons knew who to call. And whenever a young dragon felt different or left out, Ember would say the same thing: \"Your gift may not look like everyone else's. That does not mean it is not a gift.\"\n\nPip, of course, always agreed. He was her best friend.",
+    "vocabulary": [
+      {
+        "word": "charred",
+        "definition": "Burned black on the surface.",
+        "example": "The charred toast was too bitter to eat."
+      },
+      {
+        "word": "generations",
+        "definition": "Groups of people or animals born around the same time; the span between parents and children.",
+        "example": "The farm has belonged to the family for four generations."
+      },
+      {
+        "word": "rare",
+        "definition": "Not often found or seen.",
+        "example": "The rare bird was seen only twice this year."
+      },
+      {
+        "word": "mumbled",
+        "definition": "Spoke quietly and unclearly.",
+        "example": "He mumbled an apology."
+      },
+      {
+        "word": "glittered",
+        "definition": "Sparkled with small flashes of light.",
+        "example": "The snow glittered in the sunlight."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Old Smoke tell Ember about her cold breath?",
+        "options": [
+          "It is a rare gift called the Cold Fire.",
+          "It is a curse.",
+          "It is a mistake.",
+          "It will go away when she grows up."
+        ],
+        "correctIndex": 0,
+        "explanation": "Old Smoke says the old stories call it the Cold Fire, and it appears once in many generations."
+      },
+      {
+        "question": "Why does Flare apologize?",
+        "options": [
+          "He thought \"different\" meant \"wrong\" and now understands.",
+          "He lost the contest.",
+          "He wants to borrow Ember’s breath.",
+          "He is afraid of Old Smoke."
+        ],
+        "correctIndex": 0,
+        "explanation": "Flare says, \"I thought different meant wrong. You saved the whole forest.\""
+      },
+      {
+        "question": "What is the theme of this story?",
+        "options": [
+          "Being different can be a strength, and everyone has a special gift.",
+          "Fire is the strongest power.",
+          "Small animals should stay home.",
+          "You should never try new things."
+        ],
+        "correctIndex": 0,
+        "explanation": "Ember’s difference turns out to be what saves the forest."
+      },
+      {
+        "question": "What does the simile \"all of her strength drained away like water from a leaky bucket\" show?",
+        "options": [
+          "Ember was completely worn out.",
+          "Ember was thirsty.",
+          "Ember had a bucket.",
+          "Ember had hidden water."
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison shows how quickly and fully her energy was used up."
+      },
+      {
+        "question": "How do the other dragons’ feelings about Ember change from Chapter 1 to Chapter 5?",
+        "options": [
+          "They go from teasing her to thanking and honoring her.",
+          "They go from admiring her to ignoring her.",
+          "They stay the same.",
+          "They become afraid of her."
+        ],
+        "correctIndex": 0,
+        "explanation": "At first they laughed, but after she saves the forest they cheer for her."
+      }
+    ],
+    "book": "ember-dragon",
+    "chapter": 5,
+    "recap": "Ember takes a deep breath and flies over the burning forest. With Pip’s encouragement, she breathes out a huge cloud of frost that puts out the fire. The other dragons stop laughing."
+  },
+
+  // ── NEW ── mae-jemison-1
+  {
+    "id": "mae-jemison-1",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 1: A Girl Who Loved the Sky",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 387,
+    "readTimeMin": 3,
+    "text": "Mae Jemison was born on October 17, 1956, in Alabama. When she was a young child, her family moved to Chicago, Illinois. Her father, Charlie, worked as a roofer and carpenter. Her mother, Dorothy, was a teacher. Mae had an older brother and sister, and the family lived in a busy neighborhood on the city's south side.\n\nFrom a very early age, Mae was **curious** about everything. She loved to ask questions. Why is the sky blue? How do birds fly? What is a star made of? When she wanted to learn more, she went to the library. She read book after book about animals, rocks, dinosaurs, and space.\n\nAt night, Mae liked to look up at the stars. In a big city, the lights can make it hard to see the sky, but she searched for the brightest ones. She wondered what was out there, and whether someday people would travel among the stars.\n\nMae also loved to dance. She took lessons in ballet, jazz, and other styles, and she even performed on stage. Dance taught her to be **graceful** and to practice again and again until she got it right. She later said that both science and art were important to her. To Mae, they were not opposites. She believed that both come from imagination and **creativity**.\n\nWhen Mae was in school, she knew exactly what she wanted to be: a scientist. But not everyone around her thought that was a good idea. In the 1960s, there were few scientists who were girls, and even fewer who were African American girls. Some adults wondered why she did not choose something else. Mae did not let those words stop her. She felt strongly that her dreams were as important as anyone else's.\n\nHer parents helped her believe in herself. They **encouraged** her curiosity and told her she could achieve anything she worked for. In the evenings, her family talked about school and ideas, and they celebrated her good grades.\n\nLike many children in the 1960s, Mae was **fascinated** by the space race. She watched astronauts blast off on television, and she dreamed of going there herself. But in those years, all of the American astronauts were men. As she watched, she asked herself a question: Where were the women?\n\nThat question would help change her life.",
+    "vocabulary": [
+      {
+        "word": "curious",
+        "definition": "Eager to learn or know more about something.",
+        "example": "The curious boy asked many questions."
+      },
+      {
+        "word": "graceful",
+        "definition": "Moving in a smooth, beautiful way.",
+        "example": "The dancer was graceful and light on her feet."
+      },
+      {
+        "word": "creativity",
+        "definition": "The ability to think of new and imaginative ideas.",
+        "example": "Her creativity showed in her paintings."
+      },
+      {
+        "word": "encouraged",
+        "definition": "Gave someone hope, support, or confidence.",
+        "example": "Her teacher encouraged her to keep trying."
+      },
+      {
+        "word": "fascinated",
+        "definition": "Very interested in something.",
+        "example": "He was fascinated by the insects in the garden."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Mae Jemison’s curiosity, interests, and family support in her childhood shaped her dreams.",
+          "Chicago is a big city.",
+          "Dance is better than science.",
+          "Astronauts are always men."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes how her love of questions, learning, and the stars, and her parents’ support, shaped her dreams."
+      },
+      {
+        "question": "What did Mae do when she wanted to learn more?",
+        "options": [
+          "She went to the library and read many books.",
+          "She asked an astronaut.",
+          "She watched cartoons.",
+          "She waited until she was older."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she went to the library and read book after book."
+      },
+      {
+        "question": "The author says science and art were \"not opposites\" to Mae. What does this mean?",
+        "options": [
+          "Mae believed both science and art come from imagination and creativity.",
+          "Mae stopped dancing to study science.",
+          "Mae thought art was easy.",
+          "Mae did not like either."
+        ],
+        "correctIndex": 0,
+        "explanation": "She saw them as connected, not as competing choices."
+      },
+      {
+        "question": "What does the word \"encouraged\" mean in \"her parents encouraged her curiosity\"?",
+        "options": [
+          "Supported her and gave her confidence",
+          "Told her to stop",
+          "Ignored her",
+          "Corrected her"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her parents told her she could achieve anything she worked for."
+      },
+      {
+        "question": "Why does the author end the chapter with the question \"Where were the women?\"",
+        "options": [
+          "It shows that Mae noticed something unfair that she would later help change.",
+          "It means Mae was lost.",
+          "It is a joke.",
+          "It means women were not allowed to read."
+        ],
+        "correctIndex": 0,
+        "explanation": "All the American astronauts at that time were men, and Mae’s question points toward her future role."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 1
+  },
+
+  // ── NEW ── mae-jemison-2
+  {
+    "id": "mae-jemison-2",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 2: Stanford and Medical School",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 364,
+    "readTimeMin": 2,
+    "text": "Mae was an excellent student. She was so good that she finished high school early, and when she was only sixteen years old, she started college at Stanford University in California. That is two or three years younger than most students.\n\nAt Stanford, Mae studied chemical engineering. An **engineer** uses science and math to design and build things that solve problems. She also studied African and African American studies, because she wanted to understand the history and **cultures** of people around the world. She still found time to dance. She took part in dance groups and even helped to organize shows.\n\nCollege was not always easy. Mae was one of the very few African American women in her science classes, and sometimes she felt alone. A few teachers did not take her seriously, and she had to work harder to prove herself. But Mae kept going. She believed in herself, and she knew that the stars were waiting.\n\nMae **graduated** from Stanford in 1977. By then, she had decided to become a doctor. She felt that being a doctor was a way to help people directly and to use her knowledge of science for good. She **enrolled** at Cornell University Medical College in New York City, one of the best medical schools in the country.\n\nMedical school is hard, and students study for years. But Mae found ways to learn outside the classroom, too. While she was a student, she traveled to other countries to help people and study how doctors care for patients. She visited Cuba, Kenya, and Thailand. In Thailand, she worked in a camp that cared for people who had been forced to leave their homes. Each trip taught her something new about the world.\n\nIn 1981, Mae earned her medical **degree** and became Dr. Mae Jemison. She was twenty-four years old, and she had already traveled farther than many adults.\n\nMae's story shows something important. A dream is not just a wish. It takes years of learning, practice, and effort. Each step brings you closer to the next one. Mae's steps were taking her toward a very big goal, though she did not know yet exactly where they would lead.",
+    "vocabulary": [
+      {
+        "word": "engineer",
+        "definition": "A person who uses science and math to design and build things.",
+        "example": "The engineer designed a strong bridge."
+      },
+      {
+        "word": "cultures",
+        "definition": "The ways of life, beliefs, and traditions of groups of people.",
+        "example": "We learned about the cultures of many countries."
+      },
+      {
+        "word": "graduated",
+        "definition": "Finished a course of study at a school or college.",
+        "example": "She graduated from high school in June."
+      },
+      {
+        "word": "enrolled",
+        "definition": "Signed up to become a student.",
+        "example": "He enrolled in a swimming class."
+      },
+      {
+        "word": "degree",
+        "definition": "A title given by a college to someone who has finished their studies.",
+        "example": "She earned a degree in nursing."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How old was Mae when she started college?",
+        "options": [
+          "Sixteen",
+          "Eighteen",
+          "Twenty",
+          "Twenty-four"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she was only sixteen years old when she started at Stanford."
+      },
+      {
+        "question": "What is an engineer, according to the chapter?",
+        "options": [
+          "Someone who uses science and math to design and build things that solve problems",
+          "Someone who teaches dance",
+          "Someone who flies airplanes",
+          "Someone who cares for sick people"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author defines the word in the second paragraph."
+      },
+      {
+        "question": "Why did Mae decide to become a doctor?",
+        "options": [
+          "She wanted to help people directly and use science for good.",
+          "She was afraid of space.",
+          "Her teacher told her to.",
+          "She could not find any other job."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says being a doctor was a way to help people directly."
+      },
+      {
+        "question": "Which detail best shows that Mae did not give up when college was hard?",
+        "options": [
+          "\"But Mae kept going.\"",
+          "\"She took part in dance groups.\"",
+          "\"Stanford is in California.\"",
+          "\"She earned a degree in 1981.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "Even when she felt alone or was not taken seriously, she continued."
+      },
+      {
+        "question": "What is the author’s main message in the last paragraph?",
+        "options": [
+          "Dreams take years of learning, practice, and effort, one step at a time.",
+          "A wish is enough to reach your goal.",
+          "Travel is more important than school.",
+          "Doctors always become astronauts."
+        ],
+        "correctIndex": 0,
+        "explanation": "The author says that a dream is not just a wish and that each step brings you closer."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 2,
+    "recap": "Mae Jemison grew up in Chicago, curious about everything. She read about science at the library, loved the stars, and loved dancing. Her parents supported her dreams, even though few girls like her became scientists."
+  },
+
+  // ── NEW ── mae-jemison-3
+  {
+    "id": "mae-jemison-3",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 3: Doctor in West Africa",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 365,
+    "readTimeMin": 2,
+    "text": "After medical school, Dr. Jemison could have started a comfortable job at a hospital close to home. Instead, she chose an adventure. In 1983, she joined the Peace Corps, a United States program that sends **volunteers** to help people in other countries.\n\nThe Peace Corps sent Mae to West Africa. For about two years, she lived in two countries, Sierra Leone and Liberia. She worked as a medical officer, which means she was in charge of the health of the Peace Corps volunteers and the people who worked at the U.S. **Embassy** there. She treated everything from sore throats to serious illnesses. She also helped to create health programs and to train workers.\n\nThe work was not easy. Hospitals and clinics sometimes had few supplies, and she often had to solve problems quickly with what she had. In Mae's words, she learned to be creative and **resourceful**. The people she met also taught her a great deal about courage and kindness.\n\nWhile Mae was living in West Africa, something exciting happened in the United States. In June 1983, an astronaut named Sally Ride flew into space aboard the space shuttle Challenger. She was the first American woman to travel into space. A few months later, Guion Bluford became the first African American to fly in space.\n\nWhen Mae heard the news, her old dream rushed back. If other people had broken these **barriers**, then maybe she could, too. She had a long road behind her, and a lot of training ahead, but she had never been afraid of hard work.\n\nIn 1985, Mae returned to the United States and began working as a doctor in Los Angeles. She also started studying more engineering classes. She kept up her dancing, too. But in the back of her mind, one thought stayed with her. She wanted to become an astronaut.\n\nIn 1986, the nation was shocked and saddened when the space shuttle Challenger exploded shortly after launch, and the program paused its missions. Many people thought that space travel might be over for a while. But Mae decided that she still wanted to go. Once the shuttle program restarted, she knew it would be time to **apply**.",
+    "vocabulary": [
+      {
+        "word": "volunteers",
+        "definition": "People who help others without being paid.",
+        "example": "Volunteers helped clean up the park."
+      },
+      {
+        "word": "embassy",
+        "definition": "The offices of a country’s officials who live and work in another country.",
+        "example": "She went to the embassy to get her passport renewed."
+      },
+      {
+        "word": "resourceful",
+        "definition": "Good at finding ways to solve problems with what you have.",
+        "example": "The resourceful camper used a rock as a hammer."
+      },
+      {
+        "word": "barriers",
+        "definition": "Things that stand in the way and keep people from doing something.",
+        "example": "Language can be a barrier between people."
+      },
+      {
+        "word": "apply",
+        "definition": "To ask formally for a job or a place in a program.",
+        "example": "She decided to apply for the scholarship."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What was Mae’s job in the Peace Corps?",
+        "options": [
+          "Medical officer",
+          "Pilot",
+          "Teacher",
+          "Dancer"
+        ],
+        "correctIndex": 0,
+        "explanation": "She was in charge of the health of Peace Corps volunteers and embassy workers."
+      },
+      {
+        "question": "Why did news about Sally Ride and Guion Bluford matter to Mae?",
+        "options": [
+          "It reminded her that people like her were breaking barriers and made her dream feel possible.",
+          "It made her want to leave the Peace Corps at once.",
+          "It made her stop dancing.",
+          "It made her afraid of space."
+        ],
+        "correctIndex": 0,
+        "explanation": "She thought that if others had broken barriers, she could too."
+      },
+      {
+        "question": "What does the word \"resourceful\" mean in this chapter?",
+        "options": [
+          "Good at solving problems with what you have",
+          "Easily frightened",
+          "Very rich",
+          "Slow and careful"
+        ],
+        "correctIndex": 0,
+        "explanation": "She had few supplies and had to solve problems quickly."
+      },
+      {
+        "question": "How are the events in this chapter arranged?",
+        "options": [
+          "In time order, from 1983 to 1986",
+          "From largest to smallest",
+          "By comparing two countries",
+          "As a list of rules"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author uses dates such as 1983, 1985, and 1986 to tell what happened in order."
+      },
+      {
+        "question": "What can you tell about Mae from her reaction after the Challenger accident?",
+        "options": [
+          "She stayed determined and kept working toward her goal.",
+          "She gave up her dream.",
+          "She blamed other people.",
+          "She moved to another country."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she decided she still wanted to go and would apply when the program restarted."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 3,
+    "recap": "Mae started college at Stanford at only sixteen and studied chemical engineering. She later earned her medical degree at Cornell. Along the way, she traveled to other countries to learn and help people."
+  },
+
+  // ── NEW ── mae-jemison-4
+  {
+    "id": "mae-jemison-4",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 4: Becoming an Astronaut",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 329,
+    "readTimeMin": 2,
+    "text": "In 1987, NASA, the United States space agency, announced that it was looking for new astronauts. Mae sent in her **application**. About two thousand people from all over the country did the same.\n\nNASA looked closely at every person. Astronauts need excellent health, strong science and math skills, and the ability to stay calm in dangerous situations. They also need to work well on a team. After many **interviews** and tests, NASA chose only fifteen new astronauts. Dr. Mae Jemison was one of them.\n\nShe was thrilled. She was also the first African American woman ever chosen to train as an astronaut. She moved to Houston, Texas, to begin.\n\nTraining lasted for about a year, and it was tough. The new astronauts studied how the space shuttle works, from its engines to its computers. They learned about the stars, about Earth's weather, and about the human body in space. They practiced emergency plans, such as what to do if there was a fire or if they needed to leave the shuttle quickly.\n\nThey also trained their bodies. They learned how to survive in the water after a landing. They flew as passengers in T-38 jets, fast jets that gave them a feel for flying. And they practiced what it feels like to float. In space, there is almost no **gravity**, so everything seems to drift. To prepare, astronauts train in a large pool of water, and in airplanes that fly in special arcs to make people feel **weightless** for a short time.\n\nMae's training helped her to become a **mission** specialist. A mission specialist is an astronaut who does science experiments and handles the equipment in space. She worked with other astronauts, engineers, and scientists, and she helped to solve problems on the ground while she waited for her chance to fly.\n\nAfter her training, Mae waited several more years for a mission. Waiting was hard, but she kept learning and preparing. Her patience was about to pay off.",
+    "vocabulary": [
+      {
+        "word": "application",
+        "definition": "A formal request for a job or program, usually on paper.",
+        "example": "She filled out an application for the summer camp."
+      },
+      {
+        "word": "interviews",
+        "definition": "Meetings where someone asks you questions.",
+        "example": "The company held interviews for the new job."
+      },
+      {
+        "word": "gravity",
+        "definition": "The force that pulls things toward Earth.",
+        "example": "Gravity makes a ball fall to the ground."
+      },
+      {
+        "word": "weightless",
+        "definition": "Having no feeling of weight, as if floating.",
+        "example": "The astronauts felt weightless in space."
+      },
+      {
+        "word": "mission",
+        "definition": "An important job or task, often in space or for a special purpose.",
+        "example": "The mission was to study the moon."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How many new astronauts did NASA choose in 1987?",
+        "options": [
+          "Fifteen",
+          "Two thousand",
+          "Two",
+          "One hundred"
+        ],
+        "correctIndex": 0,
+        "explanation": "About two thousand people applied, but NASA chose only fifteen."
+      },
+      {
+        "question": "Why did Mae and the others train in a large pool of water?",
+        "options": [
+          "To practice what it feels like to float, since space has almost no gravity",
+          "To practice swimming races",
+          "To cool off from the Texas heat",
+          "To learn to fish"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter says that water training helps astronauts prepare for weightlessness."
+      },
+      {
+        "question": "What does the word \"weightless\" mean in this chapter?",
+        "options": [
+          "Feeling as if you have no weight and are floating",
+          "Very heavy",
+          "Hard to see",
+          "Cold"
+        ],
+        "correctIndex": 0,
+        "explanation": "In space, everything seems to drift."
+      },
+      {
+        "question": "What is a mission specialist?",
+        "options": [
+          "An astronaut who does experiments and handles equipment in space",
+          "A pilot of the airplane",
+          "A science teacher",
+          "A person who builds rockets"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author defines it in the second-to-last paragraph."
+      },
+      {
+        "question": "Why is the last sentence, \"Her patience was about to pay off,\" a good ending for the chapter?",
+        "options": [
+          "It shows that Mae waited a long time and good news is coming.",
+          "It says Mae spent a lot of money.",
+          "It says Mae is angry.",
+          "It says the mission is canceled."
+        ],
+        "correctIndex": 0,
+        "explanation": "It tells the reader that Mae’s waiting will soon be rewarded."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 4,
+    "recap": "Mae joined the Peace Corps and worked as a doctor in West Africa. When Sally Ride and Guion Bluford flew in space, her old dream came rushing back. After the Challenger accident in 1986, she decided she would still apply to become an astronaut."
+  },
+
+  // ── NEW ── mae-jemison-5
+  {
+    "id": "mae-jemison-5",
+    "title": "Mae Jemison: Reaching for the Stars · Ch. 5: Flight of the Endeavour",
+    "topic": "biography",
+    "coverEmoji": "🚀",
+    "coverColor": "#fca5a5",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 390,
+    "readTimeMin": 3,
+    "text": "On September 12, 1992, Dr. Mae Jemison climbed aboard the space shuttle Endeavour at the Kennedy Space Center in Florida. She was strapped into her seat as the **countdown** began. Then, with a rumble that shook the ground, the shuttle roared into the sky.\n\nIn a matter of minutes, Mae was traveling at thousands of miles per hour. The engines shut down, and the shuttle floated in **orbit** around the Earth. Mae unbuckled and drifted gently upward. She had done it. Mae Jemison had become the first African American woman to travel into space.\n\nShe was part of a **crew** of seven astronauts. The mission, which lasted about eight days, was a joint project with Japan. As the science mission specialist, Mae worked on **experiments** that studied how living things, including people, are affected by weightlessness. Scientists hoped to learn more about how bodies change in space, and how that could help doctors on Earth too.\n\nMae also carried some special items with her. One was a poster from a famous dance company, because dance had always been a part of her life. Another was a small statue from West Africa, in honor of the time she had spent there. These items showed that she carried all of herself into space: the scientist, the doctor, and the dancer.\n\nBetween her work shifts, Mae looked out of the window at the planet below. She saw oceans, clouds, and cities glowing at night. From space, she could not see any **borders** drawn between countries. Looking at Earth from this view, she felt a strong connection to everyone who lived on it.\n\nOn September 20, the shuttle returned safely and landed at the Kennedy Space Center. Mae had traveled around the Earth more than one hundred times.\n\nIn 1993, Mae left NASA to follow other goals. She started a company that uses technology to improve people's lives, and she created programs to help young people, especially girls, learn about science. She has often told students to follow their curiosity, to work hard, and to not let anyone tell them what they can or cannot do.\n\nMae Jemison's story reminds us that a dream might begin with a question, such as a girl looking up at the night sky. If you ask, learn, and keep going, you may reach farther than you ever imagined.",
+    "vocabulary": [
+      {
+        "word": "countdown",
+        "definition": "Counting backward to zero before something begins, such as a rocket launch.",
+        "example": "The crowd cheered at the end of the countdown."
+      },
+      {
+        "word": "orbit",
+        "definition": "The path an object takes as it circles a planet or star.",
+        "example": "The moon is in orbit around Earth."
+      },
+      {
+        "word": "crew",
+        "definition": "A group of people who work together on a ship, plane, or spacecraft.",
+        "example": "The crew prepared the ship for takeoff."
+      },
+      {
+        "word": "experiments",
+        "definition": "Careful tests done to learn something new.",
+        "example": "The scientists did experiments with plants in space."
+      },
+      {
+        "word": "borders",
+        "definition": "Lines that divide one country or area from another.",
+        "example": "The river forms a border between the two countries."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What historic first did Mae Jemison achieve in 1992?",
+        "options": [
+          "She became the first African American woman to travel into space.",
+          "She became the first person to walk on the moon.",
+          "She built the space shuttle.",
+          "She became the first person to orbit Earth."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she became the first African American woman to travel into space."
+      },
+      {
+        "question": "Why did Mae take a dance poster and a statue from West Africa into space?",
+        "options": [
+          "They showed that she carried all parts of herself with her: scientist, doctor, and dancer.",
+          "They were needed for the experiments.",
+          "They were gifts for the other astronauts.",
+          "She was not allowed to bring anything else."
+        ],
+        "correctIndex": 0,
+        "explanation": "The author explains that the items honored her love of dance and her time in West Africa."
+      },
+      {
+        "question": "What does the word \"orbit\" mean in this chapter?",
+        "options": [
+          "The path an object takes as it circles a planet",
+          "A kind of rocket fuel",
+          "A space suit",
+          "A star"
+        ],
+        "correctIndex": 0,
+        "explanation": "The shuttle floated in orbit around Earth."
+      },
+      {
+        "question": "Which sentence from the chapter best supports the idea that Mae wants to inspire others?",
+        "options": [
+          "\"She has often told students to follow their curiosity, to work hard, and to not let anyone tell them what they can or cannot do.\"",
+          "\"She was part of a crew of seven astronauts.\"",
+          "\"On September 20, the shuttle returned safely.\"",
+          "\"She saw oceans, clouds, and cities glowing at night.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "This sentence shows her advice to young people."
+      },
+      {
+        "question": "Which idea best fits the whole book?",
+        "options": [
+          "With curiosity, hard work, and support, a childhood dream can come true.",
+          "Space is too dangerous to visit.",
+          "Science is more important than art.",
+          "A person should stay in one place."
+        ],
+        "correctIndex": 0,
+        "explanation": "The book follows Mae from a curious girl to an astronaut and shows how each step led to the next."
+      }
+    ],
+    "book": "mae-jemison",
+    "chapter": 5,
+    "recap": "In 1987, Mae was chosen to be an astronaut out of about two thousand applicants. She trained to be a mission specialist, learning about the space shuttle and practicing weightlessness, and she waited several years for her first mission."
+  },
+
+  // ── NEW ── everglades-1
+  {
+    "id": "everglades-1",
+    "title": "River of Grass: The Everglades · Ch. 1: A River You Cannot See Move",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 351,
+    "readTimeMin": 2,
+    "text": "Imagine a river so wide that you cannot see across it, and so slow that you cannot see it move. That is the Everglades, a huge **wetland** in southern Florida. The water is only a few feet deep in most places, and it spreads out like a thin sheet over the land. People call it a \"river of grass.\"\n\nThe water starts far to the north. In central Florida, rain fills lakes and streams that flow south into Lake Okeechobee, a very large lake. When the lake is full, water spills over its southern edge and begins a long trip. It **creeps** across the land for about a hundred miles before it reaches the salty water of Florida Bay, at the tip of the state. The flow is so **gentle** that a leaf floating on the surface hardly seems to move at all.\n\nThe \"grass\" in the river of grass is mostly sawgrass. It grows in thick, tall patches that wave in the wind like fields of wheat. Sawgrass is not truly a grass. Its leaves have tiny sharp teeth along the edges, like the blade of a saw, which is how it got its name. A person who pushes through it can end up with scratched arms and legs.\n\nThe Everglades is also a **habitat** for thousands of kinds of living things. Alligators, turtles, fish, snakes, and birds all make their homes in it. Many of them live nowhere else in the United States.\n\nFor a long time, many people did not understand how special this place was. They saw the Everglades as a swampy wasteland that was good for nothing. Then, in 1947, an author named Marjory Stoneman Douglas published a book called The Everglades: River of Grass. She explained that this was a living, moving river, and that it deserved **protection**. Her book helped change how people thought. In that same year, Everglades National Park was created.\n\nDouglas spent much of her long life speaking up for the Everglades. She lived to be 108 years old, and she kept working to save the wetland almost until the end.",
+    "vocabulary": [
+      {
+        "word": "wetland",
+        "definition": "An area of land that is covered with shallow water or has very wet soil.",
+        "example": "Herons and frogs live in the wetland."
+      },
+      {
+        "word": "creeps",
+        "definition": "Moves very slowly and quietly.",
+        "example": "The fog creeps over the hills in the morning."
+      },
+      {
+        "word": "gentle",
+        "definition": "Soft and mild, not rough or strong.",
+        "example": "A gentle breeze moved the curtains."
+      },
+      {
+        "word": "habitat",
+        "definition": "The natural place where an animal or plant lives.",
+        "example": "A pond is a good habitat for frogs."
+      },
+      {
+        "word": "protection",
+        "definition": "Keeping something safe from harm.",
+        "example": "The park gives protection to rare animals."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this chapter?",
+        "options": [
+          "The Everglades is a wide, slow, grassy river that is home to many living things and deserves protection.",
+          "Sawgrass is a type of wheat.",
+          "Lake Okeechobee is in Georgia.",
+          "Marjory Stoneman Douglas was a park ranger."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the Everglades, its wildlife, and why it should be protected."
+      },
+      {
+        "question": "Which choice shows the correct order of the water’s trip?",
+        "options": [
+          "Rain in central Florida, then Lake Okeechobee, then across the Everglades, then Florida Bay",
+          "Florida Bay, then the Everglades, then Lake Okeechobee, then rain",
+          "Lake Okeechobee, then rain, then Florida Bay, then the Everglades",
+          "Rain, then Florida Bay, then Lake Okeechobee, then the Everglades"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rain fills lakes and streams that flow into Lake Okeechobee, then water spills south through the Everglades to Florida Bay."
+      },
+      {
+        "question": "Why is sawgrass called \"sawgrass\"?",
+        "options": [
+          "Its leaves have tiny sharp teeth like the blade of a saw.",
+          "It is cut with saws.",
+          "It grows in the shape of a saw.",
+          "It makes a sawing sound in the wind."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says its leaves have tiny sharp teeth along the edges, like a saw blade."
+      },
+      {
+        "question": "What does the author mean by calling the Everglades a \"river of grass\"?",
+        "options": [
+          "It is a wide, slow stream of shallow water with grass growing in it.",
+          "It is a river made of grass clippings.",
+          "It is a river only for lawn mowers.",
+          "It is a very fast river."
+        ],
+        "correctIndex": 0,
+        "explanation": "The phrase describes a sheet of slow-moving water full of sawgrass."
+      },
+      {
+        "question": "How did Marjory Stoneman Douglas’s book change people’s thinking?",
+        "options": [
+          "It helped people see the Everglades as a special living river instead of a useless swamp.",
+          "It made people want to drain the water.",
+          "It said the Everglades was dangerous.",
+          "It was about Lake Okeechobee only."
+        ],
+        "correctIndex": 0,
+        "explanation": "Her book explained that the Everglades deserved protection, and it helped change opinions."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 1
+  },
+
+  // ── NEW ── everglades-2
+  {
+    "id": "everglades-2",
+    "title": "River of Grass: The Everglades · Ch. 2: A Puzzle of Habitats",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 345,
+    "readTimeMin": 2,
+    "text": "From the sky, the Everglades might look like one flat, green field. But if you walked through it, you would find many different habitats, all fitted together like the pieces of a puzzle. A change of only a few inches in height can mean a completely different group of plants and animals.\n\nThe most famous habitat is the sawgrass **prairie**. A prairie is a large, open area with few trees. Here, sawgrass grows as far as you can see, with shallow water around its roots. Wading birds hunt for fish and frogs in the open sunshine.\n\nIn some places, the ground dips into a bowl filled with deeper soil and water. Bald cypress trees grow there. The trees in the middle of the bowl grow tallest because their roots have the most to feed on, while the trees around the edges stay shorter. Seen from far away, the group looks like a rounded **dome**. These are called cypress domes.\n\nWhere the land rises just a little, the ground stays dry. Trees can grow on these small islands, and they form thick, shady forests called **hammocks**. Hammocks may be home to tree frogs, snakes, and many kinds of birds. They also give animals a place to **shelter** when floodwaters rise.\n\nEven higher ground is covered with pine trees. These pinelands have rocky soil and need fire every few years to stay healthy.\n\nAlong the coast, where the freshwater meets the sea, grow the mangroves. Mangrove trees have tangled, arching roots that look like stilts. The roots hold the trees up in soft mud and rushing tides. They also catch bits of soil and slow down waves during storms. Under the water, the roots make a safe **nursery** for baby fish, crabs, and shrimp, where small animals can hide from bigger ones until they are grown.\n\nEach habitat depends on the others. Water from the prairies flows into the mangroves, and the fish that grow up in the mangroves feed the birds and animals of the whole region. Take away one piece, and the whole puzzle changes.",
+    "vocabulary": [
+      {
+        "word": "prairie",
+        "definition": "A large, open area of flat or rolling land covered with grass.",
+        "example": "Tall grass waved across the prairie."
+      },
+      {
+        "word": "dome",
+        "definition": "A rounded, bowl-shaped top, like half of a ball.",
+        "example": "The roof of the building was a dome."
+      },
+      {
+        "word": "hammocks",
+        "definition": "Small islands of trees on higher ground in a wetland.",
+        "example": "Panthers rest in the shade of the hammocks."
+      },
+      {
+        "word": "shelter",
+        "definition": "A place that protects from weather or danger.",
+        "example": "The birds found shelter in the trees."
+      },
+      {
+        "word": "nursery",
+        "definition": "A safe place where young plants or animals grow up.",
+        "example": "The mangroves are a nursery for baby fish."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "The Everglades is made of several different habitats that fit together and depend on each other.",
+          "The Everglades has only one kind of plant.",
+          "Mangroves are the most dangerous trees.",
+          "Pine trees grow only in water."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes different habitats and how they work together."
+      },
+      {
+        "question": "Why do cypress domes look like domes?",
+        "options": [
+          "The trees in the middle grow tallest and the trees at the edges stay shorter.",
+          "The trees are planted in a circle.",
+          "The trees are cut to that shape.",
+          "The trees grow only on hills."
+        ],
+        "correctIndex": 0,
+        "explanation": "Deeper soil in the middle of the bowl helps the middle trees grow taller than the others."
+      },
+      {
+        "question": "What does \"nursery\" mean in \"a safe nursery for baby fish, crabs, and shrimp\"?",
+        "options": [
+          "A safe place where young animals can grow up",
+          "A store that sells plants",
+          "A school for fish",
+          "A hospital for crabs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Small animals hide among the roots until they are grown."
+      },
+      {
+        "question": "Why do mangrove trees have arching roots like stilts?",
+        "options": [
+          "The roots hold the trees up in soft mud and tides.",
+          "The roots help the trees swim.",
+          "The roots keep the trees warm.",
+          "The roots make the trees look pretty."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the roots hold the trees up in soft mud and rushing tides."
+      },
+      {
+        "question": "How are hammocks different from the sawgrass prairie?",
+        "options": [
+          "Hammocks are higher, drier forests, while the prairie is open and wet with few trees.",
+          "Hammocks have no trees, but the prairie is a forest.",
+          "Hammocks are in the ocean, but the prairie is in the sky.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 0,
+        "explanation": "Hammocks are shady tree islands on higher ground; the prairie is open, shallow, and filled with sawgrass."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 2,
+    "recap": "The Everglades is a wide, shallow river of slow water and sawgrass in southern Florida. Water flows from Lake Okeechobee toward Florida Bay. Author Marjory Stoneman Douglas helped people see that it deserved protection."
+  },
+
+  // ── NEW ── everglades-3
+  {
+    "id": "everglades-3",
+    "title": "River of Grass: The Everglades · Ch. 3: Who Lives in the Glades",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 349,
+    "readTimeMin": 2,
+    "text": "The Everglades is full of wildlife, and many of the animals have found clever ways to live in a place that is wet for part of the year and dry for the rest.\n\nThe American alligator is the best-known resident. During the dry months, when water disappears from much of the wetland, alligators use their snouts and tails to dig deep holes. The holes fill with water and stay wet. Soon fish, turtles, snakes, and birds **gather** there to drink and to find food. Many animals **depend** on these \"gator holes\" to survive until the rains come back. This is why scientists sometimes call the alligator a helper of the whole wetland.\n\nThe Everglades is also the only place in the world where both alligators and crocodiles live. They look alike, but there are clues to tell them apart. Alligators have wide, rounded snouts and mostly live in **freshwater**. Crocodiles have narrower, pointed snouts and are often found near salty water along the coast. American crocodiles are shy and are rarely seen.\n\nHigh above the water, wading birds stalk the shallows. The roseate spoonbill has a flat, spoon-shaped bill that it swings from side to side to sift tiny animals out of the water. Its feathers are bright pink, and the color comes from the tiny shrimp and other animals it eats. The snail kite, a hawk-like bird, has a long, **curved** beak that is perfect for pulling apple snails out of their shells.\n\nThe Florida panther is one of the rarest animals in the country. This large, tawny cat hunts deer and other animals at night. It is **endangered**, which means it is in danger of disappearing forever. Fewer than three hundred are thought to live in the wild.\n\nAlong the coast, gentle manatees glide through the warm water. These large, slow mammals eat sea grass and often rise to the surface to breathe.\n\nEvery animal has a role to play. If the water changes, or a habitat disappears, the animals that live there must find a new place to live, or they may not survive at all.",
+    "vocabulary": [
+      {
+        "word": "gather",
+        "definition": "To come together in one place.",
+        "example": "The kids gather at the gate every morning."
+      },
+      {
+        "word": "depend",
+        "definition": "To need something or someone in order to live or succeed.",
+        "example": "Plants depend on water to grow."
+      },
+      {
+        "word": "freshwater",
+        "definition": "Water that is not salty, such as a river or a pond.",
+        "example": "Frogs live in freshwater ponds."
+      },
+      {
+        "word": "curved",
+        "definition": "Bent in a smooth, rounded way.",
+        "example": "The bird had a curved beak."
+      },
+      {
+        "word": "endangered",
+        "definition": "In danger of dying out completely.",
+        "example": "The panther is an endangered animal."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do scientists sometimes call the alligator a \"helper\" of the wetland?",
+        "options": [
+          "Its gator holes keep water in the dry season so other animals can survive.",
+          "It cleans the water with its teeth.",
+          "It builds nests for birds.",
+          "It scares away all the predators."
+        ],
+        "correctIndex": 0,
+        "explanation": "Other animals depend on the water in gator holes during the dry months."
+      },
+      {
+        "question": "Which detail best helps you tell an alligator from a crocodile?",
+        "options": [
+          "An alligator has a wide, rounded snout, and a crocodile has a narrower, pointed one.",
+          "An alligator can swim, and a crocodile cannot.",
+          "An alligator is pink, and a crocodile is green.",
+          "An alligator lives in trees."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text describes the snout shapes as a clue."
+      },
+      {
+        "question": "What does \"endangered\" mean in \"It is endangered\"?",
+        "options": [
+          "It is in danger of disappearing forever.",
+          "It is very large.",
+          "It is always hungry.",
+          "It lives on the coast."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains that it is in danger of disappearing forever."
+      },
+      {
+        "question": "Why is the roseate spoonbill pink?",
+        "options": [
+          "The tiny shrimp and other animals it eats give its feathers color.",
+          "It is born pink.",
+          "It dyes itself with flowers.",
+          "The sun turns its feathers pink."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the color comes from the tiny animals it eats."
+      },
+      {
+        "question": "What can you infer about the snail kite’s curved beak?",
+        "options": [
+          "It is a tool that helps the bird get snails out of their shells.",
+          "It is only for decoration.",
+          "It makes the bird fly faster.",
+          "It is used to dig gator holes."
+        ],
+        "correctIndex": 0,
+        "explanation": "The beak is described as perfect for pulling apple snails from their shells."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 3,
+    "recap": "The Everglades has many habitats: sawgrass prairies, cypress domes, hammocks, pinelands, and mangroves. They depend on one another, like the pieces of a puzzle."
+  },
+
+  // ── NEW ── everglades-4
+  {
+    "id": "everglades-4",
+    "title": "River of Grass: The Everglades · Ch. 4: Wet Season, Dry Season",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 302,
+    "readTimeMin": 2,
+    "text": "The Everglades has two main seasons, and they are very different from each other. Almost everything about life in the wetland follows their rhythm.\n\nThe wet season lasts from about May to October. The days are hot and sticky, and nearly every afternoon, great thunderstorms roll across the sky. Rain falls in heavy sheets. The water level rises and spreads, covering the prairies and filling the ponds. In this season, fish and frogs **scatter** across the huge, flooded land, and the wading birds, who need shallow water to hunt, have a hard time finding food because the fish are spread out over so much water.\n\nThe dry season lasts from about November to April. The weather is cooler and sunny, with little rain. The water slowly shrinks, drying up shallow ponds. Fish, turtles, and other animals are **trapped** in shrinking pools. For a hungry wading bird, this is a **feast**. A wood stork, for example, can snap up fish from a crowded pool in seconds. It makes sense that these birds build their nests and raise their chicks during the dry season, when food is easiest to catch.\n\nAnother part of the Everglades **cycle** is fire. During the dry season, lightning sometimes strikes the dry sawgrass and starts a fire. That may sound terrible, but fire is a normal and helpful part of the wetland. A fire clears away dead plants and returns **nutrients** to the soil. Sawgrass has deep roots below the water line, so the plants soon grow back, fresh and green. Pine trees need the heat of a fire to release their seeds.\n\nEach season brings changes, but together they form a cycle that has repeated for thousands of years. When people change the way water moves, they change the rhythm that so many animals and plants depend on.",
+    "vocabulary": [
+      {
+        "word": "scatter",
+        "definition": "To spread out in many directions.",
+        "example": "The pigeons scatter when children run."
+      },
+      {
+        "word": "trapped",
+        "definition": "Caught in a place and unable to get out.",
+        "example": "The fish were trapped in a small pool."
+      },
+      {
+        "word": "feast",
+        "definition": "A very large, delicious meal.",
+        "example": "The birds had a feast of tiny fish."
+      },
+      {
+        "word": "cycle",
+        "definition": "A series of events that happens again and again in the same order.",
+        "example": "The seasons are a natural cycle."
+      },
+      {
+        "word": "nutrients",
+        "definition": "Substances that plants and animals need in order to grow and stay healthy.",
+        "example": "Soil gets nutrients from rotting leaves."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "The wet and dry seasons shape how plants and animals live in the Everglades.",
+          "Fires should always be stopped.",
+          "Wood storks never build nests.",
+          "The Everglades has only one season."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes how both seasons affect life in the wetland."
+      },
+      {
+        "question": "Why do wood storks nest in the dry season?",
+        "options": [
+          "Fish are trapped in shrinking pools, so food is easy to catch for their chicks.",
+          "The weather is too cold for chicks in summer.",
+          "They are afraid of thunderstorms.",
+          "There are no fish in the wet season."
+        ],
+        "correctIndex": 0,
+        "explanation": "The dry season concentrates the fish in small pools, making a feast for the birds."
+      },
+      {
+        "question": "What is one way that fire helps the Everglades?",
+        "options": [
+          "It clears dead plants and returns nutrients to the soil.",
+          "It makes the water saltier.",
+          "It destroys all the sawgrass forever.",
+          "It scares away alligators."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says fire clears dead plants and returns nutrients; sawgrass grows back."
+      },
+      {
+        "question": "What does \"scatter\" mean in \"fish and frogs scatter across the huge, flooded land\"?",
+        "options": [
+          "Spread out in many directions",
+          "Hide in one place",
+          "Fall asleep",
+          "Swim in a straight line"
+        ],
+        "correctIndex": 0,
+        "explanation": "During the wet season, animals spread out over the flooded land."
+      },
+      {
+        "question": "How are the wet season and dry season different?",
+        "options": [
+          "The wet season is hot with daily storms and rising water, and the dry season is cooler and sunny with shrinking water.",
+          "The wet season is cold and snowy, and the dry season has hurricanes.",
+          "The wet season has no rain, and the dry season has all the rain.",
+          "They are exactly the same."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text contrasts the two seasons."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 4,
+    "recap": "Alligators dig gator holes that hold water in the dry months. Spoonbills, snail kites, panthers, crocodiles, and manatees all depend on the Everglades, and some of them are endangered."
+  },
+
+  // ── NEW ── everglades-5
+  {
+    "id": "everglades-5",
+    "title": "River of Grass: The Everglades · Ch. 5: Saving the River",
+    "topic": "science",
+    "coverEmoji": "🐊",
+    "coverColor": "#bbf7d0",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 309,
+    "readTimeMin": 2,
+    "text": "Today the Everglades is much smaller than it once was. To understand why, we have to look at what happened to the water.\n\nIn the early 1900s, many people thought the wetland was wasted space. They wanted the land for farms and towns. So workers dug long **canals** and built walls called levees to **drain** the water and send it to the ocean. It worked. Fields and cities grew where the wetland had been, including many of the places where people in South Florida live today.\n\nBut draining the water had serious side effects. Without enough water, the wetland dried up. Fires burned too hot. Salt water crept into places where it had never been. The wading birds that once darkened the sky in huge flocks lost their feeding grounds, and their numbers dropped greatly. Today, about half of the original Everglades is gone.\n\nMany people have worked to save what is left. Everglades National Park, created in 1947, protects a large part of the wetland. In 2000, leaders approved a plan to **restore** the flow of water. The plan includes removing some walls, filling some canals, and sending clean water back across the land the way nature once did. It is one of the largest projects of its kind in the world, and it will take many years to finish.\n\nThe Everglades faces another problem: **invasive** animals. Some people bought pet Burmese pythons and later let them go in the wild. The snakes **thrived** in the warm, wet habitat, and they eat many native animals, including rabbits and birds. Scientists and trained hunters work to find and remove them.\n\nOrdinary people can help, too. They can save water, never release a pet into the wild, and visit the parks to learn. Marjory Stoneman Douglas believed the Everglades was worth fighting for. Today, thousands of people agree with her.",
+    "vocabulary": [
+      {
+        "word": "drain",
+        "definition": "To make water flow out of a place.",
+        "example": "They drained the pond to fix the dam."
+      },
+      {
+        "word": "canals",
+        "definition": "Long, narrow channels dug in the ground to carry water.",
+        "example": "The city has canals that carry rainwater to the ocean."
+      },
+      {
+        "word": "restore",
+        "definition": "To bring something back to the way it was before.",
+        "example": "Workers will restore the old building."
+      },
+      {
+        "word": "invasive",
+        "definition": "Spreading into a place where it does not belong and causing harm.",
+        "example": "Invasive plants crowd out the native ones."
+      },
+      {
+        "word": "thrived",
+        "definition": "Grew or lived very well.",
+        "example": "The garden thrived after the spring rain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "People changed the Everglades by draining it, and now many are working to restore and protect what is left.",
+          "The Everglades has always been the same size.",
+          "Pythons are the only problem in Florida.",
+          "Canals are the best way to protect wildlife."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains the damage from draining and the efforts to save the wetland."
+      },
+      {
+        "question": "Why did workers dig canals and build levees in the early 1900s?",
+        "options": [
+          "To drain the water so the land could be used for farms and towns",
+          "To make a place for boats to race",
+          "To bring water in from the ocean",
+          "To protect the wading birds"
+        ],
+        "correctIndex": 0,
+        "explanation": "People wanted the land for farms and towns."
+      },
+      {
+        "question": "What is one effect of draining the water?",
+        "options": [
+          "The wetland dried up and wading birds lost feeding grounds.",
+          "More fish came to the Everglades.",
+          "The rainy season ended.",
+          "Sawgrass stopped growing everywhere in the world."
+        ],
+        "correctIndex": 0,
+        "explanation": "Birds lost their feeding grounds and their numbers dropped."
+      },
+      {
+        "question": "What does \"invasive\" mean in \"invasive animals\"?",
+        "options": [
+          "Spreading into a place where they do not belong and causing harm",
+          "Very small",
+          "Native to the area",
+          "Friendly and helpful"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pythons released into the wild harm native animals."
+      },
+      {
+        "question": "Which sentence best states the author’s point of view?",
+        "options": [
+          "The Everglades is valuable and worth protecting.",
+          "The Everglades should be drained to build more towns.",
+          "People cannot do anything to help.",
+          "Wetlands are not important."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter ends by saying the Everglades is worth fighting for."
+      }
+    ],
+    "book": "everglades",
+    "chapter": 5,
+    "recap": "The Everglades has a wet season (May to October) and a dry season (November to April). Animals and plants have adapted to the cycle of rising and shrinking water, and fire is a normal, helpful part of the wetland."
+  },
+
+  // ── NEW ── robot-club-1
+  {
+    "id": "robot-club-1",
+    "title": "Marcus and the Robot Club · Ch. 1: The Sign-Up Sheet",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 386,
+    "readTimeMin": 3,
+    "text": "Marcus Bell had been staring at the sign-up sheet for three whole minutes. It hung on the wall outside the cafeteria, and at the top, in bright blue letters, it said: AFTER-SCHOOL ROBOTICS CLUB. Underneath, only six names had been written. There was room for twelve.\n\nMarcus loved to build things. At home, his bedroom was a jungle of cardboard bridges, tape-wrapped towers, and one very wobbly catapult. He had never built a robot, though. Robots had motors and wires and computer code, and Marcus wasn't sure he was clever enough for any of that.\n\n\"You're going to sign it, right?\" asked a voice behind him.\n\nIt was Priya Nair, who sat two desks over in Mr. Alvarez's class. She could solve a puzzle faster than anyone Marcus knew. \"I'm signing up for sure,\" she said. \"I want to learn to write code for a robot.\"\n\nMarcus took a deep breath and picked up the pencil. His handwriting looked small and **nervous** next to Priya's big, round letters. But he wrote his name anyway.\n\nOn Monday, the club met in Mr. Alvarez's classroom. Tables were pushed together, and on each one sat a box of parts: gears, wheels, sensors, a tiny battery pack, and a small computer brain called a controller. Marcus felt his heart bump like a drum.\n\n\"Welcome, engineers,\" said Mr. Alvarez, tapping the whiteboard. \"In three weeks, we will hold the school Robot Showcase. Your **challenge** is to build a robot that can roll across the table, pick up a foam ball, and drop it into a bin. You will work in teams of three.\"\n\nMarcus's team was Priya and a boy named Dean Fox. Dean had a grin as wide as a banana and a habit of talking about how good he was. \"My robot at home can climb stairs,\" Dean **announced**. \"This will be easy.\"\n\nMarcus sank a little in his seat. Priya gave him an **encouraging** smile. \"We'll be fine,\" she whispered. \"You build, I'll code, and Dean can, um, hold the instruction book.\"\n\nMarcus laughed. Then he opened the box and began to sort the parts into neat rows. Whatever happened, he was **determined** to do his best. For the first time in a long while, he felt that same flutter he used to feel before a big adventure.",
+    "vocabulary": [
+      {
+        "word": "nervous",
+        "definition": "Worried or a little afraid about something that is going to happen.",
+        "example": "She felt nervous before the spelling bee."
+      },
+      {
+        "word": "challenge",
+        "definition": "A task that is hard and tests your skills.",
+        "example": "Climbing the tall wall was a real challenge."
+      },
+      {
+        "word": "announced",
+        "definition": "Said something loudly or officially so that everyone could hear.",
+        "example": "The principal announced the winners."
+      },
+      {
+        "word": "encouraging",
+        "definition": "Giving someone hope, support, or confidence.",
+        "example": "The coach gave him an encouraging smile."
+      },
+      {
+        "word": "determined",
+        "definition": "Having made a firm decision to do something and not give up.",
+        "example": "She was determined to finish the race."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the setting at the beginning of the chapter?",
+        "options": [
+          "The wall outside the school cafeteria, where Marcus looks at a sign-up sheet",
+          "A robot factory",
+          "Marcus’s bedroom at night",
+          "A science museum"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter opens with Marcus staring at the sign-up sheet outside the cafeteria."
+      },
+      {
+        "question": "Why did Marcus hesitate to sign up for the robotics club?",
+        "options": [
+          "He had never built a robot and wasn’t sure he was clever enough.",
+          "He did not like Priya.",
+          "The club was full.",
+          "He was afraid of Mr. Alvarez."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says robots had motors, wires, and code, and Marcus wasn’t sure he was clever enough."
+      },
+      {
+        "question": "The author says \"his heart bump like a drum.\" What does this tell you about how Marcus felt?",
+        "options": [
+          "He was excited and nervous.",
+          "He was sleepy.",
+          "He was angry.",
+          "He was bored."
+        ],
+        "correctIndex": 0,
+        "explanation": "A pounding heart shows strong feelings like excitement and nervousness."
+      },
+      {
+        "question": "What can you infer about Dean from the way he talks?",
+        "options": [
+          "He likes to brag about himself.",
+          "He is shy.",
+          "He does not like robots.",
+          "He is afraid of the challenge."
+        ],
+        "correctIndex": 0,
+        "explanation": "He announces that his robot can climb stairs and says this will be easy."
+      },
+      {
+        "question": "What does the word \"determined\" mean in \"he was determined to do his best\"?",
+        "options": [
+          "Firmly decided not to give up",
+          "Very tired",
+          "Confused",
+          "Silly"
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus made up his mind to try as hard as he could."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 1
+  },
+
+  // ── NEW ── robot-club-2
+  {
+    "id": "robot-club-2",
+    "title": "Marcus and the Robot Club · Ch. 2: The Robot That Would Not Roll",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 335,
+    "readTimeMin": 2,
+    "text": "By Friday, the team had built a robot. It had four wheels, a long metal arm, and a small claw on the end. Marcus had named it Clank, because that was the noise it made when it moved.\n\n\"Time for the first test,\" said Priya, setting her laptop on the table. She tapped a key. The robot's motors buzzed. Clank **lurched** forward about six inches, spun in a slow circle, and stopped with a sad little beep.\n\nDean howled with laughter. \"It does the cha-cha!\"\n\nMarcus felt his face go hot. He had spent hours on that robot. \"It's the code,\" he said quickly. \"The wheels are fine. I built them perfectly.\"\n\nPriya's eyebrows shot up. \"My code is fine,\" she said. \"I tested it three times on the **simulator**.\"\n\n\"Then why did it spin?\"\n\n\"Maybe because your wheels aren't lined up straight!\"\n\nThey **glared** at each other across the table. Dean slid his chair away from the argument and began to whistle. Mr. Alvarez, who was helping another team, looked over, but he said nothing.\n\nThey tried again. Clank rolled a few inches and spun again. Then, on the third try, the claw dropped off completely and **clattered** to the floor.\n\nMarcus was **frustrated**. His throat felt tight. Everyone else's robots were moving. Across the room, one team's robot rolled in a perfect straight line and picked up a ball on the first try.\n\nWhen the bell rang, Priya packed up her laptop without a word. Marcus carried Clank back to the shelf, set it down carefully, and stared at the crooked claw.\n\nAt home that night, he could not stop thinking about it. He ate dinner quickly, then went to his room and stared at the ceiling. He told himself it was not his fault. The code was bad. Priya was wrong. But a small voice in his head asked, \"What if you're the one who's wrong?\"\n\nHe pushed that thought away. He had a plan instead. He would fix Clank by himself.",
+    "vocabulary": [
+      {
+        "word": "lurched",
+        "definition": "Moved suddenly and unsteadily.",
+        "example": "The bus lurched forward and stopped."
+      },
+      {
+        "word": "glared",
+        "definition": "Stared at someone in an angry way.",
+        "example": "He glared at the boy who took his seat."
+      },
+      {
+        "word": "frustrated",
+        "definition": "Feeling upset because you cannot do or fix something.",
+        "example": "She felt frustrated when the puzzle would not fit."
+      },
+      {
+        "word": "simulator",
+        "definition": "A computer program that copies how something real works.",
+        "example": "Pilots practice in a flight simulator."
+      },
+      {
+        "word": "clattered",
+        "definition": "Made a loud noise by hitting a hard surface.",
+        "example": "The spoon clattered on the floor."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Marcus and Priya argue?",
+        "options": [
+          "Each of them blamed the other for the robot’s problem.",
+          "They both wanted to name the robot.",
+          "Dean took their parts.",
+          "Mr. Alvarez told them to stop."
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus blamed the code and Priya blamed the wheels."
+      },
+      {
+        "question": "Which detail shows that Marcus felt embarrassed when Dean laughed?",
+        "options": [
+          "His face went hot.",
+          "He fell asleep.",
+          "He left the room.",
+          "He started laughing."
+        ],
+        "correctIndex": 0,
+        "explanation": "A hot face is a sign of embarrassment."
+      },
+      {
+        "question": "What does the small voice in Marcus’s head ask at the end of the chapter?",
+        "options": [
+          "Whether he might be the one who is wrong",
+          "Whether he should quit the club",
+          "Whether Dean is right",
+          "Whether Priya is angry"
+        ],
+        "correctIndex": 0,
+        "explanation": "The small voice asks, \"What if you're the one who's wrong?\""
+      },
+      {
+        "question": "What does \"frustrated\" mean in \"Marcus was frustrated\"?",
+        "options": [
+          "Upset because he could not make something work",
+          "Very proud",
+          "Sleepy",
+          "Curious"
+        ],
+        "correctIndex": 0,
+        "explanation": "His robot was not working, and he felt tight and upset."
+      },
+      {
+        "question": "What does Marcus decide to do at the end of the chapter?",
+        "options": [
+          "Fix Clank by himself",
+          "Quit the club",
+          "Ask Priya for help",
+          "Build a new robot with Dean"
+        ],
+        "correctIndex": 0,
+        "explanation": "He says he will fix Clank by himself."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 2,
+    "recap": "Marcus Bell signed up for the robotics club, even though he was nervous. His team is Priya, who loves coding, and Dean, who brags. Their challenge: build a robot that can pick up a foam ball and drop it in a bin before the Showcase in three weeks."
+  },
+
+  // ── NEW ── robot-club-3
+  {
+    "id": "robot-club-3",
+    "title": "Marcus and the Robot Club · Ch. 3: Working Alone",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 356,
+    "readTimeMin": 2,
+    "text": "On Saturday morning, Marcus set up a workbench in the garage. He unscrewed the wheels, polished the gears, and lined up every wire. He worked all day, skipping lunch and ignoring the soccer game outside.\n\nBy evening, he was sure he had solved it. He put the batteries in and held his breath. Clank rolled forward in a straight line, perfectly, all the way across the garage floor. Marcus pumped his fist. \"Yes!\"\n\nHe had not used Priya's code at all. Instead, he had written a few simple commands himself, using the book. They were not fancy, but they worked. Marcus felt like a **genius**.\n\nOn Monday, he carried Clank into class like a trophy. \"I fixed it,\" he announced. \"Watch.\"\n\nClank rolled across the table in a straight line. Dean clapped. Marcus smiled until the robot reached the foam ball. The arm swung down, squeezed, and lifted. Then the arm **drooped**, slowly, like a tired flower, and the ball dropped to the floor.\n\n\"The arm is too heavy for the motor,\" said Priya quietly.\n\n\"It's fine,\" Marcus said, a little too **sharply**. \"I'll fix it.\"\n\n\"I could help with the code—\"\n\n\"I don't need your code,\" he **snapped**. \"I did it myself.\"\n\nThe words hung in the air. Priya's face went pink, and she turned back to her notebook. Dean looked at his shoes. Marcus felt a pinch in his stomach, but he told himself that he was only being **honest**.\n\nAfter the club, Mr. Alvarez asked Marcus to stay. He handed him a small piece of paper. On it, in neat handwriting, was a single line: \"The best tool an engineer has is not the answer. It is the question.\"\n\n\"What does this mean?\" Marcus asked.\n\n\"It means you might be so busy proving that you're right that you've stopped asking what's wrong,\" said Mr. Alvarez gently. \"Engineers do not build alone. They listen. And they fix a problem by understanding it first.\"\n\nMarcus read the paper twice. Then he looked across the room at Priya, who was packing her bag with her head down. His stomach pinched again. This time, he understood why.",
+    "vocabulary": [
+      {
+        "word": "genius",
+        "definition": "A person who is extremely smart or skilled.",
+        "example": "The inventor was a genius with machines."
+      },
+      {
+        "word": "drooped",
+        "definition": "Bent or hung downward because of weakness or weight.",
+        "example": "The flowers drooped without water."
+      },
+      {
+        "word": "sharply",
+        "definition": "In a harsh or angry way.",
+        "example": "He spoke sharply to his little brother."
+      },
+      {
+        "word": "snapped",
+        "definition": "Said something quickly in an angry way.",
+        "example": "She snapped at her friend when she was tired."
+      },
+      {
+        "word": "honest",
+        "definition": "Telling the truth.",
+        "example": "An honest person does not lie or cheat."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Clank’s arm droop after lifting the ball?",
+        "options": [
+          "The arm was too heavy for the motor.",
+          "The battery was missing.",
+          "Dean pushed it.",
+          "The ball was too big."
+        ],
+        "correctIndex": 0,
+        "explanation": "Priya says the arm is too heavy for the motor."
+      },
+      {
+        "question": "What does the simile \"like a tired flower\" tell you about the arm?",
+        "options": [
+          "It slowly bent downward as if it had no strength left.",
+          "It was beautiful.",
+          "It grew from a seed.",
+          "It smelled sweet."
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison shows the arm slowly drooping."
+      },
+      {
+        "question": "Why did Marcus’s stomach \"pinch\" after he snapped at Priya?",
+        "options": [
+          "He felt guilty about hurting her feelings.",
+          "He was hungry.",
+          "He was sick.",
+          "He was excited."
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus knew somewhere that he had been unkind."
+      },
+      {
+        "question": "What does Mr. Alvarez mean by \"The best tool an engineer has is not the answer. It is the question.\"?",
+        "options": [
+          "Asking good questions helps you understand a problem so you can fix it.",
+          "Engineers should never know any answers.",
+          "Questions are only for tests.",
+          "Tools are not important."
+        ],
+        "correctIndex": 0,
+        "explanation": "He tells Marcus to stop proving he is right and start asking what is wrong."
+      },
+      {
+        "question": "How does Marcus change by the end of the chapter?",
+        "options": [
+          "He starts to understand that working alone and blaming others was a mistake.",
+          "He decides to quit the club.",
+          "He becomes angry at Mr. Alvarez.",
+          "He decides he is the best engineer."
+        ],
+        "correctIndex": 0,
+        "explanation": "He looks at Priya and understands why his stomach pinches."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 3,
+    "recap": "Clank, the team’s robot, spun in circles and dropped its claw. Marcus and Priya blamed each other. Marcus was frustrated and decided to fix Clank by himself."
+  },
+
+  // ── NEW ── robot-club-4
+  {
+    "id": "robot-club-4",
+    "title": "Marcus and the Robot Club · Ch. 4: One Change at a Time",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 348,
+    "readTimeMin": 2,
+    "text": "The next morning, Marcus found Priya at her locker. His mouth felt as dry as paper.\n\n\"I'm sorry,\" he **blurted** out. \"I was **rude**, and I blamed you when I should have been listening. Your code was never the problem. I think the wheels were not lined up. And now the arm is too heavy, and I don't know how to fix it.\"\n\nPriya looked at him for a moment. Then she smiled, just a little. \"Thanks,\" she said. \"I'm sorry I said your wheels were crooked in front of everyone. I was upset, too.\"\n\n\"Can we try again?\" Marcus asked. \"Together?\"\n\n\"I'd like that.\"\n\nAfter school, the three of them gathered around Clank. Even Dean, who usually talked more than he worked, pulled his chair close. \"Okay,\" he said. \"What's the plan?\"\n\n\"We change one thing at a time,\" said Priya. \"If we change everything at once, we'll never know what helped.\"\n\nMarcus nodded. That was smart. In his first try, he had **adjusted** the wheels, the code, and the claw all at the same time, which meant he never knew which fix worked.\n\nFirst, they swapped the heavy metal arm for a lighter plastic one. Priya tested it. The arm lifted the ball without drooping. \"One problem down,\" she said.\n\nNext, they noticed that the claw let go too early. Dean spotted the reason: a loose screw. He tightened it, and the ball stayed in the claw for the whole trip across the table.\n\n\"Hey, good catch!\" said Marcus.\n\nDean looked surprised, then pleased. \"I'm not just a talker, you know,\" he said with a grin.\n\nBy Thursday, the team had a **routine**. Marcus built, Priya wrote code, and Dean checked every test and wrote down the results in a notebook. Each time something failed, they asked questions: What happened? What changed? What should we try next?\n\nOn Friday, Clank rolled to the ball, grabbed it, carried it across the table, and dropped it right into the bin. Priya let out a happy **squeal**. Marcus felt like he could fly.\n\n\"We did it,\" whispered Marcus. \"Together.\"",
+    "vocabulary": [
+      {
+        "word": "blurted",
+        "definition": "Said something suddenly without thinking first.",
+        "example": "He blurted out the answer before the teacher finished."
+      },
+      {
+        "word": "rude",
+        "definition": "Not polite; unkind in the way you act or speak.",
+        "example": "It is rude to interrupt someone."
+      },
+      {
+        "word": "adjusted",
+        "definition": "Changed something slightly to make it work better.",
+        "example": "He adjusted the seat so he could reach the pedals."
+      },
+      {
+        "word": "routine",
+        "definition": "A regular way of doing things.",
+        "example": "Brushing teeth is part of her morning routine."
+      },
+      {
+        "word": "squeal",
+        "definition": "A loud, high sound, often from excitement.",
+        "example": "The baby gave a happy squeal."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Marcus do at the beginning of the chapter that shows he has changed?",
+        "options": [
+          "He apologizes to Priya.",
+          "He builds a new robot.",
+          "He quits the club.",
+          "He argues with Dean."
+        ],
+        "correctIndex": 0,
+        "explanation": "He tells Priya he is sorry for being rude and blaming her."
+      },
+      {
+        "question": "Why does Priya suggest changing only one thing at a time?",
+        "options": [
+          "So they can tell which change actually helped.",
+          "Because they were running out of time.",
+          "Because Dean was tired.",
+          "Because the rules say so."
+        ],
+        "correctIndex": 0,
+        "explanation": "If you change everything at once, you will not know what worked."
+      },
+      {
+        "question": "What did Dean find that helped the team?",
+        "options": [
+          "A loose screw that made the claw let go too early",
+          "A missing wheel",
+          "A broken sensor",
+          "A wrong line of code"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dean spotted the loose screw and tightened it."
+      },
+      {
+        "question": "What can you infer about Dean from this chapter?",
+        "options": [
+          "He is more helpful than he first seemed.",
+          "He does not care about robots.",
+          "He is the best coder on the team.",
+          "He is angry at Marcus."
+        ],
+        "correctIndex": 0,
+        "explanation": "Dean notices the problem, records the tests, and says he is not just a talker."
+      },
+      {
+        "question": "What is the theme of this chapter?",
+        "options": [
+          "Teamwork and listening help people solve problems.",
+          "Robots are always easy to build.",
+          "Winning is the only thing that matters.",
+          "It is best to work alone."
+        ],
+        "correctIndex": 0,
+        "explanation": "The team succeeds when they listen and work together."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 4,
+    "recap": "Marcus fixed Clank’s wheels on his own, but the arm was too heavy. He snapped at Priya when she offered help. Mr. Alvarez reminded him that good engineers ask questions and work with others, and Marcus realized he had been unkind."
+  },
+
+  // ── NEW ── robot-club-5
+  {
+    "id": "robot-club-5",
+    "title": "Marcus and the Robot Club · Ch. 5: Showcase Day",
+    "topic": "fiction",
+    "coverEmoji": "🤖",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "The gym buzzed like a beehive on the day of the Robot Showcase. Tables lined the walls, and each table held a robot. Parents, teachers, and kids wandered from one to the next. A judge from the nearby high school's engineering team walked around with a clipboard.\n\nMarcus's stomach was full of butterflies. Clank sat on the table, its lighter arm folded neatly. The team had made a small sign: CLANK: BUILT BY MARCUS, PRIYA, AND DEAN.\n\n\"Next up, Team Clank,\" called Mr. Alvarez.\n\nPriya pressed the key. Clank rolled forward. It grabbed the ball, lifted it, and rolled toward the bin. Everyone held their breath.\n\nThen, halfway across, Clank stopped. The motor gave a **faint** hum, and nothing else. The crowd went quiet.\n\n\"The battery!\" whispered Dean. \"We never charged it this morning.\"\n\nMarcus's heart sank to his shoes. All that work, and it would end like this? He could feel his old frustration rising. For a second, he wanted to blame someone.\n\nBut he remembered Mr. Alvarez's note. He took a breath and asked a question instead. \"Okay. What do we have?\"\n\n\"A **spare** battery in my bag,\" said Dean.\n\n\"And thirty seconds on the clock,\" said Priya.\n\nMarcus swapped the battery with quick, **steady** hands. Priya restarted the program. Clank whirred and began to roll again. It carried the ball across the table, **hovered** for a moment, and dropped it into the bin with a soft plop.\n\nThe room burst into **applause**. Priya hugged Dean, and Dean hugged Marcus, which made Marcus laugh so hard that he almost dropped the battery.\n\nThe judge stepped forward with her clipboard. \"I loved watching your team solve a problem in real time,\" she said. \"That is exactly what engineers do. You get the Problem-Solver Award.\"\n\nMarcus held the little ribbon in his hands. He did not care that it was not the first place. What mattered was that he had learned something bigger than building robots.\n\nOn the way home, Priya asked, \"What did you learn?\"\n\nMarcus thought for a moment. \"A mistake isn't the end of the story,\" he said. \"It's a clue to the next page.\"",
+    "vocabulary": [
+      {
+        "word": "faint",
+        "definition": "Weak or hard to hear or see.",
+        "example": "We heard a faint knock on the door."
+      },
+      {
+        "word": "applause",
+        "definition": "Clapping by an audience to show they enjoyed something.",
+        "example": "The singer received loud applause."
+      },
+      {
+        "word": "hovered",
+        "definition": "Stayed in the air in one place.",
+        "example": "The hummingbird hovered near the flower."
+      },
+      {
+        "word": "steady",
+        "definition": "Calm and not shaking; firm.",
+        "example": "She used steady hands to pour the juice."
+      },
+      {
+        "word": "spare",
+        "definition": "Extra and kept in case it is needed.",
+        "example": "We keep a spare tire in the trunk."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What problem happens during the team’s demonstration?",
+        "options": [
+          "The robot stops halfway because the battery is not charged.",
+          "The ball falls out of the bin.",
+          "Priya forgets her laptop.",
+          "The judge leaves."
+        ],
+        "correctIndex": 0,
+        "explanation": "Dean says they never charged the battery that morning."
+      },
+      {
+        "question": "How does Marcus act differently when the problem happens than he did in Chapter 2?",
+        "options": [
+          "He asks a question and works with his team instead of blaming someone.",
+          "He gets angry at Priya.",
+          "He walks away.",
+          "He laughs at the problem."
+        ],
+        "correctIndex": 0,
+        "explanation": "He remembers Mr. Alvarez’s note and asks, \"What do we have?\""
+      },
+      {
+        "question": "What does the simile \"buzzed like a beehive\" tell you about the gym?",
+        "options": [
+          "It was busy and noisy with many people moving around.",
+          "It was full of bees.",
+          "It was very quiet.",
+          "It was empty."
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison to a beehive shows lots of noise and activity."
+      },
+      {
+        "question": "Why did the judge give the team the Problem-Solver Award?",
+        "options": [
+          "They solved a problem quickly and worked together under pressure.",
+          "They had the biggest robot.",
+          "They finished first.",
+          "They never had a problem."
+        ],
+        "correctIndex": 0,
+        "explanation": "The judge says she loved watching them solve a problem in real time."
+      },
+      {
+        "question": "What is the theme of the whole story?",
+        "options": [
+          "Mistakes can teach us something, and listening and teamwork lead to success.",
+          "The fastest robot always wins.",
+          "Never ask for help.",
+          "Dean is the best builder."
+        ],
+        "correctIndex": 0,
+        "explanation": "Marcus says a mistake is a clue to the next page; he learns to listen and work with others."
+      }
+    ],
+    "book": "robot-club",
+    "chapter": 5,
+    "recap": "Marcus apologized to Priya, and the team learned to change one thing at a time. Dean spotted a loose screw, and Priya tested a lighter arm. By Friday, Clank could pick up the ball and drop it in the bin."
+  },
+
+  // ── NEW ── wright-brothers-1
+  {
+    "id": "wright-brothers-1",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 1: Two Brothers in Dayton",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 360,
+    "readTimeMin": 2,
+    "text": "Today, millions of people fly in airplanes every day. But about a hundred and twenty years ago, no one had ever flown in one. The two men who changed that were brothers named Wilbur and Orville Wright.\n\nWilbur was born in 1867 in Indiana, and Orville was born four years later, in 1871, in Dayton, Ohio. They grew up in a family that loved books, ideas, and questions. Their father, Milton, was a church leader who traveled often. Their mother, Susan, was clever with tools and machines, and she could build or fix almost anything around the house. She even made toys for her children.\n\nOne day in 1878, when Wilbur was about eleven and Orville was about seven, their father came home from a trip with a surprise. In his hand was a small toy made of cork, bamboo, and paper. A rubber band was wound inside it. Milton let go, and the toy flew up to the ceiling, **whirling** like a helicopter.\n\nThe boys were **amazed**. They played with it until it broke. Then they built their own copies, and they began to wonder if a much bigger machine could carry a person into the sky. That was the start of a lifelong dream.\n\nAs they grew older, the brothers became **skilled** workers. They started a small business printing newspapers, and Orville even built his own printing press from scraps. Then, in the 1890s, bicycles became **popular** all over the country. Wilbur and Orville opened a bicycle shop in Dayton, where they repaired and sold bicycles. Soon they were designing and building their own.\n\nWorking with bicycles taught them important lessons. A bicycle is a machine that rider and machine must **balance** together. The brothers learned how to build things light but strong, and how a rider can control a machine by leaning and steering.\n\nNeither brother had gone to college. But they were curious and determined, and they were willing to work as hard as it took. They shared everything, including their ideas, and they never stopped asking how things worked.\n\nIn the back room of the bicycle shop, a new dream was about to take shape.",
+    "vocabulary": [
+      {
+        "word": "whirling",
+        "definition": "Spinning around quickly.",
+        "example": "The leaves were whirling in the wind."
+      },
+      {
+        "word": "amazed",
+        "definition": "Very surprised and impressed.",
+        "example": "The children were amazed by the magic trick."
+      },
+      {
+        "word": "skilled",
+        "definition": "Having the ability to do something well because of practice or training.",
+        "example": "A skilled carpenter built the table."
+      },
+      {
+        "word": "popular",
+        "definition": "Liked or enjoyed by many people.",
+        "example": "Soccer is a popular sport."
+      },
+      {
+        "word": "balance",
+        "definition": "To keep steady without falling over.",
+        "example": "She learned to balance on one foot."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "The Wright brothers’ childhood and early work with machines helped prepare them for their dream of flight.",
+          "The Wright brothers were born in the same year.",
+          "Bicycles are better than airplanes.",
+          "Their father built the first airplane."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the toy helicopter, their skills, and the bicycle shop that prepared them."
+      },
+      {
+        "question": "What event started the brothers’ dream of flying?",
+        "options": [
+          "Their father gave them a toy helicopter powered by a rubber band.",
+          "They saw a bird fly.",
+          "They read a newspaper story.",
+          "They built a kite."
+        ],
+        "correctIndex": 0,
+        "explanation": "They were amazed by the toy and wondered whether a bigger machine could carry a person."
+      },
+      {
+        "question": "Which choice lists the events in the correct order?",
+        "options": [
+          "The toy helicopter, a printing business, the bicycle shop",
+          "The bicycle shop, the toy helicopter, a printing business",
+          "A printing business, the bicycle shop, the toy helicopter",
+          "The bicycle shop, a printing business, the toy helicopter"
+        ],
+        "correctIndex": 0,
+        "explanation": "The toy came in 1878, then the printing business, then the bicycle shop in the 1890s."
+      },
+      {
+        "question": "How did working with bicycles help the brothers later?",
+        "options": [
+          "They learned about balance, control, and building things light but strong.",
+          "They made money to buy an airplane.",
+          "They learned to fix cars.",
+          "They became professional racers."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the bicycle work taught them about building light and strong machines and controlling by leaning."
+      },
+      {
+        "question": "What does the word \"skilled\" mean in \"the brothers became skilled workers\"?",
+        "options": [
+          "Good at something because of practice",
+          "Very tall",
+          "Always angry",
+          "Lazy"
+        ],
+        "correctIndex": 0,
+        "explanation": "They built printing presses and bicycles."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 1
+  },
+
+  // ── NEW ── wright-brothers-2
+  {
+    "id": "wright-brothers-2",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 2: Learning from Birds",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 370,
+    "readTimeMin": 2,
+    "text": "In 1896, Wilbur read some exciting and sad news. A German inventor named Otto Lilienthal had died in a crash while flying a **glider**, a light aircraft that has no engine. Lilienthal had made hundreds of flights, and the Wrights **admired** him greatly. His death made Wilbur curious about the problem of flight.\n\nSoon the brothers were hooked. They wanted to learn everything they could. In 1899, Wilbur wrote a letter to the Smithsonian Institution, a famous museum and research center in Washington, D.C. He asked for any information on flying. The Smithsonian sent back some books and articles, and the brothers read them **eagerly**.\n\nWhat they discovered surprised them. Many inventors were working on flying machines. Some thought the hardest part was building a strong engine. Others focused on making wings that lifted high into the air. But Wilbur and Orville believed that the biggest problem was something else: **control**. A pilot had to be able to steer, to balance, and to keep the machine level, or it would tumble out of the sky.\n\nIn his letter, Wilbur wrote that he believed flight was possible. He did not yet know how, but he knew where to start. He watched birds.\n\nWilbur spent hours watching buzzards **soar** above the fields near Dayton. He noticed that a bird does not keep its wings stiff and still. When it wants to turn, it twists the tips of its wings. One wing tilts up, the other tilts down, and the bird leans smoothly into the turn.\n\nOne day in the bicycle shop, Wilbur was holding a long, thin cardboard box that had held an inner tube for a bicycle tire. Without thinking, he twisted the two ends in opposite directions. The top and bottom of the box bent the same way a bird's wings might. Wilbur had an idea. What if the wings of a flying machine could twist, too?\n\nThey called this idea wing warping. To test it, the brothers built a small kite with a five-foot wingspan, and they added strings so that they could twist its wings from the ground. The kite worked. It tilted and turned just as they had planned.\n\nNow the brothers were ready for something bigger.",
+    "vocabulary": [
+      {
+        "word": "glider",
+        "definition": "A light aircraft with no engine that floats on the wind.",
+        "example": "The glider drifted down the hill."
+      },
+      {
+        "word": "admired",
+        "definition": "Respected and liked someone very much.",
+        "example": "She admired her grandmother’s kindness."
+      },
+      {
+        "word": "eagerly",
+        "definition": "With great interest and excitement.",
+        "example": "The kids eagerly opened the box."
+      },
+      {
+        "word": "control",
+        "definition": "The ability to make something go where you want.",
+        "example": "A driver needs control of the car."
+      },
+      {
+        "word": "soar",
+        "definition": "To fly high in the air without moving the wings much.",
+        "example": "Eagles soar over the mountain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What did Wilbur and Orville believe was the biggest problem to solve in order to fly?",
+        "options": [
+          "Control",
+          "Speed",
+          "Color",
+          "Weight of the pilot"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says they believed control was the most important problem."
+      },
+      {
+        "question": "What caused Wilbur’s idea for wing warping?",
+        "options": [
+          "Watching birds and twisting a cardboard box",
+          "Reading about a hot-air balloon",
+          "Talking to his mother",
+          "Flying a toy helicopter"
+        ],
+        "correctIndex": 0,
+        "explanation": "He saw birds twist their wingtips and twisted a bicycle-tire box in the shop."
+      },
+      {
+        "question": "Why did Wilbur write to the Smithsonian Institution?",
+        "options": [
+          "To get information about flying",
+          "To sell a bicycle",
+          "To ask for money",
+          "To invite them to Dayton"
+        ],
+        "correctIndex": 0,
+        "explanation": "He asked for any information on flying."
+      },
+      {
+        "question": "What does the word \"control\" mean in this chapter?",
+        "options": [
+          "The ability to steer and balance an aircraft",
+          "A kind of engine",
+          "A place to land",
+          "A type of wing"
+        ],
+        "correctIndex": 0,
+        "explanation": "The brothers thought a pilot needed to steer, balance, and keep the machine level."
+      },
+      {
+        "question": "What is the author’s main purpose in describing the box and the kite?",
+        "options": [
+          "To show how the brothers turned an idea into a test",
+          "To teach how to make a kite",
+          "To describe the Smithsonian",
+          "To tell a funny story"
+        ],
+        "correctIndex": 0,
+        "explanation": "The box gave Wilbur an idea and the kite tested it."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 2,
+    "recap": "Wilbur and Orville grew up in Ohio. A toy helicopter from their father sparked a dream of flying. They ran a printing business and a bicycle shop, where they learned about balance, control, and building light but strong machines."
+  },
+
+  // ── NEW ── wright-brothers-3
+  {
+    "id": "wright-brothers-3",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 3: The Windy Place",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 351,
+    "readTimeMin": 2,
+    "text": "To test their ideas, the brothers needed a place with strong, steady winds, soft ground for landing, and plenty of space. Wilbur wrote to the Weather Bureau to ask where such a place might be found. The answer: Kitty Hawk, a tiny village on the Outer Banks of North Carolina.\n\nIn September 1900, Wilbur traveled by train and boat to Kitty Hawk. Orville soon joined him. Getting there was not easy. The area was **remote**, with sand dunes, sea grass, and very few people. The brothers lived in a tent, and clouds of mosquitoes bothered them day and night. Storms blew sand into their food and onto their blankets.\n\nBut the wind was just what they needed. Their first glider was flown mostly like a kite, with ropes held from the ground, and it showed promise. The next year, in 1901, the brothers returned with a bigger glider. This time they hoped for great things.\n\nThe results were a **disappointment**. The glider did not lift as much as they had expected. It sometimes dipped suddenly and refused to turn properly. They were confused, because they had trusted the tables of numbers that earlier scientists, including Lilienthal, had published to calculate lift.\n\nWilbur felt so **discouraged** that he told Orville that people would not fly for another fifty years. They went home to Dayton feeling beaten.\n\nBut the brothers did not give up. They began to suspect that the old tables might be wrong. They decided to test it themselves. In the back room of the bicycle shop, they built a simple wind tunnel, a long wooden box with a fan at one end. The fan blew air through the box, and inside they could place small wing shapes to see how well each one lifted.\n\nFor weeks, the brothers tested more than two hundred shapes of tiny metal wings. They wrote down every result. Slowly, they discovered that the old numbers were **mistaken**. With their own **data**, they could design a better wing.\n\nIt was a turning point. The brothers had not just built a flying machine; they had become scientists.",
+    "vocabulary": [
+      {
+        "word": "remote",
+        "definition": "Far away from towns and other people.",
+        "example": "They lived in a remote cabin in the mountains."
+      },
+      {
+        "word": "disappointment",
+        "definition": "The sad feeling you get when things do not turn out as you hoped.",
+        "example": "The cancelled trip was a big disappointment."
+      },
+      {
+        "word": "discouraged",
+        "definition": "Having lost hope or confidence.",
+        "example": "He felt discouraged after losing the game."
+      },
+      {
+        "word": "data",
+        "definition": "Facts and numbers collected through testing or study.",
+        "example": "The scientist wrote down the data from each test."
+      },
+      {
+        "word": "mistaken",
+        "definition": "Wrong or incorrect.",
+        "example": "She was mistaken about the time of the party."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Wilbur and Orville go to Kitty Hawk?",
+        "options": [
+          "It had steady winds, soft sand, and open space for testing gliders.",
+          "It had a bicycle factory.",
+          "It was close to Dayton.",
+          "It had many other inventors."
+        ],
+        "correctIndex": 0,
+        "explanation": "The Weather Bureau suggested Kitty Hawk because of its steady winds and soft sand."
+      },
+      {
+        "question": "Why were the brothers disappointed after the 1901 glider tests?",
+        "options": [
+          "The glider did not lift as much as expected and would not turn properly.",
+          "The glider flew too high.",
+          "The glider was too fast.",
+          "They lost the glider in the sea."
+        ],
+        "correctIndex": 0,
+        "explanation": "The glider’s results did not match the old tables of numbers."
+      },
+      {
+        "question": "What did the brothers discover with their wind tunnel?",
+        "options": [
+          "The old tables of numbers were wrong, and they could create better wing designs.",
+          "Fans make planes fly.",
+          "Metal wings are the best.",
+          "They needed a bigger tent."
+        ],
+        "correctIndex": 0,
+        "explanation": "Their own testing showed that the earlier data was mistaken."
+      },
+      {
+        "question": "What does the phrase \"a turning point\" mean in the last paragraph?",
+        "options": [
+          "A moment when things begin to change in an important way",
+          "A place where a road turns",
+          "A part of a wing",
+          "A type of test"
+        ],
+        "correctIndex": 0,
+        "explanation": "The tests changed them from builders into scientists and led to success."
+      },
+      {
+        "question": "What can you infer about the Wright brothers from this chapter?",
+        "options": [
+          "They did not give up, even when a plan failed.",
+          "They quit after the first failure.",
+          "They trusted others’ numbers without checking.",
+          "They were afraid of the wind."
+        ],
+        "correctIndex": 0,
+        "explanation": "After feeling discouraged, they built a wind tunnel to find the real answer."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 3,
+    "recap": "After reading about Otto Lilienthal and writing to the Smithsonian, Wilbur decided that control was the biggest problem in flying. Watching birds and twisting a box gave him the idea of wing warping, which the brothers tested on a small kite."
+  },
+
+  // ── NEW ── wright-brothers-4
+  {
+    "id": "wright-brothers-4",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 4: Engine and Propeller",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 373,
+    "readTimeMin": 2,
+    "text": "Armed with their new data, Wilbur and Orville built a better glider in 1902. Its wings were longer and narrower, and it had a **movable** **rudder** in back to help it turn. When they returned to Kitty Hawk that fall, the glider flew far better than before. Over several weeks, the brothers made about a thousand glides, each one longer and smoother than the last.\n\nBy now, they had solved the problem of control. A pilot could tilt the wings, steer with the rudder, and move a small front wing up and down to point the nose higher or lower. That set of controls became the model for nearly every airplane that followed.\n\nNow the Wrights were ready for the next big step: adding power. They needed an engine light enough to be carried by the airplane, yet strong enough to push it through the air. They wrote to several engine makers, but none of them had one that fit.\n\nSo the brothers decided to build their own. They asked Charlie Taylor, the **mechanic** in their bicycle shop, for help. Taylor had never built an airplane engine before, but he was handy and willing to try. In only about six weeks, he built a small four-cylinder engine out of aluminum, one of the lightest metals. It produced only about twelve horsepower, which is not much, but it was enough.\n\nNext came a surprising **challenge**: the **propeller**. Everyone assumed that propellers were like ship screws, and that there was a simple rule for making them. But there was not. The brothers realized that a propeller is really a spinning wing. As it turns, it pushes the air backward and the airplane forward. They used what they had learned in the wind tunnel to design their own, and they carved them out of wood.\n\nThe brothers connected the engine to two propellers, which were turned by long bicycle-style chains. The two propellers spun in opposite directions, which kept the machine from twisting.\n\nBy the fall of 1903, the machine was complete. It was called the Flyer. It was made of spruce wood and cloth, and it weighed about 600 pounds without the pilot on board. All it needed now was a long stretch of wind.",
+    "vocabulary": [
+      {
+        "word": "movable",
+        "definition": "Able to be moved.",
+        "example": "The chair has a movable cushion."
+      },
+      {
+        "word": "rudder",
+        "definition": "A flat piece at the back of a boat or plane that helps steer it.",
+        "example": "The pilot moved the rudder to turn."
+      },
+      {
+        "word": "mechanic",
+        "definition": "A person who fixes or builds machines.",
+        "example": "The mechanic repaired the truck."
+      },
+      {
+        "word": "propeller",
+        "definition": "A set of spinning blades that pushes a plane or boat forward.",
+        "example": "The propeller spun faster as the plane took off."
+      },
+      {
+        "word": "challenge",
+        "definition": "Something difficult that tests your skills.",
+        "example": "Building the engine was a challenge."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this chapter?",
+        "options": [
+          "The brothers solved the problems of control, engine, and propeller by designing and building their own parts.",
+          "Charlie Taylor invented the airplane.",
+          "Engines are heavy.",
+          "The glider was a failure."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains how they perfected the glider and built an engine and propellers."
+      },
+      {
+        "question": "Why did the Wrights build their own engine?",
+        "options": [
+          "None of the engine makers had one light enough and strong enough.",
+          "They wanted to save money.",
+          "They disliked engine makers.",
+          "Charlie Taylor demanded it."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says they wrote to several engine makers, but none had a fitting engine."
+      },
+      {
+        "question": "The author says a propeller is \"really a spinning wing.\" What does this mean?",
+        "options": [
+          "A propeller pushes air like a wing does, to move the plane forward.",
+          "A propeller has feathers.",
+          "A propeller is made of cloth.",
+          "A propeller never moves."
+        ],
+        "correctIndex": 0,
+        "explanation": "The brothers used their wing data to design propellers."
+      },
+      {
+        "question": "Why did the two propellers spin in opposite directions?",
+        "options": [
+          "To keep the machine from twisting",
+          "To make the engine louder",
+          "To save fuel",
+          "To look more beautiful"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says this kept the machine from twisting."
+      },
+      {
+        "question": "Which detail best shows that Charlie Taylor was important to the project?",
+        "options": [
+          "He built the engine in about six weeks.",
+          "He was a bicycle mechanic.",
+          "He lived in Dayton.",
+          "He had never built an airplane engine."
+        ],
+        "correctIndex": 0,
+        "explanation": "He built a light aluminum engine in only about six weeks, which the Flyer needed."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 4,
+    "recap": "At Kitty Hawk in 1900 and 1901, the brothers’ gliders did not work as well as expected. Back in Dayton, they built a wind tunnel and tested more than two hundred wing shapes. They found that the old tables of numbers were wrong."
+  },
+
+  // ── NEW ── wright-brothers-5
+  {
+    "id": "wright-brothers-5",
+    "title": "Wilbur and Orville Wright: Dreamers of Flight · Ch. 5: Twelve Seconds",
+    "topic": "biography",
+    "coverEmoji": "✈️",
+    "coverColor": "#fde047",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 379,
+    "readTimeMin": 3,
+    "text": "The morning of December 17, 1903, was cold and windy at Kitty Hawk. Puddles were frozen, and the wind blew at more than twenty miles per hour. It was strong enough to be dangerous, but the brothers had waited a long time. They hung a **signal** flag on the building, and a few men from a nearby lifesaving station came to help and watch.\n\nThree days earlier, Wilbur had won a coin toss to decide who would fly first. Unfortunately, that first try had failed, and the Flyer was damaged. Now, after repairs, it was Orville's turn.\n\nOrville lay on the lower wing and **gripped** the controls. The engine **sputtered**, and the propellers spun. The Flyer rolled down a wooden track, and, at 10:35 in the morning, it lifted into the air.\n\nWilbur ran alongside, holding the wing. A photographer had been asked to squeeze the bulb of a camera at the right moment. The picture he took became one of the most famous photographs in history. It shows the Flyer a few feet above the sand, with Wilbur running at its side.\n\nThe flight lasted only twelve seconds, and the Flyer traveled one hundred twenty feet, which is less than the length of a modern jumbo jet. But it was the first time in history that a machine carrying a person had taken off by its own power, flown in a **controlled** way, and landed safely.\n\nThe brothers took turns, and they flew three more times that day. The fourth and final flight was Wilbur's. It lasted fifty-nine seconds, and the Flyer traveled eight hundred fifty-two feet. Then a **gust** of wind flipped the machine over and broke it, and the flying was done for the day.\n\nThat evening, the brothers sent a telegram to their father at home in Dayton. At first, few newspapers believed the news, and hardly anyone saw it happen.\n\nBut the world soon learned how much had changed. Wilbur died in 1912, and Orville lived until 1948. Both men lived long enough to see airplanes carry people across oceans. In 1969, astronauts took a small piece of fabric from the Flyer's wing to the Moon. The original Flyer is now displayed in the Smithsonian, the same institution that Wilbur wrote to years before.",
+    "vocabulary": [
+      {
+        "word": "signal",
+        "definition": "A sign or movement used to send a message.",
+        "example": "The flag was a signal to start the race."
+      },
+      {
+        "word": "sputtered",
+        "definition": "Made a series of weak popping sounds.",
+        "example": "The old engine sputtered and stopped."
+      },
+      {
+        "word": "gripped",
+        "definition": "Held on tightly.",
+        "example": "He gripped the rope with both hands."
+      },
+      {
+        "word": "controlled",
+        "definition": "Directed or steered the way the person wanted.",
+        "example": "The pilot made a controlled landing."
+      },
+      {
+        "word": "gust",
+        "definition": "A sudden, strong rush of wind.",
+        "example": "A gust of wind blew his hat away."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "On December 17, 1903, the Wright brothers made the first successful powered, controlled flights, which changed the world.",
+          "The Wright brothers took a boat trip.",
+          "Wilbur and Orville quarreled over who would fly first.",
+          "The Flyer was invented in 1969."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter tells about the flights at Kitty Hawk and their importance."
+      },
+      {
+        "question": "Which choice puts the events in order?",
+        "options": [
+          "Orville made the first flight, Wilbur made the last flight, then a gust broke the Flyer.",
+          "A gust broke the Flyer, Wilbur flew, then Orville flew.",
+          "Wilbur made the first flight, a gust broke the Flyer, then Orville flew.",
+          "The Flyer went to the Moon, then Orville flew."
+        ],
+        "correctIndex": 0,
+        "explanation": "Orville flew first for twelve seconds, and Wilbur’s fourth flight ended with a gust of wind."
+      },
+      {
+        "question": "What makes the 12-second flight so important?",
+        "options": [
+          "It was the first time a machine carrying a person took off by its own power, flew in a controlled way, and landed safely.",
+          "It was the longest flight ever.",
+          "It crossed an ocean.",
+          "It was the first time anyone saw a bird."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains that it was the first controlled, powered flight with a person."
+      },
+      {
+        "question": "What does the word \"gust\" mean in \"a gust of wind\"?",
+        "options": [
+          "A sudden, strong rush of wind",
+          "A gentle breeze",
+          "A kind of storm cloud",
+          "A warm breeze"
+        ],
+        "correctIndex": 0,
+        "explanation": "It flipped the Flyer over."
+      },
+      {
+        "question": "Why does the author mention the Moon and the Smithsonian at the end?",
+        "options": [
+          "To show how the Wrights’ work still matters long after 1903",
+          "To prove that the Moon is near",
+          "To describe a museum visit",
+          "To compare it to a bicycle"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Flyer’s fabric traveled to the Moon, and the Flyer is displayed in the Smithsonian."
+      }
+    ],
+    "book": "wright-brothers",
+    "chapter": 5,
+    "recap": "In 1902, the Wrights’ new glider flew about a thousand times and showed that they had solved the problem of control. With mechanic Charlie Taylor, they built a light engine, and they designed spinning propellers. By fall 1903, their powered Flyer was ready."
+  },
+
+  // ── NEW ── florida-story-1
+  {
+    "id": "florida-story-1",
+    "title": "Florida Through Time · Ch. 1: The First Floridians",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 321,
+    "readTimeMin": 2,
+    "text": "Long before there were highways, theme parks, or even a state called Florida, people were already living here. Scientists called **archaeologists** dig up old tools, bones, and pottery to learn about the past, and their discoveries show that the first people arrived in Florida more than twelve thousand years ago. These early Floridians were hunters. They followed large animals across the land and used tools made of stone and bone.\n\nAs the centuries passed, the climate changed and people changed with it. Their **ancestors** settled in villages, fished in the rivers and bays, and gathered nuts and berries. By about five hundred years ago, many different Native American groups lived across the land that is now Florida. Each group had its own language, leaders, and **customs**.\n\nThe Calusa lived along the southwest coast, near the places we now call Fort Myers and Charlotte Harbor. They did not farm, because the sea gave them everything they needed. They were skilled fishers who wove nets from palm fibers and paddled dugout canoes. The Calusa piled up the shells from their meals, year after year, until the piles became enormous **mounds**. Some mounds were tall enough to build houses on. The Calusa even dug **canals** through the land so their canoes could travel from place to place.\n\nIn the north, the Timucua lived in villages and grew corn, beans, and squash. Their houses were built from wood and palm leaves, and many villages had a large, round council house where leaders met. Farther south, along the southeast coast, lived the Tequesta, who fished and hunted along the bay where Miami stands today.\n\nThese Native American peoples knew Florida well. They knew where the best fishing grounds were, which plants were good for food or medicine, and how to read the weather. Everything was about to change, though. In the early 1500s, ships carrying strangers from far across the ocean would appear on the horizon.",
+    "vocabulary": [
+      {
+        "word": "archaeologists",
+        "definition": "Scientists who study the past by digging up and examining old objects.",
+        "example": "Archaeologists found pottery buried in the sand."
+      },
+      {
+        "word": "ancestors",
+        "definition": "Family members who lived long ago, before your grandparents.",
+        "example": "Her ancestors came to the country by ship."
+      },
+      {
+        "word": "mounds",
+        "definition": "Large piles of earth, shells, or other material.",
+        "example": "Ants built mounds all over the yard."
+      },
+      {
+        "word": "canals",
+        "definition": "Long, narrow channels dug in the ground for boats or water.",
+        "example": "Boats traveled along the canals."
+      },
+      {
+        "word": "customs",
+        "definition": "Traditional ways of doing things that a group of people share.",
+        "example": "Eating together is a custom in many families."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Many Native American groups, each with its own way of life, lived in Florida for thousands of years before Europeans arrived.",
+          "Archaeologists work only in Florida.",
+          "The Calusa invented the canoe.",
+          "Florida had no people until the 1500s."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the early peoples of Florida and how they lived."
+      },
+      {
+        "question": "Why did the Calusa not need to farm?",
+        "options": [
+          "The sea gave them what they needed, such as fish.",
+          "They did not like vegetables.",
+          "The soil was too cold.",
+          "They traded for all their food."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the Calusa did not farm because the sea gave them everything they needed."
+      },
+      {
+        "question": "How are the Calusa and the Timucua different?",
+        "options": [
+          "The Calusa depended on fishing, while the Timucua grew corn, beans, and squash.",
+          "The Calusa lived in the north, and the Timucua lived in the south.",
+          "The Calusa built houses, and the Timucua did not.",
+          "There is no difference."
+        ],
+        "correctIndex": 0,
+        "explanation": "The Calusa fished along the southwest coast; the Timucua farmed in the north."
+      },
+      {
+        "question": "What does the word \"mounds\" mean in \"the piles became enormous mounds\"?",
+        "options": [
+          "Large piles",
+          "Tiny holes",
+          "Wooden boats",
+          "Flat floors"
+        ],
+        "correctIndex": 0,
+        "explanation": "The shells were piled up until they formed big hills."
+      },
+      {
+        "question": "Why does the author end by describing ships appearing on the horizon?",
+        "options": [
+          "To show that big changes for the people of Florida were coming",
+          "To explain how boats are built",
+          "To tell a joke",
+          "To describe the weather"
+        ],
+        "correctIndex": 0,
+        "explanation": "The last paragraph says \"Everything was about to change\" and leads into the next chapter."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 1
+  },
+
+  // ── NEW ── florida-story-2
+  {
+    "id": "florida-story-2",
+    "title": "Florida Through Time · Ch. 2: A Land of Flowers",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 333,
+    "readTimeMin": 2,
+    "text": "In the spring of 1513, a Spanish **explorer** named Juan Ponce de León sailed along the coast of a land he had never seen before. His ships landed on the east coast of what is now Florida, near the time of the Easter celebration. In Spanish, the Easter season is called Pascua Florida, which means \"feast of flowers.\" Ponce de León saw green, flowering land, and he named it La Florida, \"the flowery land.\" That is how our state got its name.\n\nYou may have heard that Ponce de León came to Florida to find the Fountain of Youth, a **legend** about a spring that could make old people young. This is a popular story, but no record from his own time shows that he was looking for one. He was really looking for new land, gold, and power for Spain.\n\nHe returned in 1521 with settlers, but the Calusa **defended** their homeland. In a fight, Ponce de León was badly wounded by an arrow, and he soon died. The Spanish **colony** failed.\n\nOther explorers followed, and contact with Europeans was hard on Florida's Native Americans. Many people died of diseases such as smallpox, which they had never met before and could not fight. There were also battles over land.\n\nSpain did not give up. In 1565, a Spanish admiral named Pedro Menéndez de Avilés sailed to northeast Florida with ships full of soldiers and settlers. He chose a spot beside a bay, and on September 8 he founded a **settlement**. He named it St. Augustine, because he had first sighted land on the feast day of Saint Augustine.\n\nThe settlement survived. Today, St. Augustine is the oldest city in the United States that was founded by Europeans and has been lived in ever since. It is older than Jamestown, Virginia, by forty-two years, and older than the Pilgrims' landing at Plymouth by fifty-five. When you walk its narrow streets, you are walking through more than four hundred and fifty years of history.",
+    "vocabulary": [
+      {
+        "word": "explorer",
+        "definition": "A person who travels to unknown places to learn about them.",
+        "example": "The explorer drew a map of the coast."
+      },
+      {
+        "word": "legend",
+        "definition": "A very old story that many people tell but that may not be true.",
+        "example": "The legend says a dragon lives in the lake."
+      },
+      {
+        "word": "defended",
+        "definition": "Protected something from attack.",
+        "example": "The soldiers defended the castle."
+      },
+      {
+        "word": "settlement",
+        "definition": "A small community in a new place.",
+        "example": "The settlement had a few wooden houses."
+      },
+      {
+        "word": "colony",
+        "definition": "An area ruled by another country that is far away.",
+        "example": "The island was once a colony of Spain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did Florida get its name?",
+        "options": [
+          "Ponce de León named it \"the flowery land\" in Spanish.",
+          "A queen chose the name.",
+          "It was named after a river.",
+          "The Calusa named it."
+        ],
+        "correctIndex": 0,
+        "explanation": "He saw flowering land near the Pascua Florida season and called it La Florida."
+      },
+      {
+        "question": "What does the author say about the Fountain of Youth story?",
+        "options": [
+          "It is a popular legend, but no record from his time shows he was looking for it.",
+          "It was the main reason for his trip.",
+          "It was a real spring that he found.",
+          "It was written in his journal."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says it is a popular story, but no record shows he was searching for one."
+      },
+      {
+        "question": "What happened to the Native Americans after Europeans arrived?",
+        "options": [
+          "Many died from new diseases, and there were battles over land.",
+          "They moved to Spain.",
+          "They became explorers.",
+          "Nothing changed for them."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text explains that diseases and fights hurt Florida's Native Americans."
+      },
+      {
+        "question": "What does the word \"legend\" mean in this chapter?",
+        "options": [
+          "An old story people tell that may not be true",
+          "A kind of ship",
+          "A famous soldier",
+          "A type of flower"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Fountain of Youth is described as a legend about a spring."
+      },
+      {
+        "question": "Why is St. Augustine important?",
+        "options": [
+          "It is the oldest city in the United States founded by Europeans that has been lived in ever since.",
+          "It is the biggest city in Florida.",
+          "It was the first state capital.",
+          "It was founded by the Pilgrims."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text calls it the oldest such city and compares it with Jamestown and Plymouth."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 2,
+    "recap": "Florida’s first people arrived more than twelve thousand years ago. By about five hundred years ago, groups such as the Calusa, the Timucua, and the Tequesta lived across the land, each with its own way of life. Then ships from across the ocean began to appear."
+  },
+
+  // ── NEW ── florida-story-3
+  {
+    "id": "florida-story-3",
+    "title": "Florida Through Time · Ch. 3: A Fort of Shell Stone",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 330,
+    "readTimeMin": 2,
+    "text": "St. Augustine had many enemies. Pirates raided the town, and the English, who had colonies to the north, wanted Florida for themselves. In 1668, pirates attacked St. Augustine and killed or wounded many people. The Spanish decided they needed a stronger **fortress**.\n\nBuilding began in 1672 on a fort called the Castillo de San Marcos. It took about twenty-three years to finish. The builders used a special stone called **coquina**, which means \"tiny shells\" in Spanish. Coquina is made of millions of small seashells that are naturally pressed and glued together over thousands of years. It is soft enough to cut with a saw, and it hardens when it is **exposed** to air.\n\nThe fort's builders discovered an amazing thing about coquina. When a cannonball struck the walls, it did not shatter the stone. Instead, the ball sank into the soft stone and stuck, like a pebble pressed into clay. The fort's walls were thick and strong, and they stood up to attack after attack.\n\nInside the Castillo, there was space for hundreds of people. When an enemy army came, families from the town could take shelter within the walls. The Castillo was attacked more than once, but it was never captured in battle. It still stands in St. Augustine today, and visitors can walk along its walls and see its cannons.\n\nSpanish Florida was also home to a different kind of **refuge**. In the 1700s, enslaved people in the English colonies to the north heard that Spain would give freedom to those who escaped to Florida and agreed to join the Catholic Church. Many made the dangerous journey.\n\nIn 1738, the Spanish governor allowed these free people to build their own town, called Fort Mose, just north of St. Augustine. It is considered the first legally sanctioned free Black settlement in what is now the United States. The people of Fort Mose farmed, served in the **militia**, and helped defend St. Augustine. Today the site is a state park.",
+    "vocabulary": [
+      {
+        "word": "fortress",
+        "definition": "A strong building with thick walls built to protect people from attack.",
+        "example": "The fortress was built on a hill."
+      },
+      {
+        "word": "coquina",
+        "definition": "A soft stone made of tiny shells pressed together.",
+        "example": "The old wall was made of coquina."
+      },
+      {
+        "word": "exposed",
+        "definition": "Left open to something, with no cover.",
+        "example": "The paint faded because it was exposed to the sun."
+      },
+      {
+        "word": "refuge",
+        "definition": "A place of safety from danger.",
+        "example": "The cave was a refuge during the storm."
+      },
+      {
+        "word": "militia",
+        "definition": "A group of ordinary people trained to fight when needed.",
+        "example": "The town's militia helped defend the walls."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did the Spanish build the Castillo de San Marcos?",
+        "options": [
+          "They needed a stronger fortress to protect St. Augustine from pirates and enemies.",
+          "They wanted a place to store food.",
+          "They wanted a tourist attraction.",
+          "They wanted to hide treasure."
+        ],
+        "correctIndex": 0,
+        "explanation": "After the 1668 pirate attack, the Spanish decided to build a stronger fort."
+      },
+      {
+        "question": "Why was coquina a good material for the fort?",
+        "options": [
+          "Cannonballs sank into the soft stone instead of breaking it.",
+          "It could not be cut.",
+          "It was very light.",
+          "It was shiny, which scared enemies."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the ball sank into the soft stone and stuck."
+      },
+      {
+        "question": "What does \"refuge\" mean in \"a different kind of refuge\"?",
+        "options": [
+          "A place of safety",
+          "A kind of weapon",
+          "A large ship",
+          "A wooden wall"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fort Mose gave safety and freedom to people who escaped."
+      },
+      {
+        "question": "Which detail from the chapter supports the idea that Fort Mose was important?",
+        "options": [
+          "It is considered the first legally sanctioned free Black settlement in what is now the United States.",
+          "It is a state park today.",
+          "It was north of St. Augustine.",
+          "It had farms."
+        ],
+        "correctIndex": 0,
+        "explanation": "That detail explains why historians value Fort Mose."
+      },
+      {
+        "question": "How is the Castillo different from Fort Mose?",
+        "options": [
+          "The Castillo was a large stone fortress, while Fort Mose was a small town of free people who also helped defend the area.",
+          "The Castillo was in the north, and Fort Mose was in the south.",
+          "The Castillo was built by pirates.",
+          "Fort Mose was built from coquina."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text describes the Castillo as a strong fort, and Fort Mose as a community of free people."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 3,
+    "recap": "Ponce de León named Florida in 1513, but his colony failed. Contact with Europeans was hard on Native Americans, with new diseases and battles. In 1565, Spain founded St. Augustine, which became the oldest European-founded city in the United States that has been lived in ever since."
+  },
+
+  // ── NEW ── florida-story-4
+  {
+    "id": "florida-story-4",
+    "title": "Florida Through Time · Ch. 4: From Territory to State",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 313,
+    "readTimeMin": 2,
+    "text": "For almost three hundred years, Florida belonged to Spain, except for a short time under Great Britain. By the early 1800s, though, Spain was weak and could no longer protect its colony. The United States wanted Florida, partly because it was a place where enslaved people escaped, and partly to make its southern border safer.\n\nIn 1819, Spain and the United States signed a **treaty**. A treaty is an official agreement between countries. Spain gave Florida to the United States, and the change took effect in 1821. Florida became a United States **territory**. A territory is an area that belongs to a country but is not yet a state.\n\nAt first, Florida had two main towns: St. Augustine in the east and Pensacola in the west. They were far apart, and it took weeks to travel between them. The government chose a new **capital** in the middle: a site called Tallahassee. A capital is the city where a government meets. Tallahassee was chosen in 1824, and it is still Florida's capital today.\n\nAs more settlers arrived, they wanted more land. But Native Americans were already living there, including the Seminole people. The Seminoles were made up of groups who had moved south from other places along with Native peoples who had always lived in Florida. They did not want to leave their homes.\n\nThe United States and the Seminoles fought three wars between 1816 and 1858. The government pushed most Seminoles to move west to Oklahoma. But a small number of Seminoles refused to go. They moved deep into the Everglades, where soldiers could not easily follow, and they never **surrendered**. Today, their **descendants** are the Seminole Tribe of Florida and the Miccosukee Tribe, and they still live in Florida.\n\nOn March 3, 1845, Florida became the 27th state of the United States. Tallahassee remained its capital, and Florida began a new chapter.",
+    "vocabulary": [
+      {
+        "word": "treaty",
+        "definition": "An official agreement between countries.",
+        "example": "The two countries signed a peace treaty."
+      },
+      {
+        "word": "territory",
+        "definition": "An area that belongs to a country but is not yet a state.",
+        "example": "Alaska was a territory before it became a state."
+      },
+      {
+        "word": "capital",
+        "definition": "The city where a state or country's government meets.",
+        "example": "Tallahassee is the capital of Florida."
+      },
+      {
+        "word": "surrendered",
+        "definition": "Gave up to an enemy.",
+        "example": "The army surrendered after the long battle."
+      },
+      {
+        "word": "descendants",
+        "definition": "People who come from a certain ancestor or group, such as children and grandchildren.",
+        "example": "The descendants of the settlers still live in the town."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Florida went from a Spanish colony to a U.S. territory and then a state, and these changes affected Native peoples such as the Seminoles.",
+          "Tallahassee is a small city.",
+          "Spain never owned Florida.",
+          "The Seminoles built the Castillo."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter explains how Florida changed hands and became a state."
+      },
+      {
+        "question": "Why did the government choose Tallahassee as the capital?",
+        "options": [
+          "It was in the middle, between St. Augustine and Pensacola.",
+          "It was the largest city.",
+          "It was on the ocean.",
+          "It was the oldest town."
+        ],
+        "correctIndex": 0,
+        "explanation": "St. Augustine and Pensacola were far apart, so a middle location was chosen."
+      },
+      {
+        "question": "What is the difference between a territory and a state?",
+        "options": [
+          "A territory belongs to a country but is not yet a state.",
+          "A territory is bigger than a state.",
+          "A territory has no people.",
+          "A territory is another word for a capital."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text defines a territory as an area that belongs to a country but is not yet a state."
+      },
+      {
+        "question": "Which sequence of events is correct?",
+        "options": [
+          "Treaty signed in 1819, Florida became a territory in 1821, Tallahassee chosen in 1824, statehood in 1845",
+          "Statehood in 1845, treaty signed in 1819, Tallahassee chosen in 1824",
+          "Tallahassee chosen in 1824, treaty signed in 1819, territory in 1821",
+          "Territory in 1821, statehood in 1845, treaty in 1819"
+        ],
+        "correctIndex": 0,
+        "explanation": "The dates in the chapter give this order."
+      },
+      {
+        "question": "What does \"descendants\" mean in \"their descendants are the Seminole Tribe of Florida\"?",
+        "options": [
+          "People who come from earlier generations of the group",
+          "People who are leaving",
+          "People who build forts",
+          "People who rule the state"
+        ],
+        "correctIndex": 0,
+        "explanation": "The tribes today are made up of the family members who came after those who stayed."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 4,
+    "recap": "Spain built the Castillo de San Marcos out of coquina, a soft shell stone that cannonballs could not break. Nearby, Fort Mose became a settlement of free people who escaped slavery in the English colonies, with the Spanish governor’s permission."
+  },
+
+  // ── NEW ── florida-story-5
+  {
+    "id": "florida-story-5",
+    "title": "Florida Through Time · Ch. 5: Rails, Rockets, and Roller Coasters",
+    "topic": "florida-history",
+    "coverEmoji": "🏰",
+    "coverColor": "#fcd34d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 331,
+    "readTimeMin": 2,
+    "text": "For a long time, most of Florida was hard to reach. Roads were few, swamps were wide, and the summer heat and mosquitoes kept many visitors away. Then, in the late 1800s, a rich businessman named Henry Flagler decided to change that.\n\nFlagler started building a railroad down the east coast. As the tracks moved south, he built grand hotels along the way, so that travelers would have a place to stay. The railroad reached Miami in 1896. Towns sprang up along the tracks, and farmers could ship oranges and other fruit north by train. Florida's **citrus** **industry** grew quickly.\n\nFlagler had an even bigger dream: to build a railroad all the way to Key West, over the open sea. The builders had to span water, hurricanes, and many miles of small islands called keys. The Overseas Railroad was finished in 1912, and people called it the \"Eighth Wonder of the World.\" A hurricane destroyed much of it in 1935, but the railroad's path became the **route** of today's Overseas Highway.\n\nIn the 1900s, more and more **tourists** came to enjoy Florida's beaches and warm winters. Visitors could swim, fish, and tour natural springs. Air conditioning later made life in the hot Florida summers much more comfortable, and many people decided to move here.\n\nFlorida also became a **gateway** to space. In the 1950s, rockets began launching from Cape Canaveral on the east coast. In 1969, a rocket from the Kennedy Space Center carried the Apollo 11 astronauts on their way to the Moon. Many other launches have followed.\n\nIn 1971, Walt Disney World opened near Orlando. The park brought millions of new visitors, along with new jobs, and many other theme parks were built nearby.\n\nToday, more than twenty million people live in Florida. The state's story includes the Calusa and Timucua, the Spanish, the Seminoles, railroad builders, farmers, astronauts, and the families who live here now. Every group has added a chapter, and the story is still being written.",
+    "vocabulary": [
+      {
+        "word": "citrus",
+        "definition": "A kind of fruit that includes oranges, lemons, and grapefruits.",
+        "example": "Florida is famous for its citrus."
+      },
+      {
+        "word": "industry",
+        "definition": "All the businesses that make one kind of product or provide one kind of service.",
+        "example": "The fishing industry employs many people."
+      },
+      {
+        "word": "tourists",
+        "definition": "People who travel to a place for fun.",
+        "example": "Tourists crowded the beach on summer weekends."
+      },
+      {
+        "word": "gateway",
+        "definition": "A place that serves as a way into somewhere else.",
+        "example": "The harbor was a gateway to the city."
+      },
+      {
+        "word": "route",
+        "definition": "The road or path that is followed to get somewhere.",
+        "example": "We took the shortest route to the park."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Railroads, tourism, and space launches helped Florida grow into the state it is today.",
+          "Henry Flagler built the first theme park.",
+          "Florida has always had a large population.",
+          "Hurricanes made Florida grow."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes the changes that led to modern Florida."
+      },
+      {
+        "question": "How did Henry Flagler's railroad change Florida?",
+        "options": [
+          "It brought travelers and settlers and helped farmers ship fruit north.",
+          "It made the state smaller.",
+          "It ended tourism.",
+          "It stopped hurricanes."
+        ],
+        "correctIndex": 0,
+        "explanation": "The railroad led to new towns, hotels, and a bigger citrus industry."
+      },
+      {
+        "question": "What happened to the Overseas Railroad after 1935?",
+        "options": [
+          "A hurricane destroyed much of it, but its path became the route of the Overseas Highway.",
+          "It was rebuilt exactly as it was.",
+          "It was sold to Spain.",
+          "It was covered by a theme park."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says a hurricane destroyed much of it and the route was later used for a highway."
+      },
+      {
+        "question": "What does \"gateway\" mean in \"Florida also became a gateway to space\"?",
+        "options": [
+          "A way into somewhere else",
+          "A kind of fence",
+          "A kind of rocket",
+          "A place to store tools"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rockets launching from Florida carried people toward space."
+      },
+      {
+        "question": "Why does the author end by saying \"the story is still being written\"?",
+        "options": [
+          "To show that Florida's history continues as new people add to it",
+          "To say the book is not finished",
+          "To describe a new law",
+          "To say the past is not important"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author lists the groups who shaped Florida and says each added a chapter."
+      }
+    ],
+    "book": "florida-story",
+    "chapter": 5,
+    "recap": "Spain gave Florida to the United States in a treaty, and Florida became a territory in 1821. Tallahassee was chosen as the capital because it was in the middle. After the Seminole Wars, a small number of Seminoles stayed in the Everglades, and Florida became the 27th state in 1845."
+  },
+
+  // ── NEW ── library-map-1
+  {
+    "id": "library-map-1",
+    "title": "Juno and the Library Map · Ch. 1: The Loose Panel",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 379,
+    "readTimeMin": 3,
+    "text": "Every Saturday morning, I help Mr. Bell put books back on the shelves at the Maple Street Library. It is not the most exciting job in the world, but I love it. The library smells like old paper and floor polish, and nobody ever yells.\n\nThat Saturday, I was shelving a heavy atlas in the back corner, where the oldest books live. When I slid it into place, I heard a tiny click. The wooden panel at the back of the shelf wobbled. I pushed it with one finger, and it swung open like a little door.\n\n\"Mr. Bell?\" I whispered. Then I remembered he was upstairs, so I just stared.\n\nBehind the panel was a narrow **hollow** space, and inside it lay a flat, folded paper, **yellowed** at the edges and soft as cloth. I carefully pulled it out and unfolded it on the carpet. My heart thumped.\n\nIt was a map. Someone had drawn it by hand, in blue ink that had faded to the color of a rainy sky. I could see the library marked with a tiny book, a winding creek, a bridge, a fountain, and a huge tree at the edge of the park. In one corner was a **compass rose**, and in the opposite corner, someone had written a date: 1985. At the bottom, in small letters, was a message:\n\n\"Start where the books sleep. The oldest tree keeps the **secret**.\"\n\nA red X marked a spot beneath the tree.\n\n\"A treasure map,\" I breathed. \"A real one.\"\n\nI heard footsteps, and I quickly folded the map and slid it into my back pocket. I am not sure why. It felt like a secret that wanted to stay secret, at least for a little while.\n\n\"Find anything good?\" asked Mr. Bell, coming down the stairs. He had a tall, thin shadow and wore a cardigan with a hole in one elbow.\n\n\"Just a really heavy atlas,\" I said. My voice came out a **squeak**.\n\nMr. Bell gave me a long look over his glasses. Then he smiled in a way that made me wonder what he knew. \"Atlases are the best books,\" he said. \"They show you where things are, and where they might be.\"\n\nI held my pocket all the way home.",
+    "vocabulary": [
+      {
+        "word": "hollow",
+        "definition": "An empty space inside something.",
+        "example": "The squirrel hid nuts in a hollow in the tree."
+      },
+      {
+        "word": "yellowed",
+        "definition": "Turned yellow with age.",
+        "example": "The yellowed pages of the book felt dry."
+      },
+      {
+        "word": "compass rose",
+        "definition": "A drawing on a map that shows the directions north, south, east, and west.",
+        "example": "The compass rose showed which way was north."
+      },
+      {
+        "word": "squeak",
+        "definition": "A short, high sound.",
+        "example": "The mouse made a tiny squeak."
+      },
+      {
+        "word": "secret",
+        "definition": "Something kept hidden or known to only a few people.",
+        "example": "It was a secret that nobody knew."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How does Juno feel when she finds the map?",
+        "options": [
+          "Excited and amazed",
+          "Bored",
+          "Angry",
+          "Sleepy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her heart thumps and she calls it \"a real one,\" which shows excitement."
+      },
+      {
+        "question": "Why does Juno put the map in her pocket and tell Mr. Bell she only found an atlas?",
+        "options": [
+          "It felt like a secret that wanted to stay secret for a while.",
+          "She wanted to sell it.",
+          "She was afraid of Mr. Bell.",
+          "She did not like maps."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the map \"felt like a secret that wanted to stay secret.\""
+      },
+      {
+        "question": "What can you infer from the way Mr. Bell smiles and talks about atlases?",
+        "options": [
+          "He may know more about the map than he says.",
+          "He does not like Juno.",
+          "He wants Juno to leave.",
+          "He is angry about the missing book."
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator says his smile made her wonder what he knew."
+      },
+      {
+        "question": "What does the word \"hollow\" mean in \"a narrow hollow space\"?",
+        "options": [
+          "An empty space inside something",
+          "A very loud sound",
+          "A kind of paper",
+          "A tall shelf"
+        ],
+        "correctIndex": 0,
+        "explanation": "The map was hidden in an empty space behind the panel."
+      },
+      {
+        "question": "From whose point of view is the story told?",
+        "options": [
+          "Juno, using the word \"I\"",
+          "Mr. Bell, using the word \"he\"",
+          "An outside narrator who knows everyone's thoughts",
+          "The map itself"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator says \"I\" and tells her own thoughts and feelings."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 1
+  },
+
+  // ── NEW ── library-map-2
+  {
+    "id": "library-map-2",
+    "title": "Juno and the Library Map · Ch. 2: Reading the Map",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 359,
+    "readTimeMin": 2,
+    "text": "On Sunday, I spread the map across my bedroom floor and called my best friend, Ravi. He lives next door, so he arrived before I had finished saying hello.\n\n\"Whoa,\" he said, kneeling down. \"This is **legit**.\"\n\n\"There's a clue at the bottom,\" I said. \"Start where the books sleep.\"\n\n\"Where do books sleep?\" Ravi asked. \"In a library? On a shelf?\"\n\n\"Exactly,\" I said. \"The map says to start at the library. And there's a little arrow near the back door. I think that is where we begin.\"\n\nRavi **squinted** at the compass rose. \"The arrow points toward the N. That means north, right?\"\n\n\"Right,\" I said. \"North is usually at the top of a map, but this compass tells us for sure.\"\n\nWe studied the other **symbols**. In the corner was a small box called the **legend**, which told us what each symbol meant. A tiny book was the library. Wavy lines were the creek. A circle with a dot in the middle was the fountain. A tree with a star on it was the oldest oak, and the red X sat right next to it.\n\n\"Look at this,\" said Ravi. He pointed to the bottom edge. A line was marked with numbers, like a ruler. \"That's the **scale**. It shows how far something is in real life. One inch on the map is... one hundred steps.\"\n\nI grabbed a ruler. The distance from the library to the oak was about four inches. \"Four hundred steps,\" I said. \"That isn't far at all.\"\n\n\"But it doesn't go in a straight line,\" said Ravi, tracing the path with his finger. \"It goes past the fountain, over the bridge, and then curves around the creek.\"\n\nI felt a shiver of excitement. \"Ravi, whoever drew this wanted someone to follow it. Someone planned this.\"\n\n\"Who? And why?\" he asked.\n\nI thought of Mr. Bell's smile. \"I think I know who to ask,\" I said slowly. \"But not yet. If we ask, he might take the map away.\"\n\nRavi nodded. \"Okay. So we follow the clues ourselves.\"\n\nWe shook hands, like detectives in a movie. Tomorrow after school, we would begin.",
+    "vocabulary": [
+      {
+        "word": "legit",
+        "definition": "Real, genuine, or the real thing (a casual word).",
+        "example": "The old coin looked legit."
+      },
+      {
+        "word": "legend",
+        "definition": "A box on a map that explains what the symbols mean.",
+        "example": "The legend showed that a star stood for a school."
+      },
+      {
+        "word": "scale",
+        "definition": "A line on a map that shows how real distances compare to distances on the map.",
+        "example": "The scale said one inch equals one mile."
+      },
+      {
+        "word": "symbols",
+        "definition": "Pictures or marks that stand for something else.",
+        "example": "The map used symbols for lakes and roads."
+      },
+      {
+        "word": "squinted",
+        "definition": "Looked at something with eyes partly closed to see it better.",
+        "example": "He squinted at the tiny print."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a map \"legend\" used for, as shown in this chapter?",
+        "options": [
+          "It explains what each symbol on the map means.",
+          "It tells a story about the map.",
+          "It shows how old the map is.",
+          "It shows the weather."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the legend told them what each symbol meant."
+      },
+      {
+        "question": "The scale says one inch equals one hundred steps. The oak is about four inches from the library on the map. About how many steps is it?",
+        "options": [
+          "400 steps",
+          "4 steps",
+          "40 steps",
+          "1,000 steps"
+        ],
+        "correctIndex": 0,
+        "explanation": "4 inches × 100 steps per inch = 400 steps."
+      },
+      {
+        "question": "Why doesn't Juno ask Mr. Bell about the map right away?",
+        "options": [
+          "She is afraid he might take the map away.",
+          "She does not trust Ravi.",
+          "She does not care about the map.",
+          "Mr. Bell is on vacation."
+        ],
+        "correctIndex": 0,
+        "explanation": "She says that if they ask, he might take the map away."
+      },
+      {
+        "question": "What does the word \"squinted\" mean in \"Ravi squinted at the compass rose\"?",
+        "options": [
+          "Looked with eyes partly closed to see better",
+          "Laughed loudly",
+          "Closed his eyes to sleep",
+          "Looked away"
+        ],
+        "correctIndex": 0,
+        "explanation": "Squinting helps someone see small or faint things."
+      },
+      {
+        "question": "What is the main purpose of this chapter?",
+        "options": [
+          "To show how Juno and Ravi use map features to understand the map and plan their search",
+          "To describe Ravi's house",
+          "To explain how maps are printed",
+          "To tell about Mr. Bell's past"
+        ],
+        "correctIndex": 0,
+        "explanation": "They study the compass rose, legend, and scale."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 2,
+    "recap": "Juno was shelving books at the Maple Street Library when she found a hidden panel. Behind it was an old, hand-drawn map dated 1985 with a red X under a large tree. She hid it in her pocket, and Mr. Bell seemed to know more than he said."
+  },
+
+  // ── NEW ── library-map-3
+  {
+    "id": "library-map-3",
+    "title": "Juno and the Library Map · Ch. 3: A Wrong Turn",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 338,
+    "readTimeMin": 2,
+    "text": "On Monday, right after school, Ravi and I met outside the library's back door. I had the map in a plastic bag so it would not get **damaged**. We looked at the compass rose, took a deep breath, and set off.\n\n\"Okay,\" I said, and pointed. \"The arrow points north, so the fountain should be that way.\"\n\n\"Are you sure?\" Ravi asked. \"That looks like west to me.\"\n\n\"I'm sure,\" I said. I did not actually check. I was in a hurry, and I felt **confident**.\n\nWe walked the first hundred steps. Then two hundred. Instead of a fountain, we came to a fence, and behind it, a muddy field. There was no bridge, no creek, and no big tree. Ravi sighed. \"Juno, I don't think this is right.\"\n\nMy face grew hot. \"The map says...\"\n\n\"Let's turn the map the right way,\" he said. He held a small pocket compass that he had borrowed from his dad. The needle swung and pointed at the fence. \"That is north. But the arrow on the map isn't north at all. It's pointing the way to the first clue.\"\n\nI stared. He was right. I had mixed up the arrow with the compass rose, and I had led us in the wrong direction. \"I'm sorry,\" I **mumbled**. \"I should have checked.\"\n\n\"It's okay. Everyone makes mistakes,\" said Ravi. \"We just have to fix it.\"\n\nWe turned around. This time, we used Ravi's compass. We walked south past the library, and soon I heard the splashing of water. There was the fountain, with a stone fish **spouting** water from its mouth.\n\nBut we were not alone. A girl with a long braid was standing behind a tree, watching us. When I looked at her, she **ducked** out of sight.\n\n\"Did you see her?\" I whispered.\n\n\"That's Dana from school,\" said Ravi. \"Why is she following us?\"\n\nBefore I could answer, the girl stepped out, crossed her arms, and said, \"I know what you're looking for. And I know something you don't.\"",
+    "vocabulary": [
+      {
+        "word": "confident",
+        "definition": "Sure of yourself or sure that you are right.",
+        "example": "She felt confident before the big game."
+      },
+      {
+        "word": "damaged",
+        "definition": "Harmed or broken.",
+        "example": "The storm damaged the roof."
+      },
+      {
+        "word": "mumbled",
+        "definition": "Said something in a low, unclear voice.",
+        "example": "He mumbled an apology."
+      },
+      {
+        "word": "spouting",
+        "definition": "Shooting out a stream of liquid.",
+        "example": "The whale was spouting water from its blowhole."
+      },
+      {
+        "word": "ducked",
+        "definition": "Moved quickly down or aside to avoid being seen.",
+        "example": "She ducked behind the wall."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Juno and Ravi walk the wrong way at first?",
+        "options": [
+          "Juno mixed up the arrow on the map with the compass rose and did not check.",
+          "They had lost the map.",
+          "Ravi gave the wrong directions.",
+          "The fountain was moved."
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno says she had mixed up the arrow with the compass rose and had not checked."
+      },
+      {
+        "question": "How does Juno feel after her mistake?",
+        "options": [
+          "Embarrassed and sorry",
+          "Proud",
+          "Bored",
+          "Angry at Ravi"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her face grows hot and she mumbles an apology."
+      },
+      {
+        "question": "What does Ravi's response to Juno's mistake show about him?",
+        "options": [
+          "He is a kind and understanding friend.",
+          "He is jealous.",
+          "He wants to quit.",
+          "He is rude to her."
+        ],
+        "correctIndex": 0,
+        "explanation": "He says everyone makes mistakes and helps fix it."
+      },
+      {
+        "question": "What does the word \"confident\" mean in \"I felt confident\"?",
+        "options": [
+          "Sure of herself",
+          "Frightened",
+          "Lost",
+          "Tired"
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno was sure she was right, even though she had not checked."
+      },
+      {
+        "question": "The chapter ends with Dana saying, \"I know something you don't.\" What does this suggest about the story?",
+        "options": [
+          "Dana may know something important about the map, so there will be a new twist.",
+          "Dana will give up.",
+          "Juno and Ravi will stop searching.",
+          "The map was a fake."
+        ],
+        "correctIndex": 0,
+        "explanation": "This kind of ending hints at new information and keeps the reader curious."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 3,
+    "recap": "Juno and her friend Ravi studied the map, using the compass rose, the legend, and the scale. The oak and the red X were about four hundred steps from the library. They decided to follow the clues themselves, without asking Mr. Bell."
+  },
+
+  // ── NEW ── library-map-4
+  {
+    "id": "library-map-4",
+    "title": "Juno and the Library Map · Ch. 4: The Riddle Under the Bridge",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 360,
+    "readTimeMin": 2,
+    "text": "\"What do you know?\" I asked, my voice flat. I did not like being surprised.\n\nDana's chin lifted. \"I know that map is from the 1985 Summer Reading Club. My grandmother was in it. She told me about a game the club played. They hid a time **capsule** somewhere in town, and each member got a clue.\"\n\n\"A time capsule?\" Ravi said. \"Like a box with things from the past?\"\n\n\"Exactly. And my grandmother couldn't remember where it was, but she said the clues had to be solved in order.\" Dana shrugged. \"I looked for the map for a month. I thought it was lost.\"\n\nI looked at the map and then at Dana. Part of me wanted to say, \"Go away, it's ours.\" But another part of me remembered the muddy field and how I had almost ruined everything. Maybe three heads were better than two.\n\n\"We found it,\" I said at last. \"Do you want to help?\"\n\nDana grinned, and I could tell she had been hoping I would say that.\n\nTogether, we followed the map to the bridge over the creek. The sky had grown gray, and thunder rumbled in the distance. Under the bridge, a **damp** stone ledge held a rusty metal tin. Dana **pried** it open. Inside was a slip of paper, folded in four.\n\nI read it out loud. \"I have rings but no fingers. I grow but have no feet. I am older than your grandparents, and I hold the whole sky in my hands.\"\n\n\"A **riddle**,\" said Ravi. \"Rings, but no fingers...\"\n\n\"A tree,\" said Dana at once. \"A tree has rings inside its trunk, one for every year.\"\n\n\"The oldest oak!\" I said. \"It's the one with the X.\"\n\nA raindrop splashed on my nose, then another. In a moment, the rain was pouring down. We **huddled** under the bridge, listening to it drum on the stones. I felt oddly happy. For the first time all week, I wasn't alone with a secret.\n\n\"We'll go tomorrow,\" I said. \"All three of us.\"\n\nDana and Ravi nodded. I folded the riddle carefully and slipped it into the plastic bag with the map.",
+    "vocabulary": [
+      {
+        "word": "capsule",
+        "definition": "A small container that holds something, such as a time capsule holding objects from the past.",
+        "example": "They buried a capsule full of letters."
+      },
+      {
+        "word": "damp",
+        "definition": "Slightly wet.",
+        "example": "The towel was still damp."
+      },
+      {
+        "word": "pried",
+        "definition": "Opened something using force or a tool.",
+        "example": "He pried the lid off the can."
+      },
+      {
+        "word": "riddle",
+        "definition": "A puzzling question that has a clever answer.",
+        "example": "The riddle was hard to solve."
+      },
+      {
+        "word": "huddled",
+        "definition": "Crowded closely together.",
+        "example": "The campers huddled around the fire."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Juno decide to let Dana help?",
+        "options": [
+          "She remembers her mistake and thinks three heads might be better than two.",
+          "She is afraid of Dana.",
+          "Dana has a better map.",
+          "Ravi tells her to."
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno remembers how she almost ruined everything and decides to accept help."
+      },
+      {
+        "question": "How does Dana figure out that the answer to the riddle is a tree?",
+        "options": [
+          "She knows a tree has rings inside its trunk, one for each year.",
+          "She sees a tree growing under the bridge.",
+          "Ravi tells her the answer.",
+          "She reads the answer on the map."
+        ],
+        "correctIndex": 0,
+        "explanation": "Dana says a tree has rings inside its trunk, one for every year."
+      },
+      {
+        "question": "How has Juno changed since the beginning of the story?",
+        "options": [
+          "She goes from keeping a secret alone to sharing it with friends and enjoying it.",
+          "She goes from being friendly to being angry.",
+          "She goes from being brave to being afraid.",
+          "She does not change."
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno says she is happy not to be alone with the secret anymore."
+      },
+      {
+        "question": "What does the word \"riddle\" mean?",
+        "options": [
+          "A puzzling question with a clever answer",
+          "A kind of map",
+          "A box with a lock",
+          "A type of tree"
+        ],
+        "correctIndex": 0,
+        "explanation": "The paper contains a puzzle that points to the oak."
+      },
+      {
+        "question": "Why does the author include the rain and thunder?",
+        "options": [
+          "They add suspense and set up the group staying close under the bridge.",
+          "They prove the map is wrong.",
+          "They show the story takes place in winter.",
+          "They tell what a time capsule is."
+        ],
+        "correctIndex": 0,
+        "explanation": "The storm adds mood, and the shelter scene shows the friends bonding."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 4,
+    "recap": "Juno led Ravi in the wrong direction because she did not check the compass. They fixed their mistake and found the fountain. There, a girl named Dana stepped out from behind a tree and said she knew something they did not."
+  },
+
+  // ── NEW ── library-map-5
+  {
+    "id": "library-map-5",
+    "title": "Juno and the Library Map · Ch. 5: The Time Capsule",
+    "topic": "fiction",
+    "coverEmoji": "🗺️",
+    "coverColor": "#c7d2fe",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 404,
+    "readTimeMin": 3,
+    "text": "The next afternoon, the rain had stopped, and the park smelled like wet grass. The oldest oak stood at the very edge, its branches spreading wide, its bark rough as an elephant's skin. I touched the trunk. It seemed like it had been waiting for us for a long, long time.\n\n\"X marks the spot,\" said Ravi, pointing at a place between two thick roots. The ground there looked a little different from the rest, darker and softer, as if it had been dug up once before.\n\nDana had brought a small garden **trowel**. We took turns digging. I scooped away the cool, damp earth, and after a few minutes, the trowel struck something hard with a *clunk*.\n\n\"This is it,\" Dana breathed.\n\nWe brushed away the dirt. It was a metal lunchbox, with faded cartoon characters on the lid and a rusty **latch**. My hands were shaking as I opened it.\n\nInside were letters, a cassette tape, a friendship bracelet, a ticket stub from a movie, and a photograph of about fifteen kids standing in front of the library. They wore bright, **baggy** clothes and big grins. In the back row, a tall, thin boy with a gap in his teeth held a sign: \"Maple Street Summer Reading Club, 1985.\"\n\n\"Look at his cardigan!\" Ravi laughed. \"That has to be—\"\n\n\"Mr. Bell!\" I said. The boy's smile was exactly the same.\n\nBeneath the photo lay a note in blue ink. I read it aloud: \"Dear future kid, if you found this, you are a good detective. I hope the library is still full of books and secrets. Please add something of your own. —M. Bell.\"\n\nWe looked at one another. Then we heard footsteps, and Mr. Bell himself came across the grass, pretending to be surprised.\n\n\"I wondered who would find it,\" he said with a **twinkle** in his eye. \"I left the map in that shelf when I was about your age. I almost gave up waiting.\"\n\n\"You knew all along!\" I said, grinning.\n\n\"I hoped,\" he said. \"Hope is the best hiding place.\"\n\nThat night, the four of us wrote letters of our own. We put them in the lunchbox with the old things, and we buried it again beneath the oak. I wrote, \"Dear future kid: **curiosity** is the best treasure map.\" Then I slipped a new map into the panel behind the atlases. Someone else would find it someday.",
+    "vocabulary": [
+      {
+        "word": "trowel",
+        "definition": "A small hand tool used for digging.",
+        "example": "She planted flowers with a trowel."
+      },
+      {
+        "word": "latch",
+        "definition": "A small metal bar used to keep a door or lid closed.",
+        "example": "He lifted the latch and opened the gate."
+      },
+      {
+        "word": "baggy",
+        "definition": "Hanging loosely; not fitting tightly.",
+        "example": "He wore baggy pants."
+      },
+      {
+        "word": "twinkle",
+        "definition": "A bright, sparkling look in the eyes.",
+        "example": "There was a twinkle in her eye when she told the joke."
+      },
+      {
+        "word": "curiosity",
+        "definition": "A strong desire to learn or know about something.",
+        "example": "Her curiosity made her ask many questions."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How does the group find the time capsule?",
+        "options": [
+          "They follow the riddle to the oak and dig where the X is marked.",
+          "Mr. Bell hands it to them.",
+          "They find it in the library.",
+          "They follow a dog."
+        ],
+        "correctIndex": 0,
+        "explanation": "They dig between the roots at the spot marked by the X."
+      },
+      {
+        "question": "What detail helps the reader figure out that Mr. Bell hid the map?",
+        "options": [
+          "The boy in the photograph has the same smile, and the note is signed M. Bell.",
+          "He owns an atlas.",
+          "He works at the library.",
+          "He was at the park that day."
+        ],
+        "correctIndex": 0,
+        "explanation": "Ravi points out the cardigan and Juno recognizes the smile; the note is signed M. Bell."
+      },
+      {
+        "question": "What does Mr. Bell mean by \"Hope is the best hiding place\"?",
+        "options": [
+          "He hid the map with hope that someone curious would one day find it.",
+          "He hides things in his pocket.",
+          "He wanted to forget the map.",
+          "He does not believe in secrets."
+        ],
+        "correctIndex": 0,
+        "explanation": "He left the map thirty-nine years ago hoping a curious kid would find it."
+      },
+      {
+        "question": "Which statement best expresses the theme of the story?",
+        "options": [
+          "Curiosity and teamwork can help us discover surprising things that connect us to the past and the future.",
+          "Never share a secret.",
+          "Maps are always right.",
+          "It is best to work alone."
+        ],
+        "correctIndex": 0,
+        "explanation": "The kids work together and add their own letters for the next finder."
+      },
+      {
+        "question": "What does the word \"curiosity\" mean?",
+        "options": [
+          "A strong desire to learn or find out",
+          "A feeling of fear",
+          "A kind of map",
+          "A habit of arguing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Juno writes that curiosity is the best treasure map."
+      }
+    ],
+    "book": "library-map",
+    "chapter": 5,
+    "recap": "Dana told Juno and Ravi that the map came from a 1985 Summer Reading Club game with a hidden time capsule. The three friends found a riddle under the bridge that pointed to the oldest oak. Juno shared her secret with the others and felt happy."
+  },
+
+  // ── NEW ── jane-goodall-1
+  {
+    "id": "jane-goodall-1",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 1: A Girl and Her Toy Chimp",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 350,
+    "readTimeMin": 2,
+    "text": "Jane Goodall was born on April 3, 1934, in London, England. Her family did not have much money, but they had something better: a house full of love, books, and **curiosity**. Her mother, Vanne, and her father, Mortimer, let Jane explore the garden and ask as many questions as she liked.\n\nWhen Jane was about one year old, her father gave her a present. It was a stuffed toy chimpanzee, which she named Jubilee. A friend of the family worried that the toy would give her nightmares, but Jane loved it. She carried Jubilee everywhere, and she kept him for the rest of her life.\n\nJane was endlessly **fascinated** by animals. She collected worms, snails, and insects, and she made friends with every dog and cat on her street. Her mother never made her throw them out. Instead, she encouraged her daughter to watch and learn.\n\nOne of the most famous stories about Jane's childhood took place when she was about four. She wanted to know how a hen could lay an egg, because nobody could tell her where the egg came out. So she crept into a dark, stuffy henhouse and waited. And waited. Hours went by. Her family searched everywhere and grew very worried. At last, Jane came running out, eyes shining, with the answer. She had watched the hen lay an egg, all by herself. Her mother did not **scold** her. She listened to the whole exciting story.\n\nAs Jane grew older, she read books about faraway places. Two of her favorites were the stories of Doctor Dolittle, who could talk to animals, and the Tarzan stories, set in the African jungle. A dream grew in her mind: she would travel to Africa, live with wild animals, and write books about them.\n\nMany people told Jane that her dream was impossible. She was a girl, her family was not **wealthy**, and Africa was very far away. But her mother gave her good advice: if Jane really wanted something, she would have to work hard, take advantage of **opportunities**, and never give up.\n\nJane never forgot those words.",
+    "vocabulary": [
+      {
+        "word": "curiosity",
+        "definition": "A strong desire to learn or find out about something.",
+        "example": "His curiosity led him to take the clock apart."
+      },
+      {
+        "word": "fascinated",
+        "definition": "Very interested in something.",
+        "example": "She was fascinated by the stars."
+      },
+      {
+        "word": "scold",
+        "definition": "To tell someone angrily that they have done wrong.",
+        "example": "The teacher did not scold the child for being late."
+      },
+      {
+        "word": "wealthy",
+        "definition": "Having a lot of money.",
+        "example": "The wealthy family lived in a large house."
+      },
+      {
+        "word": "opportunities",
+        "definition": "Chances to do something good or useful.",
+        "example": "The program gives students new opportunities to learn."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Jane Goodall's curiosity and her mother's support in childhood started her dream of studying animals in Africa.",
+          "Jane Goodall lived in Africa as a child.",
+          "Jubilee was a real chimpanzee.",
+          "Hens are hard to find."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter shows how Jane's love of animals and her family's encouragement led to her dream."
+      },
+      {
+        "question": "Why did Jane hide in the henhouse?",
+        "options": [
+          "She wanted to find out how a hen lays an egg.",
+          "She was afraid of her family.",
+          "She wanted to play a trick.",
+          "She was lost."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she wanted to know how a hen could lay an egg."
+      },
+      {
+        "question": "How did Jane's mother react when Jane came out of the henhouse?",
+        "options": [
+          "She did not scold Jane and listened to her exciting story.",
+          "She was angry and punished her.",
+          "She did not notice.",
+          "She took her to the doctor."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says her mother did not scold her and listened to the whole story."
+      },
+      {
+        "question": "What does the word \"opportunities\" mean in \"take advantage of opportunities\"?",
+        "options": [
+          "Chances to do something good",
+          "Mistakes to avoid",
+          "Problems to solve",
+          "Gifts from friends"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her mother was telling her to use chances that came her way."
+      },
+      {
+        "question": "What can you infer about Jane from the story of the henhouse?",
+        "options": [
+          "She was patient and determined to learn the answers to her questions.",
+          "She liked to be alone.",
+          "She did not like chickens.",
+          "She was often lost."
+        ],
+        "correctIndex": 0,
+        "explanation": "She waited for hours to find an answer, which shows patience and determination."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 1
+  },
+
+  // ── NEW ── jane-goodall-2
+  {
+    "id": "jane-goodall-2",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 2: The Dream Comes True",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 360,
+    "readTimeMin": 2,
+    "text": "When Jane finished school, she could not **afford** to go to college. Instead, she took jobs. She worked as a secretary and as a waitress, and she saved every coin she could. Her goal was to earn enough money for a ticket to Africa.\n\nIn 1957, when Jane was twenty-three, a friend invited her to visit Kenya, a country in East Africa. Jane could hardly believe it. She had been dreaming about this for years! She worked extra hours until she had saved enough for a boat ticket. Then she packed her bags and set sail.\n\nThe trip took about three weeks. When Jane finally stepped onto African soil, she felt as if she had stepped into one of her childhood books. There were zebras on the plains, bright birds in the trees, and a huge, open sky. She wanted to stay forever.\n\nSoon after she arrived, someone told her, \"If you are interested in animals, you should meet Louis Leakey.\" Dr. Leakey was a famous scientist who studied **fossils**, the remains of ancient animals and early humans. He lived in Nairobi, the capital of Kenya, where he worked in a museum.\n\nJane called him and asked for a meeting. When she arrived, Dr. Leakey asked her many questions about animals. She knew a great deal, and she answered them all. He was so impressed that he hired her as his **assistant**.\n\nJane went with him to Olduvai Gorge, a dry canyon in Tanzania where fossils had been found. She helped dig up old bones and tools. The work was hot and dusty, but she loved it.\n\nDr. Leakey had an idea. He believed that if he could study how chimpanzees live in the wild, he might learn more about how early humans lived, because chimpanzees are our closest animal **relatives**. He needed someone patient, someone who would not give up, and someone who loved animals.\n\nHe looked at Jane. She had no college degree, but she had something rarer: a **passion** for animals, and the willingness to watch for as long as it took.\n\nHe asked her if she would be willing to go and live with the chimpanzees.",
+    "vocabulary": [
+      {
+        "word": "afford",
+        "definition": "To have enough money to pay for something.",
+        "example": "They could not afford a new car."
+      },
+      {
+        "word": "fossils",
+        "definition": "The remains or prints of ancient plants and animals preserved in rock.",
+        "example": "The museum had fossils of dinosaurs."
+      },
+      {
+        "word": "assistant",
+        "definition": "A person who helps someone else with their work.",
+        "example": "The scientist's assistant wrote down the results."
+      },
+      {
+        "word": "relatives",
+        "definition": "Members of the same family.",
+        "example": "They visited their relatives at the holidays."
+      },
+      {
+        "word": "passion",
+        "definition": "A very strong interest or love for something.",
+        "example": "He had a passion for music."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How did Jane earn the money to go to Africa?",
+        "options": [
+          "She worked jobs like secretary and waitress and saved her money.",
+          "She won a contest.",
+          "Her family paid for it.",
+          "She sold her toy chimp."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says she took jobs and saved every coin she could."
+      },
+      {
+        "question": "Why did Dr. Leakey choose Jane for the chimpanzee study?",
+        "options": [
+          "She was patient, loved animals, and was willing to watch for as long as it took.",
+          "She had a college degree in biology.",
+          "She had studied chimpanzees before.",
+          "She was his niece."
+        ],
+        "correctIndex": 0,
+        "explanation": "Leakey wanted someone patient who would not give up and loved animals."
+      },
+      {
+        "question": "Which choice lists the events in the correct order?",
+        "options": [
+          "Jane worked and saved money, traveled to Kenya, met Dr. Leakey, was asked to study chimpanzees",
+          "Met Dr. Leakey, saved money, traveled to Kenya, worked jobs",
+          "Studied chimpanzees, met Dr. Leakey, saved money, traveled to Kenya",
+          "Traveled to Kenya, saved money, met Dr. Leakey, worked jobs"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter follows these events in time order."
+      },
+      {
+        "question": "What does the word \"afford\" mean in \"She could not afford to go to college\"?",
+        "options": [
+          "Have enough money to pay for it",
+          "Want to go",
+          "Be old enough",
+          "Find the school"
+        ],
+        "correctIndex": 0,
+        "explanation": "She had to work instead because she did not have enough money."
+      },
+      {
+        "question": "Why did Dr. Leakey want to study chimpanzees?",
+        "options": [
+          "He thought it could teach him about how early humans lived.",
+          "He wanted to build a zoo.",
+          "He wanted to find fossils.",
+          "He wanted to sell photographs."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says chimpanzees are our closest animal relatives, so they might help explain early humans."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 2,
+    "recap": "Jane Goodall was born in 1934 in London. She loved animals, was given a toy chimpanzee named Jubilee, and once waited for hours in a henhouse to learn how hens lay eggs. Her mother told her to work hard, take chances, and never give up."
+  },
+
+  // ── NEW ── jane-goodall-3
+  {
+    "id": "jane-goodall-3",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 3: Gombe",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 342,
+    "readTimeMin": 2,
+    "text": "It took Dr. Leakey a few years to find money for the project. At last, in July 1960, twenty-six-year-old Jane arrived at a place called Gombe Stream, on the shore of Lake Tanganyika in Tanzania. The government would not let a young woman live alone in the forest, so her mother, Vanne, came along to keep her company for the first months.\n\nGombe was beautiful and wild. Steep, green mountains rose from the shore of a sparkling lake. Jane's tent stood on a pebbly beach, and each morning she hiked up the slopes with a pair of binoculars, and a notebook.\n\nAt first, the chimpanzees would have nothing to do with her. Whenever they saw the strange, pale creature coming, they screamed and vanished into the trees. For weeks, Jane saw nothing but the backs of **fleeing** chimps.\n\nShe could have given up. Instead, she tried a different **approach**. She sat on a peak with a good view of the valley and waited. She wore the same dull colors every day, so that the chimps would get used to her. She did not chase them. She did not make loud noises. Slowly, patiently, she let them get used to her **presence**.\n\nIt worked. After several months, some of the chimps stopped running away. One of them, an older male with a white beard, even let her come within a few feet. Jane named him David Greybeard. He became the first chimpanzee to trust her.\n\nMost scientists in those days gave animals numbers, not names. Jane gave her chimpanzees names, such as Flo, Fifi, and Frodo, because she saw that each chimpanzee had its own **personality**. Flo was a tough, caring mother. Fifi was playful. Some scientists thought that this was unscientific, and they **criticized** her. Jane did not care. She knew that the chimpanzees were individuals, and she wanted to record what she saw honestly.\n\nShe had learned her first big lesson as a scientist: to learn about animals, you have to be patient and let them show you who they are.",
+    "vocabulary": [
+      {
+        "word": "approach",
+        "definition": "A way of dealing with or doing something.",
+        "example": "She tried a new approach to solve the puzzle."
+      },
+      {
+        "word": "fleeing",
+        "definition": "Running away from danger.",
+        "example": "The deer were fleeing from the wolves."
+      },
+      {
+        "word": "presence",
+        "definition": "The fact of being in a place.",
+        "example": "The cat did not like the presence of the dog."
+      },
+      {
+        "word": "personality",
+        "definition": "The special way a person or animal thinks, feels, and acts.",
+        "example": "The puppy had a playful personality."
+      },
+      {
+        "word": "criticized",
+        "definition": "Said that something was wrong or bad.",
+        "example": "The coach criticized the team for being late."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Jane's mother go with her to Gombe?",
+        "options": [
+          "The government would not let a young woman live alone in the forest.",
+          "Jane was afraid of chimpanzees.",
+          "Jane needed help with her notebooks.",
+          "Her mother wanted to study chimpanzees."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the government would not let a young woman live alone in the forest."
+      },
+      {
+        "question": "What did Jane do to get the chimpanzees to trust her?",
+        "options": [
+          "She waited patiently, wore the same dull colors, and did not chase or startle them.",
+          "She gave them food every day.",
+          "She hid in a tree.",
+          "She spoke to them in a loud voice."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text describes how she waited quietly and let them get used to her."
+      },
+      {
+        "question": "Why did Jane give names to the chimpanzees instead of numbers?",
+        "options": [
+          "She saw that each chimpanzee had its own personality.",
+          "Numbers were too hard to remember.",
+          "Her mother told her to.",
+          "The government required names."
+        ],
+        "correctIndex": 0,
+        "explanation": "She believed the chimpanzees were individuals with different personalities."
+      },
+      {
+        "question": "What does \"fleeing\" mean in \"the backs of fleeing chimps\"?",
+        "options": [
+          "Running away",
+          "Eating",
+          "Sleeping",
+          "Climbing slowly"
+        ],
+        "correctIndex": 0,
+        "explanation": "The chimps screamed and vanished into the trees when they saw her."
+      },
+      {
+        "question": "What does this chapter show about the kind of scientist Jane was?",
+        "options": [
+          "She was patient, honest, and willing to try new ways of working.",
+          "She was hurried and careless.",
+          "She wanted to be famous quickly.",
+          "She followed every rule other scientists set."
+        ],
+        "correctIndex": 0,
+        "explanation": "She waited for months and recorded what she saw even when others criticized her."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 3,
+    "recap": "Jane saved money for a trip to Kenya in 1957. There she met the scientist Louis Leakey, who hired her as his assistant. Leakey thought watching chimpanzees might teach us about early humans, and he asked Jane if she would go live with them."
+  },
+
+  // ── NEW ── jane-goodall-4
+  {
+    "id": "jane-goodall-4",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 4: A Surprising Discovery",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 351,
+    "readTimeMin": 2,
+    "text": "One morning in the fall of 1960, Jane was watching the forest when she spotted a dark shape beside a **termite** mound. It was David Greybeard. Jane raised her binoculars and held her breath.\n\nDavid picked up a long, thin blade of grass. He pushed one end into a small hole in the mound and waited. A moment later, he pulled the grass out, and it was covered with termites. He popped them into his mouth and smacked his lips.\n\nJane could hardly believe it. She watched as David picked up a twig, stripped off its leaves, and used it the same way. He was not only using a tool. He was making one. David was changing a twig to make it work better.\n\nThis was a very big deal. At the time, scientists believed that only human beings made and used tools. It was one of the things that were supposed to make humans different from all other animals. Jane's **observation** was like a lightning bolt. The chimpanzees were using tools, too.\n\nJane sent a message to Dr. Leakey. He was so excited that he sent back a famous reply. He said that scientists must now rethink what a tool was, or what it meant to be human, or else accept that chimpanzees were more like us than anyone had thought.\n\nOver the next months and years, Jane discovered more. Chimpanzees hugged, kissed, and held hands to **comfort** each other. They ate meat sometimes, not just fruit and leaves. They also fought and sometimes made peace. They had families, friendships, and moods, and they could feel joy and sorrow. All of this changed how people thought about animals.\n\nJane's **discoveries** made her famous. A magazine, National Geographic, helped pay for her work and sent a photographer named Hugo van Lawick to take pictures. Millions of people saw pictures of the chimpanzees of Gombe for the first time.\n\nIn 1965, Jane earned a **doctoral** degree from Cambridge University in England, even though she had never been to college. She had become Dr. Jane Goodall, a scientist who had changed the world.",
+    "vocabulary": [
+      {
+        "word": "termite",
+        "definition": "A small insect that eats wood and lives in large groups.",
+        "example": "The termite tunnels ran through the old log."
+      },
+      {
+        "word": "observation",
+        "definition": "Something you notice by watching carefully.",
+        "example": "Her observation helped the scientists understand the bird."
+      },
+      {
+        "word": "comfort",
+        "definition": "To make someone feel calmer or less sad.",
+        "example": "She hugged her friend to comfort her."
+      },
+      {
+        "word": "doctoral",
+        "definition": "Relating to the highest college degree, called a doctorate.",
+        "example": "She earned a doctoral degree after years of study."
+      },
+      {
+        "word": "discoveries",
+        "definition": "Things that are found or learned for the first time.",
+        "example": "The scientist made important discoveries about the planet."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why was Jane's discovery about David Greybeard so important?",
+        "options": [
+          "Scientists thought only humans made and used tools, and the chimpanzee had done both.",
+          "It proved chimpanzees eat only termites.",
+          "It showed that chimpanzees can fly.",
+          "It helped Jane get a job."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says scientists believed only humans made and used tools."
+      },
+      {
+        "question": "How did David Greybeard make a tool?",
+        "options": [
+          "He stripped the leaves off a twig so it would work better.",
+          "He carved a stick with a rock.",
+          "He tied two sticks together.",
+          "He bent a metal rod."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says he picked up a twig, stripped off its leaves, and used it to catch termites."
+      },
+      {
+        "question": "What does the simile \"like a lightning bolt\" tell you about Jane's observation?",
+        "options": [
+          "It was sudden and shocking, and it changed how people thought.",
+          "It was dangerous.",
+          "It was slow.",
+          "It was loud."
+        ],
+        "correctIndex": 0,
+        "explanation": "A lightning bolt is sudden and powerful, so the comparison shows how big the discovery was."
+      },
+      {
+        "question": "What did Jane learn about chimpanzees besides tool use?",
+        "options": [
+          "They hug, kiss, and comfort each other, and have families and moods.",
+          "They never eat meat.",
+          "They avoid each other.",
+          "They have no feelings."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text lists many ways chimpanzees behave like people."
+      },
+      {
+        "question": "What does \"observation\" mean in \"Jane's observation was like a lightning bolt\"?",
+        "options": [
+          "Something she noticed by watching carefully",
+          "A kind of tool",
+          "A loud noise",
+          "A letter to a friend"
+        ],
+        "correctIndex": 0,
+        "explanation": "Jane saw David using a tool by watching carefully."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 4,
+    "recap": "In 1960, Jane arrived at Gombe in Tanzania with her mother. At first, the chimpanzees ran away. By waiting quietly and patiently, she earned their trust, beginning with David Greybeard. She gave the chimps names, which some scientists criticized."
+  },
+
+  // ── NEW ── jane-goodall-5
+  {
+    "id": "jane-goodall-5",
+    "title": "Jane Goodall: Friend of the Chimpanzees · Ch. 5: A Voice for the Wild",
+    "topic": "biography",
+    "coverEmoji": "🦍",
+    "coverColor": "#fdba74",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 358,
+    "readTimeMin": 2,
+    "text": "Jane spent years at Gombe, watching the chimpanzees raise their young, fight, make up, and play. Her research there became the longest-running study of wild chimpanzees in the world, and scientists still study the Gombe chimps today.\n\nBut over time, Jane noticed sad changes. Outside the park, the forests were being cut down for farms, roads, and villages. Chimpanzees lost their homes. Some were caught and sold, and their numbers were falling fast. A century earlier, there may have been a million chimpanzees across Africa. Now there were only a few hundred thousand.\n\nIn 1977, Jane started an **organization**, the Jane Goodall Institute, to protect chimpanzees and their forests. She learned that to help the animals, she also had to help the people who lived near them. The institute worked with villagers to build schools, improve farms, and find ways to earn a living without cutting down every tree.\n\nIn 1986, Jane attended a **conference** where scientists shared news about chimpanzees across Africa. What she heard **troubled** her deeply. She decided she could not stay in the forest, quietly watching, while the animals disappeared. From that day on, she traveled around the world, speaking to students, leaders, and anyone who would listen. For many years, she was traveling most days of the year.\n\nIn 1991, Jane started a program for young people called Roots & Shoots. It began with just twelve students in Tanzania. They chose projects to help people, animals, and the **environment**, such as planting trees, cleaning up beaches, and protecting wildlife. Today, thousands of Roots & Shoots groups meet in schools and communities around the world.\n\nJane often said that every one of us makes a difference every single day, and that we get to choose what kind of difference we make. She believed that even small actions, taken by many people, can change the world.\n\nJane Goodall started as a little girl with a stuffed chimpanzee and a lot of questions. She followed her curiosity, worked hard, and never gave up, just as her mother had told her. Because of her, people around the world look at animals, and at nature, with new **respect**.",
+    "vocabulary": [
+      {
+        "word": "organization",
+        "definition": "A group of people working together for a purpose.",
+        "example": "The organization helps animals find homes."
+      },
+      {
+        "word": "conference",
+        "definition": "A large meeting where people share information.",
+        "example": "Scientists met at a conference to share their research."
+      },
+      {
+        "word": "environment",
+        "definition": "The air, water, land, and living things around us.",
+        "example": "We should keep our environment clean."
+      },
+      {
+        "word": "respect",
+        "definition": "A feeling of care and admiration for someone or something.",
+        "example": "She showed respect for the old tree."
+      },
+      {
+        "word": "troubled",
+        "definition": "Worried or upset.",
+        "example": "He felt troubled by the bad news."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this chapter?",
+        "options": [
+          "Jane Goodall used her fame to protect chimpanzees, forests, and the environment, and she taught young people to help.",
+          "Jane stayed at Gombe for the rest of her life without leaving.",
+          "Chimpanzees are not in danger.",
+          "Roots & Shoots is a farm."
+        ],
+        "correctIndex": 0,
+        "explanation": "The chapter describes her work as an activist and teacher after her research."
+      },
+      {
+        "question": "Why did Jane stop only watching chimpanzees and start traveling and speaking?",
+        "options": [
+          "She learned that chimpanzees were disappearing and wanted to help protect them.",
+          "She was tired of the forest.",
+          "She wanted to become rich.",
+          "She lost her notebook."
+        ],
+        "correctIndex": 0,
+        "explanation": "The 1986 conference news troubled her, and she decided she could not stay quietly in the forest."
+      },
+      {
+        "question": "Why did the Jane Goodall Institute help villagers as well as chimpanzees?",
+        "options": [
+          "To help the animals, she also had to help the people living near them.",
+          "Villagers were paid to leave.",
+          "Villagers wanted to study chimpanzees.",
+          "The institute wanted to build a city."
+        ],
+        "correctIndex": 0,
+        "explanation": "The text says the institute worked with villagers to build schools and improve farms."
+      },
+      {
+        "question": "What does \"environment\" mean in \"help people, animals, and the environment\"?",
+        "options": [
+          "The air, water, land, and living things around us",
+          "A kind of school",
+          "A group of villagers",
+          "A loud noise"
+        ],
+        "correctIndex": 0,
+        "explanation": "Roots & Shoots projects, like planting trees, help the natural world."
+      },
+      {
+        "question": "What is the theme of this biography?",
+        "options": [
+          "One person who follows curiosity and never gives up can make a lasting difference.",
+          "Animals are better than people.",
+          "Science is easy.",
+          "Only famous people can help the world."
+        ],
+        "correctIndex": 0,
+        "explanation": "The ending ties Jane's curiosity, hard work, and persistence to the changes she made."
+      }
+    ],
+    "book": "jane-goodall",
+    "chapter": 5,
+    "recap": "Jane saw David Greybeard make and use a tool, which changed what scientists believed. She also learned that chimpanzees show love, sadness, and personality. Her work made her famous, and in 1965 she earned a doctoral degree from Cambridge."
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Skills Practice – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --orange: #f59e0b; --amber-soft: #fef3c7;
+      --green: #10b981; --green-soft: #d1fae5;
+      --red: #ef4444; --red-soft: #fee2e2;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.05rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-count { font-size: 0.9rem; font-weight: 700; color: var(--muted); min-width: 60px; text-align: right; }
+    .progress { height: 6px; background: #e5e7eb; }
+    .progress > div { height: 100%; background: var(--purple); transition: width .3s; }
+    .page { max-width: 760px; margin: 0 auto; padding: 20px 16px 70px; }
+
+    .tip { background: var(--purple-soft); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.92rem; line-height: 1.5; }
+    .tip summary { cursor: pointer; font-weight: 800; color: var(--purple); }
+    .tip ul { margin: 8px 0 2px 20px; }
+    .tip li { margin-bottom: 4px; }
+
+    .passage { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 18px 20px; margin-bottom: 16px; }
+    .passage-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--purple); margin-bottom: 8px; }
+    .passage p { font-size: 1.08rem; line-height: 1.75; margin-bottom: 12px; }
+    .passage p:last-child { margin-bottom: 0; }
+    .passage ul, .passage ol { margin: 0 0 12px 24px; font-size: 1.08rem; line-height: 1.75; }
+    .passage li { margin-bottom: 4px; }
+    .passage h3 { font-size: 1.15rem; font-weight: 800; margin: 6px 0 8px; color: var(--blue); }
+    .passage .caption { font-size: 0.92rem; font-style: italic; color: var(--muted); background: #f3f4f6; border-left: 4px solid var(--blue); padding: 8px 12px; border-radius: 6px; }
+    .passage.poem p { white-space: pre-line; font-size: 1.12rem; line-height: 1.9; text-align: center; }
+    .say-btn { background: var(--blue-soft); color: var(--blue); border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; margin: 0 0 12px; }
+    .say-btn:hover { filter: brightness(0.96); }
+
+    .q-card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 20px; }
+    .q-text { font-size: 1.15rem; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt { text-align: left; font-family: inherit; font-size: 1.02rem; line-height: 1.4; padding: 14px 16px; border-radius: 12px; border: 2px solid #e5e7eb; background: #fff; color: #1e1b4b; cursor: pointer; transition: border-color .1s, background .1s; }
+    .opt:hover:not(:disabled) { border-color: var(--purple); background: var(--purple-soft); color: #1e1b4b; }
+    .opt:disabled { cursor: default; }
+    .opt.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; text-decoration: line-through; opacity: 0.8; }
+    .opt.right { border-color: var(--green); background: var(--green-soft); color: #064e3b; font-weight: 700; }
+    .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.97rem; line-height: 1.5; }
+    .feedback.nudge { background: var(--amber-soft); color: #78350f; }
+    .feedback.good { background: var(--green-soft); color: #064e3b; }
+    .feedback.reveal { background: var(--blue-soft); color: #1e3a8a; }
+    .next-btn { display: block; width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px; background: var(--purple); color: #fff; font-family: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+    .next-btn:hover { filter: brightness(1.08); }
+
+    .result { background: var(--surface); border-radius: 22px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 32px 24px; text-align: center; }
+    .result-emoji { font-size: 4rem; }
+    .result h2 { font-size: 1.6rem; margin: 10px 0 6px; }
+    .result p { color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+    .result .big { font-size: 2.4rem; font-weight: 800; color: var(--purple); margin: 8px 0; }
+    .result .xp { display: inline-block; background: var(--amber-soft); color: #92400e; font-weight: 800; padding: 6px 16px; border-radius: 99px; margin: 8px 0 16px; }
+    .result .miss { text-align: left; background: #f9fafb; border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 0.92rem; line-height: 1.5; color: #1e1b4b; }
+    .result .miss b { display: block; margin-bottom: 4px; }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn { display: block; padding: 14px; border-radius: 12px; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1rem; border: none; cursor: pointer; }
+    .btn.primary { background: var(--purple); color: #fff; }
+    .btn.secondary { background: var(--purple-soft); color: var(--purple); }
+    .save-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="skills.html" class="nav-back" onclick="stopSpeech()">← Skills</a>
+    <div class="nav-title" id="nav-title">Reading Skills</div>
+    <div class="nav-count" id="nav-count"></div>
+  </nav>
+  <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
+
+  <div class="page" id="page-content">
+    <div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>
+  </div>
+
+  <script src="app-errors.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="skills-literary.js"></script>
+  <script src="skills-informational.js"></script>
+  <script src="skills-more.js"></script>
+  <script src="skills-poetry.js"></script>
+  <script src="skills-extra.js"></script>
+  <script src="skills-extra2.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    function stopSpeech() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+
+    const db = firebase.firestore();
+    const params = new URLSearchParams(location.search);
+    const skill = SKILLS.find(s => s.id === params.get('skill'));
+    if (!skill) { location.replace('skills.html'); throw new Error('unknown skill'); }
+
+    const XP_FIRST = 10, XP_SECOND = 5, XP_PERFECT_BONUS = 10;
+    const readAloudMode = profile.readAloudMode || (profile.readAloudEnabled === false ? 'off' : 'on');
+    const canSpeak = readAloudMode === 'on' && 'speechSynthesis' in window;
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const plain = s => String(s).replace(/\*\*/g, '').replace(/^# /gm, '').replace(/^Caption:\s*/gm, 'Picture caption: ');
+    function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    // ── Build this round ───────────────────────────────────────────────────────
+    const rounds = (window.SKILL_ROUNDS || {})[skill.id] || [];
+    let round, questions, passages = [], kind = 'story';
+    if (skill.mode === 'bank') {
+      const bank = rounds[0].bank;
+      questions = shuffle(bank).slice(0, skill.draw || 8);
+    } else {
+      const LAST_KEY = 'skillRound_' + profile.readerId + '_' + skill.id;
+      let ri = parseInt(params.get('round'), 10);
+      if (isNaN(ri)) { ri = (parseInt(localStorage.getItem(LAST_KEY), 10) + 1) % rounds.length; if (isNaN(ri)) ri = 0; }
+      ri = Math.max(0, Math.min(rounds.length - 1, ri));
+      try { localStorage.setItem(LAST_KEY, String(ri)); } catch (e) {}
+      round = rounds[ri];
+      questions = round.questions;
+      passages = round.passages || [];
+      kind = round.kind || 'story';
+    }
+    document.getElementById('nav-title').textContent = skill.emoji + ' ' + skill.title;
+
+    // ── State ──────────────────────────────────────────────────────────────────
+    let idx = 0, tries = 0, firstTry = 0, secondTry = 0, answered = false;
+    const missed = [];
+    let current = null;
+
+    function renderPassageHtml(p) {
+      const body = p.text.split(/\n\s*\n/).map(block => {
+        if (/^# /.test(block)) return '<h3>' + fmt(block.replace(/^# /, '')) + '</h3>';
+        if (/^Caption:/.test(block)) return '<p class="caption">🖼️ ' + fmt(block.replace(/^Caption:\s*/, '')) + '</p>';
+        const lines = block.split('\n');
+        if (lines.length > 1 && lines.every(l => /^- /.test(l))) return '<ul>' + lines.map(l => '<li>' + fmt(l.replace(/^- /, '')) + '</li>').join('') + '</ul>';
+        if (lines.length > 1 && lines.every(l => /^\d+\. /.test(l))) return '<ol>' + lines.map(l => '<li>' + fmt(l.replace(/^\d+\. /, '')) + '</li>').join('') + '</ol>';
+        return '<p>' + fmt(block) + '</p>';
+      }).join('');
+      return '<div class="passage' + (kind === 'poem' ? ' poem' : '') + '"><div class="passage-label">' + esc(p.label || 'Read') + '</div>' + body + '</div>';
+    }
+
+    function sayButton(label, text) {
+      return canSpeak ? '<button class="say-btn" data-say="' + esc(text).replace(/\n/g, '&#10;') + '" onclick="speak(this)">🔊 ' + label + '</button>' : '';
+    }
+    window.speak = function (btn) {
+      const synth = window.speechSynthesis;
+      if (synth.speaking) { synth.cancel(); return; }
+      const u = new SpeechSynthesisUtterance(btn.getAttribute('data-say'));
+      u.rate = 0.88;
+      synth.speak(u);
+    };
+
+    function show() {
+      stopSpeech();
+      const q = questions[idx];
+      answered = false; tries = 0;
+      // shuffle the options, remembering which one is right
+      current = { q, opts: shuffle(q.options.map((t, i) => ({ t, ok: i === q.answer }))) };
+      document.getElementById('nav-count').textContent = (idx + 1) + ' / ' + questions.length;
+      document.getElementById('progress-bar').style.width = (idx / questions.length * 100) + '%';
+
+      let html = '';
+      if (idx === 0) {
+        html += '<details class="tip"' + (params.get('tip') === '0' ? '' : ' open') + '><summary>💡 Skill tips: ' + esc(skill.title) + '</summary><ul>'
+          + skill.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></details>';
+      }
+      if (skill.mode === 'bank') {
+        if (q.text) html += '<div class="passage"><div class="passage-label">Read this</div><p>' + fmt(q.text) + '</p>' + sayButton('Read to me', plain(q.text)) + '</div>';
+      } else {
+        html += sayButton('Read the whole thing to me', passages.map(p => plain(p.text)).join('\n\n'));
+        passages.forEach(p => { html += renderPassageHtml(p); });
+      }
+      html += '<div class="q-card"><div class="q-text">' + fmt(q.q) + '</div>'
+        + (canSpeak ? sayButton('Read the question', plain(q.q)) : '')
+        + '<div class="opts">'
+        + current.opts.map((o, i) => '<button class="opt" data-i="' + i + '" onclick="pick(' + i + ')">' + fmt(o.t) + '</button>').join('')
+        + '</div><div id="fb"></div></div>';
+      document.getElementById('page-content').innerHTML = html;
+      window.scrollTo(0, 0);
+    }
+
+    const lookBack = () => skill.mode === 'bank' ? 'Read the sentence again' : 'Look back at the reading';
+    window.pick = function (i) {
+      if (answered) return;
+      const o = current.opts[i];
+      const btns = document.querySelectorAll('.opt');
+      const fb = document.getElementById('fb');
+      if (o.ok) {
+        answered = true;
+        tries++;
+        if (tries === 1) firstTry++; else secondTry++;
+        btns.forEach((b, k) => { b.disabled = true; if (current.opts[k].ok) b.classList.add('right'); });
+        fb.innerHTML = '<div class="feedback good">✅ ' + (tries === 1 ? 'Yes! ' : 'You got it! ') + fmt(current.q.why) + '</div>' + nextBtn();
+        return;
+      }
+      tries++;
+      btns[i].classList.add('wrong'); btns[i].disabled = true;
+      if (tries === 1) {
+        const tip = skill.tips[Math.floor(Math.random() * skill.tips.length)];
+        fb.innerHTML = '<div class="feedback nudge">🤔 Not quite. ' + lookBack() + ' and try again.<br><b>Tip:</b> ' + esc(tip) + '</div>';
+      } else {
+        answered = true;
+        missed.push({ q: current.q.q, a: current.opts.find(x => x.ok).t, why: current.q.why });
+        btns.forEach((b, k) => { b.disabled = true; if (current.opts[k].ok) b.classList.add('right'); });
+        fb.innerHTML = '<div class="feedback reveal">📘 The answer is <b>' + fmt(current.opts.find(x => x.ok).t) + '</b>. ' + fmt(current.q.why) + '<br>Mistakes are how your brain learns. You’ll get it next time!</div>' + nextBtn();
+      }
+    };
+    const nextBtn = () => '<button class="next-btn" onclick="next()">' + (idx === questions.length - 1 ? 'See my results →' : 'Next question →') + '</button>';
+    window.next = function () { idx++; if (idx >= questions.length) finish(); else show(); };
+
+    // ── Results + save ─────────────────────────────────────────────────────────
+    function finish() {
+      stopSpeech();
+      const n = questions.length;
+      const perfect = firstTry === n && n >= 3;
+      const xp = firstTry * XP_FIRST + secondTry * XP_SECOND + (perfect ? XP_PERFECT_BONUS : 0);
+      document.getElementById('progress-bar').style.width = '100%';
+      document.getElementById('nav-count').textContent = '';
+      const pct = firstTry / n;
+      const emoji = pct === 1 ? '🏆' : pct >= 0.7 ? '🌟' : pct >= 0.4 ? '💪' : '🌱';
+      const msg = pct === 1 ? 'Perfect! Every answer right on the first try!'
+        : pct >= 0.7 ? 'Great reading and thinking!'
+        : pct >= 0.4 ? 'Nice work. Every round makes you stronger.'
+        : 'Good effort! Look at the answers below and try this skill again. You will get better each time.';
+      let html = '<div class="result"><div class="result-emoji">' + emoji + '</div><h2>' + esc(skill.title) + ' done!</h2>'
+        + '<div class="big">' + firstTry + ' / ' + n + '</div><p>right on the first try</p>'
+        + '<div class="xp">+' + xp + ' XP' + (perfect ? ' (includes a perfect-round bonus!)' : '') + '</div><p>' + msg + '</p>';
+      if (missed.length) {
+        html += '<div class="miss"><b>Questions to remember:</b>' + missed.map(m => '• ' + fmt(m.q) + '<br>&nbsp;&nbsp;→ <b style="display:inline">' + fmt(m.a) + '</b><br>').join('') + '</div>';
+      }
+      html += '<div class="btn-row"><a class="btn primary" href="skills-quiz.html?skill=' + skill.id + '">Practice this skill again</a>'
+        + '<a class="btn secondary" href="skills.html">Pick another skill</a><a class="btn secondary" href="index.html">Back home</a></div>'
+        + '<div class="save-note" id="save-note">Saving your progress…</div></div>';
+      document.getElementById('page-content').innerHTML = html;
+      window.scrollTo(0, 0);
+      save(n, xp);
+    }
+
+    function save(n, xp) {
+      const note = () => document.getElementById('save-note');
+      const inc = firebase.firestore.FieldValue.increment;
+      const today = new Date().toISOString().slice(0, 10);
+      // keep the hub's cached copy fresh so "Up next" is right even before Firestore answers
+      try {
+        const key = 'skillStats_' + profile.readerId;
+        const c = JSON.parse(localStorage.getItem(key)) || {};
+        const s = c[skill.id] || { c: 0, t: 0 };
+        c[skill.id] = { c: s.c + firstTry, t: s.t + n };
+        localStorage.setItem(key, JSON.stringify(c));
+      } catch (e) {}
+      db.collection('StudentStats').doc(profile.readerId).set({
+        readerId: profile.readerId,
+        skillStats: { [skill.id]: { c: inc(firstTry), t: inc(n) } },
+        skillsXp: inc(xp), totalXp: inc(xp),
+        lastSkillDate: today,
+        lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true }).then(() => { if (note()) note().textContent = '✅ Progress saved'; })
+        .catch(err => { console.error('skill stats save failed:', err); if (note()) note().textContent = '⚠️ Could not save this round. Check your internet and ask a grown-up.'; });
+      db.collection('StudentActivity').add({
+        readerId: profile.readerId, readerName: profile.name,
+        type: 'skills', setId: skill.id, title: skill.title,
+        starsEarned: firstTry, quizTotal: n, xpEarned: xp,
+        date: today, timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(typeof reportSaveError === 'function' ? reportSaveError('skills activity log') : () => {});
+    }
+
+    window.addEventListener('pagehide', stopSpeech);
+    show();
+
+    }
+  </script>
+</body>
+</html>

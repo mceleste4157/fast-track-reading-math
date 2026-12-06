@@ -221,6 +221,21 @@
         <div id="weekly-summary-inject" style="display:none;"></div>
       </div>
 
+      <!-- Weekly Summary (last 7 days) -->
+      <div class="section" style="margin-bottom:20px;" id="week-review-section">
+        <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <div class="section-title">📅 Week in Review</div>
+            <div class="section-sub">The last 7 days compared with the 7 days before</div>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;">
+            <button class="btn-sm" id="week-copy">📋 Copy summary</button>
+            <button class="btn-sm" onclick="window.print()">🖨️ Print</button>
+          </div>
+        </div>
+        <div id="week-review"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Recent Activity Feed -->
       <div class="section">
         <div class="section-title">Recent Activity</div>
@@ -286,6 +301,34 @@
             <tbody id="reading-tbody"><tr><td colspan="6" class="loading">Loading…</td></tr></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Reading Skills -->
+      <div class="section">
+        <div class="section-title">Reading Skills Practice</div>
+        <div class="section-sub">Accuracy on the first try for each FAST reading skill. Weakest skills are listed first. Skills with no practice yet are at the bottom.</div>
+        <div id="skills-coverage"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- Words to work on -->
+      <div class="section">
+        <div class="section-title">Spelling List: Words to Work On</div>
+        <div class="section-sub">Vocabulary words missed in story quizzes and spelling/vocab games. A word comes off the list after 3 correct spellings in a row.</div>
+        <div id="word-list"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- Test prep -->
+      <div class="section">
+        <div class="section-title">🎯 Test Prep</div>
+        <div class="section-sub">Fix My Misses (review of missed questions), Fluency Practice (reading out loud), and FAST Practice Tests.</div>
+        <div id="prep-box"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- Talk about it -->
+      <div class="section">
+        <div class="section-title">💬 Talk About It</div>
+        <div class="section-sub">Questions to ask about what your child read most recently. Talking about a text is one of the best ways to build understanding and vocabulary.</div>
+        <div id="talk-box"><div class="loading">Loading…</div></div>
       </div>
 
       <!-- Math Coverage -->
@@ -364,6 +407,14 @@
   <script src="stories-meta.js"></script>
   <script>const STORIES = STORIES_META; // summary data only (no story text) — see scripts/build-data.js</script>
   <script src="math-data.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="word-tracker.js"></script>
+  <script src="miss-tracker.js"></script>
+  <script src="fluency.js"></script>
+  <script src="discussion.js"></script>
+  <script src="practice-tests.js"></script>
+  <script src="weekly-summary.js"></script>
+  <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -601,6 +652,125 @@
           }
         }
 
+        // ── Week in Review (see weekly-summary.js) ────────────────────────────
+        (function () {
+          const el = document.getElementById('week-review');
+          if (!el || typeof buildWeeklySummary !== 'function') return;
+          const W = buildWeeklySummary({
+            read: readSnap.docs.map(d => d.data()), math: mathSnap.docs.map(d => d.data()), acts: activitySnap.docs.map(d => d.data()),
+            stats: sd, skills: typeof SKILLS !== 'undefined' ? SKILLS : [], mathSets: MATH_SETS, goal: weeklyGoal, name: profileData.name || '',
+            goalOn: (profileData.dailyReadMinutes || 0) > 0 || (profileData.dailyTestMode && profileData.dailyTestMode !== 'off')
+          });
+          const arrow = (n, p) => n > p ? '<span style="color:#10b981;">▲ ' + (n - p) + '</span>' : n < p ? '<span style="color:#ef4444;">▼ ' + (p - n) + '</span>' : '<span style="color:#9ca3af;">–</span>';
+          const tile = (label, big, sub) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,0.05);text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:#7c3aed;">' + big + '</div><div style="font-size:0.78rem;font-weight:700;margin-top:2px;">' + label + '</div><div style="font-size:0.75rem;color:#6b7280;margin-top:2px;">' + sub + '</div></div>';
+          const p = v => v === null ? '—' : v + '%';
+          el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0;">'
+            + tile('Active days', W.days + '/7', 'streak ' + W.streak)
+            + tile('Stories read', W.stories.n, arrow(W.stories.n, W.stories.prev) + ' · quiz avg ' + p(W.stories.pct))
+            + tile('Math sets', W.math.n, arrow(W.math.n, W.math.prev) + ' · avg ' + p(W.math.pct))
+            + tile('Skill rounds', W.skills.rounds, arrow(W.skills.rounds, W.skills.prevRounds) + ' · ' + p(W.skills.pct) + ' first try')
+            + (W.daily.on ? tile('Daily goal', W.daily.days + '/7', 'days met' + (W.daily.streak > 1 ? ' · 🔥 ' + W.daily.streak : '')) : '')
+            + tile('XP earned', W.xp, 'this week')
+            + tile('Spelling words', W.words.toLearn, 'to learn' + (W.words.learnedThisWeek ? ' · ' + W.words.learnedThisWeek + ' learned' : ''))
+            + '</div>'
+            + (W.skills.per.length ? '<div style="font-size:0.85rem;font-weight:800;margin:14px 0 6px;">Reading Skills this week (first-try accuracy)</div>' + W.skills.per.map(s =>
+                '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:0.85rem;"><span style="width:190px;font-weight:600;">' + s.emoji + ' ' + s.title + '</span><div style="flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + s.pct + '%;background:' + (s.pct >= 80 ? '#10b981' : s.pct >= 50 ? '#f59e0b' : '#ef4444') + ';"></div></div><span style="width:78px;text-align:right;color:#6b7280;">' + s.pct + '% (' + s.c + '/' + s.t + ')</span></div>').join('') : '')
+            + (W.tips.length ? '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Next steps</div><ul style="margin-left:20px;font-size:0.9rem;line-height:1.6;">' + W.tips.map(t => '<li>' + t.replace(/[<>&]/g, '') + '</li>').join('') + '</ul>' : '');
+          // How well typed Daily Check answers are understood (so you can tell whether the grader needs to be smarter)
+          const T = typeof DailyGoal !== 'undefined' ? DailyGoal.typedSummary(sd) : null;
+          if (T && T.tries) {
+            el.innerHTML += '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Typed answers in the Daily Check</div>'
+              + '<div style="font-size:0.88rem;line-height:1.6;">' + T.tries + ' typed tries so far. The app couldn\'t tell what was meant <b>' + T.unclear + '</b> times (' + T.unclearPct + '%), and your child tapped "Show choices" ' + T.fallback + ' times.</div>'
+              + (T.samples.length ? '<details style="margin-top:6px;font-size:0.85rem;"><summary style="cursor:pointer;font-weight:700;color:#7c3aed;">See the last ' + T.samples.length + ' answers it couldn\'t place</summary><ul style="margin:6px 0 0 20px;line-height:1.5;">'
+                + T.samples.slice().reverse().map(x => '<li>' + String(x.q).replace(/[<>&]/g, '') + ' <b>→ "' + String(x.a).replace(/[<>&]/g, '') + '"</b></li>').join('') + '</ul></details>' : '');
+          }
+          document.getElementById('week-copy').onclick = function () {
+            const b = this;
+            (navigator.clipboard ? navigator.clipboard.writeText(W.text) : Promise.reject()).then(() => { b.textContent = '✅ Copied'; }).catch(() => { prompt('Copy this summary:', W.text); });
+            setTimeout(() => { b.textContent = '📋 Copy summary'; }, 2000);
+          };
+        })();
+
+        // ── Spelling list (StudentStats.wordStats = { word: { m: misses, s: right in a row, t: last date } }) ──
+        (function () {
+          const el = document.getElementById('word-list');
+          if (!el) return;
+          const ws = sd.wordStats || {};
+          const todo = Object.keys(ws).filter(w => WordTracker.onList(ws[w])).sort((a, b) => ws[b].m - ws[a].m);
+          const done = Object.keys(ws).filter(w => ws[w].m > 0 && ws[w].s >= WordTracker.MASTER_STREAK).length;
+          if (!todo.length) { el.innerHTML = '<div style="color:#9ca3af;font-size:0.9rem;padding:8px 0;">' + (done ? 'No words to work on. ' + done + ' learned so far! 🎉' : 'No missed words yet. They show up here as your child misses vocabulary words.') + '</div>'; return; }
+          el.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
+            todo.slice(0, 30).map(w => '<span style="display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:99px;background:#fdf2f8;color:#831843;font-weight:700;font-size:0.9rem;">' + w.replace(/[<>&"]/g, '') + ' <span style="font-weight:600;opacity:0.7;">×' + ws[w].m + '</span></span>').join('') +
+            '</div><div style="font-size:0.8rem;color:#6b7280;margin-top:8px;">' + todo.length + ' to learn' + (done ? ' · ' + done + ' learned' : '') + '. Your child practices these in Spelling → My Spelling List.</div>';
+        })();
+
+        // ── Test prep: Fix My Misses, Fluency, Practice Tests ──
+        (function () {
+          const el = document.getElementById('prep-box');
+          if (!el) return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const row = (emoji, title, body) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);"><div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">' + emoji + ' ' + title + '</div><div style="font-size:0.88rem;line-height:1.55;color:#374151;">' + body + '</div></div>';
+          const todayIso = new Date().toISOString().slice(0, 10);
+          let html = '';
+          // Fix My Misses
+          const mq = sd.missedQs || {}, M = MissTracker.summary(mq, todayIso);
+          html += row('🔁', 'Fix My Misses', M.tracked
+            ? '<b>' + M.due + '</b> ready to review now · ' + M.upcoming + ' coming back soon · <b>' + M.mastered + '</b> fixed so far (of ' + M.tracked + ' missed). A question is fixed after two right answers in a row on different days.'
+            : (sd.missBackfill ? 'No missed questions to review.' : 'Not started yet. Your child\'s earlier quiz misses are added the first time they open Test Prep → Fix My Misses.'));
+          // Fluency
+          const F = Fluency.summary(sd.fluencyLog || []), B = Fluency.benchmark(todayIso);
+          if (F) {
+            const recent = (sd.fluencyLog || []).slice(-5).reverse().map(e => { const st = storyMap[e.id]; return '<li>' + e.d + ': <b>' + e.c + '</b> wpm, ' + Fluency.accuracy(e.w, e.e) + '% accurate' + (st ? ' (' + esc(st.title.slice(0, 40)) + ')' : '') + '</li>'; }).join('');
+            html += row('🎙️', 'Fluency Practice', 'Last reading: <b>' + F.last + '</b> words correct per minute (best ' + F.best + '; average of the last 3: ' + F.avg3 + '). A typical 4th grader is around ' + B.target + ' in the ' + B.season + '. This is a guide, not a grade.'
+              + '<ul style="margin:6px 0 0 20px;">' + recent + '</ul>'
+              + (F.last < B.target * 0.8 ? '<div style="margin-top:6px;color:#92400e;">Speed is well below typical. If reading out loud is slow or full of stumbles, it is worth sharing these numbers with his teacher and asking about a reading check.</div>' : ''));
+          } else html += row('🎙️', 'Fluency Practice', 'No readings yet. Your child reads a passage out loud while you listen and count missed words.');
+          // Practice tests
+          const H = sd.ptHistory || [];
+          if (H.length) {
+            const bySk = {};
+            H.forEach(h => Object.keys(h.k || {}).forEach(k => { const x = bySk[k] = bySk[k] || [0, 0]; x[0] += h.k[k][0]; x[1] += h.k[k][1]; }));
+            const weakest = Object.keys(bySk).filter(k => bySk[k][1] >= 2).sort((a, b) => bySk[a][0] / bySk[a][1] - bySk[b][0] / bySk[b][1]).slice(0, 3).map(k => { const sk = (typeof SKILLS !== 'undefined' ? SKILLS : []).find(x => x.id === k); return (sk ? sk.title : k) + ' (' + Math.round(bySk[k][0] / bySk[k][1] * 100) + '%)'; });
+            html += row('📝', 'FAST Practice Tests', H.slice(-5).reverse().map(h => h.d + ': <b>' + h.pct + '%</b> (' + h.c + '/' + h.n + ', ' + Math.floor(h.s / 60) + ' min)').join(' · ')
+              + (weakest.length ? '<div style="margin-top:6px;">Weakest skills across tests: ' + weakest.map(esc).join(', ') + '.</div>' : ''));
+          } else html += row('📝', 'FAST Practice Tests', 'No tests taken yet.');
+          el.innerHTML = html;
+        })();
+
+        // ── Talk about it: questions for the most recently read stories ──
+        (function () {
+          const el = document.getElementById('talk-box');
+          if (!el) return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const seen = {}, recent = [];
+          readSnap.docs.map(d => d.data()).sort((a, b) => ((b.completedAt && b.completedAt.toMillis ? b.completedAt.toMillis() : 0) - (a.completedAt && a.completedAt.toMillis ? a.completedAt.toMillis() : 0)))
+            .forEach(p => { if (!seen[p.storyId] && storyMap[p.storyId] && recent.length < 4) { seen[p.storyId] = 1; recent.push(storyMap[p.storyId]); } });
+          if (!recent.length) { el.innerHTML = '<div style="color:#9ca3af;font-size:0.9rem;padding:8px 0;">Questions appear here after your child finishes a story.</div>'; return; }
+          el.innerHTML = '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;font-size:0.85rem;font-weight:700;color:#5b21b6;margin-bottom:10px;">Tip: ' + esc(Discussion.TIP) + '</div>'
+            + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
+              + '<summary style="cursor:pointer;font-weight:800;font-size:0.92rem;">' + (st.coverEmoji || '📖') + ' ' + esc(st.title) + '</summary>'
+              + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
+        })();
+
+        // ── Reading skills practice (StudentStats.skillStats = { skillId: { c: first-try correct, t: attempted } }) ──
+        (function () {
+          const el = document.getElementById('skills-coverage');
+          if (!el || typeof SKILLS === 'undefined') return;
+          const st = sd.skillStats || {};
+          const rows = SKILLS.map((sk, i) => ({ sk, i, s: st[sk.id] || { c: 0, t: 0 } }));
+          rows.sort((a, b) => ((a.s.t ? 0 : 1) - (b.s.t ? 0 : 1)) || ((a.s.t ? a.s.c / a.s.t : 0) - (b.s.t ? b.s.c / b.s.t : 0)) || a.i - b.i);
+          const attempted = rows.filter(r => r.s.t).length;
+          el.innerHTML = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">' + attempted + ' of ' + SKILLS.length + ' skills practiced so far</div>' +
+            rows.map(r => {
+              const pct = r.s.t ? Math.round(r.s.c / r.s.t * 100) : 0;
+              const color = !r.s.t ? '#d1d5db' : pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444';
+              return '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
+                '<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.9rem;font-weight:700;"><span>' + r.sk.emoji + ' ' + r.sk.title + '</span>' +
+                '<span style="color:#6b7280;font-weight:600;white-space:nowrap;">' + (r.s.t ? pct + '% · ' + r.s.t + ' answered' : 'not started') + '</span></div>' +
+                '<div style="height:8px;background:#e5e7eb;border-radius:99px;margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:' + color + ';border-radius:99px;"></div></div></div>';
+            }).join('');
+        })();
+
         // ── Activity feed ─────────────────────────────────────────────────────
         const activityFeedEl = document.getElementById('activity-feed-inject');
         if (activityFeedEl && !activitySnap.empty) {
@@ -611,11 +781,12 @@
               return tb - ta;
             }).slice(0, 15);
           activityFeedEl.innerHTML = acts.map(a => {
-            const icon = a.type === 'story' ? '📖' : '📐';
+            const icon = a.type === 'story' ? '📖' : a.type === 'skills' ? '🧠' : '📐';
             const date = a.timestamp?.toDate ? a.timestamp.toDate().toLocaleDateString('en-US', { month:'short', day:'numeric' }) : a.date || '';
             const stars = a.starsEarned || 0;
             let starsStr = '';
             for (let i = 0; i < Math.min(stars, 8); i++) starsStr += '⭐';
+            if (a.type === 'skills') starsStr = stars + '/' + (a.quizTotal || '?') + ' right first try';
             return `<div style="background:#fff;border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
               <div style="font-size:1.6rem;flex-shrink:0;">${icon}</div>
               <div style="flex:1;min-width:0;">
@@ -705,7 +876,7 @@
           return tb - ta;
         });
 
-        const totalXp = readXp + mathXp;
+        const totalXp = readXp + mathXp + (sd.skillsXp || 0);   // skills practice XP is kept on StudentStats
         const level   = getLevel(totalXp);
         const totalQ  = q1st + q2nd + qMiss;
         const firstTryRate = totalQ > 0 ? Math.round((q1st / totalQ) * 100) : null;

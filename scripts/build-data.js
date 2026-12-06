@@ -25,13 +25,14 @@ const readingGrade = vm.runInNewContext(
 const outputs = {};
 
 // Library cards / home screen / parent + progress pages: everything except the story text,
-// questions and vocabulary. `rg` = estimated reading grade, `paired` = two-passage stories.
+// questions and vocabulary. `rg` = estimated reading grade, `paired` = two-passage stories, `book`/`chapter` = chapter books.
 outputs['stories-meta.js'] = 'const STORIES_META = ' + JSON.stringify(STORIES.map(s => {
   const m = {
     id: s.id, title: s.title, topic: s.topic, grades: s.grades, coverEmoji: s.coverEmoji, coverColor: s.coverColor,
     gradeLevel: s.gradeLevel, level: s.level, readTimeMin: s.readTimeMin, wordCount: s.wordCount, rg: readingGrade(s)
   };
   if (s.paired) m.paired = true;
+  if (s.book) { m.book = s.book; m.chapter = s.chapter; }   // chapter books (see public/books.js)
   return m;
 })) + ';';
 

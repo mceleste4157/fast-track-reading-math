@@ -548,9 +548,11 @@
     document.getElementById('activity-feed').innerHTML =
       '<div style="border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.06);">' +
       rows.map(a => {
-        const icon = a.type === 'math' ? '📐' : '📖';
+        const icon = a.type === 'math' ? '📐' : a.type === 'skills' ? '🧠' : '📖';
         const detail = a.type === 'math'
           ? `Completed math topic — ${a.starsEarned || 0} ⭐ · +${a.xpEarned || 0} XP`
+          : a.type === 'skills'
+          ? `Reading skills: ${escHtml(a.title || a.setId)} — ${a.starsEarned || 0}/${a.quizTotal || '?'} right first try · +${a.xpEarned || 0} XP`
           : `Read "${escHtml(a.title || a.storyId)}" — ${a.starsEarned || 0} ⭐ · +${a.xpEarned || 0} XP`;
         return `<div class="feed-item">
           <div class="feed-icon">${icon}</div>

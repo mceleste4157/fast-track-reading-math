@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Skills – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --orange: #f59e0b; --amber-soft: #fef3c7;
+      --green: #10b981; --green-soft: #d1fae5;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.1rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: #fff; flex-shrink: 0; }
+    .page { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+
+    .intro { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 18px; text-align: center; }
+
+    .next-card { background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff; border-radius: 22px; padding: 22px 22px 24px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(124,58,237,0.28); }
+    .next-eyebrow { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 8px; }
+    .next-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .next-desc { font-size: 1rem; opacity: 0.95; line-height: 1.5; margin-bottom: 16px; }
+    .next-btn { display: inline-block; background: #fff; color: var(--purple); text-decoration: none; font-weight: 800; padding: 13px 26px; border-radius: 12px; font-size: 1.05rem; }
+    .next-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    .cat-head { font-size: 1.05rem; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .skill-card { background: var(--surface); border-radius: var(--radius); border: 2px solid var(--border); padding: 16px; text-decoration: none; color: inherit; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform .12s, border-color .12s; }
+    .skill-card:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .skill-card.mastered { border-color: var(--green); }
+    .skill-emoji { font-size: 1.9rem; flex-shrink: 0; }
+    .skill-title { font-weight: 800; font-size: 1rem; margin-bottom: 3px; }
+    .skill-kid { font-size: 0.85rem; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+    .chip { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #f3f4f6; color: var(--muted); }
+    .chip.good { background: var(--green-soft); color: #065f46; }
+    .chip.some { background: var(--amber-soft); color: #92400e; }
+    .chip.new { background: var(--blue-soft); color: #1e40af; }
+    .foot { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; line-height: 1.5; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="library.html" class="nav-back">← Library</a>
+    <div class="nav-title">🧠 Reading Skills</div>
+    <div class="nav-avatar" id="nav-avatar"></div>
+  </nav>
+
+  <div class="page" id="page-content">
+    <div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>
+  </div>
+
+  <script src="skills-data.js"></script>
+  <script src="skills-literary.js"></script>
+  <script src="skills-informational.js"></script>
+  <script src="skills-more.js"></script>
+  <script src="skills-poetry.js"></script>
+  <script src="skills-extra.js"></script>
+  <script src="skills-extra2.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+
+    const av = document.getElementById('nav-avatar');
+    av.style.background = profile.avatarColor || '#7c3aed';
+    av.textContent = profile.avatarEmoji || (profile.name || '?').trim().charAt(0).toUpperCase();
+
+    const CACHE_KEY = 'skillStats_' + profile.readerId;
+    const MASTER_MIN_TRIES = 8, MASTER_ACC = 0.8;
+    const db = firebase.firestore();
+
+    function cached() { try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; } catch (e) { return {}; } }
+    const acc = s => (s && s.t) ? s.c / s.t : 0;
+    const isMastered = s => !!s && s.t >= MASTER_MIN_TRIES && acc(s) >= MASTER_ACC;
+
+    // "Up next": skills that are barely tried come first (in the order that matters most), then the weakest one.
+    function pickNext(stats) {
+      const open = SKILLS.filter(sk => !isMastered(stats[sk.id]));
+      if (!open.length) return null;
+      const key = sk => { const s = stats[sk.id]; return (s && s.t >= 4) ? acc(s) : -1; };
+      return open.map((sk, i) => ({ sk, i })).sort((a, b) => key(a.sk) - key(b.sk) || a.i - b.i)[0].sk;
+    }
+
+    function chipFor(s) {
+      if (!s || !s.t) return '<span class="chip new">New</span>';
+      if (isMastered(s)) return '<span class="chip good">✓ Got it · ' + Math.round(acc(s) * 100) + '% right</span>';
+      return '<span class="chip some">' + Math.round(acc(s) * 100) + '% right · keep going</span>';
+    }
+
+    function render(stats) {
+      const next = pickNext(stats);
+      let html = '<p class="intro">Short practice rounds on the reading skills that show up on the FAST test. Read, think, answer. Wrong answers are how your brain learns!</p>';
+      if (next) {
+        html += '<div class="next-card"><div class="next-eyebrow">⭐ Up next for you</div>'
+          + '<div class="next-title">' + next.emoji + ' ' + next.title + '</div>'
+          + '<div class="next-desc">' + next.kid + '</div>'
+          + '<a class="next-btn" href="skills-quiz.html?skill=' + next.id + '">Start →</a></div>';
+      } else {
+        html += '<div class="next-card"><div class="next-eyebrow">🏆 Amazing</div><div class="next-title">You’ve got every skill!</div>'
+          + '<div class="next-desc">Keep them sharp. Pick any skill below to practice again.</div></div>';
+      }
+      SKILL_CATEGORIES.forEach(cat => {
+        const list = SKILLS.filter(sk => sk.cat === cat.id);
+        if (!list.length) return;
+        html += '<div class="cat-head"><span>' + cat.emoji + '</span><span>' + cat.label + '</span></div><div class="skill-grid">';
+        list.forEach(sk => {
+          const s = stats[sk.id];
+          html += '<a class="skill-card' + (isMastered(s) ? ' mastered' : '') + '" href="skills-quiz.html?skill=' + sk.id + '">'
+            + '<div class="skill-emoji">' + sk.emoji + '</div><div><div class="skill-title">' + sk.title + '</div>'
+            + '<div class="skill-kid">' + sk.kid + '</div>' + chipFor(s) + '</div></a>';
+        });
+        html += '</div>';
+      });
+      html += '<p class="foot">“Got it” means you answered at least 8 questions and got 80% right on the first try.</p>';
+      document.getElementById('page-content').innerHTML = html;
+    }
+
+    render(cached());   // instant (and works offline), then refresh from Firestore
+    db.collection('StudentStats').doc(profile.readerId).get().then(snap => {
+      const stats = (snap.exists && snap.data().skillStats) || {};
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(stats)); } catch (e) {}
+      render(stats);
+    }).catch(err => console.warn('skill stats not loaded:', err && err.message));
+
+    }
+  </script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-// FAST Track — Service Worker v24
+// FAST Track — Service Worker v43
 // HTML: network-first (always fresh after deploys)
 // JS/CSS/other assets: cache-first (fast loads)
 // Offline: core pages + stories/math data + Firebase SDK pre-cached
-const CACHE = 'fast-track-v24';
+const CACHE = 'fast-track-v43';
 const STATIC_ASSETS = [
   // Core data
   '/stories-meta.js',
@@ -12,6 +12,22 @@ const STATIC_ASSETS = [
   '/math-topics.js',
   '/division-engine.js',
   '/math-practice.js',
+  '/skills-data.js',
+  '/skills-literary.js',
+  '/skills-informational.js',
+  '/skills-more.js',
+  '/skills-poetry.js',
+  '/skills-extra.js',
+  '/skills-extra2.js',
+  '/daily-goal.js',
+  '/books.js',
+  '/mission.js',
+  '/word-tracker.js',
+  '/miss-tracker.js',
+  '/fluency.js',
+  '/discussion.js',
+  '/practice-tests.js',
+  '/weekly-summary.js',
   '/dark.css',
   '/app-errors.js',
   '/auth-guard.js',
@@ -31,6 +47,14 @@ const STATIC_ASSETS = [
   '/math.html',
   '/math-quiz.html',
   '/math-results.html',
+  '/skills.html',
+  '/spelling-practice.html',
+  '/skills-quiz.html',
+  '/daily-test.html',
+  '/prep.html',
+  '/review.html',
+  '/fluency.html',
+  '/practice-test.html',
   '/spelling.html',
   '/vocab.html',
   '/vocab-game.html',

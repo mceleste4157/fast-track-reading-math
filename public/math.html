@@ -184,6 +184,7 @@
   <script src="math-topics.js"></script>
   <script src="division-engine.js"></script>
   <script src="math-practice.js"></script>
+  <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -243,6 +244,10 @@
     const readSecsToday = parseInt(localStorage.getItem(READ_SECS_KEY) || '0');
     let mathTimedOut  = MATH_LIMIT_MINS > 0 && mathSecsToday >= MATH_LIMIT_SECS;
     let readingDone   = READ_REQUIRED_MINS === 0 || readSecsToday >= READ_REQUIRED_SECS;
+    // Daily Goal test (set by the parent): when on, math also waits for today's passed Daily Check
+    let TEST_MODE     = profile.dailyTestMode || 'off';
+    let testDoneToday = localStorage.getItem('goalDone_' + profile.readerId) === todayStr;
+    const testPending = () => TEST_MODE !== 'off' && !testDoneToday;
 
     // ─── Check unlock status then render ──────────────────────────────────────
     // If parent set unlock score to 0, treat as always unlocked
@@ -305,7 +310,7 @@
             <div class="lock-icon">📖</div>
             <div class="locked-title">Read First!</div>
             <div class="locked-desc">
-              Math Zone opens after <strong>30 minutes of reading</strong> each day.
+              Math Zone opens after <strong>${readMinsNeeded} minutes of reading</strong> each day${TEST_MODE !== 'off' ? ' and a passed Daily Check' : ''}.
               You've read <strong>${readMinsDone} min</strong> today — almost there!
             </div>
             <div class="locked-req" style="background:var(--purple)">
@@ -321,6 +326,18 @@
               </div>
             </div>
             <a href="library.html" class="btn-library" style="background:var(--purple)">📚 Go Read a Story →</a>
+          </div>
+        `;
+      } else if (testPending()) {
+        // ── DAILY CHECK: reading time is done, the test is not ───────────────
+        page.innerHTML = `
+          <div class="locked-card">
+            <div class="lock-icon">📝</div>
+            <div class="locked-title">Daily Check first!</div>
+            <div class="locked-desc">
+              Great reading! Pass today's <strong>Daily Check</strong> (${profile.dailyTestPass || 80}% or higher) to unlock the Math Zone.
+            </div>
+            <a href="daily-test.html" class="btn-library" style="background:var(--purple)">📝 Take the Daily Check →</a>
           </div>
         `;
       } else if (mathTimedOut) {
@@ -494,8 +511,10 @@
       // changed them since this student last logged in, so always confirm against Firestore.
       profile.profileDocId
         ? db.collection('StudentProfiles').doc(profile.profileDocId).get().catch(() => null)
-        : Promise.resolve(null)
-    ]).then(([readSnap, mathSnap, profileDoc]) => {
+        : Promise.resolve(null),
+      // Did he already pass today's Daily Check (maybe on another device)?
+      db.collection('StudentStats').doc(profile.readerId).get().catch(() => null)
+    ]).then(([readSnap, mathSnap, profileDoc, statsDoc]) => {
       // Find best reading score
       readSnap.forEach(d => {
         const score = d.data().quizScore || 0;
@@ -518,7 +537,13 @@
         profile.dailyMathMinutes = MATH_LIMIT_MINS;
         profile.videosEnabled    = data.videosEnabled !== false;
         profile.mathFocus        = data.mathFocus || '';
+        TEST_MODE = data.dailyTestMode || 'off';
+        profile.dailyTestMode = TEST_MODE; profile.dailyTestPass = data.dailyTestPass || 80; profile.dailyTestQuestions = data.dailyTestQuestions || 10;
         localStorage.setItem('readerProfile', JSON.stringify(profile));
+      }
+      if (statsDoc && statsDoc.exists && statsDoc.data().goalDoneDate === todayStr) {
+        testDoneToday = true;
+        localStorage.setItem('goalDone_' + profile.readerId, todayStr);
       }
 
       // Update unlock status

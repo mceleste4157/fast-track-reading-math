@@ -359,7 +359,10 @@
         priorMathXp += (data.xpEarned || 0);
         uniqueMath.add(data.setId);
       });
-      const priorXp    = priorReadXp + priorMathXp;
+      // Reading Skills practice XP lives in StudentStats.skillsXp (it has no Progress/MathProgress doc), so add it here
+      // or this recompute would wipe it out of totalXp.
+      const priorSkillsXp = statsSnap.exists ? (statsSnap.data().skillsXp || 0) : 0;
+      const priorXp    = priorReadXp + priorMathXp + priorSkillsXp;
       const totalXp    = Math.max(0, priorXp + xp);
       const oldLvlData = getLevel(Math.max(0, priorXp));
       const newLvlData = getLevel(totalXp);

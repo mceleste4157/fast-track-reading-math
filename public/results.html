@@ -299,6 +299,26 @@
       </div>
     </div>
 
+    <!-- Chapter book: on to the next chapter, or the book is finished -->
+    <div class="adaptive-card" id="chapter-card" style="display:none;border-color:#0ea5e9;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);">
+      <div class="adaptive-emoji" id="chapter-emoji">📚</div>
+      <div class="adaptive-body">
+        <div class="adaptive-label" id="chapter-label" style="color:#0369a1;"></div>
+        <div class="adaptive-title" id="chapter-title"></div>
+        <div class="adaptive-meta" id="chapter-meta"></div>
+      </div>
+      <a class="adaptive-btn" id="chapter-link" href="#" style="background:#0ea5e9;">Read →</a>
+    </div>
+
+    <!-- Talk about it: one question to discuss with a grown-up -->
+    <div class="adaptive-card" id="talk-card" style="display:none;border-color:#a78bfa;background:linear-gradient(135deg,#faf5ff,#ede9fe);">
+      <div class="adaptive-emoji">💬</div>
+      <div class="adaptive-body">
+        <div class="adaptive-label" style="color:#6d28d9;">Tell a grown-up about it</div>
+        <div class="adaptive-title" id="talk-q" style="font-size:1rem;"></div>
+      </div>
+    </div>
+
     <!-- Adaptive suggestion (low score) -->
     <div class="adaptive-card" id="adaptive-card" style="display:none;">
       <div class="adaptive-emoji" id="adaptive-emoji">📖</div>
@@ -348,12 +368,16 @@
   </div>
 
   <script src="stories.js?v=20260705"></script>
+  <script src="books.js"></script>
+  <script src="discussion.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
   <script src="/__/firebase/init.js"></script>
   <script src="app-errors.js"></script>
   <script src="auth-guard.js"></script>
+  <script src="word-tracker.js"></script>
+  <script src="miss-tracker.js"></script>
   <script>
     const BADGES = [
       { id: 'first_story',   emoji: '📖', name: 'First Story',    desc: 'Read your first story' },
@@ -494,6 +518,38 @@
       document.getElementById('try-again-btn').textContent = '📖 Read Again';
     }
 
+    // Chapter books: offer the next chapter (or celebrate finishing the book)
+    if (story.book && typeof BOOKS !== 'undefined') {
+      const book = BOOKS.find(b => b.id === story.book);
+      const chapters = bookChapters(STORIES, story.book);
+      const next = chapters.find(c => c.chapter === story.chapter + 1);
+      if (book) {
+        document.getElementById('chapter-emoji').textContent = book.emoji;
+        if (next) {
+          document.getElementById('chapter-label').textContent = book.title + ' · chapter ' + story.chapter + ' of ' + chapters.length + ' done';
+          document.getElementById('chapter-title').textContent = 'Next: ' + next.title.split(': ').slice(1).join(': ');
+          document.getElementById('chapter-meta').textContent = '~' + next.readTimeMin + ' min · ' + next.wordCount + ' words';
+          document.getElementById('chapter-link').href = 'read.html?story=' + next.id;
+        } else {
+          document.getElementById('chapter-label').textContent = '🎉 You finished the book!';
+          document.getElementById('chapter-title').textContent = book.title;
+          document.getElementById('chapter-meta').textContent = 'All ' + chapters.length + ' chapters read. Nice stamina!';
+          document.getElementById('chapter-link').href = 'library.html';
+          document.getElementById('chapter-link').textContent = 'More books →';
+        }
+        document.getElementById('chapter-card').style.display = 'flex';
+      }
+    }
+
+    // One question to talk about with a grown-up (chapters have their own; other stories get a general one)
+    try {
+      const talkQs = Discussion.forStory(story);
+      if (talkQs.length) {
+        document.getElementById('talk-q').textContent = talkQs[Math.floor(Math.random() * talkQs.length)];
+        document.getElementById('talk-card').style.display = 'flex';
+      }
+    } catch (e) {}
+
     // Spelling quiz button — only if story has vocab words
     const hasVocab = story.vocabulary && story.vocabulary.length >= 3;
     if (hasVocab) {
@@ -590,7 +646,10 @@
         priorMathXp += (data.xpEarned || 0);
         uniqueMath.add(data.setId);
       });
-      const priorXp    = priorReadXp + priorMathXp;
+      // Reading Skills practice XP lives in StudentStats.skillsXp (it has no Progress/MathProgress doc), so add it here
+      // or this recompute would wipe it out of totalXp.
+      const priorSkillsXp = statsSnap.exists ? (statsSnap.data().skillsXp || 0) : 0;
+      const priorXp    = priorReadXp + priorMathXp + priorSkillsXp;
       const totalXp    = Math.max(0, priorXp + xp);
       const oldLvlData = getLevel(Math.max(0, priorXp));
       const newLvlData = getLevel(totalXp);
@@ -782,6 +841,24 @@
     // "prior totals" read above (see the comment on priorReadsPromise).
     let progressPromise = Promise.resolve();
     if (!sessionStorage.getItem('quizWritten')) {
+      // "What does X mean?" questions feed the child's spelling list: missed on the first try = a word to practice.
+      try {
+        const vocabResults = [];
+        (story.questions || []).forEach((q, i) => {
+          const a = (result.answers || [])[i];
+          const w = WordTracker.vocabWordFor(story, q.question);
+          if (w && a) vocabResults.push({ word: w, correct: a.attempts === 1 });
+        });
+        if (vocabResults.length) WordTracker.record(profile.readerId, vocabResults);
+      } catch (e) { console.warn('vocab tracking skipped:', e && e.message); }
+      // Every question that was not right on the first try goes on the "Fix My Misses" review list (see miss-tracker.js).
+      try {
+        const missItems = (story.questions || []).map((q, i) => {
+          const a = (result.answers || [])[i];
+          return a ? { key: MissTracker.key(story.id, i), correct: a.correct === true && a.attempts === 1 } : null;
+        }).filter(Boolean);
+        if (missItems.length) MissTracker.record(profile.readerId, missItems);
+      } catch (e) { console.warn('missed-question tracking skipped:', e && e.message); }
       progressPromise = priorReadsPromise.then(() => db.collection('Progress').add({
         readerId: profile.readerId,
         readerName: profile.name,
@@ -1031,7 +1108,7 @@
         const readIds = new Set(snap.docs.map(d => d.data().storyId));
         const nextGrade = grade + 1;
         const suggestion = STORIES.find(s =>
-          !readIds.has(s.id) &&
+          !s.book && !readIds.has(s.id) &&
           Array.isArray(s.grades) && s.grades.includes(nextGrade)
         );
         if (!suggestion) return;
@@ -1053,12 +1130,12 @@
         const read = new Set();
         snap.forEach(d => read.add(d.data().storyId));
         const suggestion = STORIES.find(s =>
-          s.id !== story.id &&
+          !s.book && s.id !== story.id &&
           !read.has(s.id) &&
           s.topic === story.topic &&
           Array.isArray(s.grades) && s.grades.includes(grade)
         ) || STORIES.find(s =>
-          s.id !== story.id &&
+          !s.book && s.id !== story.id &&
           !read.has(s.id) &&
           Array.isArray(s.grades) && s.grades.includes(grade)
         );

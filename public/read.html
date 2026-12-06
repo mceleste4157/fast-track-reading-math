@@ -55,6 +55,16 @@
 
     .story-body { font-size: 20px; line-height: 1.8; color: var(--text); cursor: text; }
     .story-body p { margin-bottom: 1.4em; }
+    .story-body ul, .story-body ol { margin: 0 0 1.4em 1.4em; }
+    .story-body li { margin-bottom: 0.3em; }
+    .chapter-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chapter-pill { font-size: 0.8rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; background: #e0f2fe; color: #0369a1; }
+    .chapter-dots { display: inline-flex; gap: 5px; }
+    .chapter-dot { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; }
+    .chapter-dot.done { background: #10b981; }
+    .chapter-dot.now { background: #0ea5e9; box-shadow: 0 0 0 3px #bae6fd; }
+    .recap-box { background: #f0f9ff; border-left: 4px solid #0ea5e9; border-radius: 10px; padding: 12px 16px; margin-bottom: 22px; font-size: 0.95rem; line-height: 1.55; color: #0c4a6e; }
+    .recap-box strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 3px; }
 
     /* VOCAB WORDS */
     .vocab-word {
@@ -288,6 +298,7 @@
   </div>
 
   <script src="stories.js?v=20260705"></script>
+  <script src="books.js"></script>
   <script>
     // ─── Profile guard ─────────────────────────────────────────────────────────
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
@@ -483,12 +494,28 @@
 
     // ─── Render story ──────────────────────────────────────────────────────────
     function processText(raw) {
+      const vocabify = t => t.replace(/\*\*([^*]+)\*\*/g, (_, word) =>
+        `<span class="vocab-word" data-word="${word.toLowerCase()}">${word}</span>`
+      );
       return raw.trim().split(/\n\n+/).map(para => {
-        const html = para.replace(/\*\*([^*]+)\*\*/g, (_, word) =>
-          `<span class="vocab-word" data-word="${word.toLowerCase()}">${word}</span>`
-        );
-        return `<p>${html}</p>`;
+        const lines = para.split('\n');
+        // Bullet ("- ") and numbered ("1. ") lists: every line of the block must be an item
+        if (lines.every(l => /^- /.test(l)))
+          return '<ul>' + lines.map(l => '<li>' + vocabify(l.slice(2)) + '</li>').join('') + '</ul>';
+        if (lines.every(l => /^\d+\. /.test(l)))
+          return '<ol>' + lines.map(l => '<li>' + vocabify(l.replace(/^\d+\. /, '')) + '</li>').join('') + '</ol>';
+        return `<p>${vocabify(para)}</p>`;
       }).join('');
+    }
+
+    // Chapter books: "Chapter 2 of 5" with a dot for each chapter
+    function chapterBannerHtml() {
+      if (!story.book || typeof BOOKS === 'undefined' || typeof bookChapters !== 'function') return '';
+      const book = BOOKS.find(b => b.id === story.book);
+      const chapters = bookChapters(STORIES, story.book);
+      if (!book || !chapters.length) return '';
+      const dots = chapters.map(c => '<span class="chapter-dot' + (c.chapter < story.chapter ? ' done' : c.chapter === story.chapter ? ' now' : '') + '"></span>').join('');
+      return '<div class="chapter-banner"><span class="chapter-pill">' + book.emoji + ' ' + book.title + ' · Chapter ' + story.chapter + ' of ' + chapters.length + '</span><span class="chapter-dots">' + dots + '</span></div>';
     }
 
     document.getElementById('nav-title').textContent = story.title;
@@ -505,7 +532,9 @@
         <span class="meta-chip">~${story.readTimeMin} min read</span>
         <span class="meta-chip">${story.wordCount} words</span>
       </div>
+      ${chapterBannerHtml()}
       <div class="story-title-big">${story.title}</div>
+      ${story.recap ? '<div class="recap-box"><strong>Last time…</strong>' + story.recap + '</div>' : ''}
       <div class="vocab-legend">
         <span class="vocab-legend-swatch">word</span>
         <span>= tap to see definition &amp; hear it</span>
@@ -642,7 +671,8 @@
 
     window.addEventListener('beforeunload', () => { try { speechSynthesis && speechSynthesis.cancel(); } catch(e) {} });
 
-    // ─── Daily reading-time tracker (feeds the math gate) ─────────────────────
+    // ─── Daily reading-time tracker (feeds the Daily Goal and the math gate) ──────
+    // Counts only the time this page is actually on screen, so a tab left open in the background does not count.
     (function () {
       const READ_DATE_KEY = 'readTimeDate_' + profile.readerId;
       const READ_SECS_KEY = 'readTimeSecs_' + profile.readerId;
@@ -652,17 +682,30 @@
         localStorage.setItem(READ_DATE_KEY, todayStr);
         localStorage.setItem(READ_SECS_KEY, '0');
       }
-      const secsBase    = parseInt(localStorage.getItem(READ_SECS_KEY) || '0');
-      const pageStart   = Date.now();
+      const secsBase = parseInt(localStorage.getItem(READ_SECS_KEY) || '0');
+      let visibleMs = 0, since = document.hidden ? 0 : Date.now();
 
       function saveReadTime() {
-        const elapsed = Math.floor((Date.now() - pageStart) / 1000);
-        localStorage.setItem(READ_SECS_KEY, (secsBase + elapsed).toString());
+        if (since) { visibleMs += Date.now() - since; since = document.hidden ? 0 : Date.now(); }
+        localStorage.setItem(READ_SECS_KEY, (secsBase + Math.floor(visibleMs / 1000)).toString());
       }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { saveReadTime(); since = 0; } else { since = Date.now(); }
+      });
 
       // Save every 30 seconds so the math gate sees progress without page-exit
       setInterval(saveReadTime, 30000);
       window.addEventListener('beforeunload', saveReadTime);
+      window.addEventListener('pagehide', saveReadTime);
+
+      // Remember which stories were opened today: the Daily Check asks about them.
+      try {
+        const k = 'goalStories_' + profile.readerId;
+        let v = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!v || v.date !== todayStr) v = { date: todayStr, ids: [] };
+        if (v.ids.indexOf(story.id) < 0) v.ids.push(story.id);
+        localStorage.setItem(k, JSON.stringify(v));
+      } catch (e) {}
     })();
 
     // ─── Favorites ────────────────────────────────────────────────────────────────

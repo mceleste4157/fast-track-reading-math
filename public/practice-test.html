@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAST Practice Test – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --amber-soft: #fef3c7;
+      --green: #10b981; --green-soft: #d1fae5;
+      --red: #ef4444; --red-soft: #fee2e2;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.05rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-clock { font-size: 0.95rem; font-weight: 800; color: var(--muted); min-width: 60px; text-align: right; font-variant-numeric: tabular-nums; }
+    .page { max-width: 1000px; margin: 0 auto; padding: 20px 16px 70px; }
+    .narrow { max-width: 640px; margin: 0 auto; }
+
+    .card { background: var(--surface); border-radius: 22px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 26px 22px; text-align: center; margin-bottom: 16px; }
+    .card .big-emoji { font-size: 3.4rem; }
+    .card h2 { font-size: 1.45rem; margin: 8px 0 8px; }
+    .card p { color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .rules { text-align: left; background: var(--purple-soft); border-radius: 14px; padding: 12px 16px 12px 34px; margin: 14px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+    .big { font-size: 3rem; font-weight: 800; color: var(--purple); line-height: 1.1; }
+    .big-sub { color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .chip { display: inline-block; background: var(--amber-soft); color: #92400e; font-weight: 800; padding: 6px 16px; border-radius: 99px; margin: 6px 4px 10px; }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn { display: block; padding: 14px; border-radius: 12px; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1rem; border: none; cursor: pointer; text-align: center; }
+    .btn.primary { background: var(--purple); color: #fff; }
+    .btn.secondary { background: var(--purple-soft); color: var(--purple); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .btn:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .test-pick { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--surface); border: 2px solid transparent; border-radius: 16px; padding: 16px; margin-bottom: 10px; cursor: pointer; font-family: inherit; color: var(--text); box-shadow: 0 1px 8px rgba(0,0,0,0.07); }
+    .test-pick:hover { border-color: var(--purple); }
+    .test-pick .em { font-size: 2.2rem; }
+    .test-pick .t { font-weight: 800; font-size: 1.05rem; }
+    .test-pick .s { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .test-pick .best { margin-left: auto; font-weight: 800; color: var(--green); white-space: nowrap; font-size: 0.9rem; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 880px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } .passage-box { position: sticky; top: 76px; max-height: calc(100vh - 100px); overflow-y: auto; } }
+    .passage-box { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 18px 18px 8px; }
+    .passage-box h3 { font-size: 1.05rem; color: var(--purple); margin-bottom: 10px; }
+    .passage-box p { font-size: 1.02rem; line-height: 1.75; margin-bottom: 12px; position: relative; padding-left: 26px; }
+    .passage-box p .pn { position: absolute; left: 0; top: 2px; font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .passage-box p.head { font-weight: 800; padding-left: 0; color: var(--purple); }
+    .passage-box.poem p { white-space: pre-line; padding-left: 0; }
+    .q-box { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 20px; }
+    .q-num { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--purple); margin-bottom: 8px; }
+    .q-text { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin: 14px 0 12px; }
+    .q-text:first-of-type { margin-top: 0; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt { text-align: left; font-family: inherit; font-size: 1rem; line-height: 1.4; padding: 13px 15px; border-radius: 12px; border: 2px solid #e5e7eb; background: #fff; color: #1e1b4b; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+    .opt:hover { border-color: var(--purple); }
+    .opt.sel { border-color: var(--purple); background: var(--purple-soft); font-weight: 700; }
+    .opt .mark { flex: 0 0 22px; height: 22px; border: 2px solid #9ca3af; border-radius: 50%; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #fff; }
+    .opt.multi .mark { border-radius: 6px; }
+    .opt.sel .mark { background: var(--purple); border-color: var(--purple); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+    .qnav { display: flex; gap: 8px; margin-top: 16px; }
+    .qnav .btn { flex: 1; padding: 12px; }
+    .strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; justify-content: center; }
+    .strip button { width: 38px; height: 38px; border-radius: 10px; border: 2px solid #e5e7eb; background: #fff; font-family: inherit; font-weight: 800; cursor: pointer; color: var(--text); }
+    .strip button.done { background: var(--purple-soft); border-color: #c4b5fd; }
+    .strip button.cur { border-color: var(--purple); box-shadow: 0 0 0 2px var(--purple); }
+
+    .skill-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.9rem; text-align: left; }
+    .skill-row .nm { width: 170px; font-weight: 700; }
+    .skill-row .bar { flex: 1; height: 9px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+    .skill-row .bar > div { height: 100%; border-radius: 99px; }
+    .skill-row .v { width: 56px; text-align: right; color: var(--muted); font-weight: 700; }
+    .rev { text-align: left; border-radius: 12px; padding: 12px 14px; margin: 8px 0; font-size: 0.92rem; line-height: 1.5; }
+    .rev.ok { background: var(--green-soft); color: #064e3b; }
+    .rev.no { background: var(--red-soft); color: #7f1d1d; }
+    .rev b { display: block; }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="prep.html" class="nav-back" id="back">← Test Prep</a>
+    <div class="nav-title">📝 Practice Test</div>
+    <div class="nav-clock" id="clock"></div>
+  </nav>
+
+  <div class="page" id="page-content">
+    <div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>
+  </div>
+
+  <script src="app-errors.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="practice-tests.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+
+    const db = firebase.firestore();
+    const today = new Date().toISOString().slice(0, 10);
+    const page = document.getElementById('page-content');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const skillName = id => { const s = (typeof SKILLS !== 'undefined' ? SKILLS : []).find(x => x.id === id); return s ? s.emoji + ' ' + s.title : id; };
+    const XP = 20;
+    const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+    let stats = {}, hist = [], test = null, flat = [], answers = [], views = [], cur = 0, startMs = 0, clockT = null, secs = 0;
+
+    db.collection('StudentStats').doc(profile.readerId).get().catch(() => null).then(sdoc => {
+      stats = sdoc && sdoc.exists ? sdoc.data() : {};
+      hist = stats.ptHistory || [];
+      menu();
+    });
+
+    // ── Menu ───────────────────────────────────────────────────────────────────
+    function menu() {
+      document.getElementById('clock').textContent = '';
+      document.getElementById('back').href = 'prep.html';
+      const best = id => hist.filter(h => h.id === id).reduce((m, h) => Math.max(m, h.pct || 0), -1);
+      page.innerHTML = '<div class="narrow"><div class="card"><div class="big-emoji">📝</div><h2>FAST-style Practice Tests</h2>'
+        + '<p>Each test has two reading passages and 10 questions like the ones on the FAST reading test, including two-part questions and "choose two" questions. It takes about 20 minutes.</p>'
+        + '<ol class="rules"><li>Read the passage first, then answer the questions.</li><li>You do not find out if an answer is right until you finish, just like the real test.</li><li>You can go back and change answers before you turn the test in.</li><li>Take your time. Go back to the passage to find proof for your answers.</li></ol></div>'
+        + PracticeTests.TESTS.map(t => {
+          const b = best(t.id), n = PracticeTests.flatten(t).length;
+          return '<button class="test-pick" data-id="' + t.id + '"><span class="em">' + t.emoji + '</span><span><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.blurb) + ' · ' + n + ' questions</div></span>' + (b >= 0 ? '<span class="best">Best ' + b + '%</span>' : '') + '</button>';
+        }).join('') + '</div>';
+      page.querySelectorAll('.test-pick').forEach(b => b.addEventListener('click', () => begin(b.dataset.id)));
+    }
+
+    // ── Taking the test ────────────────────────────────────────────────────────
+    function begin(id) {
+      test = PracticeTests.TESTS.find(t => t.id === id);
+      flat = PracticeTests.flatten(test);
+      answers = flat.map(() => null);
+      // each item gets its own random option order; answers are stored as the ORIGINAL option numbers
+      views = flat.map(f => {
+        const it = f.item, ord = n => shuffle(Array.from({ length: n }, (_, i) => i));
+        return it.type === 'twopart' ? { a: ord(it.a.options.length), b: ord(it.b.options.length) } : { o: ord(it.options.length) };
+      });
+      cur = 0; secs = 0; startMs = Date.now();
+      document.getElementById('back').href = '#';
+      document.getElementById('back').onclick = e => { if (!confirm('Leave the test? Your answers will not be saved.')) e.preventDefault(); else { clearInterval(clockT); location.href = 'prep.html'; e.preventDefault(); } };
+      clearInterval(clockT);
+      clockT = setInterval(() => { secs = Math.round((Date.now() - startMs) / 1000); document.getElementById('clock').textContent = fmt(secs); }, 1000);
+      showQ();
+    }
+
+    function passageHtml(p) {
+      const poem = p.kind === 'poetry';
+      let n = 0;
+      const body = String(p.text).split(/\n\n+/).map(par => {
+        if (/^Text \d:/.test(par)) return '<p class="head">' + esc(par) + '</p>';
+        if (/^## /.test(par)) {                                   // "## Heading" line(s): a section heading, then its first paragraph
+          const lines = par.split('\n'), h = '<p class="head">' + esc(lines[0].replace(/^## /, '')) + '</p>';
+          if (lines.length < 2) return h;
+          n++; return h + '<p>' + '<span class="pn">' + n + '</span>' + esc(lines.slice(1).join(' ')) + '</p>';
+        }
+        n++;
+        return '<p>' + (poem ? '' : '<span class="pn">' + n + '</span>') + esc(par) + '</p>';
+      }).join('');
+      return '<div class="passage-box' + (poem ? ' poem' : '') + '"><h3>' + esc(p.title) + '</h3>' + body + '</div>';
+    }
+
+    function optBtn(text, sel, multi, attrs) {
+      return '<button class="opt' + (sel ? ' sel' : '') + (multi ? ' multi' : '') + '" ' + attrs + '><span class="mark">' + (sel ? '✓' : '') + '</span><span>' + esc(text) + '</span></button>';
+    }
+
+    function showQ() {
+      const f = flat[cur], it = f.item, v = views[cur], a = answers[cur];
+      let q = '<div class="q-num">Question ' + (cur + 1) + ' of ' + flat.length + '</div>';
+      if (it.type === 'mc') {
+        q += '<div class="q-text">' + esc(it.question) + '</div><div class="opts">' + v.o.map(i => optBtn(it.options[i], a === i, false, 'data-k="mc" data-i="' + i + '"')).join('') + '</div>';
+      } else if (it.type === 'twopart') {
+        q += '<div class="q-text">' + esc(it.a.question) + '</div><div class="opts">' + v.a.map(i => optBtn(it.a.options[i], a && a.a === i, false, 'data-k="a" data-i="' + i + '"')).join('') + '</div>'
+          + '<div class="q-text">' + esc(it.b.question) + '</div><div class="opts">' + v.b.map(i => optBtn(it.b.options[i], a && a.b === i, false, 'data-k="b" data-i="' + i + '"')).join('') + '</div>';
+      } else {
+        q += '<div class="q-text">' + esc(it.question) + '</div><div class="hint">Choose TWO answers.</div><div class="opts">' + v.o.map(i => optBtn(it.options[i], Array.isArray(a) && a.indexOf(i) >= 0, true, 'data-k="multi" data-i="' + i + '"')).join('') + '</div>';
+      }
+      const strip = '<div class="strip">' + flat.map((_, i) => '<button class="' + (answered(i) ? 'done ' : '') + (i === cur ? 'cur' : '') + '" data-go="' + i + '">' + (i + 1) + '</button>').join('') + '</div>';
+      const last = cur === flat.length - 1;
+      page.innerHTML = '<div class="grid">' + passageHtml(f.passage) + '<div class="q-box">' + q
+        + '<div class="qnav"><button class="btn secondary" id="prev"' + (cur === 0 ? ' disabled' : '') + '>← Back</button>' + (last ? '<button class="btn primary" id="review">Review & turn in</button>' : '<button class="btn primary" id="next">Next →</button>') + '</div>' + strip + '</div></div>';
+      page.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pick(b.dataset.k, +b.dataset.i)));
+      page.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { cur = +b.dataset.go; showQ(); window.scrollTo(0, 0); }));
+      const p = document.getElementById('prev'); if (p) p.addEventListener('click', () => { cur--; showQ(); window.scrollTo(0, 0); });
+      const n = document.getElementById('next'); if (n) n.addEventListener('click', () => { cur++; showQ(); window.scrollTo(0, 0); });
+      const r = document.getElementById('review'); if (r) r.addEventListener('click', reviewScreen);
+    }
+
+    function answered(i) {
+      const it = flat[i].item, a = answers[i];
+      if (it.type === 'mc') return a !== null;
+      if (it.type === 'twopart') return !!a && a.a !== undefined && a.b !== undefined;
+      return Array.isArray(a) && a.length === 2;
+    }
+
+    function pick(kind, i) {
+      const it = flat[cur].item;
+      if (kind === 'mc') answers[cur] = i;
+      else if (kind === 'a' || kind === 'b') answers[cur] = Object.assign({}, answers[cur] || {}, { [kind]: i });
+      else {
+        const a = Array.isArray(answers[cur]) ? answers[cur].slice() : [], at = a.indexOf(i);
+        if (at >= 0) a.splice(at, 1); else { if (a.length >= 2) a.shift(); a.push(i); }   // a third tap replaces the oldest pick
+        answers[cur] = a;
+      }
+      const y = window.scrollY; showQ(); window.scrollTo(0, y);
+    }
+
+    function reviewScreen() {
+      const open = flat.map((_, i) => i).filter(i => !answered(i));
+      page.innerHTML = '<div class="narrow"><div class="card"><div class="big-emoji">📋</div><h2>Ready to turn it in?</h2>'
+        + (open.length ? '<p><b>' + open.length + '</b> question' + (open.length === 1 ? ' is' : 's are') + ' not finished yet: ' + open.map(i => '<a href="#" data-go="' + i + '" style="color:var(--purple);font-weight:800">#' + (i + 1) + '</a>').join(', ') + '. Unfinished questions count as wrong.</p>' : '<p>You answered every question. You can still go back and check your answers.</p>')
+        + '<div class="btn-row"><button class="btn secondary" id="goback">← Go back and check</button><button class="btn primary" id="turnin">Turn in my test</button></div></div></div>';
+      page.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); cur = +b.dataset.go; showQ(); }));
+      document.getElementById('goback').addEventListener('click', () => { cur = flat.length - 1; showQ(); });
+      document.getElementById('turnin').addEventListener('click', finish);
+    }
+
+    // ── Results ────────────────────────────────────────────────────────────────
+    function finish() {
+      clearInterval(clockT); secs = Math.round((Date.now() - startMs) / 1000);
+      document.getElementById('back').onclick = null; document.getElementById('back').href = 'prep.html';
+      const R = PracticeTests.score(test, answers);
+      const k = {}; Object.keys(R.bySkill).forEach(s => { k[s] = [R.bySkill[s].c, R.bySkill[s].t]; });
+      const entry = { id: test.id, d: today, c: R.c, n: R.n, pct: R.pct, s: secs, k };
+      hist = hist.concat([entry]).slice(-20);
+      const FV = firebase.firestore.FieldValue, xp = stats.ptXpDate === today ? 0 : XP;
+      const rec = { ptHistory: hist, lastUpdated: FV.serverTimestamp() };
+      if (xp) { rec.ptXpDate = today; rec.skillsXp = FV.increment(xp); rec.totalXp = FV.increment(xp); stats.ptXpDate = today; }
+      const saved = db.collection('StudentStats').doc(profile.readerId).set(rec, { merge: true });
+
+      const skills = Object.keys(R.bySkill).sort((a, b) => (R.bySkill[a].c / R.bySkill[a].t) - (R.bySkill[b].c / R.bySkill[b].t));
+      const skillHtml = skills.map(s => { const x = R.bySkill[s], p = Math.round(x.c / x.t * 100); return '<div class="skill-row"><span class="nm">' + esc(skillName(s)) + '</span><div class="bar"><div style="width:' + p + '%;background:' + (p >= 80 ? '#10b981' : p >= 50 ? '#f59e0b' : '#ef4444') + '"></div></div><span class="v">' + x.c + ' / ' + x.t + '</span></div>'; }).join('');
+      const weak = skills.filter(s => R.bySkill[s].c < R.bySkill[s].t).slice(0, 2);
+      const review = flat.map((f, i) => {
+        const it = f.item, ok = R.right[i];
+        const q = it.type === 'twopart' ? it.a.question.replace(/^Part A:\s*/, '') : it.question;
+        const right = it.type === 'mc' ? it.options[it.correctIndex] : it.type === 'twopart' ? it.a.options[it.a.correctIndex] + ' — “' + it.b.options[it.b.correctIndex] + '”' : it.correct.map(j => it.options[j]).join(' + ');
+        return '<div class="rev ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✅' : '❌') + ' ' + (i + 1) + '. ' + esc(q) + '</b>' + (ok ? '' : 'Right answer: ' + esc(right) + '<br>') + esc(it.explanation) + '</div>';
+      }).join('');
+      page.innerHTML = '<div class="narrow"><div class="card"><div class="big-emoji">' + (R.pct >= 80 ? '🎉' : R.pct >= 60 ? '👏' : '💪') + '</div><h2>' + esc(test.title) + ' done!</h2>'
+        + '<div class="big">' + R.c + ' / ' + R.n + '</div><div class="big-sub">' + R.pct + '% · time ' + fmt(secs) + '</div>' + (xp ? '<div class="chip">⭐ +' + xp + ' XP</div>' : '')
+        + '<p class="note" style="margin-bottom:8px;">A two-part or "choose two" question counts only when every part is right.</p>'
+        + '<div style="text-align:left;margin-top:10px;"><b>By skill</b>' + skillHtml + '</div>'
+        + (weak.length ? '<div class="rules" style="margin-top:14px;">Next: practice <b>' + weak.map(s => esc(skillName(s))).join('</b> and <b>') + '</b> in Reading Skills.</div>' : '<div class="rules" style="margin-top:14px;">Every skill was right. Try another test!</div>')
+        + '<div class="btn-row"><a class="btn primary" href="skills.html">🧠 Practice Reading Skills</a><button class="btn secondary" id="again">Another practice test</button><a class="btn secondary" href="prep.html">Test Prep</a></div><div class="note" id="note">Saving…</div></div>'
+        + '<div class="card" style="text-align:left;"><h2 style="text-align:center;">Look at your answers</h2>' + review + '</div></div>';
+      document.getElementById('again').addEventListener('click', menu);
+      window.scrollTo(0, 0);
+      saved.then(() => { const n = document.getElementById('note'); if (n) n.textContent = '✅ Saved'; })
+        .catch(err => { console.error('practice test save failed:', err); const n = document.getElementById('note'); if (n) n.textContent = '⚠️ Could not save. Check your internet and ask a grown-up.'; });
+    }
+
+    }
+  </script>
+</body>
+</html>

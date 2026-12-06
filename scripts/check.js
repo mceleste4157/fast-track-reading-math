@@ -59,6 +59,201 @@ try {
   Object.keys(owner).forEach(t => { if (!MATH.some(s => s.topic === t)) fail('math-topics', `math-topics.js lists topic "${t}" that no set uses`); });
 } catch (e) { fail('math-topics', 'could not load math-topics.js: ' + e.message); }
 
+// 2c. Reading Skills Coach: every skill needs a valid benchmark, and every question a real answer key,
+//     four distinct options and a "why". A bad key would teach a child the wrong thing.
+try {
+  const ctx = { window: {} }; ctx.window = ctx;
+  ['skills-data.js', 'skills-literary.js', 'skills-informational.js', 'skills-more.js', 'skills-poetry.js', 'skills-extra.js', 'skills-extra2.js'].forEach(f => vm.runInNewContext(read(path.join(pub, f)), ctx, { filename: f }));
+  const SK = ctx.SKILLS, RD = ctx.SKILL_ROUNDS, CATS = ctx.SKILL_CATEGORIES.map(c => c.id);
+  const ids = new Set();
+  SK.forEach(s => {
+    if (ids.has(s.id)) fail('skills', `duplicate skill id ${s.id}`); ids.add(s.id);
+    if (!/^ELA\.4\.(R\.[123]\.[1-4]|V\.1\.[1-3])$/.test(s.code || '')) fail('skills', `${s.id}: bad benchmark code ${s.code}`);
+    if (!CATS.includes(s.cat)) fail('skills', `${s.id}: unknown category ${s.cat}`);
+    if (!s.title || !s.emoji || !s.kid || !Array.isArray(s.tips) || s.tips.length < 3) fail('skills', `${s.id}: needs title, emoji, kid text and 3+ tips`);
+    if (!['bank', 'passages'].includes(s.mode)) fail('skills', `${s.id}: mode must be bank or passages`);
+    const rounds = RD[s.id];
+    if (!Array.isArray(rounds) || !rounds.length) { fail('skills', `${s.id}: no rounds`); return; }
+    if (s.mode === 'bank' && (!rounds[0].bank || rounds[0].bank.length < (s.draw || 8) * 2)) fail('skills', `${s.id}: bank needs at least 2x draw (${(s.draw || 8) * 2}) questions so rounds differ`);
+    if (s.mode === 'passages' && rounds.length < 2) fail('skills', `${s.id}: needs at least 2 rounds`);
+    rounds.forEach((r, ri) => {
+      const where = `${s.id} round ${ri + 1}`;
+      const qs = s.mode === 'bank' ? r.bank : r.questions;
+      if (s.mode === 'passages' && (!Array.isArray(r.passages) || !r.passages.length || r.passages.some(p => !p.label || !p.text || p.text.length < (r.kind === 'poem' ? 20 : 80)))) fail('skills', `${where}: needs passages with label and text`);
+      if (!Array.isArray(qs) || !qs.length) { fail('skills', `${where}: no questions`); return; }
+      qs.forEach((q, qi) => {
+        const w = `${where} Q${qi + 1}`;
+        if (!q.q || !q.why || q.why.length < 15) fail('skills', `${w}: needs question text and a why`);
+        if (!Array.isArray(q.options) || q.options.length !== 4 || new Set(q.options).size !== 4) fail('skills', `${w}: needs 4 distinct options`);
+        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail('skills', `${w}: answer index out of range`);
+        if ((q.options || []).some(o => /all of the above|none of the above/i.test(o))) fail('skills', `${w}: no all/none of the above`);
+      });
+    });
+  });
+  Object.keys(RD).forEach(id => { if (!ids.has(id)) fail('skills', `rounds exist for unknown skill ${id}`); });
+} catch (e) { fail('skills', 'could not load skills files: ' + e.message); }
+
+// 2d. The spelling list's bookkeeping (word-tracker.js): a word comes off the list only after 3 right in a row,
+//     and vocabulary questions in real stories must be recognised so missed words reach the list.
+try {
+  const ctx = { window: { addEventListener() {} } }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'word-tracker.js')), ctx, { filename: 'word-tracker.js' });
+  const T = ctx.window.WordTracker;
+  let st = T.apply(null, false, 'd');
+  if (!(T.onList(st) && st.m === 1 && st.s === 0)) fail('word-tracker', 'a miss should put a word on the list');
+  st = T.apply(st, true, 'd'); st = T.apply(st, true, 'd');
+  if (!T.onList(st)) fail('word-tracker', 'two right in a row should not clear a word');
+  st = T.apply(st, true, 'd');
+  if (T.onList(st)) fail('word-tracker', 'three right in a row should clear a word');
+  st = T.apply(st, false, 'd');
+  if (!(T.onList(st) && st.m === 2 && st.s === 0)) fail('word-tracker', 'a miss after learning should put the word back and reset the streak');
+  if (T.norm('Life  Cycle!') !== 'life cycle') fail('word-tracker', 'norm() should lower-case and tidy words');
+} catch (e) { fail('word-tracker', 'could not test word-tracker.js: ' + e.message); }
+
+// 2e. The parent's weekly summary (weekly-summary.js): windows, accuracy maths and the advice must come out right.
+try {
+  const ctx = { window: {} }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'weekly-summary.js')), ctx, { filename: 'weekly-summary.js' });
+  const build = ctx.window.buildWeeklySummary;
+  const NOW = Date.UTC(2026, 11, 10, 15), DAY = 864e5, at = d => ({ toMillis: () => NOW - d * DAY });
+  const skills = [{ id: 'context-clues', title: 'Context Clues', emoji: 'x' }, { id: 'summarize', title: 'Summarizing', emoji: 'y' }];
+  const W = build({
+    now: NOW, goal: 3, name: 'Kid', skills, mathSets: [{ id: 'm1', title: 'Fractions' }],
+    read: [{ quizScore: 4, quizTotal: 5, xpEarned: 40, completedAt: at(1) }, { quizScore: 2, quizTotal: 5, xpEarned: 20, completedAt: at(2) }, { quizScore: 5, quizTotal: 5, xpEarned: 50, completedAt: at(9) }],
+    math: [{ setId: 'm1', quizScore: 3, quizTotal: 8, xpEarned: 30, completedAt: at(3) }],
+    acts: [
+      { type: 'skills', setId: 'context-clues', starsEarned: 2, quizTotal: 8, xpEarned: 20, timestamp: at(1) },
+      { type: 'skills', setId: 'summarize', starsEarned: 4, quizTotal: 4, xpEarned: 50, timestamp: at(4) },
+      { type: 'skills', setId: 'summarize', starsEarned: 1, quizTotal: 4, xpEarned: 10, timestamp: at(10) },
+      { type: 'story', setId: 'ignored', starsEarned: 5, quizTotal: 5, timestamp: at(1) }
+    ],
+    stats: { currentStreak: 2, wordStats: { persist: { m: 2, s: 1, t: '2026-12-09' }, wetland: { m: 1, s: 3, t: '2026-12-08' }, old: { m: 1, s: 3, t: '2026-11-01' } } }
+  });
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('weekly-summary', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  eq('stories this/last week', [W.stories.n, W.stories.prev], [2, 1]);
+  eq('stories average', W.stories.pct, 60);
+  eq('math weakest', W.math.weak, { title: 'Fractions', pct: 38 });
+  eq('skill rounds / accuracy', [W.skills.rounds, W.skills.pct, W.skills.prevPct], [2, 50, 25]);
+  eq('weakest skill', W.skills.weak && W.skills.weak.id, 'context-clues');
+  eq('active days', W.days, 4);
+  eq('xp (this week only)', W.xp, 40 + 20 + 30 + 20 + 50);
+  eq('spelling words', [W.words.toLearn, W.words.learnedThisWeek], [1, 1]);
+  if (!W.tips.some(t => /Context Clues/.test(t))) fail('weekly-summary', 'advice should name the weakest skill');
+  if (!W.tips.some(t => /goal is 3/.test(t))) fail('weekly-summary', 'advice should mention the unmet story goal');
+  const empty = build({ now: NOW, skills, mathSets: [], read: [], math: [], acts: [], stats: {} });
+  if (empty.days !== 0 || !/No practice/.test(empty.tips[0])) fail('weekly-summary', 'a week with no activity should say so');
+} catch (e) { fail('weekly-summary', 'could not test weekly-summary.js: ' + e.message); }
+
+// 2f. Today's Reading Mission (mission.js): the story it picks must match how recent quizzes went, tasks tick off
+//     from saved data, and the bonus only unlocks when everything is done.
+try {
+  const ctx = { window: {} }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'mission.js')), ctx, { filename: 'mission.js' });
+  const M = ctx.window.Mission;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('mission', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const P = (a, b, t) => ({ storyId: 's' + t, quizScore: a, quizTotal: b, completedAt: t });
+  eq('strong quizzes -> challenge', M.difficultyFrom([P(5, 5, 1), P(5, 5, 2), P(4, 5, 3)]).label, 'Challenge');
+  eq('middling quizzes -> just right', M.difficultyFrom([P(4, 5, 1), P(3, 5, 2)]).label, 'Just right');
+  eq('weak quizzes -> warm-up', M.difficultyFrom([P(1, 5, 1), P(2, 5, 2), P(2, 5, 3)]).label, 'Warm-up');
+  eq('only the newest 5 count', M.difficultyFrom([P(0, 5, 1), P(0, 5, 2), P(5, 5, 3), P(5, 5, 4), P(5, 5, 5), P(5, 5, 6), P(5, 5, 7)]).label, 'Challenge');
+  eq('new reader -> just right', M.difficultyFrom([]).label, 'Just right');
+  const stories = [{ id: 'easy', rg: 2, level: 'emerging' }, { id: 'fit', title: 'The Fit', rg: 4, level: 'grade4' }, { id: 'hard', rg: 5.2, level: 'grade5' }, { id: 'read', rg: 4, level: 'grade4' }, { id: 'ch', rg: 4, level: 'challenge' }];
+  const first = () => 0;
+  eq('picks closest to grade', M.pickStory(stories, { read: 1 }, 4, { delta: 0 }, first).id, 'fit');
+  eq('challenge goes a grade up', M.pickStory(stories, { read: 1, fit: 1 }, 4, { delta: 1 }, first).id, 'hard');
+  eq('warm-up goes easier', M.pickStory(stories, { read: 1 }, 4, { delta: -2 }, first).id, 'easy');
+  eq('never picks read or challenge-level', [M.pickStory(stories, { easy: 1, fit: 1, hard: 1, read: 1 }, 4, { delta: 0 }, first)], [null]);
+  const skills = [{ id: 'a', emoji: 'x', title: 'A' }, { id: 'b', emoji: 'y', title: 'B' }];
+  eq('next skill = weakest tried, after untried', M.nextSkill(skills, { a: { c: 1, t: 8 } }).id, 'b');
+  eq('next skill = weakest when all tried', M.nextSkill(skills, { a: { c: 7, t: 8 }, b: { c: 2, t: 8 } }).id, 'b');
+  const day = Date.UTC(2026, 11, 10, 15), today = '2026-12-10';
+  const base = { today, grade: 4, stories, skills, rand: first };
+  let m = M.build(Object.assign({ progress: [P(4, 5, day - 9e8)], stats: { wordStats: { w: { m: 1, s: 0 } } } }, base));
+  eq('three tasks, none done', [m.tasks.map(t => t.id), m.doneCount, m.complete], [['skill', 'story', 'words'], 0, false]);
+  m = M.build(Object.assign({ progress: [P(4, 5, day - 9e8), { storyId: 'fit', quizScore: 4, quizTotal: 5, completedAt: day }], stats: { lastSkillDate: today, wordPracticeDate: today, wordStats: { w: { m: 1, s: 1 } } } }, base));
+  eq('all done today -> complete', [m.doneCount, m.complete], [3, true]);
+  eq('done story shows the story actually read', [m.tasks.find(t => t.id === 'story').title, m.tasks.find(t => t.id === 'story').sub.slice(0, 10)], ['The Fit', 'Read today']);
+  m = M.build(Object.assign({ progress: [], stats: { lastSkillDate: today } }, base));
+  eq('no missed words -> no spelling task', m.tasks.some(t => t.id === 'words'), false);
+  eq('bonus already claimed flag', M.build(Object.assign({ progress: [], stats: { missionBonusDate: today } }, base)).bonusClaimed, true);
+} catch (e) { fail('mission', 'could not test mission.js: ' + e.message); }
+
+// 2g. Daily Goal (daily-goal.js): the parent's reading minutes + test, typed-answer grading, question picking and streaks.
+try {
+  const ctx = { window: {} }; ctx.window.window = ctx.window;
+  vm.runInNewContext(read(path.join(pub, 'daily-goal.js')), ctx, { filename: 'daily-goal.js' });
+  const G = ctx.window.DailyGoal;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('daily-goal', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const today = '2026-12-10';
+  // settings
+  eq('defaults are off', G.settings({}).enabled, false);
+  eq('hour + typed test', [G.settings({ dailyReadMinutes: 60, dailyTestMode: 'type' }).mins, G.settings({ dailyReadMinutes: 60, dailyTestMode: 'type' }).pass, G.settings({ dailyReadMinutes: 60, dailyTestMode: 'type' }).nq], [60, 80, 10]);
+  eq('pass percent is bounded', [G.settings({ dailyTestPass: 10 }).pass, G.settings({ dailyTestPass: 500 }).pass], [50, 100]);
+  // status
+  const prof = { dailyReadMinutes: 30, dailyTestMode: 'type' };
+  let st = G.status({ profile: prof, secs: 600, stats: {}, today });
+  eq('reading in progress', [st.timeMet, st.minsDone, st.pctTime, st.done], [false, 10, 33, false]);
+  st = G.status({ profile: prof, secs: 1800, stats: {}, today });
+  eq('time met, test still to do', [st.timeMet, st.testNeeded, st.testDone, st.done], [true, true, false, false]);
+  st = G.status({ profile: prof, secs: 1800, stats: { goalDoneDate: today }, today });
+  eq('time + test passed = done', st.done, true);
+  eq('yesterday does not count', G.status({ profile: prof, secs: 1800, stats: { goalDoneDate: '2026-12-09' }, today }).done, false);
+  eq('passed the test but not the minutes = not done', G.status({ profile: prof, secs: 60, stats: { goalDoneDate: today }, today }).done, false);
+  eq('reading only goal', G.status({ profile: { dailyReadMinutes: 20 }, secs: 1200, stats: {}, today }).done, true);
+  eq('test only goal is unlocked at once', G.status({ profile: { dailyTestMode: 'choice' }, secs: 0, stats: {}, today }).timeMet, true);
+  // typed grading: options like a real story question
+  const opts = ['She was nervous about the big race', 'She was proud because she finished', 'She felt bored and sleepy', 'She was angry at her teammate'];
+  eq('exact words', G.gradeTyped('She was proud because she finished', opts, 1), 'correct');
+  eq('short answer using the key word', G.gradeTyped('proud', opts, 1), 'correct');
+  eq('a sentence with extra words', G.gradeTyped('I think she felt really proud at the end', opts, 1), 'correct');
+  eq('typos are forgiven', G.gradeTyped('prowd and she finishd', opts, 1), 'correct');
+  eq('one-letter typo on a long word', G.gradeTyped('she was nervus', opts, 0), 'correct');
+  eq('wrong answer is wrong', G.gradeTyped('she felt bored', opts, 1), 'wrong');
+  eq('gibberish is unclear, not wrong', G.gradeTyped('idk', opts, 1), 'unclear');
+  eq('empty is unclear', G.gradeTyped('   ', opts, 1), 'unclear');
+  eq('a word shared by every option does not decide', G.gradeTyped('she was', opts, 1), 'unclear');
+  eq('hedging between two answers is unclear', G.gradeTyped('nervous or proud', opts, 1), 'unclear');
+  eq('number answers', G.gradeTyped('7', ['3', '5', '7', '9'], 2), 'correct');
+  // picking questions
+  const mk = (id, n) => ({ id, title: id.toUpperCase(), coverEmoji: '📘', questions: Array.from({ length: n }, (_, i) => ({ question: id + ' q' + i, options: ['a' + i, 'b' + i, 'c' + i, 'd' + i], correctIndex: i % 4, explanation: 'why' })) });
+  const SS = [mk('x', 5), mk('y', 5), mk('z', 5)];
+  let qs = G.pickQuestions(SS, ['x', 'y'], 6, Math.random);
+  eq('draws evenly from each story', [qs.length, qs.filter(q => q.storyId === 'x').length, qs.filter(q => q.storyId === 'y').length], [6, 3, 3]);
+  eq('only the asked-for stories', qs.some(q => q.storyId === 'z'), false);
+  eq('no repeats', new Set(qs.map(q => q.key)).size, qs.length);
+  eq('answer key survives the shuffle', qs.every(q => q.options[q.correctIndex] === ['a', 'b', 'c', 'd'][+q.key.split('#')[1] % 4] + q.key.split('#')[1]), true);
+  qs = G.pickQuestions(SS, ['y', 'x', 'z'], 9, Math.random);
+  const seq = qs.map(q => q.storyId).join('');
+  eq('questions are grouped by story, in the order the stories were given', /^y+x+z+$/.test(seq), true);
+  eq('asks for fewer when the pool is small', G.pickQuestions([mk('s', 3)], ['s'], 10, Math.random).length, 3);
+  const first5 = G.pickQuestions(SS, ['x'], 5, Math.random);
+  const avoid = {}; first5.slice(0, 2).forEach(q => { avoid[q.key] = 1; });
+  eq('a retry prefers new questions', G.pickQuestions(SS, ['x', 'y'], 6, Math.random, avoid).filter(q => avoid[q.key]).length, 0);
+  // streaks + done bookkeeping
+  eq('first ever', G.nextStreak(0, undefined, today), 1);
+  eq('consecutive day', G.nextStreak(4, '2026-12-09', today), 5);
+  eq('gap resets', G.nextStreak(4, '2026-12-07', today), 1);
+  eq('same day is idempotent', G.nextStreak(4, today, today), 4);
+  eq('across a month end', G.nextStreak(2, '2026-11-30', '2026-12-01'), 3);
+  let d = G.doneFields({ goalStreak: 2, goalStreakDate: '2026-12-09' }, today, 90);
+  eq('first completion pays the bonus', [d.firstTime, d.xp, d.fields.goalStreak, d.fields.goalLastPct], [true, G.GOAL_XP, 3, 90]);
+  d = G.doneFields({ goalDoneDate: today, goalStreak: 3, goalStreakDate: today }, today, 100);
+  eq('second completion pays nothing', [d.firstTime, d.xp, d.fields.goalStreak], [false, 0, 3]);
+  // typed-answer tracking summary (what the parent sees)
+  eq('no typed tries yet', G.typedSummary({}).unclearPct, null);
+  eq('unclear rate', [G.typedSummary({ typedStats: { n: 8, unclear: 2, ok: 5, bad: 1, fallback: 2 } }).unclearPct, G.typedSummary({ typedStats: { n: 8, unclear: 2, fallback: 2 } }).fallback], [25, 2]);
+  // the parent's weekly summary counts the days the goal was met
+  const wctx = { window: {} }; wctx.window.window = wctx.window;
+  vm.runInNewContext(read(path.join(pub, 'weekly-summary.js')), wctx, { filename: 'weekly-summary.js' });
+  const now = Date.UTC(2026, 11, 10, 15);
+  const hist = { '2026-12-09': { passed: true }, '2026-12-08': { passed: false }, '2026-12-07': { passed: true }, '2026-11-20': { passed: true } };
+  const W = wctx.window.buildWeeklySummary({ now, stats: { goalHistory: hist, goalStreak: 2 }, goalOn: true });
+  eq('weekly summary counts passed days in the last 7 only', [W.daily.on, W.daily.days, W.daily.streak], [true, 2, 2]);
+  eq('weekly text mentions the daily goal', /Daily goal met: 2 of 7/.test(W.text), true);
+  eq('no goal set, nothing met = hidden', buildOff(), false);
+  function buildOff() { return wctx.window.buildWeeklySummary({ now, stats: {} }).daily.on; }
+} catch (e) { fail('daily-goal', 'could not test daily-goal.js: ' + e.message); }
+
 // 3. Stories + the files derived from them.
 let STORIES = [];
 try { STORIES = evalIn(path.join(pub, 'stories.js'), 'STORIES'); } catch (e) { fail('stories', 'could not load stories.js: ' + e.message); }
@@ -71,11 +266,128 @@ STORIES.forEach(s => {
       fail('stories', `${s.id} Q${i + 1}: bad options/correctIndex`);
   });
 });
+// 3b. Chapter books (books.js): every chapter belongs to a listed book, chapters count 1..n, later chapters have a recap,
+//     and the helpers the Library / home screen / results page use give the right "what's next".
+try {
+  const bctx = {}; vm.runInNewContext(read(path.join(pub, 'books.js')) + '\n;this.BOOKS = BOOKS; this.bookChapters = bookChapters; this.bookStatus = bookStatus;', bctx, { filename: 'books.js' });
+  const eqb = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('books', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const bookIds = new Set(bctx.BOOKS.map(b => b.id));
+  if (bookIds.size !== bctx.BOOKS.length) fail('books', 'duplicate book id in books.js');
+  STORIES.filter(s => s.book).forEach(s => { if (!bookIds.has(s.book)) fail('books', `${s.id} belongs to unknown book "${s.book}"`); });
+  bctx.BOOKS.forEach(b => {
+    if (!b.title || !b.blurb || !b.emoji || !b.color || !b.kind) fail('books', `${b.id}: needs title, blurb, emoji, color and kind`);
+    const ch = bctx.bookChapters(STORIES, b.id);
+    if (ch.length < 2) fail('books', `${b.id}: a book needs at least 2 chapters (found ${ch.length})`);
+    ch.forEach((c, i) => {
+      if (c.chapter !== i + 1) fail('books', `${b.id}: chapters must be numbered 1, 2, 3… (got ${c.chapter} at position ${i + 1})`);
+      if (i > 0 && !c.recap) fail('books', `${c.id}: chapter ${c.chapter} needs a "recap" ("Last time…")`);
+      if ((c.questions || []).length < 5) fail('books', `${c.id}: a chapter needs at least 5 quiz questions`);
+      if ((c.vocabulary || []).length < 3) fail('books', `${c.id}: a chapter needs at least 3 vocabulary words`);
+    });
+  });
+  const demo = [{ id: 'a2', book: 'x', chapter: 2 }, { id: 'a1', book: 'x', chapter: 1 }, { id: 'a3', book: 'x', chapter: 3 }, { id: 'z', book: 'y', chapter: 1 }, { id: 'plain' }];
+  const st = (done) => { const r = bctx.bookStatus(demo, 'x', id => done.indexOf(id) >= 0); return [r.chapters.map(c => c.id).join(','), r.doneCount, r.total, r.next && r.next.id, r.finished, r.started]; };
+  eqb('chapters come back in order', st([])[0], 'a1,a2,a3');
+  eqb('nothing read yet', st([]).slice(1), [0, 3, 'a1', false, false]);
+  eqb('one chapter read', st(['a1']).slice(1), [1, 3, 'a2', false, true]);
+  eqb('book finished', st(['a1', 'a2', 'a3']).slice(1), [3, 3, null, true, true]);
+  eqb('other books do not count', bctx.bookStatus(demo, 'x', id => id === 'z').started, false);
+} catch (e) { fail('books', 'could not load books.js: ' + e.message); }
+
 try {
   const { spawnSync } = require('child_process');
   const r = spawnSync(process.execPath, [path.join(__dirname, 'build-data.js'), '--check'], { encoding: 'utf8' });
   if (r.status !== 0) fail('derived-data', (r.stderr || 'build-data.js --check failed').trim());
 } catch (e) { fail('derived-data', e.message); }
+
+// 2h. Test prep: Fix My Misses (miss-tracker.js), Fluency (fluency.js), FAST practice tests (practice-tests.js) and Talk About It (discussion.js).
+try {
+  const eq = (area, name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(area, `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+
+  // miss-tracker: a miss is due tomorrow, one right answer pushes it 3 days out, two in a row = fixed
+  const MT = require(path.join(pub, 'miss-tracker.js'));
+  let st = MT.apply(undefined, false, '2026-12-01');
+  eq('miss-tracker', 'first miss', st, { m: 1, s: 0, t: '2026-12-01', d: '2026-12-02' });
+  eq('miss-tracker', 'due the next day', [MT.isDue(st, '2026-12-01'), MT.isDue(st, '2026-12-02')], [false, true]);
+  st = MT.apply(st, true, '2026-12-02');
+  eq('miss-tracker', 'one right', st, { m: 1, s: 1, t: '2026-12-02', d: '2026-12-05' });
+  st = MT.apply(st, false, '2026-12-05');
+  eq('miss-tracker', 'a miss resets the streak', [st.s, st.m, st.d], [0, 2, '2026-12-06']);
+  st = MT.apply(MT.apply(st, true, '2026-12-06'), true, '2026-12-09');
+  eq('miss-tracker', 'two right = fixed', [MT.mastered(st), MT.active(st), MT.isDue(st, '2027-01-01')], [true, false, false]);
+  const map = {};
+  eq('miss-tracker', 'never-missed correct is not stored', MT.applyAll(map, [{ key: 'a#0', correct: true }], '2026-12-01'), []);
+  MT.applyAll(map, [{ key: 'a#1', correct: false }, { key: 'b#2', correct: false }], '2026-12-01');
+  eq('miss-tracker', 'summary', MT.summary(map, '2026-12-02'), { tracked: 2, due: 2, upcoming: 0, mastered: 0 });
+  eq('miss-tracker', 'pickDue limit', MT.pickDue(map, '2026-12-02', 1).length, 1);
+  const bf = MT.fromProgress([
+    { storyId: 's1', date: '2026-11-01', answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 2 }, { correct: false, attempts: 3 }] },
+    { storyId: 's1', date: '2026-11-10', answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 1 }, { correct: true, attempts: 1 }] }
+  ]);
+  eq('miss-tracker', 'backfill: only missed questions, later right answers count', [Object.keys(bf).sort(), bf['s1#1'].s, bf['s1#2'].s, bf['s1#2'].m], [['s1#1', 's1#2'], 1, 1, 1]);
+  eq('miss-tracker', 'key round trip', MT.parseKey(MT.key('blue-spring-3', 4)), { storyId: 'blue-spring-3', qi: 4 });
+  // every "valid" miss key must point at a real story question
+  const FL = require(path.join(pub, 'fluency.js'));
+  eq('fluency', 'wcpm', [FL.wcpm(200, 10, 120), FL.wcpm(100, 0, 60), FL.wcpm(0, 0, 60), FL.wcpm(100, 0, 0), FL.wcpm(50, 80, 30)], [95, 100, 0, 0, 0]);
+  eq('fluency', 'accuracy', [FL.accuracy(200, 10), FL.accuracy(0, 0)], [95, 0]);
+  eq('fluency', 'seasons', [FL.season('2026-09-15'), FL.season('2026-12-05'), FL.season('2027-02-01'), FL.season('2027-05-01')], ['fall', 'winter', 'winter', 'spring']);
+  eq('fluency', 'summary', FL.summary([{ d: 'a', c: 80, w: 100, e: 5 }, { d: 'b', c: 90, w: 100, e: 2 }, { d: 'c', c: 100, w: 100, e: 1 }]).change, 20);
+  eq('fluency', 'log is capped', FL.addEntry(new Array(40).fill({ c: 1 }), { c: 2 }).length, 40);
+  const sg = FL.suggest(STORIES, STORIES.slice(0, 3).map(s => s.id), 4);
+  if (!sg.fresh.length) fail('fluency', 'no passages to offer');
+  [...sg.fresh, ...sg.reread].forEach(x => { if (x.book || x.wordCount < 180 || x.wordCount > 320 || x.level !== 'grade4') fail('fluency', `${x.id} should not be offered as a fluency passage`); });
+
+  // practice tests: structure, and Part B must quote the passage word for word
+  const PT = require(path.join(pub, 'practice-tests.js'));
+  const SK = vm.runInNewContext('var window = this;\n' + read(path.join(pub, 'skills-data.js')) + '\n;SKILLS', {}).map(k => k.id);
+  const squash = t => String(t).replace(/\s+/g, ' ').trim();
+  const ids = new Set();
+  if (PT.TESTS.length < 7) fail('practice-tests', 'expected at least 7 practice tests');
+  PT.TESTS.forEach(t => {
+    if (ids.has(t.id)) fail('practice-tests', `duplicate test id ${t.id}`); ids.add(t.id);
+    if (!t.title || !t.emoji || !t.blurb || !t.passages.length) fail('practice-tests', `${t.id}: missing title/emoji/blurb/passages`);
+    t.passages.forEach(p => {
+      if (!p.id || !p.title || !p.text || !['literary', 'informational', 'poetry', 'paired'].includes(p.kind)) fail('practice-tests', `${t.id}/${p.id}: bad passage`);
+      const text = squash(p.text);
+      if (!p.items.length) fail('practice-tests', `${p.id}: no items`);
+      p.items.forEach((it, i) => {
+        const w = `${p.id} item ${i + 1}`;
+        if (!SK.includes(it.skill)) fail('practice-tests', `${w}: unknown skill "${it.skill}"`);
+        if (!it.explanation) fail('practice-tests', `${w}: missing explanation`);
+        const okOpts = (o, n, label) => { if (!Array.isArray(o) || o.length !== n || new Set(o).size !== n || o.some(x => !String(x).trim())) fail('practice-tests', `${w}: ${label} needs ${n} distinct non-empty options`); };
+        if (it.type === 'mc') { okOpts(it.options, 4, 'options'); if (!(it.correctIndex >= 0 && it.correctIndex < 4)) fail('practice-tests', `${w}: bad correctIndex`); }
+        else if (it.type === 'twopart') {
+          okOpts(it.a.options, 4, 'Part A'); okOpts(it.b.options, 4, 'Part B');
+          if (!(it.a.correctIndex >= 0 && it.a.correctIndex < 4) || !(it.b.correctIndex >= 0 && it.b.correctIndex < 4)) fail('practice-tests', `${w}: bad correctIndex`);
+          if (!/^Part A:/.test(it.a.question) || !/^Part B:/.test(it.b.question)) fail('practice-tests', `${w}: questions should start with "Part A:" / "Part B:"`);
+          it.b.options.forEach(o => { if (!text.includes(squash(o))) fail('practice-tests', `${w}: Part B option is not word-for-word in the passage: "${o}"`); });
+        } else if (it.type === 'multi') {
+          okOpts(it.options, 5, 'options');
+          if (!Array.isArray(it.correct) || it.correct.length !== 2 || it.correct[0] === it.correct[1] || it.correct.some(c => !(c >= 0 && c < 5))) fail('practice-tests', `${w}: "choose two" needs exactly two different correct indexes`);
+        } else fail('practice-tests', `${w}: unknown type ${it.type}`);
+      });
+    });
+    // scoring
+    const flat = PT.flatten(t);
+    const perfect = flat.map(f => f.item.type === 'mc' ? f.item.correctIndex : f.item.type === 'twopart' ? { a: f.item.a.correctIndex, b: f.item.b.correctIndex } : f.item.correct.slice().reverse());
+    eq('practice-tests', `${t.id} perfect score`, PT.score(t, perfect).c, flat.length);
+    eq('practice-tests', `${t.id} blank score`, PT.score(t, flat.map(() => null)).c, 0);
+    const half = perfect.slice(); const tp = flat.findIndex(f => f.item.type === 'twopart');
+    half[tp] = { a: flat[tp].item.a.correctIndex, b: (flat[tp].item.b.correctIndex + 1) % 4 };
+    eq('practice-tests', `${t.id} two-part needs both parts`, PT.score(t, half).c, flat.length - 1);
+    const mi = flat.findIndex(f => f.item.type === 'multi'); const one = perfect.slice(); one[mi] = [flat[mi].item.correct[0]];
+    eq('practice-tests', `${t.id} choose-two needs both answers`, PT.score(t, one).c, flat.length - 1);
+  });
+
+  // discussion: every chapter has its own 3 questions, and there are no leftovers for stories that do not exist
+  const DS = require(path.join(pub, 'discussion.js'));
+  STORIES.filter(s => s.book).forEach(s => {
+    const q = DS.CHAPTERS[s.id];
+    if (!q || q.length !== 3 || q.some(x => !String(x).trim())) fail('discussion', `${s.id}: needs exactly 3 discussion questions in discussion.js`);
+  });
+  Object.keys(DS.CHAPTERS).forEach(id => { if (!STORIES.some(s => s.id === id && s.book)) fail('discussion', `discussion.js has questions for "${id}" which is not a chapter`); });
+  if (DS.forStory(STORIES.find(s => !s.book)).length !== 3) fail('discussion', 'general questions should be 3 long');
+} catch (e) { fail('test-prep', 'could not test the test-prep modules: ' + e.message); }
 
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
