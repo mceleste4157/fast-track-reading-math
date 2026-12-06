@@ -81,6 +81,14 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
   results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 
+## FAST skills report
+- `skill-report.js` (`SkillReport`, also `require`-able in Node) combines three data sources by reading skill: `StudentStats.skillStats` (Skills Coach rounds), `ptHistory[].k` (practice tests) and story-quiz answers
+  (`Progress.answers[i]` = {correct, attempts}; only each story's FIRST quiz counts, first-try right only). No new data is stored.
+- Story questions are sorted into the 13 FAST skills plus `inference` and `details` by regex rules on the question text (`SkillReport.classify`). `scripts/build-data.js` writes one letter per question into `stories-meta.js` as `qs`
+  (so a new story needs `npm run build:data`; check.js 2k fails if `qs` is stale or the classifier stops matching the common stems).
+- Used by: parent.html (the "FAST Skills Report" section), skills.html ("Up next" + "why this one") and mission.js (`nextSkill(skills, skillStats, combined)`). "Got it" on the hub still comes from the rounds alone.
+- A skill needs 5+ answers (`MIN_EVIDENCE`) before it is flagged; 80%+ = strong, 60-79% = building, under 60% = needs practice.
+
 ## Chapter books
 - A chapter is an ordinary story in `stories.js` with extra fields `book` (id from `public/books.js`), `chapter` (1, 2, 3…) and, for chapters 2+, `recap` ("Last time…").
   Everything else (quiz, results, XP, vocab, Daily Check) treats it like any story. `books.js` holds `BOOKS` (title, blurb, emoji, color) plus `bookChapters`/`bookStatus`.

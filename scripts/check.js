@@ -468,6 +468,64 @@ try {
   if (r.status !== 0) fail('grade4-sets', (r.stderr || r.stdout || 'test-grade4.js failed').trim());
 }
 
+// 2k. The FAST skills report (skill-report.js): story questions are sorted into skills, answers are tallied once per story
+//     (first quiz, first try), the three data sources combine, and the weakest skills with enough evidence come first.
+try {
+  const SR = require(path.join(pub, 'skill-report.js'));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('skill-report', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  // the classifier keeps sorting the common stems correctly
+  [['What is the CENTRAL IDEA of this passage?', 'central-idea'], ['What does the word "frantic" mean in this story?', 'context-clues'],
+   ['What is the THEME of this story?', 'theme'], ['What is the AUTHOR\'S PURPOSE in writing this passage?', 'author-perspective'],
+   ['Which detail best supports the claim that bees matter?', 'claim-evidence'], ['What does the simile "like a tired flower" tell you?', 'figurative'],
+   ['What can you infer about Maya from this passage?', 'inference'], ['According to the passage, where do manatees spend the winter?', 'details'],
+   ['What is Priya\'s MAIN CONFLICT in this story?', 'plot'], ['From whose point of view is this story told?', 'narrator']]
+    .forEach(([q, want]) => eq('classify: ' + q.slice(0, 40), SR.classify(q), want));
+  // every story carries one valid code per question (so a new story needs `npm run build:data`)
+  const META = vm.runInNewContext(read(path.join(pub, 'stories-meta.js')) + '\n;STORIES_META', {});
+  const byId = {}; STORIES.forEach(s => { byId[s.id] = s; });
+  META.forEach(m => {
+    const n = (byId[m.id].questions || []).length;
+    if (typeof m.qs !== 'string' || m.qs.length !== n || [...m.qs].some(ch => !SR.skillForCode(ch))) fail('skill-report', `${m.id}: stories-meta qs must have one valid skill code per question (run npm run build:data)`);
+  });
+  const dist = {}; STORIES.forEach(s => s.questions.forEach(q => { const k = SR.classify(q.question); dist[k] = (dist[k] || 0) + 1; }));
+  const totalQ = Object.values(dist).reduce((a, b) => a + b, 0);
+  if ((dist.details || 0) / totalQ > 0.7) fail('skill-report', `classifier is leaving ${Math.round(100 * dist.details / totalQ)}% of story questions as plain "details" (expected under 70%): a rule probably broke`);
+  if ((dist['context-clues'] || 0) < 150 || (dist['central-idea'] || 0) < 80) fail('skill-report', 'classifier lost its vocabulary / central-idea matches: ' + JSON.stringify(dist));
+
+  // tallies: only each story's first quiz counts, and only first-try right answers
+  const meta = [{ id: 's1', qs: 'cvt' }, { id: 's2', qs: 'cc' }];
+  const ans = (...x) => x.map(v => ({ correct: true, attempts: v }));
+  const prog = [
+    { storyId: 's1', answers: ans(1, 2, 1), completedAt: 200 },       // later retake: ignored
+    { storyId: 's1', answers: ans(2, 1, 1), completedAt: 100 },       // first quiz: c wrong first try, v right, t right
+    { storyId: 's2', answers: ans(1, 1), completedAt: 300 }, { storyId: 'gone', answers: ans(1), completedAt: 1 }];
+  eq('story tallies (first quiz, first try)', SR.storyTallies(prog, meta), { 'central-idea': { c: 2, t: 3 }, 'context-clues': { c: 1, t: 1 }, theme: { c: 1, t: 1 } });
+  eq('test tallies', SR.testTallies([{ k: { theme: [3, 5] } }, { k: { theme: [1, 5], plot: [2, 2] } }]), { theme: { c: 4, t: 10 }, plot: { c: 2, t: 2 } });
+  eq('levels', [SR.levelOf(1, 3), SR.levelOf(0, 0), SR.levelOf(9, 10), SR.levelOf(7, 10), SR.levelOf(4, 10)], ['few', 'none', 'strong', 'building', 'focus']);
+
+  // the report: combines the three sources, weakest (with enough evidence) first, thin data never flagged
+  const skills = [{ id: 'theme', title: 'Theme', emoji: '💡', cat: 'rp' }, { id: 'plot', title: 'Plot', emoji: '🎬', cat: 'rp' }, { id: 'poetry', title: 'Poetry', emoji: '🎵', cat: 'rp' }];
+  const R = SR.build({ skills, skillStats: { theme: { c: 2, t: 6 }, plot: { c: 9, t: 10 }, poetry: { c: 0, t: 2 } }, ptHistory: [{ k: { theme: [1, 4] } }], progress: prog, meta });
+  const th = R.rows.find(r => r.id === 'theme');
+  eq('theme combines rounds + tests + stories', [th.c, th.t, th.pct, th.level], [4, 11, 36, 'focus']);
+  eq('focus = weakest with enough evidence', R.focus.map(r => r.id), ['theme']);
+  { const R2 = SR.build({ skills, skillStats: { theme: { c: 2, t: 10 }, plot: { c: 7, t: 10 }, poetry: { c: 6, t: 10 } } });
+    eq('building skills only fill in when under 2 weak ones', R2.focus.map(r => r.id), ['theme', 'poetry', 'plot']);
+    const R3 = SR.build({ skills, skillStats: { theme: { c: 2, t: 10 }, plot: { c: 1, t: 10 }, poetry: { c: 6, t: 10 } } });
+    eq('two weak skills: building one left out', R3.focus.map(r => r.id), ['plot', 'theme']); }
+  eq('strong skill listed', R.strongest.map(r => r.id), ['plot']);
+  eq('thin data (2 answers) is not flagged', R.rows.find(r => r.id === 'poetry').level, 'few');
+  eq('extra categories present', R.rows.filter(r => r.extra).map(r => r.id), ['inference', 'details']);
+  eq('combinedStats', SR.combinedStats({ theme: { c: 2, t: 6 } }, [{ k: { theme: [1, 4] } }], prog, meta).theme, { c: 4, t: 11 });
+
+  // the skill-round picker ranks on the combined evidence, but "got it" still needs the rounds themselves
+  const mctx = { window: {} }; mctx.window.window = mctx.window;
+  vm.runInNewContext(read(path.join(pub, 'mission.js')), mctx, { filename: 'mission.js' });
+  const sk3 = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  eq('picker: rounds only (unchanged)', mctx.window.Mission.nextSkill(sk3, { a: { c: 2, t: 8 }, b: { c: 6, t: 8 }, c: { c: 7, t: 8 } }).id, 'a');
+  eq('picker: combined evidence overrides', mctx.window.Mission.nextSkill(sk3, { a: { c: 2, t: 8 }, b: { c: 6, t: 8 }, c: { c: 7, t: 8 } }, { a: { c: 12, t: 20 }, b: { c: 4, t: 20 }, c: { c: 9, t: 20 } }).id, 'b');
+} catch (e) { fail('skill-report', 'could not run the skill-report checks: ' + e.message); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));

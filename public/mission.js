@@ -33,11 +33,13 @@
   }
 
   // The skill to work on next (same rule as the Reading Skills hub).
-  function nextSkill(skills, skillStats) {
-    var st = skillStats || {};
+  // `combined` (optional) = skill-report.js combinedStats: skill rounds + practice tests + story-quiz questions. "Got it" still comes
+  // from the skill rounds alone, but WHICH open skill is next is ranked on all the evidence, so a skill he keeps missing in stories comes first.
+  function nextSkill(skills, skillStats, combined) {
+    var st = skillStats || {}, all = combined || st;
     var open = (skills || []).filter(function (sk) { var s = st[sk.id]; return !(s && s.t >= MASTER_TRIES && s.c / s.t >= MASTER_ACC); });
     if (!open.length) return (skills || [])[0] || null;
-    function key(sk) { var s = st[sk.id]; return (s && s.t >= 4) ? s.c / s.t : -1; }
+    function key(sk) { var s = all[sk.id]; return (s && s.t >= 4) ? s.c / s.t : -1; }
     return open.map(function (sk, i) { return { sk: sk, i: i }; }).sort(function (a, b) { return key(a.sk) - key(b.sk) || a.i - b.i; })[0].sk;
   }
 
@@ -50,7 +52,8 @@
     var diff = difficultyFrom(o.progress);
     var tasks = [];
 
-    var sk = nextSkill(o.skills, stats.skillStats);
+    var combined = (typeof SkillReport !== 'undefined' && SkillReport.combinedStats) ? SkillReport.combinedStats(stats.skillStats, stats.ptHistory, o.progress, o.stories) : null;
+    var sk = nextSkill(o.skills, stats.skillStats, combined);
     if (sk) tasks.push({ id: 'skill', emoji: sk.emoji, title: sk.title, sub: 'Reading Skills round', href: 'skills-quiz.html?skill=' + sk.id, done: stats.lastSkillDate === today });
 
     var todays = (o.progress || []).filter(function (p) { return ms(p) && new Date(ms(p)).toISOString().slice(0, 10) === today; })

@@ -305,8 +305,8 @@
 
       <!-- Reading Skills -->
       <div class="section">
-        <div class="section-title">Reading Skills Practice</div>
-        <div class="section-sub">Accuracy on the first try for each FAST reading skill. Weakest skills are listed first. Skills with no practice yet are at the bottom.</div>
+        <div class="section-title">FAST Skills Report</div>
+        <div class="section-sub">How accurate your child is on each FAST reading skill, combining skill rounds, practice tests and story quizzes. Weakest skills are listed first.</div>
         <div id="skills-coverage"><div class="loading">Loading…</div></div>
       </div>
 
@@ -399,6 +399,7 @@
   <script src="math-grade4.js"></script>
   <script src="math-course.js"></script>
   <script src="skills-data.js"></script>
+  <script src="skill-report.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
   <script src="fluency.js"></script>
@@ -743,23 +744,40 @@
               + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
         })();
 
-        // ── Reading skills practice (StudentStats.skillStats = { skillId: { c: first-try correct, t: attempted } }) ──
+        // ── FAST Skills Report: skill rounds + practice tests + story-quiz questions, by reading skill (skill-report.js) ──
         (function () {
           const el = document.getElementById('skills-coverage');
-          if (!el || typeof SKILLS === 'undefined') return;
-          const st = sd.skillStats || {};
-          const rows = SKILLS.map((sk, i) => ({ sk, i, s: st[sk.id] || { c: 0, t: 0 } }));
-          rows.sort((a, b) => ((a.s.t ? 0 : 1) - (b.s.t ? 0 : 1)) || ((a.s.t ? a.s.c / a.s.t : 0) - (b.s.t ? b.s.c / b.s.t : 0)) || a.i - b.i);
-          const attempted = rows.filter(r => r.s.t).length;
-          el.innerHTML = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">' + attempted + ' of ' + SKILLS.length + ' skills practiced so far</div>' +
-            rows.map(r => {
-              const pct = r.s.t ? Math.round(r.s.c / r.s.t * 100) : 0;
-              const color = !r.s.t ? '#d1d5db' : pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444';
-              return '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
-                '<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.9rem;font-weight:700;"><span>' + r.sk.emoji + ' ' + r.sk.title + '</span>' +
-                '<span style="color:#6b7280;font-weight:600;white-space:nowrap;">' + (r.s.t ? pct + '% · ' + r.s.t + ' answered' : 'not started') + '</span></div>' +
-                '<div style="height:8px;background:#e5e7eb;border-radius:99px;margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:' + color + ';border-radius:99px;"></div></div></div>';
-            }).join('');
+          if (!el || typeof SKILLS === 'undefined' || typeof SkillReport === 'undefined') return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const R = SkillReport.build({ skills: SKILLS, skillStats: sd.skillStats, ptHistory: sd.ptHistory, progress: readSnap.docs.map(d => d.data()), meta: STORIES_META });
+          const COLOR = { strong: '#10b981', building: '#f59e0b', focus: '#ef4444', few: '#9ca3af', none: '#d1d5db' };
+          const LABEL = { strong: 'Strong', building: 'Building', focus: 'Needs practice', few: 'Not enough yet', none: 'No data yet' };
+          const part = (name, p) => p.t ? name + ' ' + Math.round(100 * p.c / p.t) + '% (' + p.t + ')' : '';
+          const card = (inner) => '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
+
+          let html = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">Based on <b>' + R.total + '</b> answered questions: skill rounds, FAST practice tests and story quizzes (first try only).</div>';
+          if (R.focus.length) {
+            html += '<div style="background:#fef3c7;border-radius:12px;padding:12px 14px;margin-bottom:12px;"><div style="font-weight:800;color:#92400e;margin-bottom:6px;">🎯 Best places to practice next</div>'
+              + R.focus.map(r => '<div style="font-size:0.9rem;margin-bottom:6px;"><b>' + r.emoji + ' ' + esc(r.title) + '</b> · ' + r.pct + '% right'
+                + (r.extra ? '' : '<br><span style="color:#78350f;">' + esc(r.kid) + (r.tips && r.tips[0] ? ' Try this: ' + esc(r.tips[0]) : '') + '</span>')
+                + (r.extra ? '<br><span style="color:#78350f;">' + esc(r.kid) + ' Reading together and asking “How do you know?” after each answer builds this one.</span>' : '') + '</div>').join('')
+              + '</div>';
+          } else if (R.total < SkillReport.MIN_EVIDENCE * 3) {
+            html += '<div style="background:#f1f5f9;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.9rem;">Not enough answers yet to pick out weak spots. A few skill rounds, a practice test or some story quizzes will fill this in.</div>';
+          } else {
+            html += '<div style="background:#d1fae5;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.9rem;font-weight:700;color:#065f46;">Every skill with enough data is at 80% or better. Keep them sharp.</div>';
+          }
+          const order = { focus: 0, building: 1, few: 2, strong: 3, none: 4 };
+          const rows = R.rows.slice().sort((a, b) => (order[a.level] - order[b.level]) || ((a.pct || 0) - (b.pct || 0)));
+          html += rows.map(r => {
+            const bits = [part('Skill rounds', r.parts.rounds), part('Practice tests', r.parts.tests), part('Story quizzes', r.parts.stories)].filter(Boolean).join(' · ');
+            return card('<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.9rem;font-weight:700;"><span>' + r.emoji + ' ' + esc(r.title) + (r.extra ? ' <span style="font-weight:600;color:#9ca3af;font-size:0.75rem;">(story questions)</span>' : '') + '</span>'
+              + '<span style="color:' + COLOR[r.level] + ';white-space:nowrap;">' + (r.t >= SkillReport.MIN_EVIDENCE ? r.pct + '% · ' : r.t ? r.t + ' answered · ' : '') + LABEL[r.level] + '</span></div>'
+              + '<div style="height:8px;background:#e5e7eb;border-radius:99px;margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + (r.t >= SkillReport.MIN_EVIDENCE ? r.pct : 0) + '%;background:' + COLOR[r.level] + ';border-radius:99px;"></div></div>'
+              + (bits ? '<div style="font-size:0.74rem;color:#9ca3af;margin-top:5px;">' + bits + '</div>' : ''));
+          }).join('');
+          html += '<div style="font-size:0.74rem;color:#9ca3af;margin-top:6px;line-height:1.5;">Story-quiz questions are sorted into skills automatically from how they are worded, so treat those percentages as a guide, not a score. Skill rounds and practice tests are exact.</div>';
+          el.innerHTML = html;
         })();
 
         // ── Activity feed ─────────────────────────────────────────────────────

@@ -67,6 +67,8 @@
   <script src="skills-poetry.js"></script>
   <script src="skills-extra.js"></script>
   <script src="skills-extra2.js"></script>
+  <script src="stories-meta.js"></script>
+  <script src="skill-report.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -90,10 +92,13 @@
     const isMastered = s => !!s && s.t >= MASTER_MIN_TRIES && acc(s) >= MASTER_ACC;
 
     // "Up next": skills that are barely tried come first (in the order that matters most), then the weakest one.
+    // `all` = rounds + practice tests + story-quiz questions (skill-report.js); "Got it" still comes from the rounds alone.
+    let allStats = null;
     function pickNext(stats) {
       const open = SKILLS.filter(sk => !isMastered(stats[sk.id]));
       if (!open.length) return null;
-      const key = sk => { const s = stats[sk.id]; return (s && s.t >= 4) ? acc(s) : -1; };
+      const src = allStats || stats;
+      const key = sk => { const s = src[sk.id]; return (s && s.t >= 4) ? acc(s) : -1; };
       return open.map((sk, i) => ({ sk, i })).sort((a, b) => key(a.sk) - key(b.sk) || a.i - b.i)[0].sk;
     }
 
@@ -110,6 +115,7 @@
         html += '<div class="next-card"><div class="next-eyebrow">⭐ Up next for you</div>'
           + '<div class="next-title">' + next.emoji + ' ' + next.title + '</div>'
           + '<div class="next-desc">' + next.kid + '</div>'
+          + (allStats && allStats[next.id] && allStats[next.id].t >= 4 ? '<div class="next-desc" style="margin-top:6px;">Why this one? Across your skill rounds, practice tests and story quizzes, you got ' + Math.round(acc(allStats[next.id]) * 100) + '% of these right on the first try.</div>' : '')
           + '<a class="next-btn" href="skills-quiz.html?skill=' + next.id + '">Start →</a></div>';
       } else {
         html += '<div class="next-card"><div class="next-eyebrow">🏆 Amazing</div><div class="next-title">You’ve got every skill!</div>'
@@ -133,9 +139,15 @@
 
     render(cached());   // instant (and works offline), then refresh from Firestore
     db.collection('StudentStats').doc(profile.readerId).get().then(snap => {
-      const stats = (snap.exists && snap.data().skillStats) || {};
+      const sd = snap.exists ? snap.data() : {}, stats = sd.skillStats || {};
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(stats)); } catch (e) {}
       render(stats);
+      // Then fold in practice tests and story quizzes to pick the skill that needs the most help (a failed read just keeps the first answer).
+      return db.collection('Progress').where('readerId', '==', profile.readerId).get().then(ps => {
+        const progress = []; ps.forEach(d => progress.push(d.data()));
+        allStats = SkillReport.combinedStats(stats, sd.ptHistory, progress, STORIES_META);
+        render(stats);
+      });
     }).catch(err => console.warn('skill stats not loaded:', err && err.message));
 
     }
