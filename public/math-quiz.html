@@ -490,18 +490,22 @@
   <script src="auth-guard.js"></script>
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
-    if (!profile) { window.location.href = 'index.html'; }
+    const params  = new URLSearchParams(location.search);
+    const setId   = params.get('set');
+    const mathSet = profile ? MATH_SETS.find(s => s.id === setId) : null;
+
+    if (!profile || !mathSet) {
+      // Reaching this page without a profile, or with a stale/incorrect ?set= id (e.g. a
+      // bad link or a checkpoint id not yet in MATH_SETS), used to throw here on
+      // profile.readerId / mathSet.title below. Bail out before touching either.
+      window.location.href = profile ? 'math.html' : 'index.html';
+    } else {
 
     // Math unlock guard
     const MATH_UNLOCK_KEY = 'mathUnlocked_' + profile.readerId;
     if (localStorage.getItem(MATH_UNLOCK_KEY) !== 'true') {
       window.location.href = 'math.html';
     }
-
-    const params  = new URLSearchParams(location.search);
-    const setId   = params.get('set');
-    const mathSet = MATH_SETS.find(s => s.id === setId);
-    if (!mathSet) { window.location.href = 'math.html'; }
 
     document.getElementById('nav-title').textContent = mathSet.title;
     const questions = mathSet.questions;
@@ -1208,6 +1212,8 @@
       });
 
     })();
+
+    } // end valid-profile/set guard
   </script>
 </body>
 </html>

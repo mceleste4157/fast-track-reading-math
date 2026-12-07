@@ -116,7 +116,7 @@
     // ── Menu ───────────────────────────────────────────────────────────────────
     function menu() {
       const S = Fluency.summary(log), B = Fluency.benchmark(today);
-      const sg = Fluency.suggest(STORIES, stats.completedStoryIds || [], 6);
+      const sg = Fluency.suggest(STORIES, stats.completedStoryIds || [], 6, parseInt(profile.gradeLevel) || 4);
       let top;
       if (S) {
         top = '<div class="card"><div class="big-emoji">🎙️</div><h2>Your reading speed</h2><div class="big">' + S.last + '</div><div class="big-sub">words correct per minute (last reading)</div>'

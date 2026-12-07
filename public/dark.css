@@ -77,6 +77,19 @@
   .option-btn.correct { background: #064e3b !important; border-color: #10b981 !important; }
   .option-btn.wrong   { background: #450a0a !important; border-color: #ef4444 !important; }
 
+  /* Math/course "success" chips and feedback set a hardcoded dark-green text color
+     (e.g. #065f46) alongside the --green-soft background var above; the background
+     already flips dark via the var, but the text color doesn't, leaving dark-on-dark
+     text. These selectors are on classes defined in each page's own <style> block,
+     so the [style*="..."] inline-style matcher below can't reach them. */
+  .btn-done, .up-done, .path-chip.done, .finished, .chip.done,
+  .option-btn.correct, .math-option.correct,
+  .feedback.correct-fb, .explanation.correct-exp, .xp-preview.gain,
+  #streak-banner #streak-text {
+    color: #6ee7b7 !important;
+  }
+  #streak-banner { background: var(--green-soft) !important; border-color: #10b981 !important; }
+
   /* Results page */
   .results-card, .star-row, .breakdown-row {
     background: #1e1b2e !important;

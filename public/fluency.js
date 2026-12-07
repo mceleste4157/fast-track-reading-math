@@ -41,11 +41,26 @@
   // Earlier readings of one passage, oldest first.
   function forPassage(log, id) { return (log || []).filter(function (e) { return e && e.id === id; }); }
 
-  // Passages to offer: grade-4 stories of 180-320 words (not chapters). reread = finished stories, fresh = not yet read. Each list is shortest-reasonable first.
-  function suggest(stories, doneIds, n) {
+  // Word-count window for a "short, readable-aloud" passage at each grade — older grades'
+  // stories run longer overall, so a single grade-4-sized window leaves other grades empty.
+  var GRADE_WINDOWS = { 1: [100, 280], 2: [130, 320], 3: [180, 350], 4: [180, 320], 5: [250, 450], 6: [220, 470], 7: [350, 550], 8: [350, 550] };
+  function matchesGrade(s, grade) {
+    var label = String(s.gradeLevel || '');
+    if (label.indexOf('-') !== -1) {
+      var parts = label.split('-').map(Number);
+      return grade >= parts[0] && grade <= parts[1];
+    }
+    return Number(label) === grade;
+  }
+
+  // Passages to offer: non-chapter stories at the child's grade, in that grade's short-passage
+  // word window. reread = finished stories, fresh = not yet read. Each list is shortest-reasonable first.
+  function suggest(stories, doneIds, n, grade) {
     n = n || 6;
+    grade = grade || 4;
+    var win = GRADE_WINDOWS[grade] || GRADE_WINDOWS[4];
     var done = {}; (doneIds || []).forEach(function (id) { done[id] = 1; });
-    var ok = (stories || []).filter(function (s) { return !s.book && s.level === 'grade4' && s.wordCount >= 180 && s.wordCount <= 320; });
+    var ok = (stories || []).filter(function (s) { return !s.book && matchesGrade(s, grade) && s.wordCount >= win[0] && s.wordCount <= win[1]; });
     var byLen = function (a, b) { return a.wordCount - b.wordCount; };
     return { reread: ok.filter(function (s) { return done[s.id]; }).sort(byLen).slice(0, n), fresh: ok.filter(function (s) { return !done[s.id]; }).sort(byLen).slice(0, n) };
   }
@@ -59,7 +74,7 @@
     return 'Reading the same passage two or three times in a row is the best way to build speed and smoothness. Try it again.';
   }
 
-  var api = { LOG_MAX: LOG_MAX, NORMS: NORMS, wcpm: wcpm, accuracy: accuracy, season: season, benchmark: benchmark, addEntry: addEntry, summary: summary, forPassage: forPassage, suggest: suggest, comment: comment };
+  var api = { LOG_MAX: LOG_MAX, NORMS: NORMS, wcpm: wcpm, accuracy: accuracy, season: season, benchmark: benchmark, addEntry: addEntry, summary: summary, forPassage: forPassage, suggest: suggest, comment: comment, GRADE_WINDOWS: GRADE_WINDOWS };
   if (typeof window !== 'undefined') window.Fluency = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

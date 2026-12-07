@@ -896,8 +896,8 @@
             </a>`).join('')}
         </div>`;
 
-      // Insert just before the first section header
-      const firstSection = document.querySelector('.section-wrap');
+      // Insert just before the first section header (books-wrap is the first block in the page)
+      const firstSection = document.getElementById('books-wrap');
       if (firstSection) firstSection.before(wrap);
     }
 
