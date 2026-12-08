@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Course – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #7c3aed; --purple-soft: #ede9fe;
+      --blue: #2563eb; --blue-soft: #dbeafe;
+      --green: #10b981; --green-soft: #d1fae5;
+      --amber-soft: #fef3c7;
+      --bg: linear-gradient(135deg, #f5f3ff 0%, #ecfeff 100%);
+      --surface: #ffffff; --border: rgba(0,0,0,0.08);
+      --text: #1e1b4b; --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .nav-back { text-decoration: none; color: var(--purple); font-weight: 700; font-size: 0.95rem; }
+    .nav-title { font-size: 1.1rem; font-weight: 800; flex: 1; text-align: center; }
+    .nav-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: #fff; flex-shrink: 0; }
+    .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 70px; }
+
+    .summary { background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 18px; }
+    .summary h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
+    .summary p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .bar { height: 12px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin: 14px 0 8px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, #7c3aed, #10b981); border-radius: 99px; transition: width 0.6s; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .stat { flex: 1; min-width: 100px; background: #f8fafc; border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .stat b { display: block; font-size: 1.25rem; color: var(--purple); }
+    .stat span { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .why { background: var(--amber-soft); color: #78350f; border-radius: 12px; padding: 10px 14px; font-size: 0.85rem; line-height: 1.5; margin-top: 12px; font-weight: 600; }
+
+    .up-next { background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 22px; box-shadow: 0 8px 28px rgba(124,58,237,0.28); }
+    .up-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; margin-bottom: 10px; }
+    .up-main { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .up-emoji { width: 64px; height: 64px; border-radius: 16px; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 2.1rem; flex-shrink: 0; }
+    .up-title { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
+    .up-meta { font-size: 0.86rem; opacity: 0.92; margin-top: 3px; line-height: 1.4; }
+    .up-btn { display: inline-block; background: #fff; color: #6d28d9; text-decoration: none; font-weight: 800; font-size: 1.02rem; padding: 12px 26px; border-radius: 12px; }
+    .finished { background: var(--green-soft); color: #065f46; border-radius: 16px; padding: 18px 20px; margin-bottom: 22px; font-weight: 700; text-align: center; line-height: 1.5; }
+
+    .phase { background: var(--surface); border-radius: 18px; margin-bottom: 14px; box-shadow: 0 1px 8px rgba(0,0,0,0.07); border: 2px solid transparent; overflow: hidden; }
+    .phase.current { border-color: var(--purple); }
+    .phase > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+    .phase > summary::-webkit-details-marker { display: none; }
+    .p-emoji { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .p-main { flex: 1; min-width: 0; }
+    .p-num { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .p-title { font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+    .p-prog { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .chip { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: #f3f4f6; color: var(--muted); white-space: nowrap; }
+    .chip.done { background: var(--green-soft); color: #065f46; }
+    .chip.cur { background: var(--purple-soft); color: #5b21b6; }
+    .chip.some { background: var(--amber-soft); color: #92400e; }
+    .p-body { padding: 0 16px 16px; }
+    .p-blurb { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+
+    .unit { background: #f8fafc; border-radius: 14px; padding: 12px 14px; margin-bottom: 9px; border: 2px solid transparent; }
+    .unit.next { border-color: var(--purple); background: #faf5ff; }
+    .unit.done { background: #f0fdf4; }
+    .u-head { display: flex; align-items: center; gap: 10px; }
+    .u-num { width: 28px; height: 28px; border-radius: 50%; background: #e5e7eb; color: var(--muted); font-size: 0.82rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .unit.done .u-num { background: var(--green); color: #fff; }
+    .u-title { flex: 1; font-weight: 800; font-size: 0.98rem; min-width: 0; }
+    .u-kid { font-size: 0.84rem; color: var(--muted); line-height: 1.45; margin: 6px 0 8px 38px; }
+    .steps { margin-left: 38px; display: grid; gap: 6px; }
+    .step { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; flex-wrap: wrap; }
+    .step .tick { width: 20px; text-align: center; }
+    .step .lbl { font-weight: 700; flex: 1; min-width: 140px; }
+    .step .meter { color: var(--muted); font-size: 0.8rem; }
+    .btn { display: inline-block; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--purple); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--purple); border: 2px solid #c4b5fd; }
+    .how { margin: 10px 0 2px 38px; font-size: 0.84rem; line-height: 1.5; background: #fff; border-radius: 10px; padding: 8px 12px; }
+    .how summary { cursor: pointer; font-weight: 800; color: var(--purple); }
+    .how ul { margin: 6px 0 0 18px; }
+    .picks { margin: 8px 0 0 38px; display: grid; gap: 5px; }
+    .picks a { display: block; text-decoration: none; color: var(--text); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 0.86rem; font-weight: 700; border: 2px solid #ede9fe; }
+    .picks a:hover { border-color: var(--purple); }
+    .check { margin-top: 10px; padding: 12px; border-radius: 12px; border: 2px dashed #c4b5fd; background: #faf5ff; }
+    .check .c-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 3px; }
+    .check .c-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
+    .foot { text-align: center; margin-top: 22px; }
+    .foot a { color: var(--purple); font-weight: 700; font-size: 0.92rem; text-decoration: none; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="skills.html" class="nav-back">← Skills</a>
+    <div class="nav-title">🎓 Reading Course</div>
+    <div class="nav-avatar" id="nav-avatar"></div>
+  </nav>
+  <div class="page" id="page"><div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div></div>
+
+  <script src="skills-data.js"></script>
+  <script src="skills-literary.js"></script>
+  <script src="skills-informational.js"></script>
+  <script src="skills-more.js"></script>
+  <script src="skills-poetry.js"></script>
+  <script src="skills-extra.js"></script>
+  <script src="skills-extra2.js"></script>
+  <script src="stories-meta.js"></script>
+  <script src="skill-report.js"></script>
+  <script src="reading-course.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+      const av = document.getElementById('nav-avatar');
+      av.style.background = profile.avatarColor || '#7c3aed';
+      av.textContent = profile.avatarEmoji || (profile.name || '?').trim().charAt(0).toUpperCase();
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const db = firebase.firestore();
+      const grade = parseInt(profile.gradeLevel) || 4;
+      const metaById = {}; STORIES_META.forEach(m => { metaById[m.id] = m; });
+      let stats = {}, progress = [], fastResults = profile.fastResults || null;
+
+      function render() {
+        const st = ReadingCourse.status({ skills: SKILLS, skillStats: stats.skillStats, ptHistory: stats.ptHistory, progress, meta: STORIES_META, fastResults, grade });
+        const pct = Math.round(100 * st.unitsDone / st.unitsTotal);
+        const note = ReadingCourse.orderNote(fastResults, true);
+
+        let hero;
+        if (st.next) {
+          const n = st.next;
+          let label, title, meta, btn;
+          if (n.kind === 'unit') {
+            const ph = st.phases[n.phaseIndex];
+            label = 'Up next · Phase ' + (n.phaseIndex + 1) + ': ' + ph.phase.title + ' · Unit ' + n.unitNumber + ' of ' + st.unitsTotal;
+            title = n.title;
+            meta = n.action === 'rounds' ? 'Step 1: skill rounds. Answer at least 8 questions and get 80% right on the first try.' : 'Step 2: use it in a story. Read one of the stories below and answer its quiz.';
+            btn = n.action === 'rounds' ? 'Start a round →' : 'Read a story →';
+          } else {
+            label = n.kind === 'final' ? 'Last step' : 'Up next · Phase ' + (n.phaseIndex + 1) + ' check';
+            title = n.title;
+            meta = 'Two passages and 10 questions like the real FAST test. It takes about 20 minutes. You do not need a perfect score. It shows what to work on next.';
+            btn = 'Start the test →';
+          }
+          hero = `<div class="up-next"><div class="up-label">⭐ ${esc(label)}</div>
+            <div class="up-main"><div class="up-emoji">${n.emoji}</div><div><div class="up-title">${esc(title)}</div><div class="up-meta">${esc(meta)}</div></div></div>
+            <a class="up-btn" href="${n.href}">${btn}</a></div>`;
+        } else {
+          hero = '<div class="finished">🎉 You finished the whole Reading Course, including the final practice test! Keep your skills sharp with a Skills round or a story every day.</div>';
+        }
+
+        const meter = (x, goal) => x.t ? `${x.t}/${goal} answered · ${x.pct}% right` : `0/${goal} answered`;
+        const phasesHtml = st.phases.map(x => {
+          const ph = x.phase, doneUnits = x.units.filter(u => u.done).length;
+          const chip = x.done ? '<span class="chip done">✓ Complete</span>' : x.state === 'current' ? '<span class="chip cur">▶ You are here</span>' : '<span class="chip">Up later</span>';
+          const units = x.units.map(u => {
+            const isNext = st.next && st.next.kind === 'unit' && st.next.skillId === u.skillId;
+            const r = u.rounds, s = u.stories;
+            const roundsStep = `<div class="step"><span class="tick">${r.done ? '✅' : '⚪'}</span><span class="lbl">Skill rounds</span><span class="meter">${meter(r, ReadingCourse.ROUNDS_MIN)}</span>${r.done ? '' : `<a class="btn ${isNext && st.next.action === 'rounds' ? 'btn-primary' : 'btn-ghost'}" href="skills-quiz.html?skill=${u.skillId}">Practice</a>`}</div>`;
+            const storyStep = s.applicable ? `<div class="step"><span class="tick">${s.done ? '✅' : '⚪'}</span><span class="lbl">Use it in stories</span><span class="meter">${s.t}/${s.need} story questions${s.t ? ' · ' + s.pct + '% right' : ''}</span></div>` : '';
+            const picks = isNext && st.next.action === 'story' && u.picks.length
+              ? '<div class="picks">' + u.picks.map(m => `<a href="read.html?story=${m.id}">${m.coverEmoji || '📖'} ${esc(m.title)}</a>`).join('') + '</div>' : '';
+            const how = isNext && u.tips.length ? `<details class="how" open><summary>How to do it</summary><ul>${u.tips.map(t => '<li>' + esc(t) + '</li>').join('')}</ul></details>` : '';
+            return `<div class="unit${u.done ? ' done' : ''}${isNext ? ' next' : ''}"><div class="u-head"><span class="u-num">${u.done ? '✓' : u.number}</span><span class="u-title">${u.emoji} ${esc(u.title)}</span>${u.done ? '<span class="chip done">Got it</span>' : isNext ? '<span class="chip cur">Up next</span>' : ''}</div>
+              <div class="u-kid">${esc(u.kid)}</div><div class="steps">${roundsStep}${storyStep}</div>${how}${picks}</div>`;
+          }).join('');
+          const c = x.check;
+          const cHtml = `<div class="check"><div class="c-title">📝 ${esc(c.title)}</div>
+            <div class="c-desc">${c.taken ? 'Taken. Your score: ' + c.best + '%. You can take it again later to see how you have grown.' : x.units.every(u => u.done) ? 'You finished every unit in this phase. Take the test to see how you do on real FAST-style questions.' : 'Finish the units above first, or take it now if you want to see where you are.'}</div>
+            <a class="btn ${c.taken ? 'btn-ghost' : c.ready ? 'btn-primary' : 'btn-ghost'}" href="practice-test.html?test=${c.id}">${c.taken ? 'Take it again' : 'Take the test'}</a></div>`;
+          return `<details class="phase ${x.state}" ${x.state === 'current' ? 'open' : ''}>
+            <summary><div class="p-emoji" style="background:${ph.color}22">${ph.emoji}</div>
+              <div class="p-main"><div class="p-num">Phase ${x.index + 1}</div><div class="p-title">${esc(ph.title)}</div>
+              <div class="p-prog">${doneUnits} of ${x.units.length} skills done${c.taken ? ' · check ' + c.best + '%' : ''}</div></div>${chip}</summary>
+            <div class="p-body"><div class="p-blurb">${esc(ph.blurb)}</div>${units}${cHtml}</div></details>`;
+        }).join('');
+
+        document.getElementById('page').innerHTML = `
+          <div class="summary">
+            <h1>${esc(profile.name || 'Your')}'s Reading Course</h1>
+            <p>The 13 reading skills on the FAST test, in order. For each skill: practice rounds, then use it in a real story. After each phase, a FAST-style practice test.</p>
+            <div class="bar"><div style="width:${pct}%"></div></div>
+            <div class="stats">
+              <div class="stat"><b>${st.unitsDone}/${st.unitsTotal}</b><span>Skills done</span></div>
+              <div class="stat"><b>${st.phases.filter(p => p.check.taken).length + (st.final.taken ? 1 : 0)}/4</b><span>Tests taken</span></div>
+            </div>
+            ${note ? '<div class="why">🎯 ' + esc(note) + '</div>' : ''}
+          </div>
+          ${hero}
+          ${phasesHtml}
+          <div class="foot"><a href="skills.html">Want to practice a different skill? Go to Reading Skills →</a></div>`;
+      }
+
+      render();
+      db.collection('StudentStats').doc(profile.readerId).get().then(snap => {
+        if (snap.exists) stats = snap.data();
+        render();
+        return db.collection('Progress').where('readerId', '==', profile.readerId).get().then(ps => { progress = []; ps.forEach(d => progress.push(d.data())); render(); });
+      }).catch(err => console.warn('reading course data not loaded:', err && err.message));
+      // the parent's latest FAST report decides which phase comes first
+      if (profile.profileDocId) db.collection('StudentProfiles').doc(profile.profileDocId).get().then(d => {
+        if (!d || !d.exists) return;
+        const fr = d.data().fastResults || null;
+        if (JSON.stringify(fr) !== JSON.stringify(fastResults)) {
+          fastResults = fr; profile.fastResults = fr;
+          try { localStorage.setItem('readerProfile', JSON.stringify(profile)); } catch (e) {}
+          render();
+        }
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

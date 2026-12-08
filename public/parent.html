@@ -303,6 +303,13 @@
         </div>
       </div>
 
+      <!-- Reading Course -->
+      <div class="section">
+        <div class="section-title">Reading Course</div>
+        <div class="section-sub">A step-by-step plan through the 13 FAST reading skills, in three phases, with a practice test after each phase. Set his FAST report in the Portal (Edit child) to put his Below-the-Standard areas first.</div>
+        <div id="rcourse-box"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Reading Skills -->
       <div class="section">
         <div class="section-title">FAST Skills Report</div>
@@ -400,6 +407,7 @@
   <script src="math-course.js"></script>
   <script src="skills-data.js"></script>
   <script src="skill-report.js"></script>
+  <script src="reading-course.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
   <script src="fluency.js"></script>
@@ -742,6 +750,33 @@
             + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
               + '<summary style="cursor:pointer;font-weight:800;font-size:0.92rem;">' + (st.coverEmoji || '📖') + ' ' + esc(st.title) + '</summary>'
               + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
+        })();
+
+        // ── Reading Course (reading-course.js) ──
+        (function () {
+          const box = document.getElementById('rcourse-box');
+          if (!box || typeof ReadingCourse === 'undefined' || typeof SKILLS === 'undefined') return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const fr = profileData.fastResults || null;
+          const st = ReadingCourse.status({ skills: SKILLS, skillStats: sd.skillStats, ptHistory: sd.ptHistory, progress: readSnap.docs.map(d => d.data()), meta: STORIES_META, fastResults: fr, grade: parseInt(profileData.gradeLevel) || 4 });
+          const LBL = { below: 'Below the Standard', near: 'At/Near the Standard', above: 'Above the Standard' }, NAMES = { rgv: 'Across Genres & Vocabulary', ri: 'Informational Text', rp: 'Prose & Poetry' };
+          const pct = Math.round(100 * st.unitsDone / st.unitsTotal);
+          let html = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">'
+            + '<div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#7c3aed;">' + st.unitsDone + ' / ' + st.unitsTotal + '</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">SKILLS DONE</div></div>'
+            + '<div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#7c3aed;">' + (st.phases.filter(p => p.check.taken).length + (st.final.taken ? 1 : 0)) + ' / 4</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">PRACTICE TESTS</div></div></div>'
+            + '<div style="height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:12px;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#7c3aed,#10b981);"></div></div>';
+          html += fr && Object.keys(fr).length
+            ? '<div style="background:#fef3c7;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;"><b>FAST report on file:</b> ' + Object.keys(NAMES).filter(k => fr[k]).map(k => NAMES[k] + ': ' + LBL[fr[k]]).join(' · ') + '.<br>' + esc(ReadingCourse.orderNote(fr)) + '</div>'
+            : '<div style="background:#f1f5f9;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;">No FAST report entered yet. In the Portal, edit your child and fill in <b>Latest FAST reading report</b> so the course starts with the weakest areas.</div>';
+          if (st.next) {
+            const n = st.next;
+            html += '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.9rem;"><b>Up next:</b> ' + n.emoji + ' ' + esc(n.title) + (n.kind === 'unit' ? ' (' + (n.action === 'rounds' ? 'skill rounds' : 'story practice') + ')' : '') + '</div>';
+          } else html += '<div style="background:#d1fae5;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;color:#065f46;">Course finished! 🎉</div>';
+          html += st.phases.map(x => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
+            + '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:0.92rem;"><span>' + x.phase.emoji + ' Phase ' + (x.index + 1) + ': ' + esc(x.phase.title) + '</span><span style="color:' + (x.done ? '#10b981' : x.state === 'current' ? '#7c3aed' : '#9ca3af') + ';">' + (x.done ? 'Complete' : x.state === 'current' ? 'In progress' : 'Up later') + '</span></div>'
+            + '<div style="font-size:0.85rem;line-height:1.7;margin-top:6px;">' + x.units.map(u => (u.done ? '✅' : u.rounds.t || u.stories.t ? '🟡' : '⚪') + ' ' + esc(u.title) + ' <span style="color:#9ca3af;font-size:0.76rem;">(rounds ' + u.rounds.t + '/' + ReadingCourse.ROUNDS_MIN + (u.rounds.pct != null ? ' · ' + u.rounds.pct + '%' : '') + (u.stories.applicable ? '; stories ' + Math.min(u.stories.t, u.stories.need) + '/' + u.stories.need : '') + ')</span>').join('<br>')
+            + '<br>' + (x.check.taken ? '✅' : '⚪') + ' Phase check (practice test)' + (x.check.taken ? ': ' + x.check.best + '%' : '') + '</div></div>').join('');
+          box.innerHTML = html;
         })();
 
         // ── FAST Skills Report: skill rounds + practice tests + story-quiz questions, by reading skill (skill-report.js) ──

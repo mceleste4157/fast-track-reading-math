@@ -526,6 +526,67 @@ try {
   eq('picker: combined evidence overrides', mctx.window.Mission.nextSkill(sk3, { a: { c: 2, t: 8 }, b: { c: 6, t: 8 }, c: { c: 7, t: 8 } }, { a: { c: 12, t: 20 }, b: { c: 4, t: 20 }, c: { c: 9, t: 20 } }).id, 'b');
 } catch (e) { fail('skill-report', 'could not run the skill-report checks: ' + e.message); }
 
+// 2l. The Reading Course (reading-course.js): all 13 skills sit in exactly one phase, the phase order follows his FAST report,
+//     "up next" walks unit -> story practice -> phase check -> next phase, and the practice tests it names exist.
+try {
+  const sctx = { window: {} }; sctx.window = sctx; vm.createContext(sctx);
+  ['skills-data.js', 'skills-literary.js', 'skills-informational.js', 'skills-more.js', 'skills-poetry.js', 'skills-extra.js', 'skills-extra2.js'].forEach(f => vm.runInContext(read(path.join(pub, f)), sctx, { filename: f }));
+  const SKILLS_ = sctx.SKILLS;
+  const SRm = require(path.join(pub, 'skill-report.js')), RC = require(path.join(pub, 'reading-course.js')), PTm = require(path.join(pub, 'practice-tests.js'));
+  const META = vm.runInNewContext(read(path.join(pub, 'stories-meta.js')) + '\n;STORIES_META', {});
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('reading-course', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const inPhases = RC.PHASES.reduce((a, p) => a.concat(p.skills), []);
+  eq('every skill is in exactly one phase', inPhases.slice().sort(), SKILLS_.map(s => s.id).sort());
+  RC.PHASES.forEach(p => p.skills.forEach(id => { const sk = SKILLS_.find(x => x.id === id); if (!sk || sk.cat !== p.cat) fail('reading-course', `${id} is in phase ${p.id} but its skill category is ${sk && sk.cat}`); }));
+  [...RC.CHECK_TESTS, RC.FINAL_TEST].forEach(id => { if (!PTm.TESTS.some(t => t.id === id)) fail('reading-course', `phase check names practice test "${id}" which does not exist`); });
+
+  const base = { skills: SKILLS_, meta: META, grade: 4 };
+  eq('no FAST report: default order', RC.status(base).order, ['rgv', 'ri', 'rp']);
+  eq('Below in stories: that phase first', RC.status(Object.assign({}, base, { fastResults: { rp: 'below', ri: 'near', rgv: 'above' } })).order, ['rp', 'ri', 'rgv']);
+  eq('his FAST report (rgv/ri below, rp near)', RC.status(Object.assign({}, base, { fastResults: { rp: 'near', ri: 'below', rgv: 'below' } })).order, ['rgv', 'ri', 'rp']);
+  eq('a bad value is ignored', RC.status(Object.assign({}, base, { fastResults: { rp: 'zzz' } })).order, ['rgv', 'ri', 'rp']);
+
+  let st = RC.status(base);
+  eq('new child: first unit, rounds', [st.next.kind, st.next.action, st.next.skillId, st.next.unitNumber, st.unitsTotal, st.unitsDone], ['unit', 'rounds', 'context-clues', 1, 13, 0]);
+  const good = (id, t = 10, c = 9) => ({ [id]: { c, t } });
+  st = RC.status(Object.assign({}, base, { skillStats: good('context-clues') }));
+  eq('rounds done: story practice next', [st.next.action, st.next.skillId], ['story', 'context-clues']);
+  if (!st.next.picks.length || !/^read\.html\?story=/.test(st.next.href)) fail('reading-course', 'story practice step must point at an unread story: ' + JSON.stringify(st.next));
+  if (st.next.picks.some(id => META.find(m => m.id === id).book)) fail('reading-course', 'story practice must not pick chapter books');
+  eq('66% on rounds is not done', RC.status(Object.assign({}, base, { skillStats: good('context-clues', 9, 6) })).next.action, 'rounds');
+  eq('7 answers is not enough', RC.status(Object.assign({}, base, { skillStats: good('context-clues', 7, 7) })).next.action, 'rounds');
+  // a skill with no story questions is done on rounds alone (word-parts has none)
+  const noStory = RC.status(Object.assign({}, base, { skillStats: Object.assign(good('context-clues'), good('word-parts')) }));
+  eq('word-parts: no story step', RC.status(base).phases[0].units.find(u => u.skillId === 'word-parts').stories.applicable, false);
+  // finish everything in phase 1 -> its practice test -> phase 2
+  const allRounds = {}; SKILLS_.forEach(s => { allRounds[s.id] = { c: 9, t: 10 }; });
+  const storyQs = {}; // enough story-quiz answers: one fake story per skill code, answered first try
+  const fakeMeta = META.concat(SKILLS_.map(s => ({ id: 'x-' + s.id, qs: SRm.CODES[s.id].repeat(4), level: 'grade4', rg: 4 })));
+  const fakeProg = SKILLS_.map(s => ({ storyId: 'x-' + s.id, completedAt: 1, answers: [1, 1, 1, 1].map(a => ({ correct: true, attempts: a })) }));
+  const full = { skills: SKILLS_, meta: fakeMeta, grade: 4, skillStats: allRounds, progress: fakeProg };
+  st = RC.status(full);
+  eq('all units done: phase 1 check', [st.next.kind, st.next.testId, st.next.href], ['check', 'pt-1', 'practice-test.html?test=pt-1']);
+  st = RC.status(Object.assign({}, full, { ptHistory: [{ id: 'pt-1', pct: 55 }] }));
+  eq('after the check: phase 2 check (all units done already)', [st.next.kind, st.next.testId], ['check', 'pt-3']);
+  st = RC.status(Object.assign({}, full, { ptHistory: [{ id: 'pt-1', pct: 55 }, { id: 'pt-3', pct: 60 }, { id: 'pt-5', pct: 70 }] }));
+  eq('three checks: final test', [st.next.kind, st.next.testId, st.phases.every(p => p.done)], ['final', 'pt-7', true]);
+  st = RC.status(Object.assign({}, full, { ptHistory: [{ id: 'pt-1', pct: 55 }, { id: 'pt-3', pct: 60 }, { id: 'pt-5', pct: 70 }, { id: 'pt-7', pct: 80 }] }));
+  eq('finished', [st.finished, st.next, st.final.best], [true, null, 80]);
+  eq('story pool: every non-optional story skill has enough stories', RC.poolSizes(META)['plot'] >= RC.STORY_MIN_POOL, true);
+  // the daily mission follows the course: its skill task is the course's unit, and its story is the course's story pick
+  const mc2 = { window: {} }; mc2.window.window = mc2.window;
+  vm.runInNewContext(read(path.join(pub, 'mission.js')), mc2, { filename: 'mission.js' });
+  const msk = [{ id: 'a', emoji: 'A', title: 'A' }, { id: 'context-clues', emoji: 'C', title: 'Context Clues' }];
+  const mst = [{ id: 'near', title: 'Near', rg: 4, level: 'grade4' }, { id: 'pick', title: 'The Pick', rg: 4, level: 'grade4' }];
+  const base2 = { today: '2026-12-08', grade: 4, stories: mst, progress: [], stats: {}, skills: msk, rand: () => 0 };
+  let mm = mc2.window.Mission.build(Object.assign({}, base2, { course: { unitsTotal: 13, next: { kind: 'unit', action: 'rounds', skillId: 'context-clues', unitNumber: 1, title: 'Context Clues' } } }));
+  eq('mission skill = course unit', [mm.tasks[0].href, /Reading Course/.test(mm.tasks[0].sub)], ['skills-quiz.html?skill=context-clues', true]);
+  mm = mc2.window.Mission.build(Object.assign({}, base2, { course: { unitsTotal: 13, next: { kind: 'unit', action: 'story', skillId: 'context-clues', unitNumber: 1, title: 'Context Clues', picks: ['pick'] } } }));
+  eq('mission story = course pick', [mm.tasks.find(t => t.id === 'story').href, /Reading Course practice/.test(mm.tasks.find(t => t.id === 'story').sub)], ['read.html?story=pick', true]);
+  mm = mc2.window.Mission.build(Object.assign({}, base2, { course: { next: { kind: 'check', testId: 'pt-1' } } }));
+  eq('mission falls back when the course is at a check', /Reading Course/.test(mm.tasks[0].sub), false);
+} catch (e) { fail('reading-course', 'could not run the reading-course checks: ' + e.message); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));

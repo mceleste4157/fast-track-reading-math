@@ -53,17 +53,22 @@
     var tasks = [];
 
     var combined = (typeof SkillReport !== 'undefined' && SkillReport.combinedStats) ? SkillReport.combinedStats(stats.skillStats, stats.ptHistory, o.progress, o.stories) : null;
-    var sk = nextSkill(o.skills, stats.skillStats, combined);
-    if (sk) tasks.push({ id: 'skill', emoji: sk.emoji, title: sk.title, sub: 'Reading Skills round', href: 'skills-quiz.html?skill=' + sk.id, done: stats.lastSkillDate === today });
+    // The Reading Course (reading-course.js, passed in as o.course) decides the skill when it has a unit up next; otherwise the weakest-skill rule.
+    var cn = o.course && o.course.next && o.course.next.kind === 'unit' ? o.course.next : null;
+    var courseSk = cn ? (o.skills || []).filter(function (s) { return s.id === cn.skillId; })[0] : null;
+    var sk = courseSk || nextSkill(o.skills, stats.skillStats, combined);
+    if (sk) tasks.push({ id: 'skill', emoji: sk.emoji, title: sk.title, sub: courseSk ? 'Reading Course · skill ' + cn.unitNumber + ' of ' + (o.course.unitsTotal || 13) : 'Reading Skills round', href: 'skills-quiz.html?skill=' + sk.id, done: stats.lastSkillDate === today });
 
     var todays = (o.progress || []).filter(function (p) { return ms(p) && new Date(ms(p)).toISOString().slice(0, 10) === today; })
       .sort(function (a, b) { return ms(b) - ms(a); })[0];
     var doneStoryToday = !!todays;
     var story = pickStory(o.stories, readIds, o.grade || 4, diff, o.rand);
+    var courseStory = cn && cn.action === 'story' && cn.picks && cn.picks.length ? (o.stories || []).filter(function (s) { return s.id === cn.picks[0]; })[0] : null;
+    if (courseStory) story = courseStory;   // the course's story practice for this skill
     if (todays) {
       var read = (o.stories || []).filter(function (s) { return s.id === todays.storyId; })[0];
       tasks.push({ id: 'story', emoji: (read && read.coverEmoji) || '📖', title: read ? read.title : 'A story', sub: 'Read today. Quiz: ' + (todays.quizScore || 0) + '/' + (todays.quizTotal || 5), href: 'library.html', done: true });
-    } else if (story) tasks.push({ id: 'story', emoji: story.coverEmoji || '📖', title: story.title, sub: diff.label + ' story · ' + diff.note, href: 'read.html?story=' + story.id, done: doneStoryToday, badge: diff.label });
+    } else if (story) tasks.push({ id: 'story', emoji: story.coverEmoji || '📖', title: story.title, sub: courseStory ? 'Reading Course practice: ' + cn.title : diff.label + ' story · ' + diff.note, href: 'read.html?story=' + story.id, done: doneStoryToday, badge: diff.label });
 
     var ws = stats.wordStats || {};
     var toLearn = Object.keys(ws).filter(function (w) { return ws[w].m > 0 && ws[w].s < 3; }).length;

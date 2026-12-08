@@ -81,6 +81,13 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
   results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 
+## Reading Course
+- `reading-course.js` (`ReadingCourse`, Node-requirable, pure) = the 13 FAST skills in 3 phases (one per FAST reporting category: rgv vocabulary, ri informational, rp prose/poetry), 13 units, a FAST practice test after each phase (`CHECK_TESTS` pt-1/pt-3/pt-5 by position) and a final pt-7.
+  A unit is done when skill rounds are "Got it" (8+ answered, 80%, from `skillStats`) AND 3+ story-quiz questions of that skill were answered (only for skills with at least 10 stories carrying it; `storyPicks` suggests unread stories). Nothing is locked.
+- Phase ORDER comes from the parent: `StudentProfiles.fastResults = { rgv, ri, rp }` each `below|near|above` (portal: "Latest FAST reading report"; synced via login.html, index.html and reading-course.html). Below-the-Standard phases go first; default order is rgv, ri, rp.
+- `status({skills, skillStats, ptHistory, progress, meta, fastResults, grade})` returns phases/units/next. Used by reading-course.html (map), skills.html (course card), index.html + mission.js (`Mission.build({course})`: the mission's skill and story follow the course), parent.html ("Reading Course" section), prep.html (tile). `practice-test.html?test=pt-3` deep-links into a test.
+  check.js section 2l covers it. No new collection, so no rules change.
+
 ## FAST skills report
 - `skill-report.js` (`SkillReport`, also `require`-able in Node) combines three data sources by reading skill: `StudentStats.skillStats` (Skills Coach rounds), `ptHistory[].k` (practice tests) and story-quiz answers
   (`Progress.answers[i]` = {correct, attempts}; only each story's FIRST quiz counts, first-try right only). No new data is stored.

@@ -69,6 +69,7 @@
   <script src="skills-extra2.js"></script>
   <script src="stories-meta.js"></script>
   <script src="skill-report.js"></script>
+  <script src="reading-course.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -93,7 +94,7 @@
 
     // "Up next": skills that are barely tried come first (in the order that matters most), then the weakest one.
     // `all` = rounds + practice tests + story-quiz questions (skill-report.js); "Got it" still comes from the rounds alone.
-    let allStats = null;
+    let allStats = null, courseSt = null;
     function pickNext(stats) {
       const open = SKILLS.filter(sk => !isMastered(stats[sk.id]));
       if (!open.length) return null;
@@ -111,8 +112,15 @@
     function render(stats) {
       const next = pickNext(stats);
       let html = '<p class="intro">Short practice rounds on the reading skills that show up on the FAST test. Read, think, answer. Wrong answers are how your brain learns!</p>';
+      // The Reading Course is the plan; the card below it is the quick "weakest skill" pick.
+      if (courseSt) {
+        const cn = courseSt.next;
+        html += '<div class="next-card" style="background:linear-gradient(135deg,#2563eb,#7c3aed);"><div class="next-eyebrow">🎓 Your Reading Course · ' + courseSt.unitsDone + ' of ' + courseSt.unitsTotal + ' skills done</div>'
+          + (cn ? '<div class="next-title">' + cn.emoji + ' ' + cn.title + '</div><div class="next-desc">' + (cn.kind === 'unit' ? (cn.action === 'rounds' ? 'Next step: skill rounds.' : 'Next step: use it in a story.') : 'Next step: a FAST-style practice test.') + '</div><a class="next-btn" href="' + cn.href + '">Continue →</a> <a class="next-btn" style="background:rgba(255,255,255,0.22);color:#fff;margin-top:8px;" href="reading-course.html">See the whole course</a>'
+            : '<div class="next-title">You finished the course! 🎉</div><a class="next-btn" href="reading-course.html">See the course</a>') + '</div>';
+      } else html += '<a class="next-card" style="display:block;text-decoration:none;color:inherit;" href="reading-course.html"><div class="next-eyebrow">🎓 New</div><div class="next-title">Reading Course</div><div class="next-desc">A step-by-step plan through all 13 skills.</div></a>';
       if (next) {
-        html += '<div class="next-card"><div class="next-eyebrow">⭐ Up next for you</div>'
+        html += '<div class="next-card"><div class="next-eyebrow">' + (courseSt ? '⚡ Or practice your trickiest skill' : '⭐ Up next for you') + '</div>'
           + '<div class="next-title">' + next.emoji + ' ' + next.title + '</div>'
           + '<div class="next-desc">' + next.kid + '</div>'
           + (allStats && allStats[next.id] && allStats[next.id].t >= 4 ? '<div class="next-desc" style="margin-top:6px;">Why this one? Across your skill rounds, practice tests and story quizzes, you got ' + Math.round(acc(allStats[next.id]) * 100) + '% of these right on the first try.</div>' : '')
@@ -146,6 +154,7 @@
       return db.collection('Progress').where('readerId', '==', profile.readerId).get().then(ps => {
         const progress = []; ps.forEach(d => progress.push(d.data()));
         allStats = SkillReport.combinedStats(stats, sd.ptHistory, progress, STORIES_META);
+        courseSt = ReadingCourse.status({ skills: SKILLS, skillStats: stats, ptHistory: sd.ptHistory, progress, meta: STORIES_META, fastResults: profile.fastResults, grade: parseInt(profile.gradeLevel) || 4 });
         render(stats);
       });
     }).catch(err => console.warn('skill stats not loaded:', err && err.message));
