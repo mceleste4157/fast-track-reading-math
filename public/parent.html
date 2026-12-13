@@ -303,10 +303,17 @@
         </div>
       </div>
 
+      <!-- Reading Course -->
+      <div class="section">
+        <div class="section-title">Reading Course</div>
+        <div class="section-sub">A step-by-step plan through the 13 FAST reading skills, in three phases, with a practice test after each phase. Set his FAST report in the Portal (Edit child) to put his Below-the-Standard areas first.</div>
+        <div id="rcourse-box"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Reading Skills -->
       <div class="section">
-        <div class="section-title">Reading Skills Practice</div>
-        <div class="section-sub">Accuracy on the first try for each FAST reading skill. Weakest skills are listed first. Skills with no practice yet are at the bottom.</div>
+        <div class="section-title">FAST Skills Report</div>
+        <div class="section-sub">How accurate your child is on each FAST reading skill, combining skill rounds, practice tests and story quizzes. Weakest skills are listed first.</div>
         <div id="skills-coverage"><div class="loading">Loading…</div></div>
       </div>
 
@@ -329,6 +336,13 @@
         <div class="section-title">💬 Talk About It</div>
         <div class="section-sub">Questions to ask about what your child read most recently. Talking about a text is one of the best ways to build understanding and vocabulary.</div>
         <div id="talk-box"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- Grade 4 Math Course -->
+      <div class="section">
+        <div class="section-title">📘 Grade 4 Math Course</div>
+        <div class="section-sub">12 units in teaching order, built on the 39 Florida B.E.S.T. Grade 4 math benchmarks. A lesson counts at 75%; a unit is finished by passing its Checkpoint (80%).</div>
+        <div id="course-box"><div class="loading">Loading…</div></div>
       </div>
 
       <!-- Math Coverage -->
@@ -407,7 +421,13 @@
   <script src="stories-meta.js"></script>
   <script>const STORIES = STORIES_META; // summary data only (no story text) — see scripts/build-data.js</script>
   <script src="math-data.js"></script>
+  <script src="division-engine.js"></script>
+  <script src="math-practice.js"></script>
+  <script src="math-grade4.js"></script>
+  <script src="math-course.js"></script>
   <script src="skills-data.js"></script>
+  <script src="skill-report.js"></script>
+  <script src="reading-course.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
   <script src="fluency.js"></script>
@@ -752,23 +772,67 @@
               + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
         })();
 
-        // ── Reading skills practice (StudentStats.skillStats = { skillId: { c: first-try correct, t: attempted } }) ──
+        // ── Reading Course (reading-course.js) ──
+        (function () {
+          const box = document.getElementById('rcourse-box');
+          if (!box || typeof ReadingCourse === 'undefined' || typeof SKILLS === 'undefined') return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const fr = profileData.fastResults || null;
+          const st = ReadingCourse.status({ skills: SKILLS, skillStats: sd.skillStats, ptHistory: sd.ptHistory, progress: readSnap.docs.map(d => d.data()), meta: STORIES_META, fastResults: fr, grade: parseInt(profileData.gradeLevel) || 4 });
+          const LBL = { below: 'Below the Standard', near: 'At/Near the Standard', above: 'Above the Standard' }, NAMES = { rgv: 'Across Genres & Vocabulary', ri: 'Informational Text', rp: 'Prose & Poetry' };
+          const pct = Math.round(100 * st.unitsDone / st.unitsTotal);
+          let html = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">'
+            + '<div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#7c3aed;">' + st.unitsDone + ' / ' + st.unitsTotal + '</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">SKILLS DONE</div></div>'
+            + '<div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#7c3aed;">' + (st.phases.filter(p => p.check.taken).length + (st.final.taken ? 1 : 0)) + ' / 4</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">PRACTICE TESTS</div></div></div>'
+            + '<div style="height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:12px;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#7c3aed,#10b981);"></div></div>';
+          html += fr && Object.keys(fr).length
+            ? '<div style="background:#fef3c7;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;"><b>FAST report on file:</b> ' + Object.keys(NAMES).filter(k => fr[k]).map(k => NAMES[k] + ': ' + LBL[fr[k]]).join(' · ') + '.<br>' + esc(ReadingCourse.orderNote(fr)) + '</div>'
+            : '<div style="background:#f1f5f9;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;">No FAST report entered yet. In the Portal, edit your child and fill in <b>Latest FAST reading report</b> so the course starts with the weakest areas.</div>';
+          if (st.next) {
+            const n = st.next;
+            html += '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.9rem;"><b>Up next:</b> ' + n.emoji + ' ' + esc(n.title) + (n.kind === 'unit' ? ' (' + (n.action === 'rounds' ? 'skill rounds' : 'story practice') + ')' : '') + '</div>';
+          } else html += '<div style="background:#d1fae5;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;color:#065f46;">Course finished! 🎉</div>';
+          html += st.phases.map(x => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
+            + '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:0.92rem;"><span>' + x.phase.emoji + ' Phase ' + (x.index + 1) + ': ' + esc(x.phase.title) + '</span><span style="color:' + (x.done ? '#10b981' : x.state === 'current' ? '#7c3aed' : '#9ca3af') + ';">' + (x.done ? 'Complete' : x.state === 'current' ? 'In progress' : 'Up later') + '</span></div>'
+            + '<div style="font-size:0.85rem;line-height:1.7;margin-top:6px;">' + x.units.map(u => (u.done ? '✅' : u.rounds.t || u.stories.t ? '🟡' : '⚪') + ' ' + esc(u.title) + ' <span style="color:#9ca3af;font-size:0.76rem;">(rounds ' + u.rounds.t + '/' + ReadingCourse.ROUNDS_MIN + (u.rounds.pct != null ? ' · ' + u.rounds.pct + '%' : '') + (u.stories.applicable ? '; stories ' + Math.min(u.stories.t, u.stories.need) + '/' + u.stories.need : '') + ')</span>').join('<br>')
+            + '<br>' + (x.check.taken ? '✅' : '⚪') + ' Phase check (practice test)' + (x.check.taken ? ': ' + x.check.best + '%' : '') + '</div></div>').join('');
+          box.innerHTML = html;
+        })();
+
+        // ── FAST Skills Report: skill rounds + practice tests + story-quiz questions, by reading skill (skill-report.js) ──
         (function () {
           const el = document.getElementById('skills-coverage');
-          if (!el || typeof SKILLS === 'undefined') return;
-          const st = sd.skillStats || {};
-          const rows = SKILLS.map((sk, i) => ({ sk, i, s: st[sk.id] || { c: 0, t: 0 } }));
-          rows.sort((a, b) => ((a.s.t ? 0 : 1) - (b.s.t ? 0 : 1)) || ((a.s.t ? a.s.c / a.s.t : 0) - (b.s.t ? b.s.c / b.s.t : 0)) || a.i - b.i);
-          const attempted = rows.filter(r => r.s.t).length;
-          el.innerHTML = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">' + attempted + ' of ' + SKILLS.length + ' skills practiced so far</div>' +
-            rows.map(r => {
-              const pct = r.s.t ? Math.round(r.s.c / r.s.t * 100) : 0;
-              const color = !r.s.t ? '#d1d5db' : pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444';
-              return '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
-                '<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.9rem;font-weight:700;"><span>' + r.sk.emoji + ' ' + r.sk.title + '</span>' +
-                '<span style="color:#6b7280;font-weight:600;white-space:nowrap;">' + (r.s.t ? pct + '% · ' + r.s.t + ' answered' : 'not started') + '</span></div>' +
-                '<div style="height:8px;background:#e5e7eb;border-radius:99px;margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:' + color + ';border-radius:99px;"></div></div></div>';
-            }).join('');
+          if (!el || typeof SKILLS === 'undefined' || typeof SkillReport === 'undefined') return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const R = SkillReport.build({ skills: SKILLS, skillStats: sd.skillStats, ptHistory: sd.ptHistory, progress: readSnap.docs.map(d => d.data()), meta: STORIES_META });
+          const COLOR = { strong: '#10b981', building: '#f59e0b', focus: '#ef4444', few: '#9ca3af', none: '#d1d5db' };
+          const LABEL = { strong: 'Strong', building: 'Building', focus: 'Needs practice', few: 'Not enough yet', none: 'No data yet' };
+          const part = (name, p) => p.t ? name + ' ' + Math.round(100 * p.c / p.t) + '% (' + p.t + ')' : '';
+          const card = (inner) => '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
+
+          let html = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">Based on <b>' + R.total + '</b> answered questions: skill rounds, FAST practice tests and story quizzes (first try only).</div>';
+          if (R.focus.length) {
+            html += '<div style="background:#fef3c7;border-radius:12px;padding:12px 14px;margin-bottom:12px;"><div style="font-weight:800;color:#92400e;margin-bottom:6px;">🎯 Best places to practice next</div>'
+              + R.focus.map(r => '<div style="font-size:0.9rem;margin-bottom:6px;"><b>' + r.emoji + ' ' + esc(r.title) + '</b> · ' + r.pct + '% right'
+                + (r.extra ? '' : '<br><span style="color:#78350f;">' + esc(r.kid) + (r.tips && r.tips[0] ? ' Try this: ' + esc(r.tips[0]) : '') + '</span>')
+                + (r.extra ? '<br><span style="color:#78350f;">' + esc(r.kid) + ' Reading together and asking “How do you know?” after each answer builds this one.</span>' : '') + '</div>').join('')
+              + '</div>';
+          } else if (R.total < SkillReport.MIN_EVIDENCE * 3) {
+            html += '<div style="background:#f1f5f9;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.9rem;">Not enough answers yet to pick out weak spots. A few skill rounds, a practice test or some story quizzes will fill this in.</div>';
+          } else {
+            html += '<div style="background:#d1fae5;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.9rem;font-weight:700;color:#065f46;">Every skill with enough data is at 80% or better. Keep them sharp.</div>';
+          }
+          const order = { focus: 0, building: 1, few: 2, strong: 3, none: 4 };
+          const rows = R.rows.slice().sort((a, b) => (order[a.level] - order[b.level]) || ((a.pct || 0) - (b.pct || 0)));
+          html += rows.map(r => {
+            const bits = [part('Skill rounds', r.parts.rounds), part('Practice tests', r.parts.tests), part('Story quizzes', r.parts.stories)].filter(Boolean).join(' · ');
+            return card('<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.9rem;font-weight:700;"><span>' + r.emoji + ' ' + esc(r.title) + (r.extra ? ' <span style="font-weight:600;color:#9ca3af;font-size:0.75rem;">(story questions)</span>' : '') + '</span>'
+              + '<span style="color:' + COLOR[r.level] + ';white-space:nowrap;">' + (r.t >= SkillReport.MIN_EVIDENCE ? r.pct + '% · ' : r.t ? r.t + ' answered · ' : '') + LABEL[r.level] + '</span></div>'
+              + '<div style="height:8px;background:#e5e7eb;border-radius:99px;margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + (r.t >= SkillReport.MIN_EVIDENCE ? r.pct : 0) + '%;background:' + COLOR[r.level] + ';border-radius:99px;"></div></div>'
+              + (bits ? '<div style="font-size:0.74rem;color:#9ca3af;margin-top:5px;">' + bits + '</div>' : ''));
+          }).join('');
+          html += '<div style="font-size:0.74rem;color:#9ca3af;margin-top:6px;line-height:1.5;">Story-quiz questions are sorted into skills automatically from how they are worded, so treat those percentages as a guide, not a score. Skill rounds and practice tests are exact.</div>';
+          el.innerHTML = html;
         })();
 
         // ── Activity feed ─────────────────────────────────────────────────────
@@ -867,7 +931,8 @@
             bestPerTopic[data.setId] = data;
           }
         });
-        const mathTopicsDone = Object.keys(bestPerTopic).filter(id => !/^practice-/.test(id)).length;
+        const MATH_FIXED = MATH_SETS.filter(s => !s.dynamic && !s.checkpoint);   // the hand-written sets the old totals were built on
+        const mathTopicsDone = Object.keys(bestPerTopic).filter(id => !/^(practice-|g4-|cp-)/.test(id)).length;
 
         // Sort math history newest-first
         mathDocs.sort((a, b) => {
@@ -883,7 +948,7 @@
 
         // ── Summary cards ────────────────────────────────────────────────────
         const totalStories = STORIES.length;
-        const totalMath    = MATH_SETS.length;
+        const totalMath    = MATH_FIXED.length;
         document.getElementById('sum-xp').textContent         = totalXp + ' XP';
         document.getElementById('sum-level').textContent      = level.emoji + ' ' + level.name;
         document.getElementById('sum-read-stars').textContent = '⭐ ' + readStars;
@@ -982,7 +1047,7 @@
 
         // ── Math coverage ─────────────────────────────────────────────────────
         const mcEl = document.getElementById('math-coverage');
-        mcEl.innerHTML = MATH_SETS.map(s => {
+        mcEl.innerHTML = MATH_FIXED.map(s => {
           const prog = bestPerTopic[s.id];
           if (prog) {
             return `<div class="cov-card" style="border-left:3px solid var(--blue)">
@@ -1004,6 +1069,50 @@
             </div>`;
           }
         }).join('');
+
+        // ── Grade 4 Math Course ───────────────────────────────────────────────
+        (function courseSection() {
+          const box = document.getElementById('course-box');
+          if (!box) return;
+          if (!window.MathCourse) { box.innerHTML = ''; return; }
+          if (!MathCourse.appliesTo(parseInt(profileData.gradeLevel) || 4)) {
+            box.innerHTML = '<div class="empty-state">The guided math course is built for Grade 4. This child\'s math practice is in the topic list below.</div>';
+            return;
+          }
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const st = MathCourse.status(bestPerTopic);
+          const pct = Math.round(100 * st.lessonsDone / st.lessonsTotal);
+          let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#2563eb;">${st.unitsDone} / ${st.units.length}</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">UNITS DONE</div></div>
+              <div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#2563eb;">${st.lessonsDone} / ${st.lessonsTotal}</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">LESSONS DONE</div></div>
+              <div style="flex:1;min-width:110px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:1.3rem;font-weight:800;color:#2563eb;">${st.benchmarksMastered} / ${st.benchmarksTotal}</div><div style="font-size:0.72rem;font-weight:700;color:#6b7280;">SKILLS MASTERED</div></div>
+            </div>
+            <div style="height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:14px;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#2563eb,#10b981);"></div></div>`;
+          html += st.next ? `<div style="font-size:0.9rem;margin-bottom:14px;"><b>Up next:</b> Unit ${st.units[st.next.unitIndex].unit.n} — ${esc(st.next.title)} ${st.next.kind === 'lesson' ? '(lesson ' + st.next.lessonNumber + ' of ' + st.next.lessons + ')' : ''}</div>`
+                              : '<div style="font-size:0.9rem;margin-bottom:14px;"><b>🎉 Course finished.</b> Every unit Checkpoint is passed.</div>';
+          html += st.units.map(x => {
+            const state = x.done ? '✅ Checkpoint passed (' + x.checkpoint.score + '%)' : x.checkpoint.tried ? 'Checkpoint best ' + x.checkpoint.score + '%' : x.state === 'current' ? '▶ In progress' : 'Not started';
+            const lessonScores = x.lessons.map(l => l.tried ? l.got + '/' + l.total : '–').join(' · ');
+            return `<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f1f5f9;${x.state === 'later' && !x.lessonsDone ? 'opacity:0.65;' : ''}">
+                <div style="font-size:1.3rem;width:30px;text-align:center;">${x.unit.emoji}</div>
+                <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:0.92rem;">Unit ${x.unit.n}: ${esc(x.unit.title)}</div>
+                <div style="font-size:0.78rem;color:#6b7280;">${x.lessonsDone}/${x.lessons.length} lessons · ${lessonScores}</div></div>
+                <div style="font-size:0.78rem;font-weight:700;color:${x.done ? '#065f46' : '#6b7280'};text-align:right;">${state}</div></div>`;
+          }).join('');
+          // Skills by strand, and the weakest ones to work on
+          const bms = Object.values(st.benchmarks);
+          html += '<div style="margin-top:16px;font-weight:800;font-size:0.95rem;">Skills by strand</div>';
+          html += Object.keys(MathCourse.STRANDS).map(code => {
+            const list = bms.filter(b => b.strand === code), m = list.filter(b => b.state === 'mastered').length, l = list.filter(b => b.state === 'learning').length;
+            return `<div style="display:flex;align-items:center;gap:10px;padding:5px 0;font-size:0.85rem;"><div style="width:170px;font-weight:600;">${MathCourse.STRANDS[code]}</div>
+              <div style="flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;display:flex;"><div style="width:${100 * m / list.length}%;background:#10b981;"></div><div style="width:${100 * l / list.length}%;background:#fbbf24;"></div></div>
+              <div style="width:56px;text-align:right;color:#6b7280;">${m}/${list.length}</div></div>`;
+          }).join('');
+          const weak = bms.filter(b => b.n && b.pct !== null && b.pct < 70 && b.state !== 'mastered').sort((a, b) => a.pct - b.pct).slice(0, 5);
+          if (weak.length) html += '<div style="margin-top:14px;font-weight:800;font-size:0.95rem;">Needs more practice</div>' + weak.map(b =>
+            `<div style="font-size:0.85rem;line-height:1.45;padding:5px 0;border-top:1px solid #f1f5f9;">${esc(b.text)} <span style="color:#6b7280;">(${b.code.replace('MA.4.', '')} · ${b.pct}% so far)</span></div>`).join('');
+          box.innerHTML = html;
+        })();
 
         // ── Math history table ────────────────────────────────────────────────
         const mtbody = document.getElementById('math-tbody');

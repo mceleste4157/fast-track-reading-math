@@ -22,6 +22,7 @@ function extractFunction(src, name) {
 const readingGrade = vm.runInNewContext(
   `const readingGradeCache = new Map();\n${extractFunction(read('library.html'), 'estimateReadingGrade')}\n;estimateReadingGrade`, {});
 
+const SkillReport = require(path.join(pub, 'skill-report.js'));
 const outputs = {};
 
 // Library cards / home screen / parent + progress pages: everything except the story text,
@@ -31,6 +32,7 @@ outputs['stories-meta.js'] = 'const STORIES_META = ' + JSON.stringify(STORIES.ma
     id: s.id, title: s.title, topic: s.topic, grades: s.grades, coverEmoji: s.coverEmoji, coverColor: s.coverColor,
     gradeLevel: s.gradeLevel, level: s.level, readTimeMin: s.readTimeMin, wordCount: s.wordCount, rg: readingGrade(s)
   };
+  m.qs = (s.questions || []).map(q => SkillReport.codeFor(q.question)).join('');   // which skill each question practises (public/skill-report.js)
   if (s.paired) m.paired = true;
   if (s.book) { m.book = s.book; m.chapter = s.chapter; }   // chapter books (see public/books.js)
   return m;

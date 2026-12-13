@@ -127,6 +127,9 @@
       stats = sdoc && sdoc.exists ? sdoc.data() : {};
       hist = stats.ptHistory || [];
       menu();
+      // Reading Course links straight into a test: practice-test.html?test=pt-3
+      const want = new URLSearchParams(location.search).get('test');
+      if (want && PracticeTests.TESTS.some(t => t.id === want)) begin(want);
     });
 
     // ── Menu ───────────────────────────────────────────────────────────────────

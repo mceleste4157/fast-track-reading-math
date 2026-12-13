@@ -389,6 +389,204 @@ try {
   if (DS.forStory(STORIES.find(s => !s.book)).length !== 3) fail('discussion', 'general questions should be 3 long');
 } catch (e) { fail('test-prep', 'could not test the test-prep modules: ' + e.message); }
 
+// 2i. The Grade 4 Math Course (math-course.js): every official benchmark is taught, every lesson is a real Grade 4 set,
+//     the unit Checkpoints build 12 good questions, and "what's next" follows the course.
+try {
+  const ctx = { window: {}, Math, Object, Error, Array, String, Number, Function }; ctx.window = ctx; vm.createContext(ctx);
+  vm.runInContext(read(path.join(pub, 'math-data.js')), ctx);
+  ctx.window.DivisionEngine = require(path.join(pub, 'division-engine.js'));
+  for (const f of ['math-practice.js', 'math-grade4.js', 'math-course.js']) vm.runInContext(read(path.join(pub, f)), ctx);
+  const C = ctx.MathCourse, sets = vm.runInContext('MATH_SETS', ctx);
+  const byId = Object.fromEntries(sets.map(x => [x.id, x]));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('math-course', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const codes = Object.keys(C.BENCHMARKS);
+  if (codes.length !== 39) fail('math-course', `expected the 39 Grade 4 benchmarks, found ${codes.length}`);
+  codes.forEach(c => { if (!/^MA\.4\.(NSO|AR|FR|M|GR|DP)\.\d\.\d$/.test(c)) fail('math-course', `bad benchmark code ${c}`); });
+  const taught = new Set(), usedSets = {};
+  C.UNITS.forEach(u => {
+    if (!u.title || !u.emoji || !u.blurb || !/^#[0-9a-f]{6}$/i.test(u.color)) fail('math-course', `unit ${u.id}: missing title/emoji/blurb/color`);
+    if (u.lessons.length < 2) fail('math-course', `unit ${u.id}: needs at least 2 lessons`);
+    u.lessons.forEach(id => {
+      const set = byId[id];
+      if (!set) return fail('math-course', `unit ${u.id}: lesson "${id}" is not a practice set`);
+      if (!set.grades.includes(4)) fail('math-course', `lesson ${id} is not a Grade 4 set`);
+      if (set.checkpoint) fail('math-course', `lesson ${id} is a checkpoint`);
+      if (usedSets[id]) fail('math-course', `lesson ${id} is in both ${usedSets[id]} and ${u.id}`); usedSets[id] = u.id;
+      const bm = C.benchmarksOfSet(id);
+      if (!bm.length) fail('math-course', `lesson ${id} has no benchmarks`);
+      bm.forEach(b => { if (!C.BENCHMARKS[b]) fail('math-course', `lesson ${id}: unknown benchmark ${b}`); taught.add(b); });
+    });
+    const cp = byId[u.checkpointId];
+    if (!cp || !cp.checkpoint) return fail('math-course', `unit ${u.id}: checkpoint set missing`);
+    const qs = cp.questions;
+    if (qs.length !== C.CP_QUESTIONS) fail('math-course', `${cp.id}: expected ${C.CP_QUESTIONS} questions, got ${qs.length}`);
+    if (new Set(qs.map(q => q.question + '|' + q.options.join('|'))).size !== qs.length) fail('math-course', `${cp.id}: duplicate questions`);
+    qs.forEach(q => {
+      if (!q.question || q.options.length !== 4 || new Set(q.options).size !== 4 || !(q.correctIndex >= 0 && q.correctIndex < 4) || !q.steps || !q.steps.length) fail('math-course', `${cp.id}: malformed question "${q.question}"`);
+      if (/least common multiple|\bLCM\b|common denominator|\bMEAN\b/i.test(q.question)) fail('math-course', `${cp.id}: off-grade question "${q.question}"`);
+    });
+  });
+  codes.forEach(c => { if (!taught.has(c)) fail('math-course', `benchmark ${c} is not taught by any lesson`); });
+  C.UNITS.forEach(u => { const id = u.id; if (!/^u\d+$/.test(id)) fail('math-course', `bad unit id ${id}`); });
+
+  // "What's next" follows the course
+  const p = (score, total = 8) => ({ quizScore: score, quizTotal: total });
+  let st = C.status({});
+  eq('new child: first lesson', [st.next.kind, st.next.setId, st.next.unitIndex], ['lesson', C.UNITS[0].lessons[0], 0]);
+  eq('new child: nothing done', [st.unitsDone, st.lessonsDone, st.benchmarksMastered], [0, 0, 0]);
+  eq('states: current/later', [st.units[0].state, st.units[1].state], ['current', 'later']);
+  { const ua = C.status({}, { unlockAll: true });
+    eq('unlockAll: later units open, next unchanged', [ua.units[0].state, ua.units[1].state, ua.units[11].state, ua.next.setId, ua.unlockAll], ['current', 'open', 'open', C.UNITS[0].lessons[0], true]);
+    eq('default is not unlockAll', [C.status({}).unlockAll, C.status({}, {}).units[1].state], [false, 'later']); }
+  const u1 = C.UNITS[0], prog = {};
+  prog[u1.lessons[0]] = p(5);                    // 5 of 8 is under 75%: still the next lesson
+  eq('under 75% is not done', C.status(prog).next.setId, u1.lessons[0]);
+  prog[u1.lessons[0]] = p(6);                    // 6 of 8 = 75%: done
+  eq('75% is done', C.status(prog).next.setId, u1.lessons[1]);
+  u1.lessons.forEach(id => { prog[id] = p(8); });
+  st = C.status(prog);
+  eq('all lessons done: checkpoint is next', [st.next.kind, st.next.setId, st.units[0].checkpoint.ready], ['checkpoint', u1.checkpointId, true]);
+  prog[u1.checkpointId] = p(9, 12);              // 75% is under the 80% pass mark
+  eq('checkpoint under 80%', [C.status(prog).units[0].done, C.status(prog).next.setId], [false, u1.checkpointId]);
+  prog[u1.checkpointId] = p(10, 12);             // 83%: passed
+  st = C.status(prog);
+  eq('checkpoint passed: next unit', [st.units[0].state, st.units[1].state, st.next.unitIndex, st.next.setId], ['done', 'current', 1, C.UNITS[1].lessons[0]]);
+  const test = { [C.UNITS[2].checkpointId]: p(11, 12) };   // testing out of unit 3 does not skip units 1 and 2
+  st = C.status(test);
+  eq('test out of a later unit', [st.units[2].state, st.next.unitIndex, st.units[2].lessons.every(l => !l.done)], ['done', 0, true]);
+  eq('test out credits the unit\'s benchmarks', C.UNITS[2].benchmarks.every(b => st.benchmarks[b].state === 'mastered' || st.benchmarks[b].lessons > st.benchmarks[b].done), true);
+  const all = {}; C.UNITS.forEach(u => { u.lessons.forEach(id => { all[id] = p(8); }); all[u.checkpointId] = p(12, 12); });
+  st = C.status(all);
+  eq('whole course finished', [st.finished, st.next, st.unitsDone, st.benchmarksMastered], [true, null, 12, 39]);
+  eq('grade gate', [C.appliesTo(4), C.appliesTo('4'), C.appliesTo(3), C.appliesTo(5)], [true, true, false, false]);
+} catch (e) { fail('math-course', 'could not run the course checks: ' + e.message); }
+
+// 2j. The Grade 4 "new every time" practice sets: build them repeatedly and re-verify every answer key.
+{
+  const { spawnSync } = require('child_process');
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'test-grade4.js'), '60'], { encoding: 'utf8' });
+  if (r.status !== 0) fail('grade4-sets', (r.stderr || r.stdout || 'test-grade4.js failed').trim());
+}
+
+// 2k. The FAST skills report (skill-report.js): story questions are sorted into skills, answers are tallied once per story
+//     (first quiz, first try), the three data sources combine, and the weakest skills with enough evidence come first.
+try {
+  const SR = require(path.join(pub, 'skill-report.js'));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('skill-report', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  // the classifier keeps sorting the common stems correctly
+  [['What is the CENTRAL IDEA of this passage?', 'central-idea'], ['What does the word "frantic" mean in this story?', 'context-clues'],
+   ['What is the THEME of this story?', 'theme'], ['What is the AUTHOR\'S PURPOSE in writing this passage?', 'author-perspective'],
+   ['Which detail best supports the claim that bees matter?', 'claim-evidence'], ['What does the simile "like a tired flower" tell you?', 'figurative'],
+   ['What can you infer about Maya from this passage?', 'inference'], ['According to the passage, where do manatees spend the winter?', 'details'],
+   ['What is Priya\'s MAIN CONFLICT in this story?', 'plot'], ['From whose point of view is this story told?', 'narrator']]
+    .forEach(([q, want]) => eq('classify: ' + q.slice(0, 40), SR.classify(q), want));
+  // every story carries one valid code per question (so a new story needs `npm run build:data`)
+  const META = vm.runInNewContext(read(path.join(pub, 'stories-meta.js')) + '\n;STORIES_META', {});
+  const byId = {}; STORIES.forEach(s => { byId[s.id] = s; });
+  META.forEach(m => {
+    const n = (byId[m.id].questions || []).length;
+    if (typeof m.qs !== 'string' || m.qs.length !== n || [...m.qs].some(ch => !SR.skillForCode(ch))) fail('skill-report', `${m.id}: stories-meta qs must have one valid skill code per question (run npm run build:data)`);
+  });
+  const dist = {}; STORIES.forEach(s => s.questions.forEach(q => { const k = SR.classify(q.question); dist[k] = (dist[k] || 0) + 1; }));
+  const totalQ = Object.values(dist).reduce((a, b) => a + b, 0);
+  if ((dist.details || 0) / totalQ > 0.7) fail('skill-report', `classifier is leaving ${Math.round(100 * dist.details / totalQ)}% of story questions as plain "details" (expected under 70%): a rule probably broke`);
+  if ((dist['context-clues'] || 0) < 150 || (dist['central-idea'] || 0) < 80) fail('skill-report', 'classifier lost its vocabulary / central-idea matches: ' + JSON.stringify(dist));
+
+  // tallies: only each story's first quiz counts, and only first-try right answers
+  const meta = [{ id: 's1', qs: 'cvt' }, { id: 's2', qs: 'cc' }];
+  const ans = (...x) => x.map(v => ({ correct: true, attempts: v }));
+  const prog = [
+    { storyId: 's1', answers: ans(1, 2, 1), completedAt: 200 },       // later retake: ignored
+    { storyId: 's1', answers: ans(2, 1, 1), completedAt: 100 },       // first quiz: c wrong first try, v right, t right
+    { storyId: 's2', answers: ans(1, 1), completedAt: 300 }, { storyId: 'gone', answers: ans(1), completedAt: 1 }];
+  eq('story tallies (first quiz, first try)', SR.storyTallies(prog, meta), { 'central-idea': { c: 2, t: 3 }, 'context-clues': { c: 1, t: 1 }, theme: { c: 1, t: 1 } });
+  eq('test tallies', SR.testTallies([{ k: { theme: [3, 5] } }, { k: { theme: [1, 5], plot: [2, 2] } }]), { theme: { c: 4, t: 10 }, plot: { c: 2, t: 2 } });
+  eq('levels', [SR.levelOf(1, 3), SR.levelOf(0, 0), SR.levelOf(9, 10), SR.levelOf(7, 10), SR.levelOf(4, 10)], ['few', 'none', 'strong', 'building', 'focus']);
+
+  // the report: combines the three sources, weakest (with enough evidence) first, thin data never flagged
+  const skills = [{ id: 'theme', title: 'Theme', emoji: '💡', cat: 'rp' }, { id: 'plot', title: 'Plot', emoji: '🎬', cat: 'rp' }, { id: 'poetry', title: 'Poetry', emoji: '🎵', cat: 'rp' }];
+  const R = SR.build({ skills, skillStats: { theme: { c: 2, t: 6 }, plot: { c: 9, t: 10 }, poetry: { c: 0, t: 2 } }, ptHistory: [{ k: { theme: [1, 4] } }], progress: prog, meta });
+  const th = R.rows.find(r => r.id === 'theme');
+  eq('theme combines rounds + tests + stories', [th.c, th.t, th.pct, th.level], [4, 11, 36, 'focus']);
+  eq('focus = weakest with enough evidence', R.focus.map(r => r.id), ['theme']);
+  { const R2 = SR.build({ skills, skillStats: { theme: { c: 2, t: 10 }, plot: { c: 7, t: 10 }, poetry: { c: 6, t: 10 } } });
+    eq('building skills only fill in when under 2 weak ones', R2.focus.map(r => r.id), ['theme', 'poetry', 'plot']);
+    const R3 = SR.build({ skills, skillStats: { theme: { c: 2, t: 10 }, plot: { c: 1, t: 10 }, poetry: { c: 6, t: 10 } } });
+    eq('two weak skills: building one left out', R3.focus.map(r => r.id), ['plot', 'theme']); }
+  eq('strong skill listed', R.strongest.map(r => r.id), ['plot']);
+  eq('thin data (2 answers) is not flagged', R.rows.find(r => r.id === 'poetry').level, 'few');
+  eq('extra categories present', R.rows.filter(r => r.extra).map(r => r.id), ['inference', 'details']);
+  eq('combinedStats', SR.combinedStats({ theme: { c: 2, t: 6 } }, [{ k: { theme: [1, 4] } }], prog, meta).theme, { c: 4, t: 11 });
+
+  // the skill-round picker ranks on the combined evidence, but "got it" still needs the rounds themselves
+  const mctx = { window: {} }; mctx.window.window = mctx.window;
+  vm.runInNewContext(read(path.join(pub, 'mission.js')), mctx, { filename: 'mission.js' });
+  const sk3 = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  eq('picker: rounds only (unchanged)', mctx.window.Mission.nextSkill(sk3, { a: { c: 2, t: 8 }, b: { c: 6, t: 8 }, c: { c: 7, t: 8 } }).id, 'a');
+  eq('picker: combined evidence overrides', mctx.window.Mission.nextSkill(sk3, { a: { c: 2, t: 8 }, b: { c: 6, t: 8 }, c: { c: 7, t: 8 } }, { a: { c: 12, t: 20 }, b: { c: 4, t: 20 }, c: { c: 9, t: 20 } }).id, 'b');
+} catch (e) { fail('skill-report', 'could not run the skill-report checks: ' + e.message); }
+
+// 2l. The Reading Course (reading-course.js): all 13 skills sit in exactly one phase, the phase order follows his FAST report,
+//     "up next" walks unit -> story practice -> phase check -> next phase, and the practice tests it names exist.
+try {
+  const sctx = { window: {} }; sctx.window = sctx; vm.createContext(sctx);
+  ['skills-data.js', 'skills-literary.js', 'skills-informational.js', 'skills-more.js', 'skills-poetry.js', 'skills-extra.js', 'skills-extra2.js'].forEach(f => vm.runInContext(read(path.join(pub, f)), sctx, { filename: f }));
+  const SKILLS_ = sctx.SKILLS;
+  const SRm = require(path.join(pub, 'skill-report.js')), RC = require(path.join(pub, 'reading-course.js')), PTm = require(path.join(pub, 'practice-tests.js'));
+  const META = vm.runInNewContext(read(path.join(pub, 'stories-meta.js')) + '\n;STORIES_META', {});
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('reading-course', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const inPhases = RC.PHASES.reduce((a, p) => a.concat(p.skills), []);
+  eq('every skill is in exactly one phase', inPhases.slice().sort(), SKILLS_.map(s => s.id).sort());
+  RC.PHASES.forEach(p => p.skills.forEach(id => { const sk = SKILLS_.find(x => x.id === id); if (!sk || sk.cat !== p.cat) fail('reading-course', `${id} is in phase ${p.id} but its skill category is ${sk && sk.cat}`); }));
+  [...RC.CHECK_TESTS, RC.FINAL_TEST].forEach(id => { if (!PTm.TESTS.some(t => t.id === id)) fail('reading-course', `phase check names practice test "${id}" which does not exist`); });
+
+  const base = { skills: SKILLS_, meta: META, grade: 4 };
+  eq('no FAST report: default order', RC.status(base).order, ['rgv', 'ri', 'rp']);
+  eq('Below in stories: that phase first', RC.status(Object.assign({}, base, { fastResults: { rp: 'below', ri: 'near', rgv: 'above' } })).order, ['rp', 'ri', 'rgv']);
+  eq('his FAST report (rgv/ri below, rp near)', RC.status(Object.assign({}, base, { fastResults: { rp: 'near', ri: 'below', rgv: 'below' } })).order, ['rgv', 'ri', 'rp']);
+  eq('a bad value is ignored', RC.status(Object.assign({}, base, { fastResults: { rp: 'zzz' } })).order, ['rgv', 'ri', 'rp']);
+
+  let st = RC.status(base);
+  eq('new child: first unit, rounds', [st.next.kind, st.next.action, st.next.skillId, st.next.unitNumber, st.unitsTotal, st.unitsDone], ['unit', 'rounds', 'context-clues', 1, 13, 0]);
+  const good = (id, t = 10, c = 9) => ({ [id]: { c, t } });
+  st = RC.status(Object.assign({}, base, { skillStats: good('context-clues') }));
+  eq('rounds done: story practice next', [st.next.action, st.next.skillId], ['story', 'context-clues']);
+  if (!st.next.picks.length || !/^read\.html\?story=/.test(st.next.href)) fail('reading-course', 'story practice step must point at an unread story: ' + JSON.stringify(st.next));
+  if (st.next.picks.some(id => META.find(m => m.id === id).book)) fail('reading-course', 'story practice must not pick chapter books');
+  eq('66% on rounds is not done', RC.status(Object.assign({}, base, { skillStats: good('context-clues', 9, 6) })).next.action, 'rounds');
+  eq('7 answers is not enough', RC.status(Object.assign({}, base, { skillStats: good('context-clues', 7, 7) })).next.action, 'rounds');
+  // a skill with no story questions is done on rounds alone (word-parts has none)
+  const noStory = RC.status(Object.assign({}, base, { skillStats: Object.assign(good('context-clues'), good('word-parts')) }));
+  eq('word-parts: no story step', RC.status(base).phases[0].units.find(u => u.skillId === 'word-parts').stories.applicable, false);
+  // finish everything in phase 1 -> its practice test -> phase 2
+  const allRounds = {}; SKILLS_.forEach(s => { allRounds[s.id] = { c: 9, t: 10 }; });
+  const storyQs = {}; // enough story-quiz answers: one fake story per skill code, answered first try
+  const fakeMeta = META.concat(SKILLS_.map(s => ({ id: 'x-' + s.id, qs: SRm.CODES[s.id].repeat(4), level: 'grade4', rg: 4 })));
+  const fakeProg = SKILLS_.map(s => ({ storyId: 'x-' + s.id, completedAt: 1, answers: [1, 1, 1, 1].map(a => ({ correct: true, attempts: a })) }));
+  const full = { skills: SKILLS_, meta: fakeMeta, grade: 4, skillStats: allRounds, progress: fakeProg };
+  st = RC.status(full);
+  eq('all units done: phase 1 check', [st.next.kind, st.next.testId, st.next.href], ['check', 'pt-1', 'practice-test.html?test=pt-1']);
+  st = RC.status(Object.assign({}, full, { ptHistory: [{ id: 'pt-1', pct: 55 }] }));
+  eq('after the check: phase 2 check (all units done already)', [st.next.kind, st.next.testId], ['check', 'pt-3']);
+  st = RC.status(Object.assign({}, full, { ptHistory: [{ id: 'pt-1', pct: 55 }, { id: 'pt-3', pct: 60 }, { id: 'pt-5', pct: 70 }] }));
+  eq('three checks: final test', [st.next.kind, st.next.testId, st.phases.every(p => p.done)], ['final', 'pt-7', true]);
+  st = RC.status(Object.assign({}, full, { ptHistory: [{ id: 'pt-1', pct: 55 }, { id: 'pt-3', pct: 60 }, { id: 'pt-5', pct: 70 }, { id: 'pt-7', pct: 80 }] }));
+  eq('finished', [st.finished, st.next, st.final.best], [true, null, 80]);
+  eq('story pool: every non-optional story skill has enough stories', RC.poolSizes(META)['plot'] >= RC.STORY_MIN_POOL, true);
+  // the daily mission follows the course: its skill task is the course's unit, and its story is the course's story pick
+  const mc2 = { window: {} }; mc2.window.window = mc2.window;
+  vm.runInNewContext(read(path.join(pub, 'mission.js')), mc2, { filename: 'mission.js' });
+  const msk = [{ id: 'a', emoji: 'A', title: 'A' }, { id: 'context-clues', emoji: 'C', title: 'Context Clues' }];
+  const mst = [{ id: 'near', title: 'Near', rg: 4, level: 'grade4' }, { id: 'pick', title: 'The Pick', rg: 4, level: 'grade4' }];
+  const base2 = { today: '2026-12-08', grade: 4, stories: mst, progress: [], stats: {}, skills: msk, rand: () => 0 };
+  let mm = mc2.window.Mission.build(Object.assign({}, base2, { course: { unitsTotal: 13, next: { kind: 'unit', action: 'rounds', skillId: 'context-clues', unitNumber: 1, title: 'Context Clues' } } }));
+  eq('mission skill = course unit', [mm.tasks[0].href, /Reading Course/.test(mm.tasks[0].sub)], ['skills-quiz.html?skill=context-clues', true]);
+  mm = mc2.window.Mission.build(Object.assign({}, base2, { course: { unitsTotal: 13, next: { kind: 'unit', action: 'story', skillId: 'context-clues', unitNumber: 1, title: 'Context Clues', picks: ['pick'] } } }));
+  eq('mission story = course pick', [mm.tasks.find(t => t.id === 'story').href, /Reading Course practice/.test(mm.tasks.find(t => t.id === 'story').sub)], ['read.html?story=pick', true]);
+  mm = mc2.window.Mission.build(Object.assign({}, base2, { course: { next: { kind: 'check', testId: 'pt-1' } } }));
+  eq('mission falls back when the course is at a check', /Reading Course/.test(mm.tasks[0].sub), false);
+} catch (e) { fail('reading-course', 'could not run the reading-course checks: ' + e.message); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));
