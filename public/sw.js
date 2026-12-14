@@ -1,8 +1,8 @@
-// FAST Track — Service Worker v47
+// FAST Track — Service Worker v48
 // HTML: network-first (always fresh after deploys)
 // JS/CSS/other assets: cache-first (fast loads)
 // Offline: core pages + stories/math data + Firebase SDK pre-cached
-const CACHE = 'fast-track-v47';
+const CACHE = 'fast-track-v48';
 const STATIC_ASSETS = [
   // Core data
   '/stories-meta.js',
@@ -76,6 +76,8 @@ const STATIC_ASSETS = [
   '/memory-match.html',
   '/vocab-bank.html',
   '/parent-portal.html',
+  '/parent.html',
+  '/admin-dashboard.html',
 ];
 
 self.addEventListener('install', e => {
