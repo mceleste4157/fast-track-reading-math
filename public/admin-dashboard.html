@@ -208,6 +208,7 @@
       <div class="stat-card orange"><div class="stat-val" id="s-math">—</div><div class="stat-label">Math Quizzes (all time)</div></div>
       <div class="stat-card red"><div class="stat-val" id="s-active">—</div><div class="stat-label">Active This Week</div></div>
       <div class="stat-card"><div class="stat-val" id="s-writing">—</div><div class="stat-label">Writing Responses</div></div>
+      <div class="stat-card"><div class="stat-val" id="s-ratings">—</div><div class="stat-label">Story Ratings</div></div>
     </div>
 
     <!-- Tabs -->
@@ -216,6 +217,7 @@
       <button class="tab" onclick="switchTab('activity')">📋 Activity Feed</button>
       <button class="tab" onclick="switchTab('writing')">✍️ Writing Responses</button>
       <button class="tab" onclick="switchTab('suggestions')">💡 Suggestions</button>
+      <button class="tab" onclick="switchTab('ratings')">👍 Story Ratings</button>
     </div>
 
     <!-- Students tab -->
@@ -275,6 +277,16 @@
         <button class="btn-refresh" id="sug-toggle" onclick="toggleArchived()">📦 Show Archived</button>
       </div>
       <div id="sug-feed"><div class="spinner"></div></div>
+    </div>
+
+    <!-- Ratings tab -->
+    <div class="tab-panel" id="panel-ratings">
+      <div class="bar">
+        <input class="search-input" id="ratings-search" placeholder="🔍 Filter by story title…" oninput="filterRatings()" />
+        <span class="count-badge" id="ratings-count">Loading…</span>
+        <button class="btn-refresh" onclick="loadRatings()">↻ Refresh</button>
+      </div>
+      <div id="ratings-feed"><div class="spinner"></div></div>
     </div>
 
   </div>
@@ -349,7 +361,7 @@
   // ── Tab switching ──────────────────────────────────────────────────────────
   function switchTab(name) {
     document.querySelectorAll('.tab').forEach((t,i) => {
-      const panels = ['students','activity','writing','suggestions'];
+      const panels = ['students','activity','writing','suggestions','ratings'];
       t.classList.toggle('active', panels[i] === name);
     });
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -362,6 +374,7 @@
     loadActivity();
     loadWriting();
     loadSuggestions();
+    loadRatings();
     loadOverviewStats();
   }
 
@@ -373,13 +386,15 @@
       db.collection('Progress').get(),
       db.collection('MathProgress').get(),
       db.collection('StudentStats').get(),
-      db.collection('WritingResponses').get()
-    ]).then(([sp, pp, prog, math, stats, wr]) => {
+      db.collection('WritingResponses').get(),
+      db.collection('StoryRatings').get()
+    ]).then(([sp, pp, prog, math, stats, wr, ratings]) => {
       document.getElementById('s-students').textContent = sp.size;
       document.getElementById('s-parents').textContent  = pp.size;
       document.getElementById('s-stories').textContent  = prog.size;
       document.getElementById('s-math').textContent     = math.size;
       document.getElementById('s-writing').textContent  = wr.size;
+      document.getElementById('s-ratings').textContent  = ratings.size;
       // Active this week = students with storiesThisWeek > 0
       let active = 0;
       stats.forEach(d => { if ((d.data().storiesThisWeek || 0) > 0 || (d.data().mathThisWeek || 0) > 0) active++; });
@@ -666,6 +681,55 @@
     showingArchived = !showingArchived;
     renderSuggestions();
   }
+
+  // ── Story ratings (thumbs up/down from results.html) ───────────────────────
+  let allRatings = [];
+
+  function loadRatings() {
+    document.getElementById('ratings-feed').innerHTML = '<div class="spinner"></div>';
+    db.collection('StoryRatings').get().then(snap => {
+      allRatings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderRatings();
+    }).catch(() => {
+      document.getElementById('ratings-feed').innerHTML = '<div class="empty">Could not load story ratings.</div>';
+    });
+  }
+
+  function renderRatings() {
+    const q = (document.getElementById('ratings-search').value || '').toLowerCase();
+    document.getElementById('ratings-count').textContent =
+      allRatings.length + ' rating' + (allRatings.length !== 1 ? 's' : '');
+
+    // Aggregate per story: how many thumbs up vs down
+    const byStory = {};
+    allRatings.forEach(r => {
+      const key = r.storyId || r.id;
+      if (!byStory[key]) byStory[key] = { title: r.storyTitle || key, up: 0, down: 0 };
+      if (r.rating > 0) byStory[key].up++; else byStory[key].down++;
+    });
+    const stories = Object.values(byStory)
+      .filter(s => s.title.toLowerCase().includes(q))
+      .map(s => ({ ...s, total: s.up + s.down, pctLiked: Math.round((s.up / (s.up + s.down || 1)) * 100) }));
+
+    if (stories.length === 0) {
+      document.getElementById('ratings-feed').innerHTML = '<div class="empty">No story ratings yet.</div>';
+      return;
+    }
+
+    const row = s => `<div class="writing-card">
+      <div class="writing-meta">${escHtml(s.title)} · 👍 ${s.up} · 👎 ${s.down} · ${s.pctLiked}% liked (${s.total} rating${s.total !== 1 ? 's' : ''})</div>
+    </div>`;
+
+    const mostLoved = stories.slice().sort((a, b) => (b.pctLiked - a.pctLiked) || (b.total - a.total)).slice(0, 10);
+    const needsLook  = stories.filter(s => s.down > 0).sort((a, b) => (a.pctLiked - b.pctLiked) || (b.total - a.total)).slice(0, 10);
+
+    document.getElementById('ratings-feed').innerHTML =
+      '<div style="font-weight:800;margin:4px 0 8px;">⭐ Most loved</div>' + mostLoved.map(row).join('') +
+      '<div style="font-weight:800;margin:18px 0 8px;">🔧 Could use a second look</div>' +
+      (needsLook.length ? needsLook.map(row).join('') : '<div class="empty">No stories with a thumbs-down yet.</div>');
+  }
+
+  function filterRatings() { renderRatings(); }
 
   function toggleSugArchive(id, currentlyArchived) {
     db.collection('Suggestions').doc(id).update({ archived: !currentlyArchived })
