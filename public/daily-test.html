@@ -84,6 +84,7 @@
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-functions-compat.js"></script>
   <script src="/__/firebase/init.js"></script>
   <script src="auth-guard.js"></script>
   <script>
@@ -100,7 +101,7 @@
       document.getElementById('nav-count').textContent = total ? Math.min(n + 1, total) + ' / ' + total : '';
     };
 
-    let stats = {}, S = null, storyIds = [];
+    let stats = {}, S = null, storyIds = [], aiGrading = false;   // aiGrading: the parent switched on AI checking of answers the app cannot place
     const asked = {};          // question keys already asked this visit (a retry draws new ones where it can)
     let attempt = 0;
 
@@ -112,6 +113,7 @@
     ]).then(([pdoc, sdoc, psnap]) => {
       if (pdoc && pdoc.exists) {
         const d = pdoc.data();
+        aiGrading = d.aiGrading === true;
         ['dailyReadMinutes', 'dailyTestMode', 'dailyTestPass', 'dailyTestQuestions'].forEach(k => { if (d[k] !== undefined) profile[k] = d[k]; });
         try { localStorage.setItem('readerProfile', JSON.stringify(profile)); } catch (e) {}
       }
@@ -216,10 +218,11 @@
     }
 
     // Keeps count of how well typed answers are understood (shown to the parent), plus the last 15 answers the app couldn't place.
-    function trackTyped(kind, q, text) {
+    function trackTyped(kind, q, text, viaAi) {
       try {
         const FV = firebase.firestore.FieldValue, t = { n: FV.increment(kind === 'fallback' ? 0 : 1) };
         if (kind !== 'fallback') t[kind] = FV.increment(1); else t.fallback = FV.increment(1);
+        if (viaAi) t.ai = FV.increment(1);   // judged by the AI (parent setting), not by the built-in grader
         const rec = { readerId: profile.readerId, typedStats: t };
         if (kind === 'unclear') {
           const list = (stats.typedSamples || []).concat([{ q: q.question.slice(0, 160), a: String(text || '').slice(0, 80), d: today }]).slice(-15);
@@ -233,14 +236,37 @@
       if (locked) return;
       const q = qs[qi], fb = document.getElementById('fb');
       const g = DailyGoal.gradeTyped(text, q.options, q.correctIndex);
-      trackTyped(g === 'correct' ? 'ok' : g === 'wrong' ? 'bad' : 'unclear', q, text);
-      if (g === 'unclear') {
-        fb.innerHTML = '<div class="feedback nudge">🤔 I couldn\'t tell what you meant. Try again with a few more words from the story, or tap Show choices.</div>'
-          + '<button class="linkish" id="show-choices">Show choices</button>';
-        document.getElementById('show-choices').addEventListener('click', () => { trackTyped('fallback', q); showChoices = true; fb.innerHTML = ''; drawAnswerArea(); });
+      // The built-in grader could not tell and the parent allows it: ask the AI (only this question, its choices and the typed words are sent).
+      // Any failure (offline, slow, limit reached) just continues with the normal "I couldn't tell" step below.
+      if (g === 'unclear' && aiGrading && navigator.onLine && String(text || '').trim().length >= 2) {
+        locked = true; fb.innerHTML = '<div class="feedback nudge">🤖 Checking your answer…</div>';
+        askAI(q, text).then(v => {
+          locked = false;
+          if (v === 'correct' || v === 'wrong') { trackTyped(v === 'correct' ? 'ok' : 'bad', q, text, true); finish(v === 'correct', null, text); }
+          else { trackTyped('unclear', q, text); notUnderstood(q); }
+        });
         return;
       }
+      trackTyped(g === 'correct' ? 'ok' : g === 'wrong' ? 'bad' : 'unclear', q, text);
+      if (g === 'unclear') { notUnderstood(q); return; }
       finish(g === 'correct', null, text);
+    }
+
+    function notUnderstood(q) {
+      const fb = document.getElementById('fb');
+      fb.innerHTML = '<div class="feedback nudge">🤔 I couldn\'t tell what you meant. Try again with a few more words from the story, or tap Show choices.</div>'
+        + '<button class="linkish" id="show-choices">Show choices</button>';
+      document.getElementById('show-choices').addEventListener('click', () => { trackTyped('fallback', q); showChoices = true; fb.innerHTML = ''; drawAnswerArea(); });
+    }
+
+    // -> 'correct' | 'wrong' | 'unclear' (never rejects; waits at most 9 seconds)
+    function askAI(q, text) {
+      try {
+        const call = firebase.functions().httpsCallable('gradeAnswer', { timeout: 9000 });
+        return call({ question: q.question, correct: q.options[q.correctIndex], wrong: q.options.filter((o, i) => i !== q.correctIndex), answer: String(text).slice(0, 200) })
+          .then(r => (r && r.data && ['correct', 'wrong'].indexOf(r.data.verdict) >= 0) ? r.data.verdict : 'unclear')
+          .catch(() => 'unclear');
+      } catch (e) { return Promise.resolve('unclear'); }
     }
 
     function finish(correct, pickedIdx, typedText) {

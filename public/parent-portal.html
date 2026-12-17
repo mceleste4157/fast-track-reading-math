@@ -514,6 +514,14 @@
             </select>
           </div>
           <div class="form-group">
+            <label for="f-ai-grading">AI helper for typed answers</label>
+            <select id="f-ai-grading" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+              <option value="off" selected>Off: only the app's built-in checker (recommended)</option>
+              <option value="on">On: ask an AI when the app can't tell what he meant</option>
+            </select>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;line-height:1.4;">Only used for typed Daily Check answers the built-in checker cannot place. That one question, its answer choices and what he typed are sent to Google's Gemini service through a small server function (no name or account details). It needs the server function to be set up first (see the project notes) and an internet connection; if it is not available the normal "Show choices" step is used.</div>
+          </div>
+          <div class="form-group">
             <label for="f-test-qs">Questions in the test</label>
             <select id="f-test-qs" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
               <option value="5">5 questions</option>
@@ -769,6 +777,7 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 17, 2026', label: 'Latest Update', items: [
+        { icon: '🤖', title: 'Optional AI helper for typed answers', text: 'In a child\'s Daily Goal settings there is now an "AI helper for typed answers" option. It is off by default and does nothing until the server part has been set up. When it is on, a typed Daily Check answer that the app\'s own checker cannot place is judged by Google\'s Gemini service, using only that question, its answer choices and what your child typed. If the helper is unavailable, the usual Show choices step is used. The full report shows how many answers the helper decided.' },
         { icon: '⚡', title: 'Quick setups for a child\'s settings', text: 'At the top of a child\'s settings there are now three one-tap setups: Unlock everything (no gates or limits, good for testing), Full catch-up program (reading goal and typed Daily Check, math time, and the Winter Break Plan all switched on) and Recommended settings (back to the suggested values). Each one fills in the form and shows exactly what it changed. Nothing is saved until you press Save, so you can adjust anything first or close the form to cancel.' },
         { icon: '⏱️', title: 'Weekly 1-minute reading check', text: 'Once a week, Fluency Practice (under Test Prep) now offers a one-minute check. Your child reads a new passage out loud for exactly one minute while you listen, taps the last word they reached, and you count the words they missed. It takes about 3 minutes and shows words correct per minute. The passage is new each week and is read cold, so the numbers can be compared week to week, and the Weekly check results are kept apart from regular practice (re-reading a passage makes it faster). You will see the latest result and the trend in the Test Prep section of the full report and as a line in the This week card.' },
         { icon: '🔁', title: 'New questions when a story is read again', text: 'The 40 nonfiction stories at your child\'s reading level now have a second set of 5 questions. The first time a story is read, the quiz asks the original questions; reading it again on another day asks the new ones, so a good score shows real understanding and not a remembered answer. A retry on the same day repeats the same questions so a mistake can be learned from. The new questions focus on the same skills as the Reading Course: word meaning from context, headings and text features, evidence, the author\'s purpose, and the central idea. Saved scores, Fix My Misses and the FAST Skills Report all follow the questions that were actually asked, and the skills report still counts only the first time each story was read.' },
@@ -1640,6 +1649,7 @@
       document.getElementById('f-test-mode').value    = child.dailyTestMode || 'off';
       document.getElementById('f-test-pass').value    = child.dailyTestPass || 80;
       document.getElementById('f-test-qs').value      = child.dailyTestQuestions || 10;
+      document.getElementById('f-ai-grading').value   = child.aiGrading === true ? 'on' : 'off';
       document.getElementById('f-math-mins').value    = child.dailyMathMinutes ?? 10;
       document.getElementById('f-help-videos').value  = child.videosEnabled === false ? 'off' : 'on';
       document.getElementById('f-easy-stories').value = child.easierStories === true ? 'on' : 'off';
@@ -1689,6 +1699,7 @@
       document.getElementById('f-math-unlock').value   = '0';
       document.getElementById('f-read-mins').value     = '0';
       document.getElementById('f-test-mode').value     = 'off';
+      document.getElementById('f-ai-grading').value    = 'off';
       document.getElementById('f-test-pass').value     = '80';
       document.getElementById('f-test-qs').value       = '10';
       document.getElementById('f-math-mins').value     = '10';
@@ -1735,6 +1746,7 @@
       const dailyTestMode     = document.getElementById('f-test-mode').value;
       const dailyTestPass     = parseInt(document.getElementById('f-test-pass').value) || 80;
       const dailyTestQuestions = parseInt(document.getElementById('f-test-qs').value) || 10;
+      const aiGrading = document.getElementById('f-ai-grading').value === 'on';
       const dailyMathMinutes  = parseInt(document.getElementById('f-math-mins').value);
       const videosEnabled     = document.getElementById('f-help-videos').value !== 'off';
       const easierStories     = document.getElementById('f-easy-stories').value === 'on';
@@ -1772,6 +1784,7 @@
           dailyTestMode:     dailyTestMode,
           dailyTestPass:     dailyTestPass,
           dailyTestQuestions: dailyTestQuestions,
+          aiGrading:         aiGrading,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,
@@ -1812,6 +1825,7 @@
           dailyTestMode:     dailyTestMode,
           dailyTestPass:     dailyTestPass,
           dailyTestQuestions: dailyTestQuestions,
+          aiGrading:         aiGrading,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,

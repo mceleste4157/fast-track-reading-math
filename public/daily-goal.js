@@ -172,7 +172,7 @@
   // and stats.typedSamples = the last few answers the app could not place ({ q, a, d }).
   function typedSummary(stats) {
     var t = (stats && stats.typedStats) || {}, n = t.n || 0, un = t.unclear || 0;
-    return { tries: n, unclear: un, unclearPct: n ? Math.round(un / n * 100) : null, fallback: t.fallback || 0, samples: (stats && stats.typedSamples) || [] };
+    return { tries: n, unclear: un, unclearPct: n ? Math.round(un / n * 100) : null, fallback: t.fallback || 0, ai: t.ai || 0, samples: (stats && stats.typedSamples) || [] };
   }
 
   window.DailyGoal = {

@@ -689,7 +689,7 @@
           const T = typeof DailyGoal !== 'undefined' ? DailyGoal.typedSummary(sd) : null;
           if (T && T.tries) {
             el.innerHTML += '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Typed answers in the Daily Check</div>'
-              + '<div style="font-size:0.88rem;line-height:1.6;">' + T.tries + ' typed tries so far. The app couldn\'t tell what was meant <b>' + T.unclear + '</b> times (' + T.unclearPct + '%), and your child tapped "Show choices" ' + T.fallback + ' times.</div>'
+              + '<div style="font-size:0.88rem;line-height:1.6;">' + T.tries + ' typed tries so far. The app couldn\'t tell what was meant <b>' + T.unclear + '</b> times (' + T.unclearPct + '%), and your child tapped "Show choices" ' + T.fallback + ' times.' + (T.ai ? ' The AI helper judged <b>' + T.ai + '</b> of the answers the app could not place.' : '') + '</div>'
               + (T.samples.length ? '<details style="margin-top:6px;font-size:0.85rem;"><summary style="cursor:pointer;font-weight:700;color:#7c3aed;">See the last ' + T.samples.length + ' answers it couldn\'t place</summary><ul style="margin:6px 0 0 20px;line-height:1.5;">'
                 + T.samples.slice().reverse().map(x => '<li>' + String(x.q).replace(/[<>&]/g, '') + ' <b>→ "' + String(x.a).replace(/[<>&]/g, '') + '"</b></li>').join('') + '</ul></details>' : '');
           }
