@@ -540,6 +540,13 @@ try {
   RC.PHASES.forEach(p => p.skills.forEach(id => { const sk = SKILLS_.find(x => x.id === id); if (!sk || sk.cat !== p.cat) fail('reading-course', `${id} is in phase ${p.id} but its skill category is ${sk && sk.cat}`); }));
   [...RC.CHECK_TESTS, RC.FINAL_TEST].forEach(id => { if (!PTm.TESTS.some(t => t.id === id)) fail('reading-course', `phase check names practice test "${id}" which does not exist`); });
 
+  // Nonfiction Power needs enough reading-level stories to practise each skill on (storyPicks only offers stories up to grade + 1.5).
+  // A phase whose skill has a thin pool makes "use it in stories" repeat the same few passages, so keep a floor under each one.
+  RC.PHASES.find(p => p.id === 'ri').skills.forEach(id => {
+    const n = RC.storyPicks(META, {}, id, 4, 999).length;
+    if (n < 15) fail('reading-course', `only ${n} unread stories at his reading level practise "${id}" (want 15+). Add nonfiction passages whose questions use that skill's stems (see SkillReport.RULES), then npm run build:data`);
+  });
+
   const base = { skills: SKILLS_, meta: META, grade: 4 };
   eq('no FAST report: default order', RC.status(base).order, ['rgv', 'ri', 'rp']);
   eq('Below in stories: that phase first', RC.status(Object.assign({}, base, { fastResults: { rp: 'below', ri: 'near', rgv: 'above' } })).order, ['rp', 'ri', 'rgv']);

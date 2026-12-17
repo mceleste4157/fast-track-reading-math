@@ -95,6 +95,9 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Phase ORDER comes from the parent: `StudentProfiles.fastResults = { rgv, ri, rp }` each `below|near|above` (portal: "Latest FAST reading report"; synced via login.html, index.html and reading-course.html). Below-the-Standard phases go first; default order is rgv, ri, rp.
 - `status({skills, skillStats, ptHistory, progress, meta, fastResults, grade})` returns phases/units/next. Used by reading-course.html (map), skills.html (course card), index.html + mission.js (`Mission.build({course})`: the mission's skill and story follow the course), parent.html ("Reading Course" section), prep.html (tile). `practice-test.html?test=pt-3` deep-links into a test.
   check.js section 2l covers it. No new collection, so no rules change.
+- Nonfiction Power needs a deep pool of reading-level stories: check.js 2l fails if fewer than 15 unread stories at his level (rg <= grade + 1.5) practise any of the four `ri` skills. To add passages for a skill, write the quiz questions with the stems in `SkillReport.RULES`
+  (text-features: "Which heading/section...", "text structure", "organized", timeline/sequence of; claim-evidence: "Which detail best supports...", "Which reason..."; author-perspective: "What does the author want/believe...", "Why does the author..."; central-idea: "main idea").
+  Keep the correct answer from being the longest option, put the correct answer in a mix of positions, bold each vocabulary word once in the text, aim for reading grade under 5.5 (the estimator treats bullet lines without periods as one long sentence), then `npm run build:data`.
 
 ## FAST skills report
 - `skill-report.js` (`SkillReport`, also `require`-able in Node) combines three data sources by reading skill: `StudentStats.skillStats` (Skills Coach rounds), `ptHistory[].k` (practice tests) and story-quiz answers

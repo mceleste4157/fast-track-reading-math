@@ -34583,6 +34583,1194 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
     "recap": "Jane saw David Greybeard make and use a tool, which changed what scientists believed. She also learned that chimpanzees show love, sadness, and personality. Her work made her famous, and in 1965 she earned a doctoral degree from Cambridge."
   },
 
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "recess-longer-opinion",
+    "title": "Why Our School Needs a Longer Recess",
+    "topic": "community",
+    "coverEmoji": "🛝",
+    "coverColor": "#ea580c",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 255,
+    "readTimeMin": 1,
+    "text": "**Opinion: Our School Needs a Longer Recess**\n\nRight now, students at our school get twenty minutes of recess each day. I believe that is not enough. Our principal should add fifteen more minutes to the schedule. Here are three reasons why.\n\n**Reason 1: Breaks help us focus.** Sitting still and thinking hard is tiring. After a long stretch of lessons, many students start to **fidget**, wiggling in their seats and staring out the window. Teachers who study how children learn say that short breaks give the brain a chance to rest. When we come back inside, we are ready to pay attention again.\n\n**Reason 2: Recess keeps us healthy.** Running, climbing, and playing tag are real exercise. Doctors say kids should move their bodies for about an hour every day. Many of us do not get that much after school because of homework and bad weather. Recess is the one time we are sure to be active.\n\n**Reason 3: Recess teaches us to get along.** On the playground, we make up rules, take turns, and fix problems without a grown-up deciding everything. These are **skills** that no worksheet can teach.\n\nSome people worry that more recess means less time to learn. However, a school in our county tried a longer recess for one **semester**. Teachers there reported that students worked more calmly and finished more of their assignments. Fifteen extra minutes of play may help us learn more, not less.\n\nFor all of these reasons, I **urge** our principal to give us a longer recess.",
+    "vocabulary": [
+      {
+        "word": "fidget",
+        "definition": "To move around in a restless way because you cannot sit still.",
+        "example": "He began to fidget during the long assembly."
+      },
+      {
+        "word": "skills",
+        "definition": "Things a person has learned how to do well.",
+        "example": "Reading and swimming are skills that take practice."
+      },
+      {
+        "word": "urge",
+        "definition": "To strongly encourage someone to do something.",
+        "example": "The coach will urge the team to keep trying."
+      },
+      {
+        "word": "semester",
+        "definition": "Half of a school year.",
+        "example": "Our class read six books this semester."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this opinion piece?",
+        "options": [
+          "Students should be given no homework so that they have more time to play outside after school.",
+          "Doctors say that children need to run and exercise much more than most of them do now.",
+          "Our school should have a longer recess because play helps students in several ways.",
+          "Teachers at our school are worried because many students cannot sit still in class."
+        ],
+        "correctIndex": 2,
+        "explanation": "Every paragraph supports the author's request for a longer recess, and the last line repeats it."
+      },
+      {
+        "question": "Which detail best supports the claim that recess helps students focus?",
+        "options": [
+          "Students at our school now get twenty minutes of recess each day.",
+          "Short breaks give the brain a chance to rest, so students can pay attention again.",
+          "Doctors say kids should move their bodies for about an hour every day.",
+          "Students make up rules and take turns on the playground."
+        ],
+        "correctIndex": 1,
+        "explanation": "Only this detail connects breaks to paying attention. The others support different reasons or just give facts."
+      },
+      {
+        "question": "What does the author want the principal to do?",
+        "options": [
+          "Add fifteen minutes to the recess schedule.",
+          "Take away homework on rainy days.",
+          "Build a new playground at the school.",
+          "Hire a teacher who studies how children learn."
+        ],
+        "correctIndex": 0,
+        "explanation": "The second sentence says the principal \"should add fifteen more minutes to the schedule.\""
+      },
+      {
+        "question": "How is this passage organized?",
+        "options": [
+          "The author tells events in the order they happened during one school day.",
+          "The author compares two schools and shows how they are different.",
+          "The author describes a problem that was caused by a long chain of events.",
+          "The author states an opinion and then gives three numbered reasons to support it."
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage opens with the opinion, and the bold headings \"Reason 1,\" \"Reason 2,\" and \"Reason 3\" organize the support."
+      },
+      {
+        "question": "What does the word \"fidget\" mean as used in the passage?",
+        "options": [
+          "to move around restlessly",
+          "to fall fast asleep",
+          "to read a book quietly",
+          "to raise a hand to ask a question"
+        ],
+        "correctIndex": 0,
+        "explanation": "The sentence explains it: students are \"wiggling in their seats and staring out the window.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "bike-helmet-smart-choice",
+    "title": "A Helmet Is a Smart Choice",
+    "topic": "community",
+    "coverEmoji": "🚲",
+    "coverColor": "#0284c7",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 260,
+    "readTimeMin": 1,
+    "text": "Every year, thousands of children are hurt in bike crashes. Many of those injuries would be much less serious if the riders wore helmets. That is why every kid who rides a bike, scooter, or skateboard should wear a helmet every single time.\n\n**What a helmet does.** A helmet has a hard outer shell and a layer of soft foam inside. In a fall, the foam is crushed instead of your head. This **cushions** the blow and spreads it out, so less force reaches your **skull** and brain. Doctors say a helmet can greatly lower the chance of a serious head injury.\n\n**Why some kids skip it.** Some riders say helmets are hot, itchy, or not cool. Others think, \"I am only going down the street.\" But crashes do not wait for a long trip. Many happen close to home, on driveways and sidewalks, when a wheel hits a crack or a rider **swerves** around a dog.\n\n**How to wear it right.** A helmet only works if it fits. It should sit level on your head and low on your forehead, about two fingers above your eyebrows. The side straps should make a \"V\" under your ears, and the chin strap should be **snug**. If you can fit more than one finger under the strap, tighten it.\n\n**The bottom line.** A helmet costs much less than a hospital visit, and it takes only seconds to put on. Your brain controls everything you think, say, and do, so it is worth protecting. Buckle up before you ride: every ride, every time.",
+    "vocabulary": [
+      {
+        "word": "cushions",
+        "definition": "Makes a hit or fall softer.",
+        "example": "A pillow cushions your head when you sleep."
+      },
+      {
+        "word": "skull",
+        "definition": "The hard bones of the head that protect the brain.",
+        "example": "Your skull is shaped like a bowl around your brain."
+      },
+      {
+        "word": "swerves",
+        "definition": "Turns suddenly to one side.",
+        "example": "The bike swerves to miss a puddle."
+      },
+      {
+        "word": "snug",
+        "definition": "Fitting closely, not loose.",
+        "example": "He wore a snug jacket to stay warm."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is this passage mostly about?",
+        "options": [
+          "how bike helmets are built from foam and plastic and sold in stores",
+          "why kids should wear a helmet and how to wear one correctly",
+          "the best places in a town to ride a bike safely",
+          "how doctors help children who have been hurt in crashes"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage argues for wearing helmets and then explains how to make one fit."
+      },
+      {
+        "question": "Which section of the passage explains how to make a helmet fit?",
+        "options": [
+          "\"What a helmet does\"",
+          "\"Why some kids skip it\"",
+          "\"The bottom line\"",
+          "\"How to wear it right\""
+        ],
+        "correctIndex": 3,
+        "explanation": "That section tells where the helmet should sit and how to adjust the straps."
+      },
+      {
+        "question": "Which detail best supports the author's claim that crashes can happen close to home?",
+        "options": [
+          "Many crashes happen on driveways and sidewalks when a wheel hits a crack.",
+          "A helmet has a hard outer shell with a layer of soft foam inside it.",
+          "Some riders say that helmets feel too hot and itchy to wear.",
+          "A helmet costs much less than a visit to the hospital after a crash."
+        ],
+        "correctIndex": 0,
+        "explanation": "Only this detail names places near home where crashes happen."
+      },
+      {
+        "question": "Why does the author include the section called \"The bottom line\"?",
+        "options": [
+          "to explain how a helmet is built and what it is made of",
+          "to tell an exciting story about one child's bike crash",
+          "to sum up the main point and tell readers what to do",
+          "to give directions for fixing a flat tire on a bike"
+        ],
+        "correctIndex": 2,
+        "explanation": "The last section pulls the argument together and ends with a call to action: \"Buckle up before you ride.\""
+      },
+      {
+        "question": "What does the word \"snug\" mean as used in the passage?",
+        "options": [
+          "bright and easy for drivers to see",
+          "fitting closely without being loose",
+          "made of soft foam inside a shell",
+          "so small that it cannot be worn"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text says if more than one finger fits under the strap, \"tighten it,\" so snug means close-fitting."
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "manatees-need-warm-water",
+    "title": "Manatees Need Warm Water",
+    "topic": "florida-nature",
+    "coverEmoji": "🌊",
+    "coverColor": "#0f766e",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 235,
+    "readTimeMin": 1,
+    "text": "Manatees are large, gentle sea animals that live in the warm waters of Florida. People sometimes call them \"sea cows\" because they **graze** on plants underwater. Manatees seem calm and slow, but every winter they face a big challenge: the cold.\n\n**Fast Facts**\n\n- Length: about 10 feet.\n- Weight: about 1,000 pounds.\n- Food: seagrass and other underwater plants.\n- Home: shallow rivers, bays, and coastal waters.\n\n**Why cold is dangerous.** Unlike many sea animals, they have very little body fat. Fat works like a warm blanket, so they cannot stay warm in cold water. When the water stays below about 68 degrees for many days, they can get sick.\n\n**Finding a warm place.** When winter comes, they swim to warm spots. Some travel up Florida's **springs**, where the water stays about 72 degrees all year. Others gather near the warm water that flows out of power plants. These places are called **refuges** because they give the animals shelter from danger.\n\n**How people help.** Scientists count them from airplanes each winter. Rangers mark **protected** areas where boats must go slowly. Speeding boats are one of the biggest dangers to them. When you visit a spring, you can help by watching quietly and never touching the animals.\n\nManatees may be slow, but with a little help from people, they can keep finding the warm water they need.",
+    "vocabulary": [
+      {
+        "word": "graze",
+        "definition": "To eat plants or grass slowly in one place.",
+        "example": "Cows graze in the field all morning."
+      },
+      {
+        "word": "springs",
+        "definition": "Places where water flows up from underground.",
+        "example": "We swam in the cool springs on a hot day."
+      },
+      {
+        "word": "refuges",
+        "definition": "Safe places that protect people or animals.",
+        "example": "Wildlife refuges protect birds and other animals."
+      },
+      {
+        "word": "protected",
+        "definition": "Kept safe from harm.",
+        "example": "The nest was protected from the rain."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Manatees are the largest and strongest animals that live in the ocean.",
+          "Power plants are the best and safest homes for any sea animal.",
+          "Boats are the only danger that manatees face in Florida waters.",
+          "Manatees need warm water in winter, and people can help them find it."
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage explains the danger of cold, where manatees go to stay warm, and how people help."
+      },
+      {
+        "question": "Which text feature does the author use to list quick facts about manatees?",
+        "options": [
+          "a bulleted list under the heading \"Fast Facts\"",
+          "a map that shows all of Florida's springs",
+          "a timeline showing the history of manatees",
+          "a diagram that labels a manatee's body parts"
+        ],
+        "correctIndex": 0,
+        "explanation": "The facts about length, weight, food, and home are shown as a list of bullets."
+      },
+      {
+        "question": "Under which heading would a reader learn why speeding boats are a problem for manatees?",
+        "options": [
+          "\"Fast Facts\"",
+          "\"Why cold is dangerous.\"",
+          "\"How people help.\"",
+          "\"Finding a warm place.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "The boat information is in the section about rangers marking protected areas."
+      },
+      {
+        "question": "Which detail best supports the idea that manatees get cold easily?",
+        "options": [
+          "Manatees graze on seagrass and other plants in shallow water.",
+          "Manatees have very little body fat, so they cannot stay warm.",
+          "Scientists count manatees from airplanes every single winter.",
+          "Manatees are about 10 feet long and weigh about 1,000 pounds."
+        ],
+        "correctIndex": 1,
+        "explanation": "Having little body fat explains why manatees cannot stay warm in cold water."
+      },
+      {
+        "question": "What does the author want readers to do when they visit a spring?",
+        "options": [
+          "count the manatees from an airplane",
+          "feed the manatees seagrass",
+          "swim close to the manatees to keep them warm",
+          "watch quietly and never touch the manatees"
+        ],
+        "correctIndex": 3,
+        "explanation": "The last paragraph of \"How people help\" says visitors can help \"by watching quietly and never touching the animals.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "hurricane-step-by-step",
+    "title": "A Hurricane, Step by Step",
+    "topic": "science",
+    "coverEmoji": "🌀",
+    "coverColor": "#475569",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 255,
+    "readTimeMin": 1,
+    "text": "A hurricane is a huge, spinning storm that forms over warm ocean water. Hurricanes bring strong wind, heavy rain, and high waves. Scientists have learned a lot about how these storms are born. A hurricane grows in steps.\n\n**Step by step: how a hurricane forms**\n\n1. The sun heats the ocean. When the water is warmer than about 80 degrees Fahrenheit, a lot of water **evaporates** and rises into the air as warm, wet **vapor**.\n2. The warm air rises and cools. High above the sea, the vapor turns into clouds and thunderstorms. As the air rises, more warm, wet air rushes in below to take its place.\n3. The clouds begin to spin. The turning of Earth makes the rising air twist into a giant circle.\n4. The storm grows. If the winds stay light at the top, the spinning storm keeps getting bigger and stronger. When its winds reach 39 miles per hour, it is called a tropical storm. At 74 miles per hour, it is a hurricane.\n\n**The eye of the storm.** In the center of a hurricane is a calm, clear area called the **eye**. The strongest winds blow in the ring of clouds around the eye.\n\n**Why hurricanes weaken.** A hurricane loses power when it moves over cool water or over land. Without warm water to feed it, the storm slowly falls apart.\n\n**Staying safe.** Forecasters use satellites and airplanes to **track** hurricanes. Because they can warn people days ahead, families have time to get ready or move to safety.",
+    "vocabulary": [
+      {
+        "word": "evaporates",
+        "definition": "Changes from a liquid into a gas, like water turning into vapor.",
+        "example": "Puddles evaporate when the sun comes out."
+      },
+      {
+        "word": "vapor",
+        "definition": "Water in the form of a gas.",
+        "example": "You can see water vapor rise from a hot cup of cocoa."
+      },
+      {
+        "word": "eye",
+        "definition": "The calm center of a hurricane.",
+        "example": "The sky was clear for a short time in the eye of the storm."
+      },
+      {
+        "word": "track",
+        "definition": "To follow the path of something.",
+        "example": "Scientists track storms on a map."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is this passage mainly about?",
+        "options": [
+          "how hurricanes form, grow, and weaken",
+          "why ocean water is warmer than land",
+          "how families can build a safe shelter",
+          "how many hurricanes happen each year"
+        ],
+        "correctIndex": 0,
+        "explanation": "The sections explain the steps of a hurricane's life from start to finish."
+      },
+      {
+        "question": "How is the section \"Step by step: how a hurricane forms\" organized?",
+        "options": [
+          "by comparing hurricanes to tropical storms",
+          "by listing the problems hurricanes cause",
+          "in numbered steps, from first to last",
+          "by telling one family's story"
+        ],
+        "correctIndex": 2,
+        "explanation": "The steps are numbered 1 through 4 in the order that they happen."
+      },
+      {
+        "question": "What is the correct sequence of events at the start of a hurricane?",
+        "options": [
+          "The clouds begin to spin, the ocean water evaporates, and then the air cools.",
+          "The eye forms, the wind slows down, and then the ocean water warms up.",
+          "The storm reaches land, the clouds form, and then the water evaporates.",
+          "Warm water evaporates, warm air rises and forms clouds, and then the clouds spin."
+        ],
+        "correctIndex": 3,
+        "explanation": "The numbered steps put heating and evaporation first, then rising air and clouds, then spinning."
+      },
+      {
+        "question": "Which detail best supports the idea that a hurricane needs warm water to survive?",
+        "options": [
+          "Forecasters use satellites and airplanes to track hurricanes.",
+          "A hurricane loses power when it moves over cool water or over land.",
+          "A calm, clear area called the eye is in the center.",
+          "A storm with winds of 39 miles per hour is a tropical storm."
+        ],
+        "correctIndex": 1,
+        "explanation": "If cooler water makes a hurricane weaken, the storm must need warm water to stay strong."
+      },
+      {
+        "question": "What does the word \"evaporates\" mean as used in the passage?",
+        "options": [
+          "freezes into solid ice",
+          "falls to earth as rain",
+          "turns from a liquid to a gas",
+          "moves slowly along the ground"
+        ],
+        "correctIndex": 2,
+        "explanation": "The sentence says the water \"rises into the air as warm, wet vapor.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "long-road-to-the-light-bulb",
+    "title": "The Long Road to the Light Bulb",
+    "topic": "history",
+    "coverEmoji": "💡",
+    "coverColor": "#ca8a04",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 249,
+    "readTimeMin": 1,
+    "text": "Today, we flip a switch and a room fills with light. But the electric light bulb was not invented in a single day, and it was not made by just one person. Many inventors worked on the idea for almost eighty years. Here is a **timeline** of some important moments.\n\n**Timeline of the Electric Light**\n\n- 1802: Humphry Davy, an English scientist, makes a bright light by sending electricity through a thin strip of metal. It glows, but it burns out fast.\n- 1840s: Inventors in several countries test glass bulbs with the air pumped out. Without air, a glowing wire lasts longer.\n- 1878: Joseph Swan, in England, builds a bulb with a thin carbon thread inside.\n- 1879: Thomas Edison, in the United States, tests many materials. His bulb with a carbon thread glows for about 13 hours, and his later bulbs last much longer.\n- 1880s: Cities begin to build **power stations** and wires, so homes can use electric light.\n\n**Why Edison is remembered.** Edison did not make the very first light bulb. His team made a bulb that lasted long enough to be useful and was cheap enough to sell. They also built the **system** of wires and generators that carried electricity to homes.\n\n**What we can learn.** The story of the light bulb shows that big inventions often happen **gradually**. Each inventor learned from those who came before. Failures were not the end of the road. They were clues about what to try next.",
+    "vocabulary": [
+      {
+        "word": "timeline",
+        "definition": "A list of events in the order they happened, with dates.",
+        "example": "Our timeline of the school year starts in August."
+      },
+      {
+        "word": "power stations",
+        "definition": "Places that make electricity for many buildings.",
+        "example": "Power stations send electricity through wires to homes."
+      },
+      {
+        "word": "system",
+        "definition": "Many parts that work together.",
+        "example": "The bus system carries students all over town."
+      },
+      {
+        "word": "gradually",
+        "definition": "Slowly, a little at a time.",
+        "example": "The sky gradually turned pink at sunset."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Thomas Edison invented the light bulb by himself in just one year.",
+          "The light bulb was built over many years by many different inventors.",
+          "Electric lights were first used in people's homes in the 1840s.",
+          "Glass bulbs work best when they are filled with plenty of air."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says many inventors worked for almost eighty years and each one learned from those before."
+      },
+      {
+        "question": "Which text feature helps the reader see the order in which events happened?",
+        "options": [
+          "the bold word \"gradually\"",
+          "a picture of a bulb",
+          "the timeline with dates",
+          "a table of contents"
+        ],
+        "correctIndex": 2,
+        "explanation": "A timeline lists events by date, from earliest to latest."
+      },
+      {
+        "question": "According to the timeline, which event happened first?",
+        "options": [
+          "Davy made a bright light with electricity.",
+          "Swan built a bulb with a carbon thread.",
+          "Edison tested a bulb that glowed for about 13 hours.",
+          "Cities began building power stations."
+        ],
+        "correctIndex": 0,
+        "explanation": "The timeline begins in 1802 with Humphry Davy."
+      },
+      {
+        "question": "Which detail best supports the idea that the light bulb was invented gradually?",
+        "options": [
+          "Edison's team built a system of wires and generators for homes.",
+          "Cities began building power stations during the 1880s.",
+          "Joseph Swan was an inventor who lived in England.",
+          "Many inventors worked on the idea for almost eighty years."
+        ],
+        "correctIndex": 3,
+        "explanation": "Almost eighty years of work by many people shows a slow, step-by-step process."
+      },
+      {
+        "question": "Why does the author include the section \"What we can learn\"?",
+        "options": [
+          "to list more dates for the timeline",
+          "to share a lesson about how inventions are made",
+          "to give directions for making a bulb",
+          "to prove that Edison was the first inventor"
+        ],
+        "correctIndex": 1,
+        "explanation": "The section turns the facts into a lesson: inventors learn from each other, and failures give clues."
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "coral-reefs-in-trouble",
+    "title": "Coral Reefs in Trouble",
+    "topic": "environment",
+    "coverEmoji": "🪸",
+    "coverColor": "#be185d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 259,
+    "readTimeMin": 1,
+    "text": "Coral reefs look like colorful underwater gardens, but they are made of animals. Each tiny animal, called a **polyp**, builds a hard skeleton around its soft body. Over many years, millions of polyps build reefs that can be thousands of years old. Florida has the only living coral barrier reef on the mainland of the United States.\n\n**Why reefs matter.** Reefs cover less than one percent of the ocean floor. Yet about one quarter of all ocean animals depend on them at some point in their lives. Reefs give fish places to hide and raise their young. They also protect shorelines by slowing waves during storms, and they bring visitors who snorkel and dive.\n\n**The problem.** Reefs are in trouble. When ocean water gets too warm, corals push out the tiny **algae** that live inside them. The algae give corals food and color, so without them the coral turns white. This is called **bleaching**. A bleached coral is not dead, but it is weak. It may die if the water stays warm. Pollution, trash, and careless boats also damage reefs.\n\n**What is being done.** Scientists grow baby corals in tanks called nurseries and then attach them to damaged reefs. Laws **protect** reefs from anchors and from people who break off coral. Visitors can help by using sunscreen that is labeled safe for reefs and by never touching coral.\n\nThe fight to save coral reefs is not over, but every small act helps. If people keep working together, the colorful gardens beneath the waves may be here for many more years.",
+    "vocabulary": [
+      {
+        "word": "polyp",
+        "definition": "A tiny coral animal with a soft body.",
+        "example": "Each polyp is smaller than a pea."
+      },
+      {
+        "word": "bleaching",
+        "definition": "When coral loses its color and turns white.",
+        "example": "Warm water can cause coral bleaching."
+      },
+      {
+        "word": "algae",
+        "definition": "Tiny plant-like living things that grow in water.",
+        "example": "Green algae made the pond water look murky."
+      },
+      {
+        "word": "protect",
+        "definition": "To keep safe from harm.",
+        "example": "A fence will protect the garden from rabbits."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "Coral reefs are the only place in the ocean where fish can live.",
+          "Florida has more coral reefs than any other place in the whole world.",
+          "Snorkeling and diving are the best ways for people to help coral reefs.",
+          "Coral reefs are important but in danger, so people are protecting them."
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage explains why reefs matter, what threatens them, and how people are helping."
+      },
+      {
+        "question": "Which heading tells the reader where to find the ways people are helping coral?",
+        "options": [
+          "\"Why reefs matter.\"",
+          "\"What is being done.\"",
+          "\"The problem.\"",
+          "\"Coral reefs in trouble\""
+        ],
+        "correctIndex": 1,
+        "explanation": "The section \"What is being done\" describes nurseries, laws, and ways visitors can help."
+      },
+      {
+        "question": "Which evidence from the passage best shows that coral reefs matter to ocean life?",
+        "options": [
+          "Each tiny polyp builds a hard skeleton around its soft body.",
+          "Florida has the only living coral barrier reef in the continental United States.",
+          "About one quarter of all ocean animals depend on reefs.",
+          "Bleached coral turns white when the water gets too warm."
+        ],
+        "correctIndex": 2,
+        "explanation": "The fact about one quarter of ocean animals shows how many creatures need reefs."
+      },
+      {
+        "question": "How does the author feel about the future of coral reefs?",
+        "options": [
+          "hopeful, because people are working together to protect them",
+          "certain that all coral will soon disappear",
+          "unconcerned, because corals can repair themselves",
+          "angry at scientists for growing corals in tanks"
+        ],
+        "correctIndex": 0,
+        "explanation": "The ending says the fight is not over but that reefs \"may be here for many more years\" if people keep working together."
+      },
+      {
+        "question": "What does the word \"bleaching\" mean as used in the passage?",
+        "options": [
+          "when coral grows very quickly in warm water",
+          "when too many fish begin eating the coral",
+          "when coral is cleaned by divers with sunscreen",
+          "when coral loses its color and turns white"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says the coral \"turns white\" when it pushes out the algae."
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "solar-or-wind-power",
+    "title": "Two Ways to Make Clean Electricity",
+    "topic": "science",
+    "coverEmoji": "☀️",
+    "coverColor": "#d97706",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 289,
+    "readTimeMin": 1,
+    "text": "Most of the electricity we use comes from burning fuels like coal and natural gas. Burning them makes smoke and gases that can harm the air. Because of this, many communities are turning to **renewable** energy, which comes from sources that do not run out. Two popular choices are solar power and wind power. How are they alike, and how are they different?\n\n**How they are alike.** Both solar and wind power come from nature, and both are free to use once the equipment is built. Neither one burns fuel, so neither one puts smoke into the air. Both can power homes, schools, and whole cities.\n\n**How solar power works.** Solar panels are flat sheets made of special materials that capture sunlight and turn it into electricity. Panels can sit on rooftops, in fields, or even float on lakes. They work best in sunny places, like Florida, and they make no electricity at night.\n\n**How wind power works.** A wind **turbine** looks like a giant fan on a tall tower. When wind spins the blades, a **generator** inside makes electricity. Turbines work best where the wind blows hard and steady, such as open plains and the coast. They stop spinning when the air is calm.\n\n**How they are different.** Solar power needs sunshine, while wind power needs moving air. Panels are quiet and fit on a roof. Turbines are very tall, can be heard from nearby, and need much more land or open water.\n\n**Looking ahead.** The sun does not always shine and the wind does not always blow, so many places use both. Batteries can **store** extra electricity for times when neither is working. Together, these sources can help people burn less fuel and keep the air cleaner.",
+    "vocabulary": [
+      {
+        "word": "renewable",
+        "definition": "Able to be used again and again without running out.",
+        "example": "Sunlight is a renewable source of energy."
+      },
+      {
+        "word": "turbine",
+        "definition": "A machine with blades that spin to make power.",
+        "example": "The turbine turned slowly in the breeze."
+      },
+      {
+        "word": "generator",
+        "definition": "A machine that makes electricity.",
+        "example": "A generator kept the lights on during the storm."
+      },
+      {
+        "word": "store",
+        "definition": "To keep something to use later.",
+        "example": "Squirrels store acorns for the winter."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Wind power is a better choice than solar power in every place.",
+          "Burning coal and natural gas is the cheapest way to make electricity.",
+          "Solar power and wind power are two clean ways to make electricity.",
+          "Batteries are the most important invention in the history of energy."
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage explains how solar and wind power are alike and different, and why people use both."
+      },
+      {
+        "question": "What is the text structure of this passage?",
+        "options": [
+          "compare and contrast",
+          "cause and effect",
+          "a sequence of steps",
+          "problem and solution"
+        ],
+        "correctIndex": 0,
+        "explanation": "The sections \"How they are alike\" and \"How they are different\" show the writer is comparing two things."
+      },
+      {
+        "question": "Which sentence best shows a difference between solar panels and wind turbines?",
+        "options": [
+          "Both solar power and wind power come from sources found in nature.",
+          "Neither solar nor wind power burns fuel, so neither makes smoke.",
+          "Both can be used to power homes, schools, and whole cities.",
+          "Panels fit on a roof, but turbines are tall and need more space."
+        ],
+        "correctIndex": 3,
+        "explanation": "Only this sentence points out a difference. The others describe how the two are alike."
+      },
+      {
+        "question": "Which detail best shows that solar and wind power are not always dependable on their own?",
+        "options": [
+          "Solar panels can be placed on roofs and even float on lakes.",
+          "The sun does not always shine and the wind does not always blow.",
+          "A generator inside a turbine makes electricity when the blades spin.",
+          "Burning coal and natural gas makes smoke and harmful gases."
+        ],
+        "correctIndex": 1,
+        "explanation": "If sunshine and wind are sometimes missing, neither source can work every hour of the day."
+      },
+      {
+        "question": "Why does the author mention batteries near the end of the passage?",
+        "options": [
+          "to show a way to have power when the sun and wind are not working",
+          "to prove that solar panels are a better choice than wind turbines",
+          "to warn readers that batteries are harmful to the air and land",
+          "to explain how a generator inside a turbine makes power"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says batteries \"can store extra electricity for times when neither is working.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "school-garden-letter",
+    "title": "A Letter About a School Garden",
+    "topic": "community",
+    "coverEmoji": "🥕",
+    "coverColor": "#16a34a",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 251,
+    "readTimeMin": 1,
+    "text": "**A Letter to the School Board**\n\nDear Members of the School Board,\n\nI am a fourth grader, and I think our school should have a **garden**. Behind our cafeteria is a big, empty patch of grass. It would be the perfect place to grow vegetables, herbs, and flowers. Here is why a garden would be a good use of that space.\n\nFirst, a garden is a living classroom. Students could measure how tall seedlings grow, count petals, and keep a weather chart. We would learn math and science by doing, not just by reading. When I grew a bean plant in a cup last year, I understood how seeds sprout better than I ever did from a page in a book.\n\nSecond, a garden helps us try new foods. Many kids say they do not like vegetables. But when we grow carrots or tomatoes ourselves, we feel proud of them, and we are more willing to taste them. Some of the vegetables could even be served in our cafeteria.\n\nThird, a garden teaches **responsibility**. Plants need water and care every week. Each class could take a turn, and we would learn that other living things depend on us.\n\nI know a garden takes time and money. However, local stores and families often **donate** seeds, soil, and tools. A few **volunteers** could help with weeding over the summer.\n\nPlease vote yes on a school garden. It is a small place that could help us grow big ideas.\n\nSincerely,\nMaya Ortiz, Grade 4",
+    "vocabulary": [
+      {
+        "word": "garden",
+        "definition": "A piece of ground where people grow plants.",
+        "example": "We planted beans in the garden."
+      },
+      {
+        "word": "responsibility",
+        "definition": "A job or duty that you are expected to take care of.",
+        "example": "Feeding the class fish is my responsibility."
+      },
+      {
+        "word": "donate",
+        "definition": "To give something to help others.",
+        "example": "The store will donate paint for the project."
+      },
+      {
+        "word": "volunteers",
+        "definition": "People who choose to help without being paid.",
+        "example": "Volunteers cleaned up the park on Saturday."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this letter?",
+        "options": [
+          "The cafeteria should serve more fresh vegetables to students every day.",
+          "A school garden would help students learn, try new foods, and be responsible.",
+          "Students need more time to learn about plants and animals in science.",
+          "The school board should spend more money on new tools for the teachers."
+        ],
+        "correctIndex": 1,
+        "explanation": "The letter asks for a garden and gives three reasons: learning, new foods, and responsibility."
+      },
+      {
+        "question": "How is this letter organized?",
+        "options": [
+          "The writer gives an opinion, supports it with three reasons, and ends with a request.",
+          "The writer tells the events of a school week in the order they happened.",
+          "The writer compares a school garden to a playground, point by point.",
+          "The writer lists the steps to follow to plant a seed in a garden."
+        ],
+        "correctIndex": 0,
+        "explanation": "Order words like \"First,\" \"Second,\" and \"Third\" signal the reasons, and the last paragraph asks the board to vote yes."
+      },
+      {
+        "question": "Which detail best supports the claim that a garden could be a \"living classroom\"?",
+        "options": [
+          "The big empty patch of grass is behind the school cafeteria.",
+          "Local stores and families often donate seeds, soil, and tools.",
+          "Each class could take a turn watering the plants every week.",
+          "Students could measure seedlings, count petals, and keep a weather chart."
+        ],
+        "correctIndex": 3,
+        "explanation": "Measuring and counting are examples of learning math and science inside the garden."
+      },
+      {
+        "question": "Which reason does the author give for why kids might try new foods?",
+        "options": [
+          "Vegetables from a garden are always sweeter than store vegetables.",
+          "The cafeteria will stop serving any other foods once the garden grows.",
+          "Kids feel proud of what they grow, so they are more willing to taste it.",
+          "Students will be paid a small amount for each vegetable they pick."
+        ],
+        "correctIndex": 2,
+        "explanation": "The writer says kids feel proud of the carrots or tomatoes they grow and are \"more willing to taste them.\""
+      },
+      {
+        "question": "What does the author believe about the cost of a garden?",
+        "options": [
+          "It is much too expensive, and schools should not even try one.",
+          "It will cost nothing at all because plants grow on their own.",
+          "It should be paid for by the students with their own money.",
+          "It can be handled because stores and families often donate supplies."
+        ],
+        "correctIndex": 3,
+        "explanation": "The author admits a garden takes money but says stores and families \"often donate seeds, soil, and tools.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "florida-panther-comeback",
+    "title": "The Florida Panther Comes Back",
+    "topic": "florida-nature",
+    "coverEmoji": "🐆",
+    "coverColor": "#92400e",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 230,
+    "readTimeMin": 1,
+    "text": "The Florida panther is one of the rarest big cats in North America. It has **tawny** brown fur, a long tail, and powerful legs. Panthers once **roamed** across much of the southeastern United States. Today, they live mostly in the forests and swamps of southern Florida.\n\n**A big drop.** People cleared forests to build farms and towns, so the cats lost their homes and the deer and hogs they hunt. Some panthers were also hurt by hunters, and later by cars on busy roads. By the early 1990s, scientists believed fewer than 30 adult panthers were left.\n\n**A new plan.** Scientists and wildlife officers began a rescue plan. They protected thousands of acres of land. They built special tunnels under highways so panthers could cross safely. They also brought in a few panthers from Texas. Because the Florida panthers lived in such a small group, many were related and had health problems. The new panthers added healthy **genes**, which helped the next kittens grow up stronger.\n\n**Good news.** Today, wildlife experts think there are about 120 to 230 adult panthers, many more than in the early 1990s. That is still a small number, but it shows the plan has worked.\n\n**What remains hard.** Panthers still need large areas of land, and Florida's population keeps growing. Cars remain the leading danger. Drivers can help by slowing down in marked panther **zones**.",
+    "vocabulary": [
+      {
+        "word": "roamed",
+        "definition": "Traveled freely over a large area.",
+        "example": "Herds of deer roamed across the meadow."
+      },
+      {
+        "word": "tawny",
+        "definition": "A light brown color, like a lion.",
+        "example": "The tawny cat blended into the dry grass."
+      },
+      {
+        "word": "genes",
+        "definition": "Tiny instructions inside living things that help decide how they grow.",
+        "example": "Genes help decide the color of your eyes."
+      },
+      {
+        "word": "zones",
+        "definition": "Areas set apart for a special purpose.",
+        "example": "Drivers must slow down in school zones."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "Florida panthers nearly disappeared, but rescue efforts helped them recover.",
+          "Florida panthers are the largest and fastest cats in the entire world.",
+          "Panthers are no longer in danger because cars have become safer.",
+          "Texas has many more wild panthers than the state of Florida has."
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage describes the drop in panthers, the plan that helped, and the problems that remain."
+      },
+      {
+        "question": "Which text structure does the author mainly use?",
+        "options": [
+          "compare and contrast",
+          "a sequence of steps",
+          "description of one day in a panther's life",
+          "problem and solution"
+        ],
+        "correctIndex": 3,
+        "explanation": "The author explains why panthers were disappearing and then describes what people did to help."
+      },
+      {
+        "question": "Which detail best supports the idea that the rescue plan helped?",
+        "options": [
+          "Panthers have tawny brown fur, long tails, and powerful back legs.",
+          "Experts think there are now 120 to 230 adult panthers, up from fewer than 30.",
+          "People cleared many forests to build farms, roads, and towns.",
+          "Drivers can help by slowing down in marked panther zones."
+        ],
+        "correctIndex": 1,
+        "explanation": "An increase from fewer than 30 panthers to more than 100 shows the plan worked."
+      },
+      {
+        "question": "Why does the author mention the tunnels under highways?",
+        "options": [
+          "to explain why panthers enjoy living in dark, quiet places",
+          "to show that panthers are very afraid of cars and trucks",
+          "to give an example of a way people helped panthers stay safe",
+          "to prove that panthers cannot swim across deep rivers"
+        ],
+        "correctIndex": 2,
+        "explanation": "The tunnels let panthers cross roads safely, which is one part of the rescue plan."
+      },
+      {
+        "question": "What does the word \"roamed\" mean as used in the passage?",
+        "options": [
+          "rested in a quiet, safe place",
+          "traveled freely over a large area",
+          "hid from larger, stronger animals",
+          "built their homes high in trees"
+        ],
+        "correctIndex": 1,
+        "explanation": "The sentence says panthers once roamed \"across much of the southeastern United States,\" which means they traveled widely."
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "how-recycling-works",
+    "title": "From Bin to New Bottle: How Recycling Works",
+    "topic": "environment",
+    "coverEmoji": "♻️",
+    "coverColor": "#15803d",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 235,
+    "readTimeMin": 1,
+    "text": "When you toss a plastic bottle into a recycling bin, where does it go? It does not just disappear. It begins a trip that can turn it into something new. **Recycling** means collecting used materials and making them into new products. It saves natural resources and keeps trash out of **landfills**, the huge places where garbage is buried.\n\n**The recycling journey**\n\n1. Collection. Trucks pick up the recycling from homes, schools, and businesses.\n2. Sorting. At a recycling center, machines and workers separate paper, metal, glass, and plastic. Magnets pull out steel cans.\n3. Cleaning. The sorted materials are washed or shredded to remove labels, food, and dirt.\n4. Melting and remaking. Plastic is melted into tiny pellets, paper is mixed with water to make pulp, and metal and glass are melted.\n5. Making new products. The recycled material is made into new items such as bottles, cans, cardboard boxes, and even fleece jackets.\n\n**Why sorting matters.** If a greasy pizza box or a bag of food scraps goes into the bin, it can **spoil** a whole batch of paper. Rinse containers and keep food out of the recycling.\n\n**Reduce and reuse first.** Recycling is helpful, but the best choice is to make less trash in the first place. Many people follow three words: reduce, **reuse**, recycle. Using a lunch container or a water bottle again and again is even better than recycling it once.",
+    "vocabulary": [
+      {
+        "word": "recycling",
+        "definition": "Collecting used things and making them into new products.",
+        "example": "Our town has a recycling program for cans and paper."
+      },
+      {
+        "word": "landfills",
+        "definition": "Large places where trash is buried.",
+        "example": "Landfills fill up when we throw away too much."
+      },
+      {
+        "word": "spoil",
+        "definition": "To ruin or make something unusable.",
+        "example": "Rain can spoil a picnic."
+      },
+      {
+        "word": "reuse",
+        "definition": "To use something again.",
+        "example": "We reuse jars to store buttons."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Plastic bottles are the only kind of thing that can be recycled in a center.",
+          "Landfills are being closed down in every part of the country now.",
+          "Recycling turns used things into new products, but making less trash is best.",
+          "Recycling trucks pick up the trash from homes every single day."
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage explains the steps of recycling and ends by saying to reduce and reuse first."
+      },
+      {
+        "question": "Which text feature shows the order of the steps in the recycling journey?",
+        "options": [
+          "a map of recycling centers",
+          "a chart of how much trash each person makes",
+          "a glossary of recycling words",
+          "a numbered list"
+        ],
+        "correctIndex": 3,
+        "explanation": "The five steps are numbered 1 to 5 in the order they happen."
+      },
+      {
+        "question": "What is the correct sequence of events after the trucks collect the recycling?",
+        "options": [
+          "sorting, cleaning, melting and remaking, and then making new products",
+          "cleaning, sorting, making new products, and then melting",
+          "melting, sorting, cleaning, and then collecting",
+          "making new products, sorting, cleaning, and then melting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Steps 2 through 5 are sorting, cleaning, melting and remaking, and making new products."
+      },
+      {
+        "question": "Which detail best supports the claim that sorting matters?",
+        "options": [
+          "Trucks pick up recycling from homes, schools, and businesses.",
+          "A greasy pizza box or food scraps can spoil a whole batch of paper.",
+          "Recycled material can be made into fleece jackets.",
+          "Landfills are places where garbage is buried."
+        ],
+        "correctIndex": 1,
+        "explanation": "This detail shows what can go wrong when materials are not sorted properly."
+      },
+      {
+        "question": "What does the author believe is the best choice for taking care of the environment?",
+        "options": [
+          "throwing everything into the recycling bin",
+          "burying more trash in landfills",
+          "making less trash by reducing and reusing",
+          "buying a new bottle each day"
+        ],
+        "correctIndex": 2,
+        "explanation": "The author says \"the best choice is to make less trash in the first place.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "walk-to-school-two-views",
+    "title": "Should Students Walk to School?",
+    "topic": "community",
+    "coverEmoji": "🚶",
+    "coverColor": "#7c3aed",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 252,
+    "readTimeMin": 1,
+    "text": "Every morning, millions of children get to school in different ways. Some ride a bus, some arrive in a car, and some walk or bike. People often disagree about which way is best. Let us look at two **points of view**.\n\n**The case for walking.** People who like walking say it is good exercise. A ten-minute walk each way adds up to twenty minutes of movement every day, which helps the body and can wake up the brain. Walking also cuts down on traffic jams around the school and means fewer cars making **exhaust**. Walking with friends is a nice way to talk and start the day.\n\n**The case against walking.** Others worry about safety. Not every neighborhood has sidewalks or safe **crosswalks**, and busy roads can be dangerous for children walking alone. Families who live far from school may not be able to walk at all, since a long walk could take an hour. Heavy rain, which is common in Florida summers, can also make walking hard.\n\n**A middle path.** Some schools try a \"walking school bus.\" An adult leads a group of kids along a safe **route** and picks up more walkers at each stop. Other schools set up drop-off spots a few blocks away so students can walk the last part together.\n\n**What do you think?** The best choice may depend on how far you live, how safe your route is, and what your family needs. The important thing is to look at all the facts before you decide.",
+    "vocabulary": [
+      {
+        "word": "points of view",
+        "definition": "Ways of thinking about something.",
+        "example": "The two friends had different points of view about the game."
+      },
+      {
+        "word": "exhaust",
+        "definition": "The smoky gas that comes out of a car engine.",
+        "example": "Exhaust from the trucks made the air smell bad."
+      },
+      {
+        "word": "crosswalks",
+        "definition": "Marked places where people can safely cross a street.",
+        "example": "We wait at the crosswalks for the light to change."
+      },
+      {
+        "word": "route",
+        "definition": "The path you take to get somewhere.",
+        "example": "Our route to the library goes past the park."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is this passage mainly about?",
+        "options": [
+          "how city workers build a new crosswalk in front of a school",
+          "why school buses are a better choice than cars for most families",
+          "how far away from school most students in the country live",
+          "different opinions about walking to school and ways to make walking safer"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage presents reasons for and against walking and then describes some middle choices."
+      },
+      {
+        "question": "What is the author's attitude toward walking to school?",
+        "options": [
+          "sure that everyone should walk to school every day",
+          "worried that walking to school is always too dangerous",
+          "fair and balanced, showing both sides and letting the reader decide",
+          "angry that school buses are not used more often"
+        ],
+        "correctIndex": 2,
+        "explanation": "The author gives reasons for and against and ends with \"look at all the facts before you decide,\" so no side is chosen."
+      },
+      {
+        "question": "Which heading would tell a reader where to find a way to make walking safer?",
+        "options": [
+          "\"The case for walking.\"",
+          "\"A middle path.\"",
+          "\"The case against walking.\"",
+          "\"What do you think?\""
+        ],
+        "correctIndex": 1,
+        "explanation": "The walking school bus and drop-off spots are described in \"A middle path.\""
+      },
+      {
+        "question": "Which detail best supports the claim that walking may be unsafe in some places?",
+        "options": [
+          "Not every neighborhood has sidewalks or safe crosswalks.",
+          "Walking with friends is a nice way to start the day.",
+          "A ten-minute walk adds up to twenty minutes of movement.",
+          "Some schools have drop-off spots a few blocks away."
+        ],
+        "correctIndex": 0,
+        "explanation": "Missing sidewalks and crosswalks are a safety problem."
+      },
+      {
+        "question": "What does the phrase \"walking school bus\" mean as used in the passage?",
+        "options": [
+          "a school bus that drives very slowly down the street",
+          "a special bus that carries only the students who walk",
+          "a group of students who walk together with an adult leader",
+          "a school that does not have any buses for its students"
+        ],
+        "correctIndex": 2,
+        "explanation": "The next sentence explains that \"an adult leads a group of kids along a safe route.\""
+      }
+    ]
+  },
+
+  // ── NEW ── INFORMATIONAL | text features, claim & evidence, author's perspective (Reading Course: Nonfiction Power)
+  {
+    "id": "printing-press-changed-reading",
+    "title": "How the Printing Press Changed Reading",
+    "topic": "history",
+    "coverEmoji": "📜",
+    "coverColor": "#9a3412",
+    "gradeLevel": "4",
+    "level": "grade4",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wordCount": 237,
+    "readTimeMin": 1,
+    "text": "Imagine that every book you own had to be copied by hand, one letter at a time. Before the 1400s in Europe, that was true. A single book could take a **scribe** many months to copy, so books were very expensive. Only rich people, churches, and schools owned them, and most people never learned to read.\n\n**A new invention.** Around the year 1450, a German **goldsmith** named Johannes Gutenberg built a machine called a printing press. It used small metal blocks, each with one raised letter. Workers arranged the blocks to make words and lines, covered them with ink, and pressed them onto paper. Then the same blocks could be rearranged to print a different page.\n\n**Cause and effect.** The printing press caused big changes. Because many copies could be made quickly, books became cheaper. Because books were cheaper, more people could buy them, and more people learned to read. News, stories, and new ideas could now travel far and fast.\n\n**Printing then and now.** Gutenberg's first big project was a Bible. Today, machines print thousands of pages every minute, and we also read on screens. Still, Gutenberg's idea of making many copies of the same words is the **foundation** of how we share information.\n\n**Why it matters.** Many **historians** say the printing press is one of the most important inventions in history. It helped spread knowledge, and it put reading into the hands of ordinary people.",
+    "vocabulary": [
+      {
+        "word": "scribe",
+        "definition": "A person who copied books and papers by hand.",
+        "example": "The scribe wrote each page with a feather pen."
+      },
+      {
+        "word": "goldsmith",
+        "definition": "A person who makes things out of gold.",
+        "example": "The goldsmith made a ring for the king."
+      },
+      {
+        "word": "foundation",
+        "definition": "The base that something is built on.",
+        "example": "A strong foundation holds up a house."
+      },
+      {
+        "word": "historians",
+        "definition": "People who study the past.",
+        "example": "Historians read old letters to learn about long ago."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the central idea of this passage?",
+        "options": [
+          "Johannes Gutenberg became the richest man in all of Europe.",
+          "The printing press made books cheaper and helped more people read.",
+          "Scribes became more important after the printing press was built.",
+          "Screens are now more useful than printed books ever were."
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains how printing caused cheaper books, more readers, and faster sharing of ideas."
+      },
+      {
+        "question": "How is the section \"Cause and effect\" organized?",
+        "options": [
+          "It explains how one change led to other changes.",
+          "It tells the story of one day in Gutenberg's shop.",
+          "It compares the work of a scribe with the work of a goldsmith.",
+          "It lists the steps for running a printing press."
+        ],
+        "correctIndex": 0,
+        "explanation": "The section links changes: many copies led to cheaper books, which led to more readers."
+      },
+      {
+        "question": "Which detail best supports the claim that books were expensive before the printing press?",
+        "options": [
+          "Gutenberg built a machine around the year 1450.",
+          "Printing machines can now print thousands of pages every minute.",
+          "A single book could take a scribe many months to copy.",
+          "Gutenberg's first big project was a Bible."
+        ],
+        "correctIndex": 2,
+        "explanation": "Months of hand copying explains why a single book cost so much."
+      },
+      {
+        "question": "Why does the author begin by asking readers to imagine copying a book by hand?",
+        "options": [
+          "to prove that scribes were better writers than printers",
+          "to teach readers how to copy a book neatly and quickly",
+          "to warn readers about what happens when books get lost",
+          "to help readers see how hard it was to make books before printing"
+        ],
+        "correctIndex": 3,
+        "explanation": "Starting with this picture helps readers see why a faster way to make books mattered."
+      },
+      {
+        "question": "What does the word \"scribe\" mean as used in the passage?",
+        "options": [
+          "a person who copies books by hand",
+          "a machine that prints many pages",
+          "a person who sells books in a shop",
+          "a teacher who works at a school"
+        ],
+        "correctIndex": 0,
+        "explanation": "The first sentence says books \"had to be copied by hand,\" and the scribe took months to copy one."
+      }
+    ]
+  },
+
 ];
 
 // A few early-reader additions predate answer explanations. Supply a supportive
