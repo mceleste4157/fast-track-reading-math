@@ -81,6 +81,11 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Progress lives on `StudentStats`: `skillStats.<skillId>.{c,t}` (first-try correct / attempted) and `skillsXp` (also added into `totalXp`;
   results.html and math-results.html add `skillsXp` back in when they recompute totalXp). No new collection, so no rules change.
 
+## This week (parent portal)
+- `this-week.js` (`ThisWeek.build`, Node-requirable, pure) makes one card per child for the top of `parent-portal.html` ("📆 This week", filled by `loadThisWeek(children)`): 7 LOCAL-day dots (quizzes + math sets + skill rounds + plan blocks that day), a headline (great/steady/light/quiet by active days), counts from `buildWeeklySummary` (weekly-summary.js; the portal passes empty skills/mathSets lists because it only needs the numbers),
+  the Winter Break Plan strip (day x of y, today's 4 blocks, minutes, check-up progress, stuck lessons named from `planLog[...].goal.items`) and at most 4 notes ordered act, info, good. No new collection or rule: it reads Progress, MathProgress, StudentActivity and StudentStats per child.
+- Reads are cached in `sessionStorage` (`twCard_<readerId>_<date>`, 10 minutes, version field `v`; bump `v` if the card shape changes) and the Refresh button bypasses the cache, to protect the Firestore free read quota. check.js section 2n covers it.
+
 ## Winter Break Plan
 - `break-plan.js` (`BreakPlan`, Node-requirable, pure) + `plan.html` (the child's day) + `checkup.html` (placement) + `session-bar.js` (the floating timer). Setting: `StudentProfiles.breakPlan = { on, start, end, weekends, blockMin, schoolUnit }` (portal: "Winter break plan"; synced via login.html and refreshed by index.html / plan.html). All dates are LOCAL dates (not UTC).
 - Day = morning + afternoon session, each a reading block and a math block (`BLOCKS`). A block is DONE only when its GOAL is met (evidence read from saved results: MathProgress, Progress, StudentActivity, ptHistory since the block started) AND the active seconds reach 60% of the block (`MIN_SHARE`). The timer running out never finishes a block (state `overtime`); a goal met early waits for the time (`goalmet`). 3 failed tries on a lesson = "stuck": flagged for the parent, counts as handled.

@@ -719,6 +719,60 @@ try {
   eq('review goal: 16 questions at 75%', [BP.evaluate({ type: 'mathAny', need: 16, pct: 0.75 }, { startedAt: 1, mathAll: [{ setId: 'a', score: 7, total: 8, ts: 5 }, { setId: 'b', score: 6, total: 8, ts: 6 }] }).met, BP.evaluate({ type: 'mathAny', need: 16, pct: 0.75 }, { startedAt: 1, mathAll: [{ setId: 'a', score: 7, total: 8, ts: 5 }] }).met], [true, false]);
 } catch (e) { fail('break-plan', 'could not run the break-plan checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 
+// 2n. The parent's "This week" overview (this-week.js): the 7 day dots, the headline, the break-plan strip and the "needs you" notes.
+try {
+  const TW = require(path.join(pub, 'this-week.js'));
+  const wctx = { window: {} }; wctx.window.window = wctx.window; vm.runInNewContext(read(path.join(pub, 'weekly-summary.js')), wctx, { filename: 'weekly-summary.js' });
+  const wk = wctx.window.buildWeeklySummary;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('this-week', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const NOW = new Date(2026, 11, 17, 15).getTime(), DAY = 864e5, at = d => ({ toMillis: () => NOW - d * DAY });   // Thursday, local time
+  const quiz = d => ({ quizScore: 4, quizTotal: 5, xpEarned: 40, completedAt: at(d) });
+  const mk = o => TW.build(Object.assign({ now: NOW, name: 'K', week: wk(Object.assign({ now: NOW, goal: 3, skills: [], mathSets: [] }, { read: o.read || [], math: o.math || [], acts: o.acts || [], stats: o.stats || {} })) }, o));
+
+  let c = mk({});
+  eq('no activity: quiet headline', c.headline.tone, 'quiet');
+  eq('no activity: 7 dots, today last', [c.dots.length, c.dots[6].today, c.dots[0].today], [7, true, false]);
+  eq('no activity: first note says nothing was practiced and needs you', [c.notes[0].tone, /Nothing was practiced/.test(c.notes[0].text)], ['act', true]);
+  eq('no activity: never active', c.daysSince, null);
+
+  c = mk({ read: [quiz(0), quiz(1), quiz(2)], math: [{ setId: 'a', quizScore: 6, quizTotal: 8, completedAt: at(3) }, { setId: 'b', quizScore: 7, quizTotal: 8, completedAt: at(4) }] });
+  eq('five different days: great week', [c.activeDays, c.headline.tone], [5, 'good']);
+  eq('today counts and shows on the last dot', [c.todayActive, c.dots[6].count, c.dots[6].active], [true, 1, true]);
+  eq('counts come from the summary', [c.stats.stories, c.stats.math], [3, 2]);
+  eq('weekly reading goal met is celebrated', c.notes.some(n => n.tone === 'good' && /goal reached/.test(n.text)), true);
+
+  c = mk({ read: [quiz(1), quiz(1), quiz(1)] });
+  eq('three quizzes in one day is still one active day', [c.activeDays, c.headline.tone], [1, 'low']);
+  c = mk({ read: [quiz(8)] });
+  eq('activity older than a week does not count, but last-active is known', [c.activeDays, c.headline.tone, c.daysSince], [0, 'quiet', 8]);
+  c = mk({ read: [quiz(0), quiz(1)].map(d => Object.assign(d, { quizScore: 1 })) });
+  eq('low quiz scores ask for help', c.notes.some(n => n.tone === 'act' && /averaged 20%/.test(n.text)), true);
+  eq('things that need you come before good news', c.notes.map(n => n.tone).join(',').indexOf('good') === -1 || c.notes.map(n => n.tone).join(',').indexOf('act') < c.notes.map(n => n.tone).join(',').indexOf('good'), true);
+
+  // Winter Break Plan strip, stuck lessons by name, check-up reminder
+  const plan = { on: true, start: '2026-12-14', end: '2026-12-30', weekends: false, blockMin: 20, schoolUnit: 'u6' };
+  const stats = { checkup: { parts: { mathA: { d: '2026-12-14', secs: 600 } } }, planLog: {
+    '2026-12-17': { 'am-reading': { done: true, secs: 900 }, 'am-math': { done: true, secs: 800 } },
+    '2026-12-16': { 'am-math': { done: true, secs: 800, stuck: ['g4-big-mult', 'g4-some-set'], goal: { items: [{ setId: 'g4-big-mult', title: 'Multiplying Bigger Numbers' }] } }, 'am-reading': { done: true, secs: 700 } } } };
+  c = mk({ profile: { breakPlan: plan }, stats });
+  eq('plan: day and today blocks', [c.plan.state, c.plan.day, c.plan.todayDone, c.plan.todayBlocks.length], ['active', 4, 2, 4]);
+  eq('plan: check-up progress', [c.plan.checkupDone, c.plan.checkupComplete], [1, false]);
+  eq('plan: stuck lessons named from the plan log, with a readable fallback', c.plan.stuck, ['Multiplying Bigger Numbers', 'Some set']);
+  eq('plan: stuck lesson is the first note', [c.notes[0].tone, /Multiplying Bigger Numbers, Some set/.test(c.notes[0].text)], ['act', true]);
+  eq('plan: check-up reminder shown', c.notes.some(n => /check-up: 1 of 4/.test(n.text)), true);
+  eq('plan: plan days with work count as active days', c.activeDays >= 2, true);
+  eq('at most 4 notes', c.notes.length <= 4, true);
+  c = mk({ profile: { breakPlan: { on: false, start: '2026-12-14', end: '2026-12-30' } }, stats });
+  eq('plan switched off: no plan strip', c.plan, null);
+  c = mk({ profile: { breakPlan: Object.assign({}, plan, { start: '2026-12-28', end: '2026-12-30' }) }, stats: {} });
+  eq('plan not started: shown as before', c.plan.state, 'before');
+
+  const portalSrc = read(path.join(pub, 'parent-portal.html'));
+  ['this-week-area', 'tw-heading', 'tw-refresh'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portalSrc)) fail('this-week', `parent-portal.html is missing #${id}`); });
+  ['weekly-summary.js', 'break-plan.js', 'this-week.js'].forEach(f => { if (!portalSrc.includes('<script src="' + f + '"></script>')) fail('this-week', `parent-portal.html does not load ${f}`); });
+  if (!/loadThisWeek\(children, false\)/.test(portalSrc)) fail('this-week', 'the portal does not build the This week cards after the children load');
+} catch (e) { fail('this-week', 'could not run the this-week checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));

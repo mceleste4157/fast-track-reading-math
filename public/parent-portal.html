@@ -119,6 +119,32 @@
       display: flex; align-items: center; gap: 10px;
     }
 
+    /* ── This week ── */
+    .tw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .tw-card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .tw-top { display: flex; align-items: center; gap: 10px; }
+    .tw-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; font-weight: 800; flex: none; }
+    .tw-name { font-weight: 800; font-size: 1.02rem; }
+    .tw-pill { margin-left: auto; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+    .tw-good { background: var(--green-soft); color: #047857; } .tw-ok { background: var(--blue-soft); color: var(--blue); }
+    .tw-low { background: #fef3c7; color: #b45309; } .tw-quiet { background: var(--red-soft); color: #b91c1c; }
+    .tw-days { display: flex; gap: 6px; }
+    .tw-day { flex: 1; text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+    .tw-dot { height: 26px; border-radius: 8px; background: #f3f4f6; margin-bottom: 3px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: #fff; font-weight: 800; }
+    .tw-dot.on { background: var(--green); } .tw-day.today .tw-dot { box-shadow: 0 0 0 2px var(--purple); } .tw-day.today { color: var(--purple); }
+    .tw-stats { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tw-chip { background: #f3f4f6; border-radius: 10px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; color: var(--text); }
+    .tw-chip b { font-size: 0.95rem; }
+    .tw-plan { background: var(--purple-soft); border-radius: 12px; padding: 9px 12px; font-size: 0.82rem; line-height: 1.55; }
+    .tw-blocks { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
+    .tw-blk { width: 16px; height: 16px; border-radius: 5px; background: #fff; border: 2px solid #c4b5fd; display: inline-block; } .tw-blk.done { background: var(--green); border-color: var(--green); }
+    .tw-notes { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.83rem; line-height: 1.5; }
+    .tw-notes li { padding: 6px 10px; border-radius: 10px; background: #f9fafb; border-left: 4px solid #d1d5db; }
+    .tw-notes li.act { background: #fef3c7; border-left-color: #f59e0b; } .tw-notes li.good { background: #ecfdf5; border-left-color: var(--green); }
+    .tw-foot { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+    .tw-foot a { margin-left: auto; font-weight: 800; color: var(--purple); text-decoration: none; }
+    .tw-refresh { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-family: inherit; margin-left: auto; }
+
     /* ── Children grid ── */
     .children-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -316,6 +342,10 @@
   </div>
 
   <div class="page">
+
+    <!-- This week: first thing after the PIN (filled by loadThisWeek) -->
+    <div class="section-heading" id="tw-heading" style="display:none;">📆 This week <span id="tw-updated" style="font-size:0.75rem;font-weight:600;color:var(--muted);"></span><button class="tw-refresh" id="tw-refresh" type="button">↻ Refresh</button></div>
+    <div class="tw-grid" id="this-week-area"></div>
 
     <!-- Children section -->
     <div class="section-heading">👦 Your Children</div>
@@ -717,6 +747,9 @@
   </div>
 
   <script src="math-topics.js"></script>
+  <script src="weekly-summary.js"></script>
+  <script src="break-plan.js"></script>
+  <script src="this-week.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -726,6 +759,7 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 6, 2026', label: 'Latest Update', items: [
+        { icon: '📆', title: 'New: "This week" at the top of the Parent Portal', text: 'As soon as you enter your PIN, the first thing you see is a card for each child: the last 7 days as colored squares (today is outlined, and the number is how many things were finished that day), counts of stories, math sets, Reading Skills rounds and XP, and the Winter Break Plan (what day it is, how many of today\'s 4 blocks are done, how many minutes of focused work, check-up progress). Under that are short notes, with the things that need you first (for example a lesson he could not pass after 3 tries, a check-up that is not finished, or low quiz scores). Tap Full report for the detailed Parent View. The numbers are kept for 10 minutes on this device so the portal opens quickly; tap Refresh for the latest.' },
         { icon: '📅', title: 'New: Winter Break Plan with a check-up and timed sessions', text: 'Step 1 is a check-up (about an hour, in 2 or 3 sittings, from Winter Break Plan on the home screen). It asks 4 questions per math unit, 4 on each word skill, and uses FAST Practice Test 2, so the plan can see what he already knows. Step 2 is the plan. In the Portal, edit your child and fill in "Winter break plan": turn it on, pick the first and last day, weekdays or weekends, minutes per block (default 20), and the math unit he is on at school (Unit 6, Fractions: Equal & Comparing, matches his textbook Topic 8). Each day has a morning session and an afternoon session, each with a reading block and a math block. Morning math follows what school is teaching; afternoon math fills the gaps the check-up found. A block is finished only when the goal is met (for example, pass 2 math sets at 75%, or answer 8 skill-round questions at 70%, or read a new story and score 80% on its quiz) AND at least 60% of the time was really worked. If the timer runs out but the goal is not met, the block stays open. If he meets the goal early, he keeps practicing until the time is in. Idle time, a hidden screen and leaving the page do not count. A lesson he tries 3 times without passing is flagged for you in the Parent View ("Needs you") and the plan moves on, so one hard lesson cannot trap him. The afternoon session unlocks after the morning one. The Parent View shows the check-up results, every day\'s blocks and the minutes of real work.' },
         { icon: '🎓', title: 'New: a structured Reading Course', text: 'Reading now has a step-by-step plan, like the Grade 4 Math Course. It walks through the 13 FAST reading skills in three phases (Words & Meaning, Nonfiction Power, Stories & Poems). For each skill your child does two steps: skill rounds (8 answers at 80% on the first try), then using the skill in real stories (3 story-quiz questions on it). After each phase there is a FAST-style practice test. The home screen, the Reading Skills page and the daily mission all follow it, so there is one clear "up next". In the Portal, edit your child and fill in "Latest FAST reading report" (copy the three categories from the score report). The course then starts with the categories marked Below the Standard, and the Parent View shows his progress, the report on file and the order. Nothing is locked, so he can always practice any skill from the Reading Skills page.' },
         { icon: '🎯', title: 'New: FAST Skills Report in the Parent View', text: 'The old "Reading Skills Practice" list is now a FAST Skills Report. It combines three things your child has already done: Reading Skills rounds, FAST practice tests, and the questions on every story quiz (the first time he takes each quiz, first try only). Each skill shows a percent, a Strong / Building / Needs practice label, and where the numbers came from. At the top you get the best places to practice next, with a tip you can try at home. Story-quiz questions are sorted into skills automatically from their wording, so those numbers are a guide rather than an exact score. The Reading Skills hub and the daily mission now use the same combined picture to choose the skill that needs the most help.' },
@@ -1241,6 +1275,7 @@
           const children = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           children.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
           renderChildren(children, area);
+          loadThisWeek(children, false);
         })
         .catch(err => {
           console.error(err);
@@ -1249,6 +1284,53 @@
             <p style="font-size:0.8rem;color:#9ca3af;margin-top:6px;">${err.message || String(err)}</p>
           </div>`;
         });
+    }
+
+    // ── This week: one card per child (this-week.js). The numbers come from the child's saved quizzes, math sets, skill rounds and plan log.
+    // Cards are cached for 10 minutes on this device so opening the portal repeatedly does not re-read every quiz result (Firestore read quota).
+    const TW_TTL = 10 * 60 * 1000;
+    function loadThisWeek(children, force) {
+      const wrap = document.getElementById('this-week-area'), head = document.getElementById('tw-heading');
+      if (!wrap || typeof ThisWeek === 'undefined' || typeof buildWeeklySummary !== 'function') return;
+      head.style.display = children.length ? 'flex' : 'none';
+      wrap.innerHTML = children.map(c => '<div class="tw-card" id="tw-' + escHtml(c.id) + '"><div class="tw-top"><div class="tw-av" style="background:' + escHtml(c.avatarColor || '#2563eb') + '">' + escHtml(c.avatarEmoji || (c.name || '?').charAt(0).toUpperCase()) + '</div><div class="tw-name">' + escHtml(c.name || '') + '</div></div><div style="color:var(--muted);font-size:0.85rem;">Loading this week…</div></div>').join('');
+      let oldest = Date.now();
+      Promise.all(children.map(c => twCard(c, force).then(r => { oldest = Math.min(oldest, r.t); twRender(c, r.card); }))).then(() => {
+        const u = document.getElementById('tw-updated'); if (u) u.textContent = '· updated ' + new Date(oldest).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      });
+      document.getElementById('tw-refresh').onclick = () => loadThisWeek(children, true);
+    }
+    function twCard(c, force) {
+      const rid = c.readerId || c.id, key = 'twCard_' + rid + '_' + ThisWeek.localIso(Date.now());
+      if (!force) { try { const hit = JSON.parse(sessionStorage.getItem(key)); if (hit && Date.now() - hit.t < TW_TTL && hit.v === 2) return Promise.resolve(hit); } catch (e) {} }
+      const q = name => db.collection(name).where('readerId', '==', rid).get().then(s => s.docs.map(d => d.data())).catch(() => []);
+      return Promise.all([q('Progress'), q('MathProgress'), q('StudentActivity'), db.collection('StudentStats').doc(rid).get().then(d => d.exists ? d.data() : {}).catch(() => ({}))]).then(([read, math, acts, stats]) => {
+        const week = buildWeeklySummary({ read, math, acts, stats, skills: [], mathSets: [], goal: c.weeklyGoalStories || 3, name: c.name || '',
+          goalOn: (c.dailyReadMinutes || 0) > 0 || (c.dailyTestMode && c.dailyTestMode !== 'off') });
+        const card = ThisWeek.build({ now: Date.now(), name: c.name, profile: c, read, math, acts, stats, week });
+        const out = { t: Date.now(), v: 2, card };
+        try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+        return out;
+      });
+    }
+    function twRender(c, k) {
+      const el = document.getElementById('tw-' + c.id); if (!el) return;
+      const rid = c.readerId || c.id, color = c.avatarColor || '#2563eb', emoji = c.avatarEmoji || (c.name || '?').charAt(0).toUpperCase();
+      const dots = '<div class="tw-days">' + k.dots.map(d => '<div class="tw-day' + (d.today ? ' today' : '') + '" title="' + escHtml(d.date) + '"><div class="tw-dot' + (d.active ? ' on' : '') + '">' + (d.active ? d.count : '') + '</div>' + d.label + '</div>').join('') + '</div>';
+      const s = k.stats;
+      const chips = '<div class="tw-stats"><span class="tw-chip">📖 <b>' + s.stories + '</b> stories</span><span class="tw-chip">🔢 <b>' + s.math + '</b> math sets</span><span class="tw-chip">🎯 <b>' + s.rounds + '</b> skill rounds</span><span class="tw-chip">⭐ <b>' + s.xp + '</b> XP</span>' + (s.streak > 1 ? '<span class="tw-chip">🔥 <b>' + s.streak + '</b> day streak</span>' : '') + '</div>';
+      let plan = '';
+      if (k.plan) {
+        const p = k.plan;
+        const line = p.state === 'active' ? 'Day <b>' + p.day + ' of ' + p.total + '</b> · today ' + p.todayDone + ' of 4 blocks <span class="tw-blocks">' + p.todayBlocks.map(b => '<span class="tw-blk' + (b.done ? ' done' : '') + '" title="' + escHtml(b.label) + '"></span>').join('') + '</span>'
+          : p.state === 'before' ? 'Starts soon' : p.state === 'rest' ? 'Rest day today' : 'The plan has ended';
+        plan = '<div class="tw-plan">📅 <b>Winter Break Plan</b> · ' + line + '<br>' + p.daysFull + ' full day' + (p.daysFull === 1 ? '' : 's') + ' · ' + p.blocksDone + ' blocks · ' + p.minutes + ' minutes of focused work' + (p.checkupComplete ? '' : ' · check-up ' + p.checkupDone + '/' + p.checkupTotal) + '</div>';
+      }
+      const notes = k.notes.length ? '<ul class="tw-notes">' + k.notes.map(n => '<li class="' + n.tone + '">' + escHtml(n.text) + '</li>').join('') + '</ul>' : '';
+      const seen = k.daysSince === null ? 'No activity yet' : k.daysSince === 0 ? 'Last active today' : 'Last active ' + k.daysSince + ' day' + (k.daysSince === 1 ? '' : 's') + ' ago';
+      el.innerHTML = '<div class="tw-top"><div class="tw-av" style="background:' + escHtml(color) + '">' + escHtml(emoji) + '</div><div class="tw-name">' + escHtml(c.name || '') + '</div><span class="tw-pill tw-' + k.headline.tone + '">' + escHtml(k.headline.text) + '</span></div>'
+        + dots + chips + plan + notes
+        + '<div class="tw-foot"><span>' + seen + '</span><a href="parent.html?student=' + encodeURIComponent(rid) + '">Full report →</a></div>';
     }
 
     function renderChildren(children, area) {
