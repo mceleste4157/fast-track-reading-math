@@ -359,6 +359,14 @@
       <h3 id="form-title">Add a New Child</h3>
       <div class="form-error" id="form-error"></div>
 
+      <!-- Quick setups: fill many settings at once (nothing is saved until Save) -->
+      <div class="form-group" style="background:#fffbeb;border:2px solid #fde68a;border-radius:14px;padding:14px;">
+        <div style="font-weight:800;margin-bottom:4px;">⚡ Quick setups</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.4;margin-bottom:10px;">Change many settings with one tap, instead of one by one. You can still adjust anything below, and nothing is saved until you press Save.</div>
+        <div id="preset-buttons" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="preset-summary" style="display:none;margin-top:10px;font-size:0.85rem;line-height:1.5;background:#fff;border-radius:10px;padding:10px 12px;"></div>
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label for="f-name">Name</label>
@@ -751,6 +759,7 @@
   <script src="break-plan.js"></script>
   <script src="fluency.js"></script>
   <script src="this-week.js"></script>
+  <script src="setting-presets.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -760,6 +769,7 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 17, 2026', label: 'Latest Update', items: [
+        { icon: '⚡', title: 'Quick setups for a child\'s settings', text: 'At the top of a child\'s settings there are now three one-tap setups: Unlock everything (no gates or limits, good for testing), Full catch-up program (reading goal and typed Daily Check, math time, and the Winter Break Plan all switched on) and Recommended settings (back to the suggested values). Each one fills in the form and shows exactly what it changed. Nothing is saved until you press Save, so you can adjust anything first or close the form to cancel.' },
         { icon: '⏱️', title: 'Weekly 1-minute reading check', text: 'Once a week, Fluency Practice (under Test Prep) now offers a one-minute check. Your child reads a new passage out loud for exactly one minute while you listen, taps the last word they reached, and you count the words they missed. It takes about 3 minutes and shows words correct per minute. The passage is new each week and is read cold, so the numbers can be compared week to week, and the Weekly check results are kept apart from regular practice (re-reading a passage makes it faster). You will see the latest result and the trend in the Test Prep section of the full report and as a line in the This week card.' },
         { icon: '🔁', title: 'New questions when a story is read again', text: 'The 40 nonfiction stories at your child\'s reading level now have a second set of 5 questions. The first time a story is read, the quiz asks the original questions; reading it again on another day asks the new ones, so a good score shows real understanding and not a remembered answer. A retry on the same day repeats the same questions so a mistake can be learned from. The new questions focus on the same skills as the Reading Course: word meaning from context, headings and text features, evidence, the author\'s purpose, and the central idea. Saved scores, Fix My Misses and the FAST Skills Report all follow the questions that were actually asked, and the skills report still counts only the first time each story was read.' },
         { icon: '🎲', title: 'New questions every time in 17 more math lessons', text: 'These Grade 4 course lessons used to show the same 8 questions on every visit, so a child could get a good score by remembering answers. Now each visit builds 8 brand-new questions with new numbers, and every question has a worked, step-by-step hint: Place Value & Rounding, Math Facts, Word Problems (both levels), Factors & Multiples, Number Patterns, Fractions on a Number Line, Comparing Fractions, Fractions & Equivalence, Decimals & Money, Time & Measurement, Elapsed Time, Lines Angles & Shapes, Angles, Perimeter, Area, and Area vs. Perimeter. Saved scores carry over, nothing moved on the map, and the unit Checkpoints now draw from the fresh questions too. Every answer is re-checked by an automatic test before it ships.' },
@@ -1574,8 +1584,38 @@
       openAddForm();
     });
 
+    // ── Quick setups: fill many settings at once; nothing is saved until Save ──
+    function clearPresetSummary() { const el = document.getElementById('preset-summary'); el.style.display = 'none'; el.innerHTML = ''; }
+    function localTodayIso() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function shownValue(el) { return el.tagName === 'SELECT' ? el.options[el.selectedIndex].text.replace(/\s*[—-]\s*Recommended.*$/, '').replace(/\s*⭐/g, '').replace(/\s*\(recommended\)/i, '') : (el.value || 'not set'); }
+    function applyPreset(id) {
+      const val = f => document.getElementById(f).value;
+      const vals = SettingPresets.fields(id, { today: localTodayIso(), bpStart: val('f-bp-start'), bpEnd: val('f-bp-end') });
+      const changes = [];
+      Object.keys(vals).forEach(fid => {
+        const el = document.getElementById(fid); if (!el || el.value === vals[fid]) return;
+        const before = shownValue(el); el.value = vals[fid];
+        if (el.value !== vals[fid]) return;   // not an option of this field: leave it
+        changes.push('<li><b>' + SettingPresets.LABELS[fid] + ':</b> ' + escHtml(before) + ' → ' + escHtml(shownValue(el)) + '</li>');
+      });
+      if (SettingPresets.allDays(id)) {
+        const boxes = [].slice.call(document.querySelectorAll('#days-chips input[name="day"]')), off = boxes.filter(cb => !cb.checked);
+        off.forEach(cb => { cb.checked = true; });
+        if (off.length) changes.push('<li><b>Days the app is available:</b> now all 7 days</li>');
+      }
+      const p = SettingPresets.PRESETS.filter(x => x.id === id)[0], el = document.getElementById('preset-summary');
+      el.innerHTML = '<b>' + p.emoji + ' ' + escHtml(p.title) + '</b>: ' + (changes.length ? changes.length + ' setting' + (changes.length === 1 ? '' : 's') + ' changed (scroll down to see them in the form).<ul style="margin:6px 0 6px 20px;">' + changes.join('') + '</ul>' : 'everything was already set this way.')
+        + '<div style="color:#92400e;font-weight:700;">Not saved yet. Press <b>' + escHtml(document.getElementById('form-submit-btn').textContent) + '</b> at the bottom to keep these, or close this form to cancel.</div>';
+      el.style.display = 'block';
+    }
+    document.getElementById('preset-buttons').innerHTML = SettingPresets.PRESETS.map(p =>
+      '<button type="button" class="preset-btn" data-preset="' + p.id + '" style="text-align:left;background:#fff;border:2px solid #fcd34d;border-radius:12px;padding:10px 12px;font-family:inherit;cursor:pointer;color:inherit;">'
+      + '<div style="font-weight:800;">' + p.emoji + ' ' + p.title + '</div><div style="font-size:0.78rem;color:var(--muted);line-height:1.4;margin-top:2px;">' + p.blurb + '</div></button>').join('');
+    document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+
     function openAddForm() {
       editingDocId = null;
+      clearPresetSummary();
       document.getElementById('form-title').textContent = 'Add a New Child';
       document.getElementById('form-submit-btn').textContent = 'Add Child';
       resetForm();
@@ -1586,6 +1626,7 @@
     function openEditForm(child) {
       editingDocId = child.id;
       document.getElementById('form-title').textContent = 'Edit ' + child.name;
+      clearPresetSummary();
       document.getElementById('form-submit-btn').textContent = 'Save Changes';
 
       document.getElementById('f-name').value  = child.name || '';

@@ -861,6 +861,33 @@ try {
   if (!/StoryVariants\.merge\(/.test(libSrc)) fail('story-variants', 'library.html must top up the story run counts from the Progress docs');
 }
 
+// 2p. Quick setups in the parent portal (setting-presets.js): every field a preset sets must exist, with a value that is one of its options.
+try {
+  const SP = require(path.join(pub, 'setting-presets.js'));
+  const portal = read(path.join(pub, 'parent-portal.html'));
+  const optionsOf = id => { const m = portal.match(new RegExp('<select id="' + id + '"[^>]*>([\\s\\S]*?)</select>')); return m ? [...m[1].matchAll(/<option value="([^"]*)"/g)].map(x => x[1]) : null; };
+  if (SP.PRESETS.map(p => p.id).join() !== 'unlock,program,standard') fail('presets', 'expected the presets unlock, program, standard');
+  SP.PRESETS.forEach(p => {
+    const f = SP.fields(p.id, { today: '2026-12-17', bpStart: '', bpEnd: '' });
+    Object.keys(f).forEach(id => {
+      if (!SP.LABELS[id]) fail('presets', `${p.id}: no label for ${id}`);
+      if (!new RegExp('id="' + id + '"').test(portal)) { fail('presets', `${p.id}: parent-portal.html has no field #${id}`); return; }
+      const opts = optionsOf(id);
+      if (opts && !opts.includes(f[id])) fail('presets', `${p.id}: "${f[id]}" is not an option of #${id} (${opts.join(', ')})`);
+    });
+  });
+  const eqp = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('presets', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const U = SP.fields('unlock'), P0 = SP.fields('program', { today: '2026-12-17' });
+  eqp('unlock removes every gate and limit', [U['f-math-unlock'], U['f-read-mins'], U['f-test-mode'], U['f-math-mins'], U['f-screen-mins'], U['f-course-unlock']], ['0', '0', 'off', '0', '0', 'on']);
+  eqp('program: plan on for two weeks from today', [P0['f-bp-on'], P0['f-bp-start'], P0['f-bp-end']], ['on', '2026-12-17', '2026-12-30']);
+  eqp('program keeps plan dates that are still running', [SP.fields('program', { today: '2026-12-17', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-start'], SP.fields('program', { today: '2026-12-17', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-end']], ['2026-12-14', '2026-12-28']);
+  eqp('program restarts a plan that is over', [SP.fields('program', { today: '2027-01-05', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-start'], SP.fields('program', { today: '2027-01-05', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-end']], ['2027-01-05', '2027-01-18']);
+  eqp('program time limits leave room for the plan (4 blocks of 20 min) ', Number(P0['f-screen-mins']) >= 4 * Number(P0['f-bp-min']) + 20, true);
+  eqp('standard leaves the winter plan alone', Object.keys(SP.fields('standard')).filter(k => /^f-bp/.test(k)), []);
+  eqp('addDays crosses a year', SP.addDays('2026-12-30', 5), '2027-01-04');
+  if (!/<script src="setting-presets\.js"><\/script>/.test(portal) || !/SettingPresets\.fields\(id/.test(portal) || !/id="preset-buttons"/.test(portal)) fail('presets', 'parent-portal.html must load setting-presets.js and show the quick setups');
+} catch (e) { fail('presets', 'could not run the preset checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));
