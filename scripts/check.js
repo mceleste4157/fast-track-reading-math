@@ -395,7 +395,7 @@ try {
   const ctx = { window: {}, Math, Object, Error, Array, String, Number, Function }; ctx.window = ctx; vm.createContext(ctx);
   vm.runInContext(read(path.join(pub, 'math-data.js')), ctx);
   ctx.window.DivisionEngine = require(path.join(pub, 'division-engine.js'));
-  for (const f of ['math-practice.js', 'math-grade4.js', 'math-course.js']) vm.runInContext(read(path.join(pub, f)), ctx);
+  for (const f of ['math-practice.js', 'math-grade4.js', 'math-fresh.js', 'math-course.js']) vm.runInContext(read(path.join(pub, f)), ctx);
   const C = ctx.MathCourse, sets = vm.runInContext('MATH_SETS', ctx);
   const byId = Object.fromEntries(sets.map(x => [x.id, x]));
   const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('math-course', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
@@ -466,6 +466,9 @@ try {
   const { spawnSync } = require('child_process');
   const r = spawnSync(process.execPath, [path.join(__dirname, 'test-grade4.js'), '60'], { encoding: 'utf8' });
   if (r.status !== 0) fail('grade4-sets', (r.stderr || r.stdout || 'test-grade4.js failed').trim());
+  // 2j-2. The 17 older course lessons that now build fresh questions every time (public/math-fresh.js).
+  const r2 = spawnSync(process.execPath, [path.join(__dirname, 'test-fresh.js'), '60'], { encoding: 'utf8' });
+  if (r2.status !== 0) fail('fresh-lessons', (r2.stderr || r2.stdout || 'test-fresh.js failed').trim());
 }
 
 // 2k. The FAST skills report (skill-report.js): story questions are sorted into skills, answers are tallied once per story
@@ -599,7 +602,7 @@ try {
 try {
   const BP = require(path.join(pub, 'break-plan.js'));
   const mctx = { window: {}, Math, console }; mctx.window = mctx; vm.createContext(mctx);
-  ['math-data.js', 'division-engine.js', 'math-practice.js', 'math-grade4.js', 'math-course.js'].forEach(f => vm.runInContext(read(path.join(pub, f)), mctx, { filename: f }));
+  ['math-data.js', 'division-engine.js', 'math-practice.js', 'math-grade4.js', 'math-fresh.js', 'math-course.js'].forEach(f => vm.runInContext(read(path.join(pub, f)), mctx, { filename: f }));
   const MC = mctx.MathCourse;
   const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('break-plan', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
 

@@ -187,7 +187,7 @@
       var lessons = u.lessons.map(function (id) {
         var r = ratioOf(progress, id), set = setById(id);
         var p = progress[id], tot = p ? (p.quizTotal || 8) : 8, got = p ? ((p.quizScore !== undefined ? p.quizScore : p.starsEarned) || 0) : 0;
-        return { id: id, title: set ? set.title : id, emoji: set ? set.coverEmoji : '📘', dynamic: !!(set && set.dynamic),
+        return { id: id, title: set ? set.title : id, emoji: set ? set.coverEmoji : '📘', dynamic: !!(set && (set.dynamic || set.fresh)),
           ratio: r, score: r === null ? null : Math.round(r * 100), done: r !== null && r >= DONE_AT, tried: r !== null, benchmarks: benchmarksOfSet(id), total: tot, got: got };
       });
       var doneCount = lessons.filter(function (l) { return l.done; }).length;
