@@ -337,6 +337,29 @@ try {
   if (!sg.fresh.length) fail('fluency', 'no passages to offer');
   [...sg.fresh, ...sg.reread].forEach(x => { if (x.book || x.wordCount < 180 || x.wordCount > 320 || x.level !== 'grade4') fail('fluency', `${x.id} should not be offered as a fluency passage`); });
 
+  // weekly 1-minute check: weeks run Monday to Sunday, one passage per week (cold, on level, not repeated), trend vs the checks before
+  eq('fluency', 'week starts on Monday', [FL.weekStart('2026-12-14'), FL.weekStart('2026-12-17'), FL.weekStart('2026-12-20'), FL.weekStart('2026-12-21'), FL.weekStart('2027-01-01')], ['2026-12-14', '2026-12-14', '2026-12-14', '2026-12-21', '2026-12-28']);
+  const ck = (d, c) => ({ d, id: 'x' + c, w: 100, s: 60, e: 2, c, r: 2 });
+  eq('fluency', 'check done this week', [FL.checkStatus([ck('2026-12-10', 90)], '2026-12-17').done, FL.checkStatus([ck('2026-12-15', 90)], '2026-12-17').done, FL.checkStatus([], '2026-12-17').done], [false, true, false]);
+  eq('fluency', 'a check from last Sunday is last week', FL.checkStatus([ck('2026-12-13', 90)], '2026-12-14').done, false);
+  eq('fluency', 'first check has no trend', FL.checkSummary([ck('2026-12-10', 90)], '2026-12-17').trend, 'first');
+  eq('fluency', 'trend up / steady / down', ['up', 'steady', 'down'].map((t, i) => FL.checkSummary([ck('2026-11-20', 90), ck('2026-11-27', 100), ck('2026-12-04', 100), ck('2026-12-11', [112, 99, 88][i])], '2026-12-11').trend), ['up', 'steady', 'down']);
+  eq('fluency', 'checks are capped at 30', FL.addCheck(new Array(30).fill({ c: 1 }), { c: 2 }).length, 30);
+  const rgMap = {}; vm.runInNewContext(read(path.join(pub, 'stories-meta.js')) + '\n;STORIES_META', {}).forEach(m => { rgMap[m.id] = m.rg; });
+  const wkPick = d => FL.pickCheck(STORIES, [], [], d, rgMap);
+  eq('fluency', 'the same passage all week, a different one next week', [wkPick('2026-12-14').id === wkPick('2026-12-20').id, wkPick('2026-12-14').id === wkPick('2026-12-21').id], [true, false]);
+  const usedIds = new Set(), seq = [];
+  for (let i = 0; i < 20; i++) { const wd = new Date(2027, 0, 4 + 7 * i), iso = wd.getFullYear() + '-' + String(wd.getMonth() + 1).padStart(2, '0') + '-' + String(wd.getDate()).padStart(2, '0'); const pk = FL.pickCheck(STORIES, seq, [], iso, rgMap); seq.push({ id: pk.id, d: iso, c: 100 }); usedIds.add(pk.id); }
+  eq('fluency', '20 weekly checks never repeat a passage', usedIds.size, 20);
+  const pk0 = wkPick('2026-12-17');
+  if (pk0.book || pk0.level !== 'grade4' || pk0.wordCount < 220 || pk0.wordCount > 420 || rgMap[pk0.id] > 4.8) fail('fluency', `${pk0.id} is not a suitable weekly-check passage`);
+  const readPk = FL.pickCheck(STORIES, [], STORIES.filter(s => s.level === 'grade4').map(s => s.id).filter(id => id !== 'honey-bee-or-wasp' && id !== 'the-audition'), '2026-12-17', rgMap);
+  if (!readPk) fail('fluency', 'weekly check found no passage when most stories were read');
+  const flSrc = read(path.join(pub, 'fluency.html')), parSrc = read(path.join(pub, 'parent.html'));
+  if (!/Fluency\.pickCheck\(/.test(flSrc) || !/fluencyChecks: checks/.test(flSrc) || !/fluencyCheckXpWeek/.test(flSrc)) fail('fluency', 'fluency.html must run and save the weekly check');
+  if (!/Fluency\.checkSummary\(/.test(parSrc)) fail('fluency', 'parent.html must show the weekly checks');
+  if (!/<script src="stories-meta\.js"><\/script>/.test(flSrc)) fail('fluency', 'fluency.html must load stories-meta.js (reading grades for the weekly check)');
+
   // practice tests: structure, and Part B must quote the passage word for word
   const PT = require(path.join(pub, 'practice-tests.js'));
   const SK = vm.runInNewContext('var window = this;\n' + read(path.join(pub, 'skills-data.js')) + '\n;SKILLS', {}).map(k => k.id);

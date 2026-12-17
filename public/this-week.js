@@ -8,6 +8,7 @@
 (function () {
   var DAY = 864e5;
   var BP = (typeof BreakPlan !== 'undefined') ? BreakPlan : (typeof require === 'function' ? require('./break-plan.js') : null);
+  var FL = (typeof Fluency !== 'undefined') ? Fluency : (typeof require === 'function' ? require('./fluency.js') : null);
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function localIso(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -92,6 +93,12 @@
       if (nStories >= goal && !plan) notes.push({ tone: 'good', text: 'Weekly reading goal reached (' + nStories + ' of ' + goal + ' stories).' });
       if ((W.daily || {}).on && W.daily.days < 5) notes.push({ tone: 'info', text: 'Daily goal met on ' + W.daily.days + ' of the last 7 days.' });
       if ((W.words || {}).learnedThisWeek > 0) notes.push({ tone: 'good', text: plural(W.words.learnedThisWeek, 'spelling word', 'spelling words') + ' learned this week.' });
+    }
+    // weekly 1-minute fluency check (needs a grown-up to listen): a nudge from Thursday on if it is not done, good news when it is
+    if (FL) {
+      var wkToday = localIso(now), checks = stats.fluencyChecks || [], cst = FL.checkStatus(checks, wkToday), csum = FL.checkSummary(checks, wkToday);
+      if (cst.done && csum) notes.push({ tone: 'good', text: 'Weekly reading-speed check: ' + csum.last + ' words per minute' + (csum.trend === 'up' ? ' (faster than the last few checks)' : csum.trend === 'down' ? ' (slower than the last few)' : '') + '.' });
+      else if (!cst.done && new Date(now).getDay() !== 1 && new Date(now).getDay() !== 2 && new Date(now).getDay() !== 3) notes.push({ tone: 'info', text: 'Weekly 1-minute reading check not done yet (3 minutes, you listen: Test Prep, then Fluency Practice).' });
     }
     // things that need you first, then the rest; at most 4 lines
     var rank = { act: 0, info: 1, good: 2 };

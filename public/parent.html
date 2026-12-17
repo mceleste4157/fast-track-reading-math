@@ -734,6 +734,17 @@
               + '<ul style="margin:6px 0 0 20px;">' + recent + '</ul>'
               + (F.last < B.target * 0.8 ? '<div style="margin-top:6px;color:#92400e;">Speed is well below typical. If reading out loud is slow or full of stumbles, it is worth sharing these numbers with his teacher and asking about a reading check.</div>' : ''));
           } else html += row('🎙️', 'Fluency Practice', 'No readings yet. Your child reads a passage out loud while you listen and count missed words.');
+          // Weekly 1-minute check (cold read, same format every week, so the numbers can be compared)
+          const nowD = new Date(), localIso = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0') + '-' + String(nowD.getDate()).padStart(2, '0');
+          const CK = sd.fluencyChecks || [], CS = Fluency.checkSummary(CK, localIso), CT = Fluency.checkStatus(CK, localIso);
+          if (CS) {
+            const wkList = CS.recent.slice().reverse().map(e => '<li>' + e.d + ': <b>' + e.c + '</b> wpm, ' + Fluency.accuracy(e.w, e.e) + '% accurate' + (storyMap[e.id] ? ' (' + esc(storyMap[e.id].title.slice(0, 40)) + ')' : '') + '</li>').join('');
+            html += row('⏱️', 'Weekly 1-minute check', 'Latest: <b>' + CS.last + '</b> words correct per minute (' + CS.pctOfTarget + '% of the typical ' + CS.target + ' for the ' + CS.season + ')'
+              + (CS.avgBefore !== null ? '; the checks before it averaged ' + CS.avgBefore + (CS.trend === 'up' ? ', so he is getting faster' : CS.trend === 'down' ? ', so this one was slower' : ', so he is steady') : '')
+              + '. ' + (CT.done ? 'This week\'s check is done.' : 'This week\'s check is <b>not done yet</b>: it takes about 3 minutes and needs you to listen (Test Prep → Fluency Practice).')
+              + '<ul style="margin:6px 0 0 20px;">' + wkList + '</ul>'
+              + '<div style="margin-top:6px;font-size:0.85rem;color:#6b7280;">Each check is a new passage read cold for one minute, so the numbers are comparable week to week (re-reading a passage in practice makes it faster).</div>');
+          } else html += row('⏱️', 'Weekly 1-minute check', 'Not started yet. Once a week your child reads a new passage out loud for one minute while you listen. It takes about 3 minutes (Test Prep → Fluency Practice) and shows whether reading speed is really improving.');
           // Practice tests
           const H = sd.ptHistory || [];
           if (H.length) {
