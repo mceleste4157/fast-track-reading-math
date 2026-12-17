@@ -1,0 +1,268 @@
+// break-plan.js — the Winter Break Plan: a timed morning and afternoon session each day, with a reading block and a math block in each.
+//
+//   A BLOCK is finished only when BOTH are true:
+//     1. GOAL met  — real evidence in his saved results (a lesson passed, skill-round questions answered at 70%+, a new story quiz at 80%+ ...), and
+//     2. TIME done — at least 60% of the block's minutes worked (active time; idle and hidden-tab time does not count).
+//   The timer running out does NOT finish a block. If time is up and the goal is not met, the block stays open.
+//   A lesson he has tried 3 times without passing counts as "needs a grown-up" (it is handled, and flagged for the parent), so one hard lesson cannot trap him.
+//
+//   The plan never pre-assigns a calendar of lessons. Each block takes the next unfinished items from a queue, so a missed day just means the queue waits.
+//   The math queue comes from the check-up (placement), the school's current unit first; the reading blocks come from the Reading Course.
+//
+// All dates are LOCAL dates (YYYY-MM-DD), not UTC, so an afternoon session never lands on "tomorrow".
+// Pure functions (no DOM, no Firebase). Browser: window.BreakPlan. Node: require().
+(function () {
+  var MIN_SHARE = 0.6;                       // share of the block's minutes that must be worked
+  var READ_Q = 8, READ_PCT = 0.7;            // skill round goal: 8 questions answered, 70% right on the first try
+  var STORY_PCT = 0.8;                       // new story quiz goal
+  var MATH_ITEMS = 2;                        // lessons/checkpoint sets per math block
+  var STUCK_TRIES = 3;                       // tries without passing = needs a grown-up
+  var GRACE_MS = 30000;                      // clock difference allowed between this device and the server's timestamps
+  var STRONG = 0.8, REVIEW = 0.6;            // placement levels
+
+  var BLOCKS = [
+    { id: 'am-reading', session: 'morning', subject: 'reading', label: 'Morning reading', emoji: '📖' },
+    { id: 'am-math', session: 'morning', subject: 'math', label: 'Morning math', emoji: '🔢' },
+    { id: 'pm-reading', session: 'afternoon', subject: 'reading', label: 'Afternoon reading', emoji: '📚' },
+    { id: 'pm-math', session: 'afternoon', subject: 'math', label: 'Afternoon math', emoji: '➗' }
+  ];
+
+  // The check-up: what he is placed on. Math is 4 questions per unit; vocabulary is 4 per bank skill; plus FAST Practice Test 2.
+  var CHECKUP_PARTS = [
+    { id: 'mathA', title: 'Math check-up 1', sub: 'Units 1 to 6: numbers, multiplication, division, equations, factors, fractions', minutes: 12, units: ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'], per: 4 },
+    { id: 'mathB', title: 'Math check-up 2', sub: 'Units 7 to 12: fraction operations, decimals, measurement, angles, area, data', minutes: 12, units: ['u7', 'u8', 'u9', 'u10', 'u11', 'u12'], per: 4 },
+    { id: 'vocab', title: 'Word skills check-up', sub: 'Context clues, word parts and figurative language', minutes: 8, skills: ['context-clues', 'word-parts', 'figurative'], per: 4 },
+    { id: 'readTest', title: 'FAST Practice Test 2', sub: 'Two passages and 10 questions, like the real test', minutes: 20, testId: 'pt-2' }
+  ];
+
+  // ── dates ────────────────────────────────────────────────────────────────────
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseIso(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0) : null; }
+  function addDays(s, n) { var d = parseIso(s); d.setDate(d.getDate() + n); return iso(d); }
+  function isWeekend(s) { var g = parseIso(s).getDay(); return g === 0 || g === 6; }
+
+  // raw = StudentProfiles.breakPlan -> normalised settings, or null when the plan is not set up
+  function settings(raw) {
+    raw = raw || {};
+    var a = parseIso(raw.start), b = parseIso(raw.end);
+    if (!raw.on || !a || !b || a > b) return null;
+    var min = parseInt(raw.blockMin, 10);
+    return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 20, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6' };
+  }
+  function planDays(s) {
+    var out = [], d = s.start;
+    for (var i = 0; i < 120 && d <= s.end; i++, d = addDays(d, 1)) if (s.weekends || !isWeekend(d)) out.push(d);
+    return out;
+  }
+  // where are we? state: before | active | rest (a weekend off) | after
+  function where(s, today) {
+    var days = planDays(s);
+    if (!days.length) return { state: 'after', total: 0, day: 0, next: null };
+    if (today < s.start) return { state: 'before', total: days.length, day: 0, next: days[0] };
+    if (today > s.end) return { state: 'after', total: days.length, day: days.length, next: null };
+    var idx = days.indexOf(today);
+    if (idx < 0) return { state: 'rest', total: days.length, day: days.filter(function (d) { return d < today; }).length, next: days.filter(function (d) { return d > today; })[0] || null };
+    return { state: 'active', total: days.length, day: idx + 1, next: null };
+  }
+  function blockSpecs(s) {
+    return BLOCKS.map(function (b) { var minutes = s.blockMin; return { id: b.id, session: b.session, subject: b.subject, label: b.label, emoji: b.emoji, minutes: minutes, minSecs: Math.round(minutes * 60 * MIN_SHARE) }; });
+  }
+
+  // ── check-up and placement ───────────────────────────────────────────────────
+  function levelOf(c, t) { if (!t) return null; var r = c / t; return r >= STRONG ? 'strong' : r >= REVIEW ? 'review' : 'weak'; }
+
+  // stats = StudentStats. -> [{ ...part, done, date }] and whether all are finished
+  function checkupParts(stats) {
+    stats = stats || {};
+    var parts = ((stats.checkup || {}).parts) || {}, hist = stats.ptHistory || [];
+    var list = CHECKUP_PARTS.map(function (p) {
+      var rec = parts[p.id], done = !!rec;
+      if (p.testId) { var h = hist.filter(function (x) { return x.id === p.testId; })[0]; done = !!h; rec = h ? { d: h.d } : null; }
+      return { id: p.id, title: p.title, sub: p.sub, minutes: p.minutes, done: done, date: rec ? (rec.d || '') : '', href: p.testId ? 'practice-test.html?test=' + p.testId : 'checkup.html?part=' + p.id, test: !!p.testId };
+    });
+    return { parts: list, complete: list.every(function (p) { return p.done; }), doneCount: list.filter(function (p) { return p.done; }).length };
+  }
+  // -> { math: { u1: { c, t, pct, level } }, vocab: { skillId: {...} } }
+  function placement(stats) {
+    var cu = (stats && stats.checkup) || {}, out = { math: {}, vocab: {} };
+    ['math', 'vocab'].forEach(function (k) {
+      Object.keys(cu[k] || {}).forEach(function (id) {
+        var v = cu[k][id], c = v.c || 0, t = v.t || 0;
+        out[k][id] = { c: c, t: t, pct: t ? Math.round(100 * c / t) : null, level: levelOf(c, t) };
+      });
+    });
+    return out;
+  }
+
+  // ── math queue ───────────────────────────────────────────────────────────────
+  function ratio(d) { var t = d.total || d.quizTotal || 0; var s = d.score !== undefined ? d.score : d.quizScore; return t ? (s || 0) / t : 0; }
+
+  // o: { MC: MathCourse, status: MathCourse.status(best), placement, schoolUnit, planStartMs, mathDocs: [{ setId, score, total, ts }] }
+  // -> { items: [...], stuck: [{ setId, title, tries }], remaining }
+  function mathQueue(o) {
+    var MC = o.MC, st = o.status, place = (o.placement && o.placement.math) || {};
+    var since = o.planStartMs || 0, docs = (o.mathDocs || []).filter(function (d) { return d.ts >= since - GRACE_MS; });
+    var tries = {};
+    docs.forEach(function (d) {
+      tries[d.setId] = (tries[d.setId] || 0) + 1;
+    });
+    function passedInPlan(setId, pass) { return docs.some(function (d) { return d.setId === setId && ratio(d) >= pass; }); }
+    var schoolIdx = Math.max(0, MC.UNITS.map(function (u) { return u.id; }).indexOf(o.schoolUnit || 'u6'));
+    var lvl = function (u) { return (place[u.id] || {}).level || null; };
+    var order = [];
+    // 1) real gaps in units BEFORE the school's current one, 2) the school unit, 3) smaller gaps before it, 4) everything after it (new material)
+    MC.UNITS.forEach(function (u, i) { if (i < schoolIdx && lvl(u) === 'weak') order.push(i); });
+    order.push(schoolIdx);
+    MC.UNITS.forEach(function (u, i) { if (i < schoolIdx && lvl(u) === 'review') order.push(i); });
+    MC.UNITS.forEach(function (u, i) { if (i > schoolIdx && lvl(u) !== 'strong') order.push(i); });
+    var items = [], stuck = [], school = [], gaps = [];
+    order.forEach(function (ui) {
+      var x = st.units[ui], u = x.unit, flagged = lvl(u) === 'weak' || lvl(u) === 'review';
+      var unitDoneBefore = x.done && !flagged;
+      if (unitDoneBefore) return;
+      var unitItems = [];
+      x.lessons.forEach(function (l, li) {
+        var pass = MC.DONE_AT, doneBefore = l.done && !flagged;
+        if (doneBefore || passedInPlan(l.id, pass)) return;
+        if ((tries[l.id] || 0) >= STUCK_TRIES) { stuck.push({ setId: l.id, title: l.title, tries: tries[l.id], unit: u.n }); return; }
+        unitItems.push({ setId: l.id, title: l.title, emoji: l.emoji, unitId: u.id, unitN: u.n, unitTitle: u.title, kind: 'lesson', pass: pass, review: flagged, href: 'math-quiz.html?set=' + l.id });
+      });
+      var cpId = u.checkpointId;
+      if (!passedInPlan(cpId, MC.PASS_AT) && (tries[cpId] || 0) < STUCK_TRIES && !(x.checkpoint.done && !flagged)) {
+        unitItems.push({ setId: cpId, title: 'Unit ' + u.n + ' Checkpoint', emoji: '🏁', unitId: u.id, unitN: u.n, unitTitle: u.title, kind: 'checkpoint', pass: MC.PASS_AT, review: false, href: 'math-quiz.html?set=' + cpId });
+      } else if ((tries[cpId] || 0) >= STUCK_TRIES && !passedInPlan(cpId, MC.PASS_AT)) stuck.push({ setId: cpId, title: 'Unit ' + u.n + ' Checkpoint', tries: tries[cpId], unit: u.n });
+      items = items.concat(unitItems);
+      (ui < schoolIdx ? gaps : school).push.apply(ui < schoolIdx ? gaps : school, unitItems);
+    });
+    return { items: items, school: school, gaps: gaps, stuck: stuck, remaining: items.length, schoolUnit: MC.UNITS[schoolIdx].id };
+  }
+
+  // ── reading goals ────────────────────────────────────────────────────────────
+  // o: { course: ReadingCourse.status(...), RC: ReadingCourse, meta: STORIES_META, readIds: {storyId: 1} (read before this block), grade }
+  function fallbackStories(meta, readIds, grade, n) {
+    return (meta || []).filter(function (m) { return m && !m.book && !readIds[m.id] && m.level !== 'challenge' && typeof m.rg === 'number' && m.rg <= grade + 1.5; })
+      .sort(function (a, b) { return Math.abs(a.rg - grade) - Math.abs(b.rg - grade); }).slice(0, n || 3);
+  }
+  function storyGoal(o, skipIds) {
+    var n = o.course && o.course.next, picks = [];
+    var skip = skipIds || [], keep = function (m) { return skip.indexOf(m.id) < 0; };
+    if (n && n.kind === 'unit') picks = (o.RC.storyPicks(o.meta, o.readIds, n.skillId, o.grade || 4, 9) || []).filter(keep);
+    if (!picks.length) picks = fallbackStories(o.meta, o.readIds, o.grade || 4, 9).filter(keep);
+    picks = picks.slice(0, 3);
+    return { type: 'story', pct: STORY_PCT, picks: picks.map(function (m) { return { id: m.id, title: m.title, emoji: m.coverEmoji || '📖' }; }), skillId: n && n.skillId || '',
+      title: 'Read a new story and score 80% on its quiz', href: picks.length ? 'read.html?story=' + picks[0].id : 'library.html' };
+  }
+  function readingGoals(o) {
+    var n = o.course && o.course.next, am;
+    if (n && n.kind === 'unit' && n.action === 'rounds') {
+      am = { type: 'skillRound', skillId: n.skillId, need: READ_Q, pct: READ_PCT, title: n.title + ': answer ' + READ_Q + ' questions, 70% right on the first try', href: n.href, emoji: n.emoji };
+    } else if (n && (n.kind === 'check' || n.kind === 'final')) {
+      am = { type: 'test', testId: n.testId, title: n.title, href: n.href, emoji: '📝' };
+    } else am = storyGoal(o, []);
+    var skip = (am.type === 'story' ? am.picks.map(function (p) { return p.id; }) : []).concat(o.skipStories || []);
+    var pm = storyGoal(o, skip);
+    return { 'am-reading': am, 'pm-reading': pm };
+  }
+  function mathGoal(queue, takeFrom) {
+    var items = queue.items.slice(takeFrom || 0, (takeFrom || 0) + MATH_ITEMS);
+    // Nothing left in the queue: a review goal that can still be finished (16 math questions at 75%)
+    if (!items.length) return { type: 'mathAny', need: 16, pct: 0.75, title: 'Math review: answer 16 questions, 75% right', href: 'math-course.html' };
+    return { type: 'math', items: items.map(function (i) { return { setId: i.setId, title: i.title, emoji: i.emoji, kind: i.kind, pass: i.pass, unitN: i.unitN, unitTitle: i.unitTitle, review: i.review, href: i.href }; }),
+      title: 'Pass ' + items.length + ' math ' + (items.length === 1 ? 'set' : 'sets') + ' (75% or better)', href: items[0].href };
+  }
+  // Morning math keeps pace with SCHOOL (his current unit, then what comes next); afternoon math fills the GAPS the check-up found
+  // (earlier units he was weak in). If one list is empty the other covers it. amItems = the morning block's frozen items, if it already started.
+  function mathGoals(queue, amFrozen) {
+    var school = queue.school || queue.items, gaps = queue.gaps || [];
+    var take = function (list, skip) { return list.filter(function (i) { return skip.indexOf(i.setId) < 0; }); };
+    var am = amFrozen ? amFrozen : (school.length ? school : gaps).slice(0, MATH_ITEMS);
+    if (!amFrozen && am.length < MATH_ITEMS) am = am.concat(take(gaps.concat(school), am.map(function (i) { return i.setId; })).slice(0, MATH_ITEMS - am.length));
+    var amIds = am.map(function (i) { return i.setId; });
+    var pm = take(gaps, amIds).slice(0, MATH_ITEMS);
+    if (pm.length < MATH_ITEMS) pm = pm.concat(take(school, amIds.concat(pm.map(function (i) { return i.setId; }))).slice(0, MATH_ITEMS - pm.length));
+    return { am: mathGoal({ items: am }, 0), pm: mathGoal({ items: pm }, 0) };
+  }
+
+  // ── evaluating a block ───────────────────────────────────────────────────────
+  // goal: the frozen goal.  ev: { startedAt, date, mathAll:[{setId,score,total,ts}], progress:[{storyId,score,total,ts}], activity:[{skillId,firstTry,n,ts}], ptHistory, priorStoryIds:{} }
+  function evaluate(goal, ev) {
+    var from = (ev.startedAt || 0) - GRACE_MS;
+    if (!goal) return { met: false, parts: [], stuck: [] };
+    if (goal.type === 'math') {
+      var stuck = [], parts = goal.items.map(function (it) {
+        var mine = (ev.mathAll || []).filter(function (d) { return d.setId === it.setId; });
+        var since = mine.filter(function (d) { return d.ts >= from; });
+        var best = since.reduce(function (m, d) { return Math.max(m, ratio(d)); }, -1);
+        var ok = best >= it.pass;
+        var tries = mine.filter(function (d) { return d.ts >= (ev.planStartMs || 0) - GRACE_MS; }).length;
+        var needsHelp = !ok && tries >= STUCK_TRIES;
+        if (needsHelp) stuck.push(it.setId);
+        return { label: it.title, done: ok || needsHelp, detail: ok ? 'Passed (' + Math.round(best * 100) + '%)' : needsHelp ? 'Needs a grown-up\'s help (' + tries + ' tries)' : best >= 0 ? 'Best so far ' + Math.round(best * 100) + '%, need ' + Math.round(it.pass * 100) + '%. Try again.' : 'Not tried yet', href: it.href, helped: needsHelp };
+      });
+      return { met: parts.length > 0 && parts.every(function (p) { return p.done; }), parts: parts, stuck: stuck, empty: parts.length === 0 };
+    }
+    if (goal.type === 'mathAny') {
+      var md = (ev.mathAll || []).filter(function (d) { return d.ts >= from; });
+      var mt = md.reduce(function (a, d) { return a + (d.total || 0); }, 0), ms2 = md.reduce(function (a, d) { return a + (d.score || 0); }, 0);
+      var mok = mt >= goal.need && ms2 / mt >= goal.pct;
+      return { met: mok, stuck: [], parts: [{ label: 'Math review', done: mok, detail: mt ? Math.min(mt, goal.need) + ' of ' + goal.need + ' questions · ' + Math.round(100 * ms2 / mt) + '% right' + (mt >= goal.need && !mok ? ' (need 75%: do another set)' : '') : 'Not started', href: goal.href }] };
+    }
+    if (goal.type === 'skillRound') {
+      var docs = (ev.activity || []).filter(function (d) { return d.skillId === goal.skillId && d.ts >= from; });
+      var n = docs.reduce(function (a, d) { return a + d.n; }, 0), c = docs.reduce(function (a, d) { return a + d.firstTry; }, 0);
+      var pct = n ? c / n : 0, enough = n >= goal.need, ok2 = enough && pct >= goal.pct, helped = !ok2 && n >= goal.need * 3;
+      return { met: ok2 || helped, stuck: [], parts: [{ label: 'Skill rounds', done: ok2 || helped, helped: helped,
+        detail: helped ? 'Needs a grown-up\'s help (3 rounds under 70%)' : n ? Math.min(n, goal.need) + ' of ' + goal.need + ' questions · ' + Math.round(pct * 100) + '% right' + (enough && !ok2 ? ' (need 70%: try another round)' : '') : 'Not started', href: goal.href }] };
+    }
+    if (goal.type === 'story') {
+      var read = (ev.progress || []).filter(function (p) { return p.ts >= from && p.total > 0 && !(ev.priorStoryIds || {})[p.storyId]; });   // total 0 = the daily login bonus record, not a quiz
+      var good = read.filter(function (p) { return p.total && p.score / p.total >= goal.pct; });
+      var last = read.length ? read[read.length - 1] : null;
+      return { met: good.length > 0, stuck: [], parts: [{ label: 'New story + quiz', done: good.length > 0,
+        detail: good.length ? 'Quiz ' + good[0].score + '/' + good[0].total : last ? 'Quiz ' + last.score + '/' + last.total + ', need 80%. Read another story.' : 'Not started', href: last && !good.length ? 'library.html' : goal.href }] };
+    }
+    if (goal.type === 'test') {
+      var taken = (ev.ptHistory || []).some(function (h) { return h.id === goal.testId && h.d === ev.date; });
+      return { met: taken, stuck: [], parts: [{ label: goal.title, done: taken, detail: taken ? 'Taken' : 'Not taken yet', href: goal.href }] };
+    }
+    return { met: false, parts: [], stuck: [] };
+  }
+
+  // rec = { startedAt, secs, done, goal }.  Returns the block's state for the plan screen and the timer.
+  function blockState(spec, rec, result, unlocked) {
+    rec = rec || {};
+    var secs = rec.secs || 0, total = spec.minutes * 60, need = spec.minSecs;
+    var timeOk = secs >= need, met = !!(result && result.met);
+    var state;
+    if (rec.done || (rec.startedAt && met && timeOk)) state = 'done';
+    else if (!unlocked) state = 'locked';
+    else if (!rec.startedAt) state = 'ready';
+    else if (met && !timeOk) state = 'goalmet';          // goal reached early: keep practicing until the time is in
+    else if (secs >= total) state = 'overtime';          // timer ran out, goal not met: stays open
+    else state = 'running';
+    return { state: state, secs: secs, left: Math.max(0, total - secs), needLeft: Math.max(0, need - secs), met: met, timeOk: timeOk };
+  }
+
+  // planLog = StudentStats.planLog = { date: { blockId: { secs, done, startedAt, items... } } }
+  function summarize(s, planLog, today) {
+    planLog = planLog || {};
+    var days = planDays(s).filter(function (d) { return d <= today; });
+    var rows = days.map(function (d) {
+      var day = planLog[d] || {}, done = 0, secs = 0;
+      BLOCKS.forEach(function (b) { var r = day[b.id] || {}; if (r.done) done++; secs += r.secs || 0; });
+      return { date: d, done: done, secs: secs, blocks: BLOCKS.map(function (b) { var r = day[b.id] || {}; return { id: b.id, label: b.label, done: !!r.done, secs: r.secs || 0, stuck: r.stuck || [] }; }) };
+    });
+    var stuck = {}; rows.forEach(function (r) { r.blocks.forEach(function (b) { (b.stuck || []).forEach(function (x) { stuck[x] = 1; }); }); });
+    return { rows: rows, daysFull: rows.filter(function (r) { return r.done === 4; }).length, blocksDone: rows.reduce(function (a, r) { return a + r.done; }, 0), secs: rows.reduce(function (a, r) { return a + r.secs; }, 0), stuck: Object.keys(stuck) };
+  }
+
+  var api = {
+    BLOCKS: BLOCKS, CHECKUP_PARTS: CHECKUP_PARTS, MIN_SHARE: MIN_SHARE, READ_Q: READ_Q, READ_PCT: READ_PCT, STORY_PCT: STORY_PCT, MATH_ITEMS: MATH_ITEMS, STUCK_TRIES: STUCK_TRIES, STRONG: STRONG, REVIEW: REVIEW,
+    iso: iso, parseIso: parseIso, addDays: addDays, isWeekend: isWeekend, settings: settings, planDays: planDays, where: where, blockSpecs: blockSpecs,
+    levelOf: levelOf, checkupParts: checkupParts, placement: placement, mathQueue: mathQueue, readingGoals: readingGoals, mathGoal: mathGoal, mathGoals: mathGoals,
+    evaluate: evaluate, blockState: blockState, summarize: summarize
+  };
+  if (typeof window !== 'undefined') window.BreakPlan = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})();

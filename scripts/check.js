@@ -587,6 +587,131 @@ try {
   eq('mission falls back when the course is at a check', /Reading Course/.test(mm.tasks[0].sub), false);
 } catch (e) { fail('reading-course', 'could not run the reading-course checks: ' + e.message); }
 
+// 2m. The Winter Break Plan (break-plan.js): a block closes only when its GOAL is met AND enough time is worked; a stuck lesson is flagged, not a trap;
+//     the math queue starts with the school's current unit and the gaps the check-up found.
+try {
+  const BP = require(path.join(pub, 'break-plan.js'));
+  const mctx = { window: {}, Math, console }; mctx.window = mctx; vm.createContext(mctx);
+  ['math-data.js', 'division-engine.js', 'math-practice.js', 'math-grade4.js', 'math-course.js'].forEach(f => vm.runInContext(read(path.join(pub, f)), mctx, { filename: f }));
+  const MC = mctx.MathCourse;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('break-plan', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+
+  // settings + calendar
+  eq('plan off by default', BP.settings({}), null);
+  eq('bad dates', BP.settings({ on: true, start: '2026-12-30', end: '2026-12-21' }), null);
+  const S = BP.settings({ on: true, start: '2026-12-21', end: '2027-01-03', blockMin: 20, schoolUnit: 'u6' });
+  eq('weekdays only (Dec 21 2026 is a Monday)', BP.planDays(S).length, 10);
+  eq('weekends on', BP.planDays(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-03', weekends: true })).length, 14);
+  eq('where: before / active / rest / after', [BP.where(S, '2026-12-18').state, BP.where(S, '2026-12-23').state, BP.where(S, '2026-12-26').state, BP.where(S, '2027-01-04').state], ['before', 'active', 'rest', 'after']);
+  eq('day number', [BP.where(S, '2026-12-21').day, BP.where(S, '2026-12-22').day, BP.where(S, '2026-12-23').total], [1, 2, 10]);
+  eq('rest day points to Monday', BP.where(S, '2026-12-26').next, '2026-12-28');
+  eq('block length is clamped', BP.settings({ on: true, start: '2026-12-21', end: '2026-12-22', blockMin: 3 }).blockMin, 20);
+  eq('4 blocks, 2 sessions, 60% minimum time', [BP.blockSpecs(S).map(b => b.session).join(','), BP.blockSpecs(S)[0].minSecs], ['morning,morning,afternoon,afternoon', 720]);
+
+  // check-up status + placement
+  eq('check-up: nothing done', BP.checkupParts({}).doneCount, 0);
+  const done4 = { checkup: { parts: { mathA: { d: 'x' }, mathB: { d: 'x' }, vocab: { d: 'x' } } }, ptHistory: [{ id: 'pt-2', d: '2026-12-18' }] };
+  eq('check-up complete needs all 4 (the test counts from ptHistory)', [BP.checkupParts(done4).complete, BP.checkupParts({ checkup: done4.checkup }).complete], [true, false]);
+  eq('placement levels', ['u1', 'u2', 'u3'].map(u => (BP.placement({ checkup: { math: { u1: { c: 4, t: 4 }, u2: { c: 3, t: 4 }, u3: { c: 1, t: 4 } } } }).math[u] || {}).level), ['strong', 'review', 'weak']);
+  BP.CHECKUP_PARTS.forEach(p => { (p.units || []).forEach(u => { if (!MC.UNITS.some(x => x.id === u)) fail('break-plan', `check-up part ${p.id} names unknown unit ${u}`); }); });
+  eq('every math unit is in exactly one check-up part', BP.CHECKUP_PARTS.reduce((a, p) => a.concat(p.units || []), []).sort(), MC.UNITS.map(u => u.id).sort());
+  eq('check-up can sample every unit', MC.UNITS.map(u => MC.sample(u.id, 4).length).join(','), MC.UNITS.map(() => 4).join(','));
+
+  // math queue
+  const best = {};   // nothing done yet
+  const stN = MC.status(best);
+  const q0 = BP.mathQueue({ MC, status: stN, placement: null, schoolUnit: 'u6', planStartMs: 1000, mathDocs: [] });
+  eq('no check-up: school unit first', q0.items[0].unitId, 'u6');
+  eq('no check-up: then the units after it, never the ones before', [...new Set(q0.items.map(i => i.unitId))].join(','), 'u6,u7,u8,u9,u10,u11,u12');
+  eq('each unit ends with its checkpoint', q0.items.filter(i => i.unitId === 'u6').map(i => i.kind).join(','), 'lesson,lesson,lesson,checkpoint');
+  const pl = { checkup: { math: { u1: { c: 4, t: 4 }, u2: { c: 1, t: 4 }, u3: { c: 3, t: 4 }, u5: { c: 4, t: 4 }, u6: { c: 4, t: 4 }, u7: { c: 4, t: 4 }, u8: { c: 1, t: 4 } } } };
+  const q1 = BP.mathQueue({ MC, status: stN, placement: BP.placement(pl), schoolUnit: 'u6', planStartMs: 1000, mathDocs: [] });
+  const orderUnits = [...new Set(q1.items.map(i => i.unitId))].join(',');
+  eq('gaps before the school unit come first (u2 weak), then school unit, then smaller gaps (u3), then forward without strong units (u7 strong is skipped)', orderUnits, 'u2,u6,u3,u8,u9,u10,u11,u12');
+  eq('strong earlier units (u1,u5) are skipped', q1.items.some(i => i.unitId === 'u1' || i.unitId === 'u5'), false);
+  const firstId = q0.items[0].setId;
+  const q2 = BP.mathQueue({ MC, status: stN, placement: null, schoolUnit: 'u6', planStartMs: 1000, mathDocs: [{ setId: firstId, score: 7, total: 8, ts: 5000 }] });
+  eq('a lesson passed during the plan leaves the queue', q2.items[0].setId === firstId, false);
+  const q3 = BP.mathQueue({ MC, status: stN, placement: null, schoolUnit: 'u6', planStartMs: 1000, mathDocs: [{ setId: firstId, score: 3, total: 8, ts: 5000 }] });
+  eq('a failed attempt keeps it in the queue', q3.items[0].setId, firstId);
+  const q4 = BP.mathQueue({ MC, status: stN, placement: null, schoolUnit: 'u6', planStartMs: 1000, mathDocs: [1, 2, 3].map(i => ({ setId: firstId, score: 3, total: 8, ts: 5000 + i })) });
+  eq('3 failed tries = flagged for a grown-up, out of the queue', [q4.items.some(i => i.setId === firstId), q4.stuck.map(x => x.setId)], [false, [firstId]]);
+
+  // morning math = school's unit, afternoon math = the gaps; each falls back to the other when empty
+  const mgs = BP.mathGoals(q1, null);
+  eq('morning math follows school (u6)', [...new Set(mgs.am.items.map(i => i.unitN))].join(','), '6');
+  eq('afternoon math fills the gaps (u2 was weak)', [...new Set(mgs.pm.items.map(i => i.unitN))].join(','), '2');
+  eq('the two blocks never share an item', mgs.am.items.some(a => mgs.pm.items.some(b => b.setId === a.setId)), false);
+  eq('a frozen morning goal is kept and not repeated in the afternoon', BP.mathGoals(q1, mgs.am.items).pm.items.map(i => i.setId), mgs.pm.items.map(i => i.setId));
+  const noGaps = BP.mathGoals({ items: q0.items, school: q0.items, gaps: [] }, null);
+  eq('no gaps: afternoon continues with the next school items', [noGaps.am.items.map(i => i.setId).join() !== noGaps.pm.items.map(i => i.setId).join(), noGaps.pm.items.length], [true, 2]);
+  eq('nothing left at all: both fall back to a finishable review goal', [BP.mathGoals({ items: [], school: [], gaps: [] }, null).am.type, BP.mathGoals({ items: [], school: [], gaps: [] }, null).pm.type], ['mathAny', 'mathAny']);
+
+  // evaluating blocks: goal AND time
+  const spec = BP.blockSpecs(S)[1];                                    // a 20-minute math block, 12 minutes minimum
+  const g = BP.mathGoal(q0, 0);
+  eq('math goal = 2 sets', g.items.length, 2);
+  const T0 = 100000, mk = (i, score) => ({ setId: g.items[i].setId, score, total: 8, ts: T0 + 60000 });
+  eq('nothing done: goal not met', BP.evaluate(g, { startedAt: T0, mathAll: [], planStartMs: 1 }).met, false);
+  eq('one of two sets: not met', BP.evaluate(g, { startedAt: T0, mathAll: [mk(0, 7)], planStartMs: 1 }).met, false);
+  eq('both sets passed: met', BP.evaluate(g, { startedAt: T0, mathAll: [mk(0, 7), mk(1, 6)], planStartMs: 1 }).met, true);
+  eq('75% is the pass mark (5/8 is not enough)', BP.evaluate(g, { startedAt: T0, mathAll: [mk(0, 5), mk(1, 5)], planStartMs: 1 }).met, false);
+  eq('an old pass (before the block started) does not count', BP.evaluate(g, { startedAt: T0, mathAll: [{ setId: g.items[0].setId, score: 8, total: 8, ts: 100 }, mk(1, 8)], planStartMs: 1 }).met, false);
+  const met = BP.evaluate(g, { startedAt: T0, mathAll: [mk(0, 7), mk(1, 7)], planStartMs: 1 }), notMet = { met: false };
+  eq('TIMER RUNS OUT, goal not met -> stays open (overtime)', BP.blockState(spec, { startedAt: T0, secs: 1500 }, notMet, true).state, 'overtime');
+  eq('goal met too early (5 min) -> keep practising, not done', BP.blockState(spec, { startedAt: T0, secs: 300 }, met, true).state, 'goalmet');
+  eq('goal met and 12+ minutes worked -> done', BP.blockState(spec, { startedAt: T0, secs: 760 }, met, true).state, 'done');
+  eq('time worked but goal not met, still within the block -> running', BP.blockState(spec, { startedAt: T0, secs: 760 }, notMet, true).state, 'running');
+  eq('locked / ready / done flag', [BP.blockState(spec, {}, null, false).state, BP.blockState(spec, {}, null, true).state, BP.blockState(spec, { done: true }, null, true).state], ['locked', 'ready', 'done']);
+  const hard = BP.evaluate(g, { startedAt: T0, mathAll: [1, 2, 3].map(i => ({ setId: g.items[0].setId, score: 2, total: 8, ts: T0 + i * 1000 })).concat([mk(1, 8)]), planStartMs: 1 });
+  eq('hard lesson (3 tries) is handled and flagged', [hard.met, hard.stuck], [true, [g.items[0].setId]]);
+
+  // skill round + story + test goals
+  const sr = { type: 'skillRound', skillId: 'theme', need: 8, pct: 0.7, href: 'x' };
+  const act = (n, ft, t) => ({ skillId: 'theme', firstTry: ft, n, ts: t });
+  eq('skill round: 8 questions at 75% = met', BP.evaluate(sr, { startedAt: T0, activity: [act(4, 3, T0 + 10), act(4, 3, T0 + 20)] }).met, true);
+  eq('skill round: only 4 questions = not met', BP.evaluate(sr, { startedAt: T0, activity: [act(4, 4, T0 + 10)] }).met, false);
+  eq('skill round: 8 questions at 50% = not met', BP.evaluate(sr, { startedAt: T0, activity: [act(4, 2, T0 + 10), act(4, 2, T0 + 20)] }).met, false);
+  eq('skill round: wrong skill / before the block does not count', BP.evaluate(sr, { startedAt: T0, activity: [{ skillId: 'plot', firstTry: 8, n: 8, ts: T0 + 5 }, act(8, 8, T0 - 999999)] }).met, false);
+  eq('skill round: 24 questions still under 70% = flagged, handled', BP.evaluate(sr, { startedAt: T0, activity: [1, 2, 3].map(i => act(8, 4, T0 + i)) }).parts[0].helped, true);
+  const sg = { type: 'story', pct: 0.8, picks: [], href: 'x' };
+  eq('story: new story 4/5 = met', BP.evaluate(sg, { startedAt: T0, progress: [{ storyId: 's1', score: 4, total: 5, ts: T0 + 5 }], priorStoryIds: {} }).met, true);
+  eq('story: 3/5 = not met', BP.evaluate(sg, { startedAt: T0, progress: [{ storyId: 's1', score: 3, total: 5, ts: T0 + 5 }], priorStoryIds: {} }).met, false);
+  eq('story: the daily login bonus (0 questions) is ignored', BP.evaluate(sg, { startedAt: T0, progress: [{ storyId: '__daily_bonus__', score: 0, total: 0, ts: T0 + 5 }], priorStoryIds: {} }).parts[0].detail, 'Not started');
+  eq('story: a story he read before does not count', BP.evaluate(sg, { startedAt: T0, progress: [{ storyId: 's1', score: 5, total: 5, ts: T0 + 5 }], priorStoryIds: { s1: 1 } }).met, false);
+  eq('test goal', [BP.evaluate({ type: 'test', testId: 'pt-1', title: 't' }, { date: '2026-12-22', ptHistory: [{ id: 'pt-1', d: '2026-12-22' }] }).met, BP.evaluate({ type: 'test', testId: 'pt-1', title: 't' }, { date: '2026-12-22', ptHistory: [{ id: 'pt-1', d: '2026-12-01' }] }).met], [true, false]);
+
+  // reading goals follow the Reading Course
+  const RCm = require(path.join(pub, 'reading-course.js'));
+  const rmeta = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map(id => ({ id, title: id.toUpperCase(), rg: 4, level: 'grade4', qs: 'cccvv' }));
+  const gR = BP.readingGoals({ course: { next: { kind: 'unit', action: 'rounds', skillId: 'context-clues', title: 'Context Clues', emoji: 'C', href: 'skills-quiz.html?skill=context-clues' } }, RC: RCm, meta: rmeta, readIds: {}, grade: 4 });
+  eq('morning reading = the course skill round', [gR['am-reading'].type, gR['am-reading'].skillId, gR['am-reading'].need], ['skillRound', 'context-clues', 8]);
+  eq('afternoon reading = a new story', gR['pm-reading'].type, 'story');
+  const gS = BP.readingGoals({ course: { next: { kind: 'unit', action: 'story', skillId: 'central-idea', title: 'Central Idea', emoji: 'C' } }, RC: RCm, meta: rmeta, readIds: {}, grade: 4 });
+  eq('both stories differ when the course wants story practice', gS['am-reading'].picks[0].id !== gS['pm-reading'].picks[0].id, true);
+
+  // parent summary
+  const log = { '2026-12-21': { 'am-reading': { done: true, secs: 800 }, 'am-math': { done: true, secs: 900 }, 'pm-reading': { done: true, secs: 700 }, 'pm-math': { done: true, secs: 700, stuck: ['x'] } }, '2026-12-22': { 'am-reading': { done: true, secs: 600 } } };
+  const sm = BP.summarize(S, log, '2026-12-23');
+  eq('summary counts', [sm.rows.length, sm.daysFull, sm.blocksDone, sm.secs, sm.stuck], [3, 1, 5, 3700, ['x']]);
+  // the timer bar must be on every page where a block's work happens, or time would silently stop counting there
+  ['skills-quiz', 'skills', 'math-quiz', 'math-results', 'math', 'math-course', 'results', 'quiz', 'read', 'practice-test', 'library', 'reading-course', 'review', 'fluency', 'prep', 'index', 'daily-test', 'vocab', 'spelling-practice']
+    .forEach(f => { if (!/<script src="session-bar\.js"><\/script>/.test(read(path.join(pub, f + '.html')))) fail('break-plan', `${f}.html must load session-bar.js (the Winter Break Plan timer)`); });
+  // the portal's "math unit at school" list must match the real course units
+  const portal = read(path.join(pub, 'parent-portal.html')), sel = /id="f-bp-unit"[^>]*>(.*?)<\/select>/s.exec(portal);
+  eq('portal unit list = course units', sel ? [...sel[1].matchAll(/value="(u\d+)"/g)].map(m => m[1]) : null, MC.UNITS.map(u => u.id));
+  // the check-up and plan pages need every script they call
+  ['plan.html', 'checkup.html'].forEach(f => { const h = read(path.join(pub, f)); ['break-plan.js', 'math-course.js', 'skills-data.js'].forEach(sc => { if (!h.includes(`src="${sc}"`)) fail('break-plan', `${f} must load ${sc}`); }); });
+  // the math daily limit steps aside during a plan math block
+  if (!/IN_PLAN_MATH/.test(read(path.join(pub, 'math-quiz.html')))) fail('break-plan', 'math-quiz.html must skip the daily math limit during a plan math block');
+  // every portal field the plan code reads must exist on the page
+  ['f-bp-on', 'f-bp-start', 'f-bp-end', 'f-bp-weekends', 'f-bp-min', 'f-bp-unit'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portal)) fail('break-plan', `parent-portal.html is missing the field #${id}`); });
+  if (!/breakPlan:\s+kid\.breakPlan/.test(read(path.join(pub, 'login.html'))) && !/breakPlan:\s+kid\.breakPlan/.test(portal)) fail('break-plan', 'the break plan setting is not carried from the profile to the child device');
+  // an empty queue must still give a goal that can be finished
+  eq('empty queue falls back to a review goal', BP.mathGoal({ items: [] }, 0).type, 'mathAny');
+  eq('review goal: 16 questions at 75%', [BP.evaluate({ type: 'mathAny', need: 16, pct: 0.75 }, { startedAt: 1, mathAll: [{ setId: 'a', score: 7, total: 8, ts: 5 }, { setId: 'b', score: 6, total: 8, ts: 6 }] }).met, BP.evaluate({ type: 'mathAny', need: 16, pct: 0.75 }, { startedAt: 1, mathAll: [{ setId: 'a', score: 7, total: 8, ts: 5 }] }).met], [true, false]);
+} catch (e) { fail('break-plan', 'could not run the break-plan checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));

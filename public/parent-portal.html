@@ -533,6 +533,20 @@
           <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;line-height:1.4;">Copy these from the score report. The Reading Course starts with the categories that are Below the Standard, and the Parent View points practice at them.</div>
         </div>
 
+        <div class="form-group" style="background:#f5f3ff;border-radius:14px;padding:14px;">
+          <label style="font-size:1rem;">📅 Winter break plan (timed morning and afternoon sessions)</label>
+          <div style="font-size:0.78rem;color:var(--muted);margin:2px 0 10px;line-height:1.4;">Each day: a morning and an afternoon session, each with a reading block and a math block. A block is finished only when the goal is met AND at least 60% of the time is worked, so the timer running out is not enough. Your child does the check-up first; the plan then teaches what it finds.</div>
+          <label for="f-bp-on" style="font-size:0.85rem;">Plan</label>
+          <select id="f-bp-on" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">Off</option><option value="on">On</option></select>
+          <div style="display:flex;gap:10px;margin-top:8px;"><div style="flex:1;"><label for="f-bp-start" style="font-size:0.85rem;">First day</label><input type="date" id="f-bp-start" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;" /></div>
+            <div style="flex:1;"><label for="f-bp-end" style="font-size:0.85rem;">Last day</label><input type="date" id="f-bp-end" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;" /></div></div>
+          <div style="display:flex;gap:10px;margin-top:8px;"><div style="flex:1;"><label for="f-bp-weekends" style="font-size:0.85rem;">Weekends</label><select id="f-bp-weekends" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">Rest (weekdays only)</option><option value="on">Include weekends</option></select></div>
+            <div style="flex:1;"><label for="f-bp-min" style="font-size:0.85rem;">Minutes per block</label><select id="f-bp-min" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option></select></div></div>
+          <label for="f-bp-unit" style="font-size:0.85rem;margin-top:8px;display:block;">Math unit he is on at school right now</label>
+          <select id="f-bp-unit" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="u1">Unit 1: Place Value & Rounding</option><option value="u2">Unit 2: Multiplication</option><option value="u3">Unit 3: Division</option><option value="u4">Unit 4: Equations & Problem Solving</option><option value="u5">Unit 5: Factors, Multiples & Patterns (school Topic 7)</option><option value="u6">Unit 6: Fractions: Equal & Comparing (school Topic 8)</option><option value="u7">Unit 7: Fractions: Adding & Multiplying</option><option value="u8">Unit 8: Decimals & Money</option><option value="u9">Unit 9: Measurement & Time</option><option value="u10">Unit 10: Angles & Shapes</option><option value="u11">Unit 11: Area & Perimeter</option><option value="u12">Unit 12: Data & Graphs</option></select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">The math plan starts here, then fills any gaps the check-up finds, then moves forward.</div>
+        </div>
+
         <div class="form-group">
           <label for="f-help-videos">Help videos in Math</label>
           <select id="f-help-videos" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
@@ -712,6 +726,7 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 6, 2026', label: 'Latest Update', items: [
+        { icon: '📅', title: 'New: Winter Break Plan with a check-up and timed sessions', text: 'Step 1 is a check-up (about an hour, in 2 or 3 sittings, from Winter Break Plan on the home screen). It asks 4 questions per math unit, 4 on each word skill, and uses FAST Practice Test 2, so the plan can see what he already knows. Step 2 is the plan. In the Portal, edit your child and fill in "Winter break plan": turn it on, pick the first and last day, weekdays or weekends, minutes per block (default 20), and the math unit he is on at school (Unit 6, Fractions: Equal & Comparing, matches his textbook Topic 8). Each day has a morning session and an afternoon session, each with a reading block and a math block. Morning math follows what school is teaching; afternoon math fills the gaps the check-up found. A block is finished only when the goal is met (for example, pass 2 math sets at 75%, or answer 8 skill-round questions at 70%, or read a new story and score 80% on its quiz) AND at least 60% of the time was really worked. If the timer runs out but the goal is not met, the block stays open. If he meets the goal early, he keeps practicing until the time is in. Idle time, a hidden screen and leaving the page do not count. A lesson he tries 3 times without passing is flagged for you in the Parent View ("Needs you") and the plan moves on, so one hard lesson cannot trap him. The afternoon session unlocks after the morning one. The Parent View shows the check-up results, every day\'s blocks and the minutes of real work.' },
         { icon: '🎓', title: 'New: a structured Reading Course', text: 'Reading now has a step-by-step plan, like the Grade 4 Math Course. It walks through the 13 FAST reading skills in three phases (Words & Meaning, Nonfiction Power, Stories & Poems). For each skill your child does two steps: skill rounds (8 answers at 80% on the first try), then using the skill in real stories (3 story-quiz questions on it). After each phase there is a FAST-style practice test. The home screen, the Reading Skills page and the daily mission all follow it, so there is one clear "up next". In the Portal, edit your child and fill in "Latest FAST reading report" (copy the three categories from the score report). The course then starts with the categories marked Below the Standard, and the Parent View shows his progress, the report on file and the order. Nothing is locked, so he can always practice any skill from the Reading Skills page.' },
         { icon: '🎯', title: 'New: FAST Skills Report in the Parent View', text: 'The old "Reading Skills Practice" list is now a FAST Skills Report. It combines three things your child has already done: Reading Skills rounds, FAST practice tests, and the questions on every story quiz (the first time he takes each quiz, first try only). Each skill shows a percent, a Strong / Building / Needs practice label, and where the numbers came from. At the top you get the best places to practice next, with a tip you can try at home. Story-quiz questions are sorted into skills automatically from their wording, so those numbers are a guide rather than an exact score. The Reading Skills hub and the daily mission now use the same combined picture to choose the skill that needs the most help.' },
         { icon: '🔓', title: 'Unlock all units in the Grade 4 Math Course', text: 'In a child\'s settings there is a new choice, "Grade 4 course: unit locks". Set it to "Unlock all units" and every unit and lesson on the course map is open, so your child can jump to any topic. The Math Zone "Up next" lesson still follows the order, and the setting only affects the course map. Switch it back to "In order" any time.' },
@@ -1385,6 +1400,7 @@
               mathFocus:         kid.mathFocus || '',
               courseUnlockAll:   kid.courseUnlockAll === true,
               fastResults:       kid.fastResults || null,
+              breakPlan:         kid.breakPlan || null,
               triviaMinStories:  kid.triviaMinStories  || '5',
               readAloudMode:     kid.readAloudMode || (kid.readAloudEnabled === false ? 'off' : 'on'),
               readingTimerMode:  kid.readingTimerMode  || 'full',
@@ -1501,6 +1517,8 @@
       document.getElementById('f-math-focus').value   = child.mathFocus || '';
       document.getElementById('f-course-unlock').value = child.courseUnlockAll === true ? 'on' : 'off';
       ['rgv', 'ri', 'rp'].forEach(k => { document.getElementById('f-fast-' + k).value = (child.fastResults && child.fastResults[k]) || ''; });
+      { const bp = child.breakPlan || {}; document.getElementById('f-bp-on').value = bp.on ? 'on' : 'off'; document.getElementById('f-bp-start').value = bp.start || ''; document.getElementById('f-bp-end').value = bp.end || '';
+        document.getElementById('f-bp-weekends').value = bp.weekends ? 'on' : 'off'; document.getElementById('f-bp-min').value = String(bp.blockMin || 20); document.getElementById('f-bp-unit').value = bp.schoolUnit || 'u6'; }
       document.getElementById('f-trivia-min').value     = child.triviaMinStories || '5';
       document.getElementById('f-read-aloud').value     = child.readAloudMode || (child.readAloudEnabled === false ? 'off' : 'on');
       document.getElementById('f-reading-timer').value = child.readingTimerMode || 'full';
@@ -1550,6 +1568,7 @@
       document.getElementById('f-math-focus').value    = '';
       document.getElementById('f-course-unlock').value = 'off';
       ['rgv', 'ri', 'rp'].forEach(k => { document.getElementById('f-fast-' + k).value = ''; });
+      document.getElementById('f-bp-on').value = 'off'; document.getElementById('f-bp-start').value = ''; document.getElementById('f-bp-end').value = ''; document.getElementById('f-bp-weekends').value = 'off'; document.getElementById('f-bp-min').value = '20'; document.getElementById('f-bp-unit').value = 'u6';
       document.getElementById('f-screen-mins').value   = '60';
       document.getElementById('f-message').value       = '';
       document.querySelectorAll('#days-chips input[name="day"]').forEach(cb => { cb.checked = true; });
@@ -1594,6 +1613,9 @@
       const courseUnlockAll   = document.getElementById('f-course-unlock').value === 'on';
       const fastResults = {}; ['rgv', 'ri', 'rp'].forEach(k => { const v = document.getElementById('f-fast-' + k).value; if (v) fastResults[k] = v; });
       const fastResultsOrNull = Object.keys(fastResults).length ? fastResults : null;
+      const bpStart = document.getElementById('f-bp-start').value, bpEnd = document.getElementById('f-bp-end').value, bpOn = document.getElementById('f-bp-on').value === 'on';
+      if (bpOn && (!bpStart || !bpEnd || bpStart > bpEnd)) { alert('Winter break plan: pick a first day and a last day (the last day cannot be before the first).'); return; }
+      const breakPlan = (bpOn || bpStart || bpEnd) ? { on: bpOn, start: bpStart, end: bpEnd, weekends: document.getElementById('f-bp-weekends').value === 'on', blockMin: parseInt(document.getElementById('f-bp-min').value, 10) || 20, schoolUnit: document.getElementById('f-bp-unit').value } : null;
       const triviaMinStories = document.getElementById('f-trivia-min').value;
       const readAloudMode    = document.getElementById('f-read-aloud').value;
       const readingTimerMode = document.getElementById('f-reading-timer').value;
@@ -1627,6 +1649,7 @@
           mathFocus:         mathFocus,
           courseUnlockAll:   courseUnlockAll,
           fastResults:       fastResultsOrNull,
+          breakPlan:         breakPlan,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
           readingTimerMode:  readingTimerMode,
@@ -1666,6 +1689,7 @@
           mathFocus:         mathFocus,
           courseUnlockAll:   courseUnlockAll,
           fastResults:       fastResultsOrNull,
+          breakPlan:         breakPlan,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
           readingTimerMode:  readingTimerMode,

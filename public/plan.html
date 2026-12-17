@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Break Plan – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --purple:#7c3aed; --purple-soft:#ede9fe; --green:#10b981; --green-soft:#d1fae5; --amber:#f59e0b; --amber-soft:#fef3c7; --red-soft:#fee2e2;
+      --bg:linear-gradient(135deg,#f5f3ff 0%,#ecfeff 100%); --surface:#fff; --border:rgba(0,0,0,.08); --text:#1e1b4b; --muted:#6b7280; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .nav { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:10; }
+    .nav a { text-decoration:none; color:var(--purple); font-weight:700; font-size:.95rem; } .nav .t { flex:1; text-align:center; font-weight:800; font-size:1.05rem; }
+    .nav-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem; color:#fff; }
+    .page { max-width:720px; margin:0 auto; padding:22px 16px 70px; }
+    .hero { background:linear-gradient(135deg,#7c3aed 0%,#2563eb 100%); color:#fff; border-radius:22px; padding:22px; margin-bottom:18px; box-shadow:0 8px 28px rgba(124,58,237,.28); }
+    .hero .eb { font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; opacity:.9; } .hero h1 { font-size:1.5rem; margin:4px 0 6px; } .hero p { opacity:.95; line-height:1.5; font-size:.93rem; }
+    .hero .bar { height:10px; background:rgba(255,255,255,.25); border-radius:99px; overflow:hidden; margin-top:14px; } .hero .bar > div { height:100%; background:#fff; border-radius:99px; transition:width .5s; }
+    .card { background:var(--surface); border-radius:18px; padding:18px; box-shadow:0 2px 12px rgba(0,0,0,.07); margin-bottom:14px; }
+    .card h2 { font-size:1.08rem; margin-bottom:4px; } .sub, .card p { color:var(--muted); font-size:.9rem; line-height:1.5; }
+    .sess { font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:20px 4px 8px; }
+    .block { background:var(--surface); border-radius:18px; padding:16px; box-shadow:0 2px 12px rgba(0,0,0,.07); margin-bottom:12px; border:2px solid transparent; }
+    .block.running, .block.goalmet, .block.ready { border-color:#c4b5fd; } .block.overtime { border-color:#fbbf24; background:#fffbeb; } .block.done { background:#f0fdf4; } .block.locked { opacity:.6; }
+    .b-head { display:flex; align-items:center; gap:12px; } .b-em { width:46px; height:46px; border-radius:13px; background:var(--purple-soft); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+    .b-t { flex:1; min-width:0; } .b-t .n { font-weight:800; font-size:1.02rem; } .b-t .m { font-size:.82rem; color:var(--muted); margin-top:1px; }
+    .chip { font-size:.76rem; font-weight:800; padding:4px 10px; border-radius:99px; background:#f3f4f6; color:var(--muted); white-space:nowrap; } .chip.done { background:var(--green-soft); color:#065f46; } .chip.cur { background:var(--purple-soft); color:#5b21b6; } .chip.warn { background:var(--amber-soft); color:#92400e; }
+    .goal { margin:12px 0 4px; font-weight:700; font-size:.95rem; line-height:1.45; }
+    .part { display:flex; gap:9px; align-items:flex-start; font-size:.86rem; padding:7px 0; border-top:1px solid #f1f5f9; line-height:1.4; } .part .k { width:20px; text-align:center; flex-shrink:0; } .part .d { color:var(--muted); font-size:.8rem; } .part a { color:var(--purple); font-weight:700; text-decoration:none; }
+    .msg { margin-top:10px; border-radius:12px; padding:10px 12px; font-size:.86rem; line-height:1.5; font-weight:600; } .msg.amber { background:var(--amber-soft); color:#78350f; } .msg.green { background:var(--green-soft); color:#065f46; } .msg.blue { background:var(--purple-soft); color:#4c1d95; }
+    .btn { display:inline-block; border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:1rem; padding:12px 22px; border-radius:12px; text-decoration:none; background:var(--purple); color:#fff; margin-top:12px; } .btn.ghost { background:#fff; color:var(--purple); border:2px solid #c4b5fd; }
+    .time { display:flex; gap:14px; flex-wrap:wrap; font-size:.8rem; color:var(--muted); margin-top:8px; font-weight:600; }
+    .picks { margin-top:6px; display:grid; gap:5px; } .picks a { display:block; text-decoration:none; color:var(--text); background:#f8fafc; border-radius:10px; padding:8px 12px; font-size:.86rem; font-weight:700; border:2px solid #ede9fe; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav"><a href="index.html">← Home</a><div class="t">📅 Winter Break Plan</div><div class="nav-avatar" id="nav-avatar"></div></nav>
+  <div class="page" id="page"><div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div></div>
+
+  <script src="math-data.js"></script>
+  <script src="division-engine.js"></script>
+  <script src="math-practice.js"></script>
+  <script src="math-grade4.js"></script>
+  <script src="math-course.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="skills-literary.js"></script>
+  <script src="skills-informational.js"></script>
+  <script src="skills-more.js"></script>
+  <script src="skills-poetry.js"></script>
+  <script src="skills-extra.js"></script>
+  <script src="skills-extra2.js"></script>
+  <script src="stories-meta.js"></script>
+  <script src="skill-report.js"></script>
+  <script src="reading-course.js"></script>
+  <script src="break-plan.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+      const av = document.getElementById('nav-avatar');
+      av.style.background = profile.avatarColor || '#7c3aed';
+      av.textContent = profile.avatarEmoji || (profile.name || '?').trim().charAt(0).toUpperCase();
+      const rid = profile.readerId, db = firebase.firestore(), page = document.getElementById('page');
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const todayIso = BreakPlan.iso(new Date());
+      const LOGKEY = 'planLog_' + rid, ACTKEY = 'planActive_' + rid;
+      const ms = v => !v ? 0 : typeof v === 'number' ? v : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : 0;
+      const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+      const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+      const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+      const dateLabel = d => BreakPlan.parseIso(d).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
+      let ctx = null;   // everything computed from the last load
+
+      function mergeRec(a, b) {
+        a = a || {}; b = b || {};
+        const out = { secs: Math.max(a.secs || 0, b.secs || 0), done: !!(a.done || b.done) };
+        const st = [a.startedAt, b.startedAt].filter(Boolean); if (st.length) out.startedAt = Math.min.apply(null, st);
+        if (a.doneAt || b.doneAt) out.doneAt = a.doneAt || b.doneAt;
+        const g = a.goal || b.goal; if (g) out.goal = g;
+        const sk = (a.stuck || []).concat(b.stuck || []).filter((x, i, arr) => arr.indexOf(x) === i); if (sk.length) out.stuck = sk;
+        return out;
+      }
+
+      function persist(recs) {
+        const log = lsGet(LOGKEY) || {}; log[todayIso] = recs; lsSet(LOGKEY, log);
+        const out = {}; Object.keys(recs).forEach(id => { const r = recs[id]; if (r.startedAt || r.done) out[id] = JSON.parse(JSON.stringify(r)); });   // JSON round-trip drops undefined (Firestore rejects it)
+        if (!Object.keys(out).length) return Promise.resolve();
+        return db.collection('StudentStats').doc(rid).set({ readerId: rid, planLog: { [todayIso]: out }, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+          .catch(e => console.warn('plan log not saved:', e && e.message));
+      }
+
+      // ── load everything and work out the day ──
+      function load() {
+        page.innerHTML = '<div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div>';
+        return Promise.all([
+          db.collection('StudentStats').doc(rid).get().catch(() => null),
+          db.collection('MathProgress').where('readerId', '==', rid).get().catch(() => null),
+          db.collection('Progress').where('readerId', '==', rid).get().catch(() => null),
+          db.collection('StudentActivity').where('readerId', '==', rid).get().catch(() => null),
+          profile.profileDocId ? db.collection('StudentProfiles').doc(profile.profileDocId).get().catch(() => null) : Promise.resolve(null)
+        ]).then(([st, mp, pr, ac, pf]) => {
+          if (!st || !mp || !pr || !ac) { page.innerHTML = '<div class="card"><h2>⚠️ Could not load your plan</h2><p>Check the internet, then try again. Your progress is safe.</p><button class="btn" onclick="location.reload()">Try again</button></div>'; return; }
+          if (pf && pf.exists) {
+            const d = pf.data(); profile.breakPlan = d.breakPlan || null; profile.fastResults = d.fastResults || null;
+            try { localStorage.setItem('readerProfile', JSON.stringify(profile)); } catch (e) {}
+          }
+          const stats = st.exists ? st.data() : {};
+          const mathAll = [], progress = [], progressRaw = [], activity = [], best = {};
+          mp.forEach(d => { const x = d.data(); const r = { setId: x.setId, score: x.quizScore, total: x.quizTotal, ts: ms(x.completedAt || x.timestamp) }; mathAll.push(r);
+            const ratio = r.total ? r.score / r.total : 0; if (!best[r.setId] || ratio > best[r.setId].r) best[r.setId] = { quizScore: r.score, quizTotal: r.total, r: ratio }; });
+          pr.forEach(d => { const x = d.data(); progressRaw.push(x); progress.push({ storyId: x.storyId, score: x.quizScore, total: x.quizTotal, ts: ms(x.completedAt || x.timestamp) }); });
+          progress.sort((a, b) => a.ts - b.ts);
+          ac.forEach(d => { const x = d.data(); if (x.type === 'skills') activity.push({ skillId: x.setId, firstTry: x.starsEarned || 0, n: x.quizTotal || 0, ts: ms(x.timestamp) }); });
+
+          const S = BreakPlan.settings(profile.breakPlan), W = S ? BreakPlan.where(S, todayIso) : null;
+          const cp = BreakPlan.checkupParts(stats), place = BreakPlan.placement(stats);
+          ctx = { stats, S, W, cp, place, mathAll, progress, progressRaw, activity, best };
+          if (S && W.state === 'active') computeDay();
+          render();
+        });
+      }
+
+      function computeDay() {
+        const { stats, S, W, cp, place, mathAll, progress, progressRaw, activity, best } = ctx;
+        const grade = parseInt(profile.gradeLevel) || 4;
+        const startMs = BreakPlan.parseIso(S.start).getTime() - 12 * 3600e3;
+        const mstatus = MathCourse.status(best);
+        const queue = BreakPlan.mathQueue({ MC: MathCourse, status: mstatus, placement: place, schoolUnit: S.schoolUnit, planStartMs: startMs, mathDocs: mathAll });
+        const course = ReadingCourse.status({ skills: SKILLS, skillStats: stats.skillStats, ptHistory: stats.ptHistory, progress: progressRaw, meta: STORIES_META, fastResults: profile.fastResults, grade });
+        const readIds = {}; progress.forEach(p => { readIds[p.storyId] = 1; });
+        // records for today: Firestore + this device (the timer lives here)
+        const remote = (stats.planLog || {})[todayIso] || {}, local = (lsGet(LOGKEY) || {})[todayIso] || {}, recs = {};
+        BreakPlan.BLOCKS.forEach(b => { recs[b.id] = mergeRec(remote[b.id], local[b.id]); });
+        const act = lsGet(ACTKEY);
+        if (act && act.date === todayIso && recs[act.blockId]) recs[act.blockId].secs = Math.max(recs[act.blockId].secs || 0, act.secs || 0);
+        // goals: a block that has started keeps the goal it started with; the rest are previews from the live queue
+        const frozenStories = ['am-reading'].map(id => recs[id].goal).filter(g => g && g.type === 'story').reduce((a, g) => a.concat(g.picks.map(p => p.id)), []);
+        const rg = BreakPlan.readingGoals({ course, RC: ReadingCourse, meta: STORIES_META, readIds, grade, skipStories: frozenStories });
+        // morning math = what school is teaching now; afternoon math = gaps the check-up found (a block that already started keeps its goal)
+        const mg = BreakPlan.mathGoals(queue, recs['am-math'].goal ? recs['am-math'].goal.items : null);
+        const amMath = recs['am-math'].goal || mg.am, pmMath = recs['pm-math'].goal || mg.pm;
+        const goals = { 'am-reading': rg['am-reading'], 'am-math': amMath, 'pm-reading': rg['pm-reading'], 'pm-math': pmMath };
+        const specs = BreakPlan.blockSpecs(S);
+        const morningDone = ['am-reading', 'am-math'];
+        let changed = false;
+        const blocks = specs.map(sp => {
+          const rec = recs[sp.id], goal = rec.goal || goals[sp.id];
+          let result = null;
+          if (rec.startedAt || rec.done) {
+            const from = (rec.startedAt || 0) - 30000, prior = {}; progress.forEach(p => { if (p.ts < from) prior[p.storyId] = 1; });
+            result = BreakPlan.evaluate(goal, { startedAt: rec.startedAt || 0, date: todayIso, planStartMs: startMs, mathAll, progress, activity, ptHistory: stats.ptHistory || [], priorStoryIds: prior });
+          }
+          return { sp, rec, goal, result };
+        });
+        // morning blocks first, so the afternoon can see whether they finished
+        var blocksDone = {};
+        blocks.forEach(b => {
+          if (b.sp.session !== 'morning') return;
+          b.state = BreakPlan.blockState(b.sp, b.rec, b.result, cp.complete);
+          if (b.state.state === 'done') blocksDone[b.sp.id] = true;
+        });
+        blocks.forEach(b => {
+          if (b.sp.session === 'morning') return;
+          const unlocked = cp.complete && morningDone.every(id => blocksDone[id]);
+          b.state = BreakPlan.blockState(b.sp, b.rec, b.result, unlocked);
+        });
+        blocks.forEach(b => {
+          if (b.state.state === 'done' && !b.rec.done) {
+            b.rec.done = true; b.rec.doneAt = Date.now(); b.rec.goal = b.goal; if (b.result && b.result.stuck.length) b.rec.stuck = b.result.stuck;
+            if (act && act.blockId === b.sp.id) try { localStorage.removeItem(ACTKEY); } catch (e) {}
+            changed = true;
+          }
+        });
+        ctx.day = { S, W, blocks, recs, goals, queue, course, act };
+        if (changed || blocks.some(b => b.rec.startedAt)) persist(recs);
+      }
+
+      // ── actions ──
+      window.startBlock = function (id, extraHref) {
+        const b = ctx.day.blocks.find(x => x.sp.id === id), rec = b.rec;
+        if (!rec.startedAt) { rec.startedAt = Date.now(); rec.secs = 0; rec.goal = b.goal; }
+        lsSet(ACTKEY, { date: todayIso, blockId: id, label: b.sp.label, emoji: b.sp.emoji, minutes: b.sp.minutes, minSecs: b.sp.minSecs, secs: rec.secs || 0, goal: b.goal.title });
+        persist(ctx.day.recs).then(() => {
+          const open = b.result && b.result.parts.find(p => !p.done);
+          location.href = extraHref || (open && open.href) || b.goal.href;
+        });
+      };
+      window.checkGoal = () => load();
+
+      // ── screens ──
+      function checkupCard() {
+        const cp = ctx.cp;
+        return '<div class="card" style="border:2px solid #c4b5fd;"><h2>🧭 Step 1: the check-up</h2><p>Before the plan can teach you the right things, it needs to see what you already know. It has ' + cp.parts.length + ' short parts (about ' + cp.parts.reduce((a, p) => a + p.minutes, 0) + ' minutes in all).</p>'
+          + cp.parts.map(p => '<div class="part"><span class="k">' + (p.done ? '✅' : '⚪') + '</span><span style="flex:1;"><b>' + esc(p.title) + '</b><div class="d">' + esc(p.sub) + ' · about ' + p.minutes + ' min</div></span>' + (p.done ? '' : '<a href="' + p.href + '">Start →</a>') + '</div>').join('')
+          + '<a class="btn" href="checkup.html">' + (cp.doneCount ? 'Continue the check-up →' : 'Start the check-up →') + '</a></div>';
+      }
+
+      function blockCard(b) {
+        const st = b.state, sp = b.sp, g = b.goal, r = b.result;
+        const chip = { done: '<span class="chip done">✓ Done</span>', locked: '<span class="chip">🔒 Locked</span>', ready: '<span class="chip cur">Ready</span>', running: '<span class="chip cur">▶ In progress</span>', goalmet: '<span class="chip warn">Goal met, keep practicing</span>', overtime: '<span class="chip warn">Goal not met yet</span>' }[st.state];
+        const parts = (r ? r.parts : previewParts(b)).map(p => '<div class="part"><span class="k">' + (p.done ? '✅' : '⚪') + '</span><span style="flex:1;"><b>' + esc(p.label) + '</b><div class="d">' + esc(p.detail) + '</div></span>' + (!p.done && ['running', 'overtime', 'goalmet'].indexOf(st.state) >= 0 && p.href ? '<a href="' + p.href + '">Go →</a>' : '') + '</div>').join('');
+        const picks = g.type === 'story' && g.picks.length && st.state !== 'done' && st.state !== 'locked' ? '<div class="sub" style="margin-top:8px;">Good picks for today:</div><div class="picks">' + g.picks.map(p => '<a href="read.html?story=' + p.id + '">' + p.emoji + ' ' + esc(p.title) + '</a>').join('') + '</div>' : '';
+        let msg = '', btn = '';
+        if (st.state === 'ready') btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">▶ Start the ' + sp.minutes + '-minute timer</button>';
+        if (st.state === 'running') { btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">Keep going →</button>'; }
+        if (st.state === 'overtime') { msg = '<div class="msg amber">⏰ The time is up, but this block is not finished. A block is only finished when you meet the goal, so keep going. Extra time still counts.</div>'; btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">Keep going →</button>'; }
+        if (st.state === 'goalmet') { msg = '<div class="msg green">🎯 Goal met! Work about ' + Math.ceil(st.needLeft / 60) + ' more minute' + (st.needLeft > 60 ? 's' : '') + ' on extra practice to finish the block. The timer only counts while you are working.</div>'; btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\', \'' + (sp.subject === 'math' ? 'math-course.html' : 'skills.html') + '\')">Extra practice →</button>'; }
+        if (st.state === 'locked') msg = '<div class="msg blue">' + (!ctx.cp.complete ? 'Finish the check-up first.' : 'Finish the morning session first.') + '</div>';
+        if (st.state === 'done') msg = '<div class="msg green">✅ Finished. ' + Math.round((b.rec.secs || 0) / 60) + ' minutes of focused work.</div>' + (b.rec.stuck && b.rec.stuck.length ? '<div class="msg amber">🤝 A grown-up should look at the lesson he found hard.</div>' : '');
+        const time = st.state === 'done' ? '' : '<div class="time"><span>⏱ ' + sp.minutes + ' minutes</span><span>' + (b.rec.startedAt ? 'Worked: ' + mmss(st.secs) + (st.state === 'overtime' ? ' (past the time)' : ' · left: ' + mmss(st.left)) : 'Needs at least ' + Math.round(sp.minSecs / 60) + ' minutes of work') + '</span></div>';
+        return '<div class="block ' + st.state + '"><div class="b-head"><div class="b-em">' + sp.emoji + '</div><div class="b-t"><div class="n">' + esc(sp.label) + '</div><div class="m">' + sp.minutes + ' minutes</div></div>' + chip + '</div>'
+          + '<div class="goal">🎯 ' + esc(g.title) + '</div>' + (g.type === 'math' && g.items.length ? '<div class="sub">' + (sp.session === 'morning' ? 'Keeps up with school: ' : 'Fills a gap from the check-up: ') + 'Unit ' + g.items[0].unitN + ', ' + esc(g.items[0].unitTitle || '') + '</div>' : '') + parts + picks + time + msg + btn + '</div>';
+      }
+      function previewParts(b) {
+        const g = b.goal;
+        if (g.type === 'math') return g.items.length ? g.items.map(i => ({ label: i.title + (i.review ? ' (review)' : ''), done: false, detail: 'Pass at ' + Math.round(i.pass * 100) + '% or better' })) : [{ label: 'Math review', done: false, detail: 'You finished everything in the queue. Pick any lesson to review.' }];
+        if (g.type === 'skillRound') return [{ label: 'Skill rounds', done: false, detail: 'Answer ' + g.need + ' questions, 70% right on the first try' }];
+        if (g.type === 'story') return [{ label: 'New story + quiz', done: false, detail: 'A story you have not read yet, quiz 80% or better' }];
+        return [{ label: g.title, done: false, detail: 'Take the test' }];
+      }
+
+      function render() {
+        const { S, W, cp, stats } = ctx;
+        let html = '';
+        if (!S) {
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Not set up yet</h1><p>A grown-up can turn on the plan and pick the break dates in the Parent Portal (edit your child, "Winter break plan"). You can do the check-up right now.</p></div>' + (cp.complete ? '' : checkupCard());
+        } else if (W.state === 'before') {
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Starts ' + esc(dateLabel(W.next)) + '</h1><p>' + W.total + ' school-free days, two sessions a day. Each session has a reading block and a math block of ' + S.blockMin + ' minutes. A block is finished when you meet the goal AND have worked enough of the time.</p></div>' + (cp.complete ? '<div class="card"><h2>✅ The check-up is done</h2><p>Your plan is ready. See you on ' + esc(dateLabel(W.next)) + '!</p><a class="btn ghost" href="checkup.html">See my check-up results</a></div>' : checkupCard());
+        } else if (W.state === 'rest') {
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Rest day 🎉</h1><p>' + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>';
+        } else if (W.state === 'after') {
+          const sm = BreakPlan.summarize(S, stats.planLog || {}, todayIso);
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>';
+        } else {
+          const d = ctx.day, done = d.blocks.filter(b => b.state.state === 'done').length;
+          const secsToday = d.blocks.reduce((a, b) => a + (b.rec.secs || 0), 0);
+          html = '<div class="hero"><div class="eb">Day ' + W.day + ' of ' + W.total + ' · ' + esc(dateLabel(todayIso)) + '</div><h1>' + (done === 4 ? 'All done today! 🎉' : 'Today: ' + done + ' of 4 blocks') + '</h1>'
+            + '<p>' + (done === 4 ? 'You finished both sessions. Great work, see you next time.' : 'Two sessions, each with a reading block and a math block. A block is finished when you meet its goal and have worked enough of its time.') + '</p>'
+            + '<div class="bar"><div style="width:' + (done * 25) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>';
+          if (!cp.complete) html += checkupCard();
+          html += '<div class="sess">☀️ Morning session</div>' + d.blocks.filter(b => b.sp.session === 'morning').map(blockCard).join('')
+            + '<div class="sess">🌤️ Afternoon session</div>' + d.blocks.filter(b => b.sp.session === 'afternoon').map(blockCard).join('');
+          if (d.queue.stuck.length) html += '<div class="card"><h2>🤝 Ask a grown-up</h2><p>These lessons were hard even after 3 tries. A grown-up will help you with them: ' + d.queue.stuck.map(s => esc(s.title)).join(', ') + '.</p></div>';
+        }
+        page.innerHTML = html;
+      }
+
+      load();
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx && ctx.day) load(); });
+    }
+  </script>
+</body>
+</html>

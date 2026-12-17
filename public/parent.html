@@ -303,6 +303,13 @@
         </div>
       </div>
 
+      <!-- Winter break plan -->
+      <div class="section">
+        <div class="section-title">Winter Break Plan</div>
+        <div class="section-sub">The timed morning and afternoon sessions, the check-up that places your child, and what needs your help. Turn it on in the Portal (edit child, "Winter break plan").</div>
+        <div id="plan-box"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Reading Course -->
       <div class="section">
         <div class="section-title">Reading Course</div>
@@ -408,6 +415,7 @@
   <script src="skills-data.js"></script>
   <script src="skill-report.js"></script>
   <script src="reading-course.js"></script>
+  <script src="break-plan.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
   <script src="fluency.js"></script>
@@ -750,6 +758,48 @@
             + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
               + '<summary style="cursor:pointer;font-weight:800;font-size:0.92rem;">' + (st.coverEmoji || '📖') + ' ' + esc(st.title) + '</summary>'
               + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
+        })();
+
+        // ── Winter Break Plan (break-plan.js) ──
+        (function () {
+          const box = document.getElementById('plan-box');
+          if (!box || typeof BreakPlan === 'undefined' || typeof MathCourse === 'undefined') return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const today = BreakPlan.iso(new Date()), S = BreakPlan.settings(profileData.breakPlan);
+          const cp = BreakPlan.checkupParts(sd), pl = BreakPlan.placement(sd);
+          const LVL = { strong: ['Already strong', '#10b981'], review: ['Quick review', '#f59e0b'], weak: ['Needs teaching', '#ef4444'] };
+          const card = inner => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
+          let html = '';
+          if (!S) html += '<div style="background:#f1f5f9;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;">The plan is <b>off</b>. In the Portal, edit your child and fill in <b>Winter break plan</b> (first day, last day, minutes per block, and the math unit he is on at school).</div>';
+          else {
+            const W = BreakPlan.where(S, today), days = BreakPlan.planDays(S);
+            html += '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.6;"><b>' + esc(S.start) + ' to ' + esc(S.end) + '</b> · ' + days.length + ' days' + (S.weekends ? ' (weekends included)' : ' (weekdays only)') + ' · 4 blocks a day of ' + S.blockMin + ' minutes (morning: reading + math, afternoon: reading + math) · at least ' + Math.round(S.blockMin * BreakPlan.MIN_SHARE) + ' minutes of real work per block<br>'
+              + (W.state === 'active' ? 'Today is <b>day ' + W.day + ' of ' + W.total + '</b>.' : W.state === 'before' ? 'Starts in ' + Math.max(0, Math.round((BreakPlan.parseIso(S.start) - BreakPlan.parseIso(today)) / 864e5)) + ' day(s).' : W.state === 'rest' ? 'Today is a rest day.' : 'The break plan has ended.') + '</div>';
+          }
+          // check-up
+          html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:6px;">🧭 Check-up: ' + cp.doneCount + ' of ' + cp.parts.length + ' parts done</div><div style="font-size:0.85rem;line-height:1.7;">'
+            + cp.parts.map(p => (p.done ? '✅' : '⚪') + ' ' + esc(p.title) + (p.done && p.date ? ' <span style="color:#9ca3af;">(' + esc(p.date) + ')</span>' : '')).join('<br>') + '</div>'
+            + (cp.complete ? '' : '<div style="font-size:0.8rem;color:#6b7280;margin-top:6px;">Your child opens <b>Winter Break Plan → Start the check-up</b> on the home screen. It takes about ' + cp.parts.reduce((a, p) => a + p.minutes, 0) + ' minutes in 2 or 3 sittings, and the plan will not start the daily blocks until it is done.</div>'));
+          if (Object.keys(pl.math).length) html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:6px;">🔢 Math placement (4 questions per unit)</div>' + MathCourse.UNITS.filter(u => pl.math[u.id]).map(u => { const x = pl.math[u.id], L = LVL[x.level]; return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:3px 0;"><span>' + u.emoji + ' ' + u.n + '. ' + esc(u.title) + '</span><span style="color:' + L[1] + ';font-weight:700;white-space:nowrap;">' + x.c + '/' + x.t + ' · ' + L[0] + '</span></div>'; }).join('')
+            + '<div style="font-size:0.76rem;color:#9ca3af;margin-top:6px;">Only 4 questions per unit, so this is a first look, not a grade. Units marked strong are skipped; the rest are taught in order, starting with the unit he is on at school.</div>');
+          if (Object.keys(pl.vocab).length) html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:6px;">🔤 Word skills</div>' + SKILLS.filter(s => pl.vocab[s.id]).map(s => { const x = pl.vocab[s.id], L = LVL[x.level]; return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:3px 0;"><span>' + s.emoji + ' ' + esc(s.title) + '</span><span style="color:' + L[1] + ';font-weight:700;white-space:nowrap;">' + x.c + '/' + x.t + ' · ' + L[0] + '</span></div>'; }).join(''));
+          const pt2 = (sd.ptHistory || []).filter(h => h.id === 'pt-2').slice(-1)[0];
+          if (pt2) html += card('<div style="font-weight:800;font-size:0.92rem;">📝 FAST Practice Test 2: ' + pt2.pct + '% (' + pt2.c + '/' + pt2.n + ')</div>');
+          // sessions
+          if (S) {
+            const sm = BreakPlan.summarize(S, sd.planLog || {}, today);
+            if (sm.rows.length) {
+              const dot = b => b.done ? '✅' : b.secs ? '🟡' : '⚪';
+              html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">📅 Sessions so far: ' + sm.daysFull + ' full day' + (sm.daysFull === 1 ? '' : 's') + ', ' + sm.blocksDone + ' blocks, ' + Math.round(sm.secs / 60) + ' minutes of focused work</div>'
+                + '<div style="font-size:0.74rem;color:#9ca3af;margin-bottom:6px;">✅ finished (goal met and time worked) · 🟡 started, not finished · ⚪ not started. Order: morning reading, morning math, afternoon reading, afternoon math.</div>'
+                + sm.rows.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span>' + r.blocks.map(dot).join(' ') + '</span><span style="color:#6b7280;white-space:nowrap;">' + Math.round(r.secs / 60) + ' min</span></div>').join(''));
+            }
+            if (sm.stuck.length) {
+              const title = id => { const s = MATH_SETS.find(x => x.id === id); return s ? s.title : id; };
+              html += '<div style="background:#fef3c7;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:0.85rem;line-height:1.6;"><b>🤝 Needs you:</b> he tried these 3 times without passing, so the plan moved on. Sit with him on: ' + sm.stuck.map(x => esc(title(x))).join(', ') + '.</div>';
+            }
+          }
+          box.innerHTML = html;
         })();
 
         // ── Reading Course (reading-course.js) ──
