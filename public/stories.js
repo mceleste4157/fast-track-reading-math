@@ -1055,6 +1055,67 @@ Every summer, workers walk the beaches and count nests. Their goal is to make su
         ],
         correctIndex: 2,
         explanation: 'The detail about birds and crabs trying to catch hatchlings directly shows the danger they face on their short journey from the nest to the ocean.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"hatch\" mean as used in the passage?",
+        options: [
+          "to dig a hole in the sand",
+          "to swim back to the ocean",
+          "to break out of an egg",
+          "to lay eggs under the moon"
+        ],
+        correctIndex: 2,
+        explanation: "The eggs stay warm under the sand, and then the baby turtles hatch, which means they come out of their eggs.",
+        set: 2
+      },
+      {
+        question: "How is this passage organized?",
+        options: [
+          "It tells what happens in order, then explains how people help.",
+          "It compares sea turtles with dinosaurs throughout.",
+          "It states a problem in every paragraph and solves it.",
+          "It asks questions and answers each one in turn."
+        ],
+        correctIndex: 0,
+        explanation: "The passage follows the turtle from the ocean to the nest to the hatchlings, then tells how Florida protects them.",
+        set: 2
+      },
+      {
+        question: "Which sentence best supports the claim that sea turtles have lived on Earth for a very long time?",
+        options: [
+          "Workers walk the beaches and count nests every summer.",
+          "She lays about 100 round, white eggs in the sand.",
+          "They have lived on Earth for more than 100 million years.",
+          "Loggerhead, green, and leatherback turtles nest in Florida."
+        ],
+        correctIndex: 2,
+        explanation: "More than 100 million years is a direct detail about how long turtles have existed.",
+        set: 2
+      },
+      {
+        question: "Why does the author say the mother turtle \"never sees her babies\"?",
+        options: [
+          "to say that baby turtles are born in the ocean",
+          "to prove that mother turtles do not care at all",
+          "to explain why turtles lay so many eggs at night",
+          "to show that hatchlings must find their way alone"
+        ],
+        correctIndex: 3,
+        explanation: "After she covers the nest and leaves, the hatchlings have to head to the sea by themselves.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the last paragraph?",
+        options: [
+          "Turtles count the workers who walk along the beach.",
+          "Workers count nests to help future turtles return home.",
+          "Beaches must stay bright all night so turtles can see.",
+          "Workers move all of the eggs to the ocean each summer."
+        ],
+        correctIndex: 1,
+        explanation: "The workers count nests so that future generations of turtles can still find their way home.",
+        set: 2
       }
     ]
   },
@@ -1237,6 +1298,67 @@ This is science at work. Understanding why the sky is blue helps us learn how li
         ],
         correctIndex: 2,
         explanation: 'The passage opens with a question ("Why is the sky blue?") and then builds the explanation step by step — light, molecules, scattering, wavelength — before also answering why sunsets are red. This is a question-and-answer structure.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"wavelength\" mean as used in the passage?",
+        options: [
+          "the amount of heat that light gives off",
+          "the number of colors found in a rainbow",
+          "the size of the waves that light travels in",
+          "the distance between the sun and Earth"
+        ],
+        correctIndex: 2,
+        explanation: "The passage says blue light has a shorter wavelength because it travels in smaller, tighter waves.",
+        set: 2
+      },
+      {
+        question: "Which text feature does the author use in the opening paragraph to get the reader interested?",
+        options: [
+          "a diagram that labels every color of light",
+          "a map that shows where sunlight travels",
+          "a bold heading that names the topic of study",
+          "a question that makes the reader curious"
+        ],
+        correctIndex: 3,
+        explanation: "The passage opens with \"Have you ever looked up and wondered why the sky is blue?\"",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that blue light scatters more than red light?",
+        options: [
+          "Sunlight looks white or yellow to most people on Earth.",
+          "Blue has a shorter wavelength, so it bounces around more.",
+          "A rainbow forms when sunlight passes through a raindrop.",
+          "The sunset sky is painted in red and orange colors."
+        ],
+        correctIndex: 1,
+        explanation: "The shorter wavelength of blue light is the reason it scatters more easily.",
+        set: 2
+      },
+      {
+        question: "Why does the author end the passage with a sentence about science at work?",
+        options: [
+          "to show how light, air, and color connect",
+          "to explain how to make a rainbow at home",
+          "to prove that science is too hard to learn",
+          "to warn readers never to look at the sun"
+        ],
+        correctIndex: 0,
+        explanation: "The last sentence says understanding the sky shows how light, air, and color all connect.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about sunset?",
+        options: [
+          "At sunset, the sun gives off new red and orange light.",
+          "At sunset, the blue light is brighter than at noon.",
+          "At sunset, there is less air between us and the sun.",
+          "At sunset, only red and orange light is left to reach us."
+        ],
+        correctIndex: 3,
+        explanation: "Sunlight crosses more air at sunset, most blue light scatters away, and the red and orange remain.",
+        set: 2
       }
     ]
   },
@@ -3712,6 +3834,67 @@ She always started making plans.`,
         ],
         correctIndex: 1,
         explanation: 'Grandma explains: "A storm is not the end. It is the most important moment for deciding what you do next." Planting seeds immediately after destruction is a deliberate act — it says that you intend to continue. "Especially after this" means the hard moment is exactly when it matters most to choose to go on.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"methodically\" mean as used in the story?",
+        options: [
+          "in a loud and angry way",
+          "in a quick and sloppy way",
+          "in a careful, orderly way",
+          "in a tired and bored way"
+        ],
+        correctIndex: 2,
+        explanation: "Grandma moves along the cleared rows pressing seeds into the earth, so she works in a careful, orderly way.",
+        set: 2
+      },
+      {
+        question: "From which point of view is the story told?",
+        options: [
+          "second person, speaking directly to the reader",
+          "first person, told by Grandma at home",
+          "third person, by a narrator outside the story",
+          "first person, told by Lucia herself"
+        ],
+        correctIndex: 2,
+        explanation: "The narrator uses \"Lucia\" and \"Grandma\" and never says \"I,\" so the story is told in third person.",
+        set: 2
+      },
+      {
+        question: "What is the main problem in the story?",
+        options: [
+          "Lucia and Grandma cannot agree on a plan",
+          "Grandma has run out of seeds to plant",
+          "Lucia is afraid to go outside in the rain",
+          "a hurricane has wrecked Grandma's garden"
+        ],
+        correctIndex: 3,
+        explanation: "The story begins with the garden destroyed after Hurricane Irene, and the rest shows how they respond.",
+        set: 2
+      },
+      {
+        question: "What can you infer about how Grandma feels after the storm?",
+        options: [
+          "She is angry that Lucia stayed to help her.",
+          "She is sad about the damage but chooses hope.",
+          "She is happy that the garden was ruined.",
+          "She is confused about what caused the storm."
+        ],
+        correctIndex: 1,
+        explanation: "Her long, soft breath shows sadness, yet she plants seeds for next season, which shows hope.",
+        set: 2
+      },
+      {
+        question: "Which sentence from the story best shows that Grandma is hopeful?",
+        options: [
+          "\"Next season,\" Grandma said, as if that were obvious.",
+          "\"Yes,\" she said. \"It is bad.\"",
+          "The birdhouse was gone entirely, lifted by a wind.",
+          "\"Grandma,\" Lucia said carefully, \"it's pretty bad.\""
+        ],
+        correctIndex: 0,
+        explanation: "Planting seeds for \"next season\" right after the storm shows she expects the garden to grow again.",
+        set: 2
       }
     ]
   },
@@ -3914,6 +4097,67 @@ The best way to protect scrub-jays is to protect their land. When communities se
         ],
         correctIndex: 2,
         explanation: 'The final paragraph states: "The best way to protect scrub-jays is to protect their land." The passage is clear that habitat protection — not feeding, banding, or moving them — is the primary solution.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"guard\" mean as used in the passage?",
+        options: [
+          "to feed with food from the ground",
+          "to watch over and protect",
+          "to teach how to fly",
+          "to build a new nest"
+        ],
+        correctIndex: 1,
+        explanation: "Helpers guard the chicks by calling out a warning if a hawk flies nearby, which means they watch over and protect them.",
+        set: 2
+      },
+      {
+        question: "Why is the word \"habitat\" printed in bold?",
+        options: [
+          "to show that the word is very hard to say",
+          "to warn readers about a dangerous place to go",
+          "to show it is the name of a Florida bird",
+          "to point out a key word the passage explains"
+        ],
+        correctIndex: 3,
+        explanation: "Bold words mark important terms, and the passage explains that a habitat is the kind of land where an animal lives.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that scrub-jays are unusually bold around people?",
+        options: [
+          "They live in patches of sandy soil with low oak bushes.",
+          "Young birds called helpers stay with their parents.",
+          "They will fly right up to a person's hand to take food.",
+          "Scientists place tiny ID bands on their legs to track them."
+        ],
+        correctIndex: 2,
+        explanation: "Flying up to a hand for food shows the birds are not afraid of people.",
+        set: 2
+      },
+      {
+        question: "Why does the author begin by asking if you have seen a bird that lives in only one state?",
+        options: [
+          "to prove that scrub-jays live in every state",
+          "to warn readers that the bird is dangerous",
+          "to get readers curious about a special bird",
+          "to tell readers where to look for a robin"
+        ],
+        correctIndex: 2,
+        explanation: "The opening question makes the reader curious about a bird that is found only in Florida.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about helpers?",
+        options: [
+          "Young scrub-jays stay to help care for new chicks.",
+          "Young scrub-jays leave home as soon as they can fly.",
+          "Young scrub-jays eat the food meant for the chicks.",
+          "Young scrub-jays move to a new state each year."
+        ],
+        correctIndex: 0,
+        explanation: "The paragraph explains that young birds stay with their parents and help feed and guard the new chicks.",
+        set: 2
       }
     ]
   },
@@ -6450,6 +6694,67 @@ Today, most lighthouses use electric lights and do not need keepers anymore. But
         question: 'What can you INFER about life for sailors before lighthouses were built?',
         options: ['Sailing was safe because sailors knew the Florida coastline by memory', 'Sailing at night was very dangerous because rocks and shallow water were invisible', 'Sailors never traveled at night so lighthouses were not truly necessary', 'Ships were built sturdy enough to survive hitting rocks in shallow water'],
         correctIndex: 1,
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"shallow\" mean as used in the passage?",
+        options: [
+          "very cold",
+          "extra salty",
+          "not deep",
+          "very rough"
+        ],
+        correctIndex: 2,
+        explanation: "The passage says rocks and shallow water near shore could sink a ship, so shallow water is not deep.",
+        set: 2
+      },
+      {
+        question: "Why is the word \"keeper\" printed in bold?",
+        options: [
+          "to point out a key word the passage explains",
+          "to show that the keeper wrote the passage",
+          "to warn sailors about rocks near the coast",
+          "to show it is the name of a tower in Miami"
+        ],
+        correctIndex: 0,
+        explanation: "Bold words mark important terms, and the passage explains that a keeper takes care of a lighthouse.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that lighthouse keepers had hard work?",
+        options: [
+          "Florida has more than thirty old lighthouses.",
+          "The St. Augustine Lighthouse has black and white stripes.",
+          "Visitors can climb 219 steps to see the view.",
+          "They polished the lens and filled the oil lamps every day."
+        ],
+        correctIndex: 3,
+        explanation: "Polishing the lens and filling lamps every single day is a detail about hard, daily work.",
+        set: 2
+      },
+      {
+        question: "Why does the author end by saying lighthouses remind us of brave sailors and keepers?",
+        options: [
+          "to explain how oil lamps were filled each day",
+          "to show why people still value lighthouses",
+          "to say that sailors were never afraid of storms",
+          "to prove that lighthouses are needed more than ever"
+        ],
+        correctIndex: 1,
+        explanation: "Even though keepers are no longer needed, Floridians love the towers because they honor people of the past.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about keepers?",
+        options: [
+          "Keepers painted the towers black and white each year.",
+          "Keepers built new lighthouses on small islands near Miami.",
+          "Keepers worked hard every day to keep the light shining.",
+          "Keepers sailed ships along the Florida coast at night."
+        ],
+        correctIndex: 2,
+        explanation: "The paragraph says keepers made sure the light never went out and did hard but important daily work.",
+        set: 2
       }
     ]
   },
@@ -6527,6 +6832,67 @@ Next time you see a doctor or nurse, you can say thank you. Their work helps eve
         question: 'Why must doctors spend MANY YEARS in school?',
         options: ['Because they must learn many languages to speak with patients from different countries', 'Because the human body is complex and they must understand how every part works', 'Because hospitals require perfect grades before they will hire anyone', 'Because they study in different countries before earning their degree'],
         correctIndex: 1,
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"clinic\" mean as used in the passage?",
+        options: [
+          "a big school where doctors learn",
+          "a small place for medical care",
+          "a store that sells medicine",
+          "a van that takes sick people home"
+        ],
+        correctIndex: 1,
+        explanation: "The passage says some doctors and nurses work in small clinics in neighborhoods, which are places for medical care.",
+        set: 2
+      },
+      {
+        question: "Which word is printed in bold and means a person who is getting medical help?",
+        options: [
+          "temperature",
+          "nurse",
+          "community helpers",
+          "patient"
+        ],
+        correctIndex: 3,
+        explanation: "The passage says a patient is a person who is getting medical help.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that doctors and nurses work in many places?",
+        options: [
+          "Patients are often scared, in pain, or worried.",
+          "They explain what they are going to do to patients.",
+          "Some work in hospitals and others in clinics.",
+          "Doctors figure out what is wrong and how to help."
+        ],
+        correctIndex: 2,
+        explanation: "Hospitals, clinics, and schools are different places where these helpers work.",
+        set: 2
+      },
+      {
+        question: "Why does the author end by telling readers to say thank you?",
+        options: [
+          "to prove that doctors always want gifts",
+          "to show that these helpers deserve respect",
+          "to tell readers how to find a good clinic",
+          "to warn readers about getting very sick"
+        ],
+        correctIndex: 1,
+        explanation: "The ending says their work helps the whole community stay strong and well, so they deserve thanks.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph that begins \"It takes a lot of kindness\"?",
+        options: [
+          "Doctors and nurses are gentle so patients feel less afraid.",
+          "Doctors and nurses should hurry so patients wait less.",
+          "Patients should stay quiet so doctors can do their work.",
+          "Nurses are kind only to the children at school."
+        ],
+        correctIndex: 0,
+        explanation: "The paragraph says they listen, speak gently, and explain what they will do so patients are less afraid.",
+        set: 2
       }
     ]
   },
@@ -6604,6 +6970,67 @@ In Florida, the water cycle is very active. Florida gets a lot of rain in summer
         question: 'What is the MOST IMPORTANT thing about the water cycle according to this passage?',
         options: ['It only happens in places that receive a lot of rainfall each year', 'It is a continuous loop that keeps recycling Earth\'s water endlessly', 'It stops working completely during winter when temperatures drop', 'It only happens over oceans and very large lakes'],
         correctIndex: 1,
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"precipitation\" mean as used in the passage?",
+        options: [
+          "a river that carries water to the sea",
+          "tiny drops that group together in the sky",
+          "water that rises from the ocean as gas",
+          "rain or snow that falls from clouds"
+        ],
+        correctIndex: 3,
+        explanation: "The passage says that when drops are too heavy they fall as rain or snow, and that this is called precipitation.",
+        set: 2
+      },
+      {
+        question: "How is this passage organized?",
+        options: [
+          "It tells a story about one little raindrop.",
+          "It follows the water cycle step by step in order.",
+          "It compares oceans, lakes, and rivers one by one.",
+          "It lists problems that heavy rain causes in Florida."
+        ],
+        correctIndex: 1,
+        explanation: "The passage moves from evaporation to clouds to precipitation to rivers, following the cycle in order.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that evaporation is always happening?",
+        options: [
+          "Rivers carry the water back to the ocean again.",
+          "Clouds are millions of tiny water droplets in the sky.",
+          "You cannot see it happening, but it is always going on.",
+          "The sun shines on water in lakes, rivers, and oceans."
+        ],
+        correctIndex: 2,
+        explanation: "The passage directly says evaporation is always going on, even though you cannot see it.",
+        set: 2
+      },
+      {
+        question: "Why does the author begin by asking where rain comes from?",
+        options: [
+          "to warn readers about big summer thunderstorms",
+          "to tell readers how to measure the rainfall",
+          "to prove that rain only comes from the ocean",
+          "to make readers curious about the water cycle"
+        ],
+        correctIndex: 3,
+        explanation: "The opening question gets the reader interested before the passage explains the water cycle.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about Florida?",
+        options: [
+          "Florida's active water cycle brings many summer storms.",
+          "Florida's water cycle stops during the hot summer months.",
+          "Florida has so little rain that rivers dry up in summer.",
+          "Florida's thunderstorms happen only in cold winter months."
+        ],
+        correctIndex: 0,
+        explanation: "The paragraph says heavy summer rain plus quick evaporation gives Florida big afternoon thunderstorms.",
+        set: 2
       }
     ]
   },
@@ -6681,6 +7108,67 @@ Florida chose the mockingbird as its state bird in 1927. People loved it because
         question: 'Based on the passage, why is the mockingbird a FITTING symbol for Florida?',
         options: ['It is the most colorful bird found anywhere in Florida', 'Its remarkable singing and year-round presence make it a recognizable part of Florida life', 'It is found in Florida and nowhere else in the entire world', 'The state chose it because mockingbirds are easy to tame and keep as pets'],
         correctIndex: 1,
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"talent\" mean as used in the passage?",
+        options: [
+          "a loud noise that scares other animals",
+          "a small nest made of twigs and shrubs",
+          "a long trip over land and sea each year",
+          "a special skill that someone is good at"
+        ],
+        correctIndex: 3,
+        explanation: "The passage says the mockingbird is famous for a very special talent, copying other birds' songs.",
+        set: 2
+      },
+      {
+        question: "Which word in the passage is printed in bold and means to copy the sounds of others?",
+        options: [
+          "official",
+          "Northern Mockingbird",
+          "imitate",
+          "territorial"
+        ],
+        correctIndex: 2,
+        explanation: "The passage says the bird can imitate the songs of other birds, which means copy them.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that mockingbirds are brave?",
+        options: [
+          "They chase away cats, squirrels, and even hawks.",
+          "They learn new sounds by listening very carefully.",
+          "The female lays three to five eggs in the nest.",
+          "They build their nests in shrubs and small trees."
+        ],
+        correctIndex: 0,
+        explanation: "Chasing away hawks, which are much bigger, shows the birds do not back down.",
+        set: 2
+      },
+      {
+        question: "Why does the author end by saying you might hear a mockingbird singing nearby right now?",
+        options: [
+          "to make readers pay attention to birds around them",
+          "to tell readers where to buy a pet bird",
+          "to warn readers that hawks may be flying near",
+          "to prove that mockingbirds sing only at night time"
+        ],
+        correctIndex: 0,
+        explanation: "The last line invites the reader to sit quietly and listen for a bird that is probably close by.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph that begins \"Mockingbirds do not only copy other birds\"?",
+        options: [
+          "Mockingbirds stop learning new sounds when they grow up.",
+          "Mockingbirds copy many sounds and keep learning new ones.",
+          "Mockingbirds are afraid of car alarms and cell phones.",
+          "Mockingbirds copy only the songs of other birds near them."
+        ],
+        correctIndex: 1,
+        explanation: "The paragraph lists everyday sounds they copy and says they keep adding songs all their lives.",
+        set: 2
       }
     ]
   },
@@ -6758,6 +7246,67 @@ When the bread cools, it is ready to slice and eat. The next time you have a pie
         question: 'What is the AUTHOR\'S PURPOSE in writing this passage?',
         options: ['To persuade people to eat more bread every day', 'To trace bread\'s journey from a wheat field all the way to the table', 'To compare different types of bread from countries around the world', 'To explain why Florida is a good place to grow wheat'],
         correctIndex: 1,
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"grain\" mean as used in the passage?",
+        options: [
+          "a machine used to cut wheat in fields",
+          "the seeds collected from wheat plants",
+          "a fine powder made at a flour mill",
+          "a tiny living thing mixed into dough"
+        ],
+        correctIndex: 1,
+        explanation: "The passage says farmers cut the wheat and collect the seeds, and the seeds are called grain.",
+        set: 2
+      },
+      {
+        question: "Why is the word \"yeast\" printed in bold?",
+        options: [
+          "to show it is a special kind of wheat",
+          "to warn bakers that the yeast is dangerous",
+          "to point out a key word that is explained",
+          "to show it is the name of a mill in town"
+        ],
+        correctIndex: 2,
+        explanation: "Bold words mark important terms, and the passage explains that yeast is a tiny living thing that makes dough rise.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that machines make some steps faster today?",
+        options: [
+          "Steel rollers grind grain much faster than stones did.",
+          "Farmers plant wheat seeds in big open fields.",
+          "The baker shapes the dough into round loaves.",
+          "The whole kitchen smells wonderful when bread bakes."
+        ],
+        correctIndex: 0,
+        explanation: "Comparing steel rollers with hand-ground stones shows the machine does the job faster.",
+        set: 2
+      },
+      {
+        question: "Why does the author begin with the question \"Do you like to eat bread?\"",
+        options: [
+          "to get readers interested in the topic",
+          "to prove that everyone in town loves bread",
+          "to ask readers to bake bread right now",
+          "to tell readers where to buy fresh wheat"
+        ],
+        correctIndex: 0,
+        explanation: "A question at the start draws the reader in before the passage explains how bread is made.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph that begins \"Next, the grain is taken to a mill\"?",
+        options: [
+          "At the mill, yeast is added to make flour rise.",
+          "At the mill, bakers shape flour into round loaves.",
+          "At the mill, farmers plant seeds in long rows.",
+          "At the mill, grain is ground into flour."
+        ],
+        correctIndex: 3,
+        explanation: "The paragraph tells how grain is ground into flour, first by stones and now by steel rollers.",
+        set: 2
       }
     ]
   },
@@ -6835,6 +7384,67 @@ Farm work is hard, but it is very important. Without farmers, grocery stores wou
         question: 'What might SURPRISE people about Florida, based on this passage?',
         options: ['Florida has no farms because it is all beaches and theme parks', 'Florida has thousands of farms that grow food for people all across the country', 'Florida farmers only grow sugarcane and citrus fruit', 'Florida farms close down in summer because of the heat'],
         correctIndex: 1,
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"crops\" mean as used in the passage?",
+        options: [
+          "animals that are kept in farm pens",
+          "machines that farmers use to dig holes",
+          "places where farmers sell their milk",
+          "plants that farmers grow for food"
+        ],
+        correctIndex: 3,
+        explanation: "The passage talks about citrus, strawberries, tomatoes, and corn that farmers grow, which are crops.",
+        set: 2
+      },
+      {
+        question: "How is this passage organized?",
+        options: [
+          "It follows a farm day, then covers crops and challenges.",
+          "It compares farms in Florida with farms in Texas.",
+          "It gives rules for planting each kind of crop.",
+          "It tells one long story about a farmer named Sam."
+        ],
+        correctIndex: 0,
+        explanation: "The passage starts with early morning chores, then describes what is grown and what problems farmers face.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that farmers must deal with weather problems?",
+        options: [
+          "Strawberries are grown in large fields near Plant City.",
+          "Cows are milked first thing and chickens are given grain.",
+          "Summer rains can flood fields, and dry winters can kill plants.",
+          "Many farms use irrigation to pump water through pipes."
+        ],
+        correctIndex: 2,
+        explanation: "Flooding from too much rain and dying plants from too little are both weather problems.",
+        set: 2
+      },
+      {
+        question: "Why does the author say that without farmers, grocery stores would have empty shelves?",
+        options: [
+          "to prove that stores grow all of their own food",
+          "to show that farm work matters to everyone",
+          "to warn readers that farmers are going away",
+          "to say that groceries are cheaper in Florida"
+        ],
+        correctIndex: 1,
+        explanation: "The sentence shows that the food in stores starts on farms, so farm work is important to all of us.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph that begins \"Florida farmers grow many kinds\"?",
+        options: [
+          "Florida farmers grow food that only Florida people eat.",
+          "Florida farmers grow many kinds of fruits and vegetables.",
+          "Florida farmers sell their strawberries to Plant City.",
+          "Florida farmers grow only oranges and grapefruit crops."
+        ],
+        correctIndex: 1,
+        explanation: "The paragraph lists citrus, strawberries, tomatoes, peppers, and corn grown across the state.",
+        set: 2
       }
     ]
   },
@@ -8192,6 +8802,67 @@ Simple machines are everywhere. Once you know what to look for, you will find th
         correctIndex: 1,
         explanation: 'The passage states all simple machines "make work easier by changing the direction or amount of force needed to move an object" — this is the shared definition of every simple machine.'
       
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"force\" mean as used in the passage?",
+        options: [
+          "a slanted surface used as a ramp",
+          "a spinning wheel on a short rod",
+          "a rigid bar that rests on a pivot",
+          "a push or pull that moves an object"
+        ],
+        correctIndex: 3,
+        explanation: "The passage says simple machines change the direction or amount of force needed to move an object, which means a push or pull.",
+        set: 2
+      },
+      {
+        question: "Why are the names of the simple machines printed in bold?",
+        options: [
+          "to show that these tools are very dangerous",
+          "to mark the key terms that are explained",
+          "to show that these are the newest tools",
+          "to list how much each machine costs"
+        ],
+        correctIndex: 1,
+        explanation: "Bold words point out the important terms, and each paragraph goes on to explain one machine.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that levers help people lift heavy loads?",
+        options: [
+          "When you push down on one end, the other end moves.",
+          "A lever is a rigid bar that rests on a pivot point.",
+          "Levers let you lift loads too heavy to move by hand.",
+          "A seesaw is a lever, and so is a crowbar for lids."
+        ],
+        correctIndex: 2,
+        explanation: "Lifting objects heavier than you could move by hand alone is a direct detail about helping with heavy loads.",
+        set: 2
+      },
+      {
+        question: "Why does the author begin by asking about a doorknob, a ramp, or a pair of scissors?",
+        options: [
+          "to show that simple machines are part of daily life",
+          "to warn readers that sharp tools can be dangerous",
+          "to tell readers how to build a long ramp at home",
+          "to prove that scissors are the best machine ever"
+        ],
+        correctIndex: 0,
+        explanation: "The everyday examples show that readers already use simple machines all the time.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about the ramp?",
+        options: [
+          "A ramp lets you lift things straight up with ease.",
+          "A ramp lets you raise things using less force.",
+          "A ramp works best when the slope is short and steep.",
+          "A ramp is a spinning wheel with a rope on it."
+        ],
+        correctIndex: 1,
+        explanation: "The paragraph says a longer, gentler slope lets you move an object up with less force.",
+        set: 2
       }
     ]
   },
@@ -21402,6 +22073,67 @@ You can try growing seeds at home. Fill a small cup with soil, push in a bean se
         options: ['Seeds must be planted indoors to grow successfully', 'Seeds are simple and need very little to survive', 'Seeds are tough and can wait for the right conditions before sprouting', 'Seeds grow faster in cold weather than in warm weather'],
         correctIndex: 2,
         explanation: 'The passage says some seeds can survive for years waiting for the right conditions before they sprout.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"nutrients\" mean as used in the passage?",
+        options: [
+          "minerals in soil that help plants grow",
+          "tiny roots that hold a plant in the soil",
+          "gases that plants breathe out at night",
+          "seeds that blow away in a strong wind"
+        ],
+        correctIndex: 0,
+        explanation: "The passage says roots soak up water and nutrients, the minerals in soil that help the plant grow strong.",
+        set: 2
+      },
+      {
+        question: "Which word in the passage is printed in bold and names how a plant makes its own food from sunlight?",
+        options: [
+          "germinates",
+          "nutrients",
+          "photosynthesis",
+          "gravity"
+        ],
+        correctIndex: 2,
+        explanation: "The passage says that once the shoot reaches sunlight the plant begins to make food through photosynthesis.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that some seeds are very tough?",
+        options: [
+          "Roots anchor the plant and soak up water and minerals.",
+          "A tiny root pushes down while a shoot pushes up.",
+          "You can grow a bean seed in a cup near a window.",
+          "An oak seed can survive for years before it sprouts."
+        ],
+        correctIndex: 3,
+        explanation: "Surviving for years while waiting for the right conditions shows a seed is tough.",
+        set: 2
+      },
+      {
+        question: "Why does the author end the passage by telling readers how to grow a bean seed at home?",
+        options: [
+          "to prove that bean seeds are always the best",
+          "to invite readers to try it themselves",
+          "to warn readers that seeds can be dangerous",
+          "to explain how a mill grinds grain into flour"
+        ],
+        correctIndex: 1,
+        explanation: "The final paragraph gives simple steps so readers can watch a seed sprout for themselves.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about roots?",
+        options: [
+          "Roots grow up toward the light to make plant food.",
+          "Roots grow only after the first leaves have appeared.",
+          "Roots are made of the same minerals found in soil.",
+          "Roots grow down to hold the plant and take in water."
+        ],
+        correctIndex: 3,
+        explanation: "The paragraph says roots are pulled down by gravity, anchor the plant, and soak up water and nutrients.",
+        set: 2
       }
     ]
   },
@@ -21531,6 +22263,67 @@ Next time it rains in the afternoon, look for a rainbow. Nature's light show is 
         options: ['Rainbows can only last for a few seconds', 'Rainbows are actually full circles, but we only see the top half from the ground', 'No two people ever see the exact same rainbow', 'Rainbows are only visible from airplanes'],
         correctIndex: 1,
         explanation: 'The passage says rainbows are actually full circles, but from the ground you only see the upper half. From an airplane you might see the whole circle.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"refracts\" mean as used in the passage?",
+        options: [
+          "speeds up as it moves through air",
+          "stops and stays inside a raindrop",
+          "bends as it passes through something",
+          "turns white when it hits the ground"
+        ],
+        correctIndex: 2,
+        explanation: "The passage says when light enters a raindrop it refracts, and adds that this means it bends.",
+        set: 2
+      },
+      {
+        question: "Which text feature does the author use to help readers remember the order of the colors?",
+        options: [
+          "a name made from the first letters of the colors",
+          "a heading above each of the seven colors",
+          "a map that shows where rainbows appear",
+          "a chart that lists every color by its size"
+        ],
+        correctIndex: 0,
+        explanation: "The name ROY G BIV uses the first letter of each color to help you remember the order.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that rainbows are often seen in the late afternoon?",
+        options: [
+          "The sun must be behind you and the rain in front of you.",
+          "Violet bends the most, so it lands at the bottom.",
+          "Sunlight looks white but is made of many colors.",
+          "Rainbows are actually full circles, but we see half."
+        ],
+        correctIndex: 0,
+        explanation: "A low afternoon sun behind you and rain ahead are the conditions that make a rainbow easy to see.",
+        set: 2
+      },
+      {
+        question: "Why does the author end by telling readers to look for a rainbow next time it rains in the afternoon?",
+        options: [
+          "to explain how to make a rainbow with a hose",
+          "to warn readers to stay inside when it rains",
+          "to prove that rainbows only appear over cities",
+          "to encourage readers to go and see one themselves"
+        ],
+        correctIndex: 3,
+        explanation: "The ending invites readers to watch for \"nature's light show\" after an afternoon rain.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph that begins \"Why is red always on top\"?",
+        options: [
+          "Violet and red are the same color seen from far away.",
+          "Colors bend at different angles, so they line up in order.",
+          "Red bends the most, so it always lands at the bottom.",
+          "Colors change places every time a rainbow appears."
+        ],
+        correctIndex: 1,
+        explanation: "The paragraph explains that each color bends by a different amount, which keeps the colors in the same order.",
+        set: 2
       }
     ]
   },
@@ -21922,6 +22715,67 @@ Take care of your skeleton, and it will support you for life.`,
         options: ['Exercise wears down bones over time, making them thinner', 'Exercise has no effect on bone strength', 'Weight-bearing exercise puts stress on bones, which makes them grow stronger', 'Only swimming and non-impact exercise benefit bone health'],
         correctIndex: 2,
         explanation: 'The passage says weight-bearing activities like running and jumping put stress on bones, which actually makes them grow stronger.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"cartilage\" mean as used in the passage?",
+        options: [
+          "a flexible tissue that can harden into bone",
+          "a soft material inside bones that makes blood",
+          "a bundle of nerves inside the backbone",
+          "a hard mineral that comes from dairy foods"
+        ],
+        correctIndex: 0,
+        explanation: "The passage says many baby \"bones\" are cartilage, a flexible tissue that gradually hardens into bone.",
+        set: 2
+      },
+      {
+        question: "Which word in the passage is printed in bold and names the places where two bones meet?",
+        options: [
+          "calcium",
+          "joints",
+          "ribcage",
+          "skeleton"
+        ],
+        correctIndex: 1,
+        explanation: "The passage says bones are connected at joints, places where two or more bones meet.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that the skeleton protects important organs?",
+        options: [
+          "Bones are living tissue with a spongy inner part.",
+          "Different joints allow different kinds of movement.",
+          "The skull is a hard helmet that protects the brain.",
+          "Calcium is the mineral that makes bones hard."
+        ],
+        correctIndex: 2,
+        explanation: "A hard skull guarding the brain is a direct example of the skeleton protecting an organ.",
+        set: 2
+      },
+      {
+        question: "Why does the author compare the skull to a helmet?",
+        options: [
+          "to prove that the skull is made of plastic",
+          "to explain why bones are spongy on the inside",
+          "to show how the skull protects the brain",
+          "to say that helmets grow as children get older"
+        ],
+        correctIndex: 2,
+        explanation: "A helmet protects the head, so the comparison helps the reader see the skull's job.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about bone growth?",
+        options: [
+          "Cartilage turns into blood inside the large bones.",
+          "Bones stop growing the moment a baby is born.",
+          "Children are born with all 206 bones already hard.",
+          "Soft cartilage slowly hardens into bone as children grow."
+        ],
+        correctIndex: 3,
+        explanation: "The paragraph says many of a baby's bones start as soft cartilage that gradually hardens.",
+        set: 2
       }
     ]
   },
@@ -22718,6 +23572,67 @@ These three words — Reduce, Reuse, Recycle — are easy to remember and can ma
         options: ['Earth is too damaged to save, so we should find a new planet', 'Individual actions like reducing, reusing, and recycling can help protect Earth', 'Only governments and factories can solve pollution problems', 'The best way to help Earth is to plant more trees'],
         correctIndex: 1,
         explanation: 'The passage ends by saying every small action counts when millions of people take it — emphasizing that individuals can make a difference through reduce, reuse, recycle.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the phrase \"natural resources\" mean as used in the passage?",
+        options: [
+          "useful things that come from the earth",
+          "places where old trash is buried deep",
+          "things people make in large factories",
+          "gases that make air hard to breathe"
+        ],
+        correctIndex: 0,
+        explanation: "The passage lists wood, water, coal, and oil as things from the earth that people use.",
+        set: 2
+      },
+      {
+        question: "Why are the words \"reduce,\" \"reuse,\" and \"recycle\" printed in bold?",
+        options: [
+          "to show that these words are hard to spell",
+          "to point out the three key ideas for helping Earth",
+          "to show they are the names of three places",
+          "to warn readers that the words are dangerous"
+        ],
+        correctIndex: 1,
+        explanation: "Bold words point out the important terms that the passage goes on to explain.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that some natural resources can run out?",
+        options: [
+          "Cars and factories release gases into the air.",
+          "Oil takes millions of years to form underground.",
+          "Trash thrown into rivers and oceans hurts animals.",
+          "Glass, paper, plastic, and metal can all be recycled."
+        ],
+        correctIndex: 1,
+        explanation: "If oil takes millions of years to form, it cannot be replaced quickly once it is used.",
+        set: 2
+      },
+      {
+        question: "What does the author want readers to do to help protect Earth?",
+        options: [
+          "stop using all water and wood completely",
+          "buy new things whenever old ones break",
+          "wait for factories to fix every problem",
+          "take small actions every day that add up"
+        ],
+        correctIndex: 3,
+        explanation: "The ending says every small action counts when millions of people take it together.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about reusing things?",
+        options: [
+          "Reusing means turning old things into new materials.",
+          "New toys are always better than fixed ones.",
+          "Fixing and using things again keeps them out of the trash.",
+          "Anything that breaks should be thrown away at once."
+        ],
+        correctIndex: 2,
+        explanation: "The example of fixing a broken toy shows that reusing keeps things from being thrown away.",
+        set: 2
       }
     ]
   },
@@ -23234,6 +24149,67 @@ Most complex machines — cars, elevators, cranes — are made from combinations
         options: ['They work without using any of the six simple machines', 'They are made from combinations of the six simple machines working together', 'They are too complicated to be explained by simple machine principles', 'They replaced simple machines and made them unnecessary'],
         correctIndex: 1,
         explanation: 'The passage states that most complex machines — cars, elevators, cranes — are made from combinations of the six simple machines working together.'
+      },
+      // ── set 2: alternate questions ──
+      {
+        question: "What does the word \"rigid\" mean as used in the passage?",
+        options: [
+          "rough and covered with grooves",
+          "light enough to float on water",
+          "soft and very easy to stretch",
+          "stiff and not able to bend"
+        ],
+        correctIndex: 3,
+        explanation: "A lever is a rigid bar that pivots on a fixed point, so it must be stiff enough not to bend.",
+        set: 2
+      },
+      {
+        question: "Which text feature helps the reader notice each simple machine as it is introduced?",
+        options: [
+          "a diagram that labels every machine part",
+          "bold words that name each machine",
+          "a timeline of when machines were invented",
+          "a map that shows where machines are made"
+        ],
+        correctIndex: 1,
+        explanation: "Each machine's name is printed in bold where the passage first describes it.",
+        set: 2
+      },
+      {
+        question: "Which detail best supports the claim that screws hold things together well?",
+        options: [
+          "Screws are much stronger than nails.",
+          "Pulleys use a rope that fits in a grooved rim.",
+          "Wedges are two inclined planes joined at a point.",
+          "A screw is an inclined plane wrapped around a cylinder."
+        ],
+        correctIndex: 0,
+        explanation: "Being much stronger than nails shows that screws hold objects together tightly.",
+        set: 2
+      },
+      {
+        question: "Why does the author end by saying most complex machines are made from simple machines?",
+        options: [
+          "to tell readers how to fix a broken crane",
+          "to prove that cars are the simplest machines",
+          "to show how important simple machines are",
+          "to say that elevators never use any levers"
+        ],
+        correctIndex: 2,
+        explanation: "The ending shows that even cars, elevators, and cranes depend on the six simple machines.",
+        set: 2
+      },
+      {
+        question: "Which sentence best states the central idea of the paragraph about the wedge?",
+        options: [
+          "A wedge is a stiff bar that rests on a fixed point.",
+          "A wedge is a rope that lifts loads up a flagpole.",
+          "A wedge is made of two ramps and pushes force outward.",
+          "A wedge is a wheel that turns around a long rod."
+        ],
+        correctIndex: 2,
+        explanation: "The paragraph says a wedge is two inclined planes joined at a point that turns force into an outward push.",
+        set: 2
       }
     ]
   },
@@ -25467,6 +26443,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The passage says a veto can be overridden if two-thirds of each chamber vote to pass the bill again."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"majority\" mean as used in the passage?",
+        "options": [
+          "every single vote that is cast",
+          "more than half of the votes",
+          "exactly half of the votes cast",
+          "fewer than half of the votes"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that to pass, a bill needs a majority, which means more than half of the votes.",
+        "set": 2
+      },
+      {
+        "question": "Which heading tells a reader where to find what happens when the President says no to a bill?",
+        "options": [
+          "\"Step 2: The committee.\"",
+          "\"Step 3: The vote.\"",
+          "\"Step 4: The other chamber.\"",
+          "\"Step 5: The President.\""
+        ],
+        "correctIndex": 3,
+        "explanation": "The last step covers the President signing a bill or vetoing it.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that many people look at a bill before it becomes a law?",
+        "options": [
+          "A bill is studied by a committee and voted on in both chambers.",
+          "Most bills can start in either the House or the Senate.",
+          "A bill is a written plan that explains a new law.",
+          "A majority is more than half of all the votes."
+        ],
+        "correctIndex": 0,
+        "explanation": "A committee study and votes in two chambers show that many people review the bill.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author begin with the idea of a flashing light at a school crosswalk?",
+        "options": [
+          "to show that Congress builds school crosswalks",
+          "to prove that every idea becomes a law fast",
+          "to give a simple example of how a law can start",
+          "to explain how flashing lights are made"
+        ],
+        "correctIndex": 2,
+        "explanation": "The crosswalk idea is an everyday example of an idea that could grow into a law.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Step 2: The committee\"?",
+        "options": [
+          "A committee must pass every bill it receives without changes.",
+          "A small group studies a bill and decides whether it moves on.",
+          "The President chooses which bills committees study.",
+          "The whole country votes on a bill before Congress does."
+        ],
+        "correctIndex": 1,
+        "explanation": "The committee studies the topic, may change the wording, and votes on whether the bill continues.",
+        "set": 2
       }
     ]
   },
@@ -25675,6 +26712,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 2,
         "explanation": "Many wasps are predators that hunt insects like caterpillars, which helps keep garden pests under control."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"predators\" mean as used in the passage?",
+        "options": [
+          "animals that eat only sweet flower nectar",
+          "animals that hunt other animals for food",
+          "animals that carry pollen between flowers",
+          "animals that live together in big groups"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says many wasps are predators because they hunt caterpillars, flies, and other insects.",
+        "set": 2
+      },
+      {
+        "question": "Which heading tells the reader where to find how honey bees and wasps get their food?",
+        "options": [
+          "\"What they share.\"",
+          "\"How they sting.\"",
+          "\"How they look.\"",
+          "\"What they eat.\""
+        ],
+        "correctIndex": 3,
+        "explanation": "The section \"What they eat\" tells about nectar for bees and insect prey for wasps.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that honey bees help people?",
+        "options": [
+          "Bees give us honey and help grow much of our food.",
+          "A honey bee is rounded and covered in tiny hairs.",
+          "Both honey bees and wasps live in groups called colonies.",
+          "A honey bee's stinger has tiny barbs like a fishhook."
+        ],
+        "correctIndex": 0,
+        "explanation": "Giving honey and helping food crops grow are direct ways that bees help people.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author say \"Neither insect is a villain\"?",
+        "options": [
+          "to warn readers to stay away from all insects",
+          "to say that neither insect can ever sting",
+          "to show that both insects do helpful things",
+          "to prove that wasps are much better than bees"
+        ],
+        "correctIndex": 2,
+        "explanation": "The sentence leads into the reasons that bees and wasps each do something useful.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"How they sting\"?",
+        "options": [
+          "Bees and wasps never sting people at all.",
+          "Only wasps have stingers that have barbs.",
+          "Bees and wasps sting in different ways.",
+          "Wasps lose their stingers when they sting."
+        ],
+        "correctIndex": 2,
+        "explanation": "The section explains that a bee's barbed stinger stays behind, while most wasps have smooth stingers and can sting again.",
+        "set": 2
       }
     ]
   },
@@ -25779,6 +26877,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "The passage says loud sounds can damage the hair cells and the body does not grow new ones."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"nerve\" mean as used in the passage?",
+        "options": [
+          "a pathway that carries signals to the brain",
+          "a loud noise that can hurt a person's ear",
+          "a snail-shaped tube filled with fluid",
+          "a tiny bone that makes sound stronger"
+        ],
+        "correctIndex": 0,
+        "explanation": "The signals race along a nerve to the brain, so a nerve is a pathway for signals.",
+        "set": 2
+      },
+      {
+        "question": "Which heading tells a reader where to find what happens when sound waves reach the thin piece of skin at the end of the canal?",
+        "options": [
+          "\"The outer ear.\"",
+          "\"The cochlea.\"",
+          "\"The eardrum.\"",
+          "\"The tiny bones.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "The section \"The eardrum\" explains that the eardrum vibrates like the top of a drum when sound waves reach it.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that the outer ear helps you hear?",
+        "options": [
+          "It moves three tiny bones with each sound.",
+          "It collects sound waves for the ear canal.",
+          "It is filled with fluid and shaped like a snail.",
+          "It is shaped like a funnel on the side of the head."
+        ],
+        "correctIndex": 1,
+        "explanation": "Collecting sound waves and sending them into the ear canal is the job the outer ear does.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author compare the eardrum to the top of a drum?",
+        "options": [
+          "to show how the eardrum moves when sound hits it",
+          "to prove that the ear can play drum music",
+          "to explain why dogs bark so very loudly",
+          "to show that the eardrum is made of hard wood"
+        ],
+        "correctIndex": 0,
+        "explanation": "A drum top shakes when it is hit, just like the eardrum vibrates when sound waves reach it.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the last paragraph?",
+        "options": [
+          "Ear protection is needed only when you sleep at night.",
+          "Loud sounds help new hair cells grow back quickly.",
+          "Music is the only kind of sound that hurts ears.",
+          "Loud sounds can harm the ears, so people should protect them."
+        ],
+        "correctIndex": 3,
+        "explanation": "The paragraph says very loud sounds damage hair cells that do not grow back, so people protect their ears.",
+        "set": 2
       }
     ]
   },
@@ -26611,6 +27770,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The passage says they are born knowing how."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"lines\" mean as used in the passage?",
+        "options": [
+          "draws a straight mark on the outside",
+          "ties the outside with a long thread",
+          "fills the nest with hard stones",
+          "covers the inside with a soft layer"
+        ],
+        "correctIndex": 3,
+        "explanation": "A robin lines the inside with soft grass, which means it covers the inside of the nest.",
+        "set": 2
+      },
+      {
+        "question": "Which word in the passage is printed in bold and names a bird's home?",
+        "options": [
+          "twigs",
+          "hatch",
+          "nest",
+          "silk"
+        ],
+        "correctIndex": 2,
+        "explanation": "The first bold word, \"nest,\" is explained as a bird's home.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that an osprey builds a huge nest?",
+        "options": [
+          "The nest can be as wide as a bathtub.",
+          "It builds high up in a tall tree or on a pole.",
+          "Ospreys come back to the same nest every year.",
+          "It uses big sticks and adds more each year."
+        ],
+        "correctIndex": 0,
+        "explanation": "Being as wide as a bathtub is a direct detail about the large size of the nest.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author compare the size of the hummingbird's nest to a walnut shell?",
+        "options": [
+          "to prove that hummingbirds eat walnuts often",
+          "to help readers picture how tiny the nest is",
+          "to show that the nest is made of real shells",
+          "to explain why the nest is sticky and soft"
+        ],
+        "correctIndex": 1,
+        "explanation": "Saying the nest is about as big as a walnut shell helps the reader imagine how small it is.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph about the killdeer?",
+        "options": [
+          "A killdeer uses spider silk to hold its nest together.",
+          "A killdeer lays its eggs on the ground, not in a nest.",
+          "A killdeer builds a cup-shaped nest from mud.",
+          "A killdeer builds its nest high up in a tall tree."
+        ],
+        "correctIndex": 1,
+        "explanation": "The paragraph says a killdeer lays its eggs on the ground in a small dip with pebbles.",
+        "set": 2
       }
     ]
   },
@@ -26715,6 +27935,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The passage says oxygen is a gas in the air that every animal needs."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"slits\" mean as used in the passage?",
+        "options": [
+          "large, flat pieces of skin",
+          "long, thin openings",
+          "round, wet bubbles in water",
+          "sharp teeth at the front"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says gills look like thin, red slits on the sides of a fish's head, so slits are long, thin openings.",
+        "set": 2
+      },
+      {
+        "question": "Why is the word \"gills\" printed in bold?",
+        "options": [
+          "to warn readers that gills are dangerous",
+          "to show it is the name of a kind of fish",
+          "to point out a key word that is explained",
+          "to show that the word is very hard to say"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bold words point out important terms, and the passage then explains what gills are and how they work.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that a fish needs gills to breathe?",
+        "options": [
+          "Gills look like thin, red slits on each side.",
+          "You can see a fish's mouth open and close.",
+          "Baby frogs use gills when they are young.",
+          "Gills pull the oxygen out of the water."
+        ],
+        "correctIndex": 3,
+        "explanation": "Pulling oxygen out of the water is the job that lets a fish breathe, so it shows gills are needed.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author start by talking about how people breathe?",
+        "options": [
+          "to compare our breathing with how fish breathe",
+          "to prove that fish have lungs just like ours",
+          "to tell readers how long to hold their breath",
+          "to show that people can breathe underwater too"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author begins with how we breathe air so the reader can see how different a fish's way is.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph that begins \"If a fish is taken out of water\"?",
+        "options": [
+          "Out of water, a fish's gills work better than they do in water.",
+          "Out of water, a fish quickly grows lungs to breathe air.",
+          "Out of water, a fish's gills stick together and cannot work.",
+          "Out of water, a fish needs a lot more food to survive."
+        ],
+        "correctIndex": 2,
+        "explanation": "The paragraph says the thin gills stick together in air, so the fish cannot get enough oxygen.",
+        "set": 2
       }
     ]
   },
@@ -26819,6 +28100,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "There are only a few hundred crocodiles, so they are rare."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"freshwater\" mean as used in the passage?",
+        "options": [
+          "water that is warm, muddy, and slow",
+          "water that is full of fish and plants",
+          "water that is very cold and deep",
+          "water that is not salty"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says alligators live in freshwater like lakes, rivers, and swamps, while crocodiles can live in salty water.",
+        "set": 2
+      },
+      {
+        "question": "How is this passage organized?",
+        "options": [
+          "It tells a story about one brave alligator.",
+          "It lists steps for catching a crocodile.",
+          "It explains how rain falls on the Everglades.",
+          "It lists ways to tell the two animals apart."
+        ],
+        "correctIndex": 3,
+        "explanation": "Each paragraph gives one way to tell an alligator from a crocodile: nose, color, teeth, and home.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that crocodiles are rare in Florida?",
+        "options": [
+          "Both of these animals are good swimmers and lay eggs.",
+          "Crocodiles can live in salty water near the coast.",
+          "There are only about two thousand American crocodiles.",
+          "A crocodile has a longer, pointy nose shaped like a V."
+        ],
+        "correctIndex": 2,
+        "explanation": "Only about two thousand crocodiles, compared with over a million alligators, shows they are rare.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author end with advice about staying far away?",
+        "options": [
+          "to prove that these animals are friendly",
+          "to keep readers safe around wild animals",
+          "to tell readers how to catch a reptile fast",
+          "to say that feeding them is a fun hobby"
+        ],
+        "correctIndex": 1,
+        "explanation": "The last lines tell readers to stay far away and never feed wild alligators or crocodiles.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph about where they live?",
+        "options": [
+          "Alligators prefer freshwater; crocodiles can use salty water.",
+          "Alligators live only in salty water along the coast.",
+          "Crocodiles live in lakes and rivers and nowhere else.",
+          "Alligators and crocodiles live in the very same places."
+        ],
+        "correctIndex": 0,
+        "explanation": "The paragraph contrasts the freshwater homes of alligators with the salty water crocodiles can use.",
+        "set": 2
       }
     ]
   },
@@ -26923,6 +28265,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "Inside the pumpkin are many seeds that can grow into new plants."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"sprouts\" mean as used in the passage?",
+        "options": [
+          "stops growing and dries out",
+          "turns orange and ready to pick",
+          "begins to grow a small shoot",
+          "gets picked up by the farmer"
+        ],
+        "correctIndex": 2,
+        "explanation": "After the seed sprouts, a tiny green shoot pushes up through the soil, so sprouts means it begins to grow.",
+        "set": 2
+      },
+      {
+        "question": "Which word in the passage is printed in bold and means a series of steps that repeats?",
+        "options": [
+          "life cycle",
+          "vines",
+          "pollen",
+          "midsummer"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says a life cycle means the plant goes through steps again and again.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that pumpkins need warm weather to start growing?",
+        "options": [
+          "Roots grow down to drink water.",
+          "Big, bumpy leaves grow along the vine.",
+          "Yellow flowers open on the vine in midsummer.",
+          "The soil must be warm when the seed is planted."
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says the soil must be warm for the seed, which shows pumpkins need warmth to begin.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author compare a pumpkin vine to a long green snake?",
+        "options": [
+          "to prove that snakes live in every pumpkin field",
+          "to help readers picture how long the vine can get",
+          "to warn readers that pumpkin vines can bite",
+          "to explain why pumpkins turn bright orange"
+        ],
+        "correctIndex": 1,
+        "explanation": "The snake comparison shows how long and twisting a vine can be.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph about flowers?",
+        "options": [
+          "Flowers grow from seeds inside a pumpkin each spring.",
+          "Flowers turn orange and are ready to be picked in fall.",
+          "Bees eat the small pumpkins that grow on the vine.",
+          "Bees visit the flowers and help the plant make pumpkins."
+        ],
+        "correctIndex": 3,
+        "explanation": "The paragraph says bees carry pollen from flower to flower, which helps the plant make pumpkins.",
+        "set": 2
       }
     ]
   },
@@ -27027,6 +28430,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "Bright lights make it hard for fireflies to see each other's signals."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"signals\" mean as used in the passage?",
+        "options": [
+          "sounds made by flying beetles",
+          "messages sent by flashing",
+          "foods that glowworms like to eat",
+          "places where beetles lay eggs"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fireflies use their flashing patterns as signals to talk to each other and find each other.",
+        "set": 2
+      },
+      {
+        "question": "Why is the word \"larvae\" printed in bold?",
+        "options": [
+          "to show that the word is meant as a joke",
+          "to warn readers that larvae can sting them",
+          "to show it is the name of an adult firefly",
+          "to point out a key word the passage explains"
+        ],
+        "correctIndex": 3,
+        "explanation": "Bold words mark important terms, and the passage explains that larvae are the young that hatch from eggs.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that a firefly's light is not hot?",
+        "options": [
+          "Adult fireflies live only a few weeks in summer.",
+          "Each kind of firefly has its own pattern of flashes.",
+          "You can catch a firefly in your hand and feel no heat.",
+          "Larvae live in the ground and eat snails and worms."
+        ],
+        "correctIndex": 2,
+        "explanation": "Feeling no heat when you hold a firefly shows that its light is cool.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author say that fireflies use light to talk?",
+        "options": [
+          "to explain that flashes are signals between fireflies",
+          "to prove that fireflies can say real words aloud",
+          "to show that fireflies make a lot of noise",
+          "to explain how fireflies keep warm at night"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author means the flashing patterns carry messages, such as a male and female finding each other.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the last paragraph?",
+        "options": [
+          "Outdoor lights make it harder for fireflies to find each other.",
+          "Fireflies are becoming more common in cities every year.",
+          "Fireflies glow more when the outdoor lights are on.",
+          "People should catch fireflies and keep them in jars."
+        ],
+        "correctIndex": 0,
+        "explanation": "The paragraph says bright lights make it hard for fireflies to see each other's signals, and turning them off can help.",
+        "set": 2
       }
     ]
   },
@@ -27131,6 +28595,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The passage suggests going to bed at the same time, turning off screens, and keeping the room dark and quiet."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"cranky\" mean as used in the passage?",
+        "options": [
+          "grumpy and easily upset",
+          "full of energy and very happy",
+          "quiet and half asleep all day",
+          "hungry and wanting a big snack"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says that without enough sleep you may feel cranky or sad, so cranky means grumpy.",
+        "set": 2
+      },
+      {
+        "question": "Which text feature helps show the order of the three reasons sleep matters?",
+        "options": [
+          "the bold heading above each reason",
+          "the words First, Second, and Third",
+          "the picture at the top of the page",
+          "the map beside the first paragraph"
+        ],
+        "correctIndex": 1,
+        "explanation": "Each reason begins with an order word: First, Second, and Third.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that sleep helps your brain?",
+        "options": [
+          "Muscles that were tired from playing can heal overnight.",
+          "Most kids need 9 to 12 hours of sleep each night.",
+          "Your brain sorts through what you learned while you sleep.",
+          "Your body also grows more while you are fast asleep."
+        ],
+        "correctIndex": 2,
+        "explanation": "Sorting through what you learned is something the brain does during sleep, which helps you remember.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author end by telling you what to remember when you pull up your blanket?",
+        "options": [
+          "to tell readers to stay awake longer at night",
+          "to explain how to make a blanket extra warm",
+          "to warn readers about scary dreams at night",
+          "to remind readers that sleep is important work"
+        ],
+        "correctIndex": 3,
+        "explanation": "The ending reminds you that your body and brain have important work to do while you sleep.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph that begins \"Third\"?",
+        "options": [
+          "Mistakes at school happen only when you sleep well.",
+          "Feeling cranky is a sign that you slept too much.",
+          "Good sleep helps you feel happy and ready to learn.",
+          "Sleeping less makes you smarter and more cheerful."
+        ],
+        "correctIndex": 2,
+        "explanation": "The paragraph says enough sleep helps you feel good, pay attention, and be ready to learn.",
+        "set": 2
       }
     ]
   },
@@ -27339,6 +28864,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The last paragraph says they measure shaking and gas so they can warn people."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"vent\" mean as used in the article?",
+        "options": [
+          "an opening where magma can burst out",
+          "a thick layer of hard crust on top",
+          "a tool that measures shaking and gas",
+          "a circle of volcanoes around the sea"
+        ],
+        "correctIndex": 0,
+        "explanation": "The magma pushes up through a crack called a vent and bursts out of the volcano.",
+        "set": 2
+      },
+      {
+        "question": "Why is the word \"dormant\" printed in bold?",
+        "options": [
+          "to warn that a volcano will erupt very soon",
+          "to point out a key word that the article explains",
+          "to show it is the name of a famous volcano",
+          "to show that it is an old Hawaiian word"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bold words point out important terms, and the article then explains that dormant means sleeping.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that not all volcanoes erupt in the same way?",
+        "options": [
+          "Some erupt gently, but others erupt with a mighty blast.",
+          "Magma is lighter than the hard rock around it.",
+          "The crust is thin and rocky, like the skin of an apple.",
+          "Many volcanoes sit along the edges of huge plates."
+        ],
+        "correctIndex": 0,
+        "explanation": "Comparing gentle eruptions with mighty blasts shows that volcanoes behave differently.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author describe lava as flowing \"like thick syrup\"?",
+        "options": [
+          "to show that lava is cold when it first flows",
+          "to prove that lava is sweet to the taste",
+          "to explain why some volcanoes make ash",
+          "to help readers picture how slowly some lava moves"
+        ],
+        "correctIndex": 3,
+        "explanation": "The comparison helps the reader imagine a slow, thick flow.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph about the Ring of Fire?",
+        "options": [
+          "All of the world's volcanoes are found in the Pacific.",
+          "The Ring of Fire is a circle of sleeping volcanoes.",
+          "Many volcanoes are found along the edges of Earth's plates.",
+          "Earth's plates are thin and rocky like an apple."
+        ],
+        "correctIndex": 2,
+        "explanation": "The paragraph says many volcanoes sit on plate edges, including a famous circle around the Pacific.",
+        "set": 2
       }
     ]
   },
@@ -27547,6 +29133,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The author takes each layer in turn from top to bottom and describes it."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"humid\" mean as used in the article?",
+        "options": [
+          "damp, with a lot of moisture in the air",
+          "dry, with very little water in the air",
+          "bright, with strong sunshine all day long",
+          "chilly, with frost on the leaves"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says it rains almost every day and the air feels like a steamy bathroom, so humid means damp.",
+        "set": 2
+      },
+      {
+        "question": "Which word in the article is printed in bold to name the thick roof of leaves and branches?",
+        "options": [
+          "dense",
+          "humid",
+          "emergent",
+          "canopy"
+        ],
+        "correctIndex": 3,
+        "explanation": "The bold word \"canopy\" names the thick roof of leaves and branches.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that the forest floor gets very little light?",
+        "options": [
+          "Fallen leaves decompose quickly in the warm, damp air.",
+          "Only about two percent of sunlight reaches it.",
+          "Insects, fungi, and large animals live on the floor.",
+          "The nutrients from fallen leaves go back into the soil."
+        ],
+        "correctIndex": 1,
+        "explanation": "Two percent of sunlight is a tiny amount, which is why the floor is dark.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author end the article by describing what happens if people cut down the tall trees?",
+        "options": [
+          "to explain how toucans build nests in trees",
+          "to prove that rainforests grow back very fast",
+          "to say that tall trees are not very important",
+          "to show that every layer depends on the others"
+        ],
+        "correctIndex": 3,
+        "explanation": "The last paragraph says that if the tall trees are cut, the animals and plants in every layer are in danger.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph about the canopy?",
+        "options": [
+          "The canopy is the darkest layer where plants cannot grow.",
+          "The canopy is the layer where jaguars rest on branches.",
+          "The canopy is a thick roof where most animals live.",
+          "The canopy is a tall tree where eagles build nests."
+        ],
+        "correctIndex": 2,
+        "explanation": "The paragraph describes the canopy as a dense roof of leaves where most rainforest animals live.",
+        "set": 2
       }
     ]
   },
@@ -28067,6 +29714,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "Retiring a number is a way to show lasting honor and respect."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"prejudice\" mean as used in the article?",
+        "options": [
+          "a strong respect for people who work very hard",
+          "a fear of playing in front of big crowds",
+          "a wish to win every game of the season",
+          "an unfair dislike of people because of who they are"
+        ],
+        "correctIndex": 3,
+        "explanation": "Rickey knew Jackie would face prejudice from fans and players, who treated him cruelly because he was Black.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best shows that Jackie Robinson was a gifted athlete?",
+        "options": [
+          "He had starred in four sports in college.",
+          "Some people shouted cruel things at him.",
+          "Every team in the major leagues retired his number.",
+          "Black players were not allowed in the major leagues."
+        ],
+        "correctIndex": 0,
+        "explanation": "Starring in four sports shows unusual talent.",
+        "set": 2
+      },
+      {
+        "question": "Which word in the article is printed in bold and means a first-year player?",
+        "options": [
+          "Rookie",
+          "courage",
+          "gifted",
+          "retired"
+        ],
+        "correctIndex": 0,
+        "explanation": "The article says he was named Rookie of the Year at the end of his first season.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author describe the promise Jackie made to Branch Rickey?",
+        "options": [
+          "to explain how baseball contracts are signed",
+          "to show how much self-control his job required",
+          "to prove that he did not like playing baseball",
+          "to show that he wanted to fight other players"
+        ],
+        "correctIndex": 1,
+        "explanation": "Promising not to fight back shows how hard it was to stay calm while being treated unfairly.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the paragraph that begins \"And he played brilliantly\"?",
+        "options": [
+          "Jackie won Rookie of the Year before he joined a team.",
+          "Jackie was the only player who stole bases that year.",
+          "Jackie played so well that people slowly came to respect him.",
+          "Jackie left the Dodgers to play in a separate league."
+        ],
+        "correctIndex": 2,
+        "explanation": "The paragraph lists his skills and says fans and players slowly came to respect him.",
+        "set": 2
       }
     ]
   },
@@ -34678,6 +36386,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "The sentence explains it: students are \"wiggling in their seats and staring out the window.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"urge\" mean as used in the passage?",
+        "options": [
+          "to strongly ask someone to do something",
+          "to quietly wait for someone to decide",
+          "to lightly joke with someone about a rule",
+          "to politely thank someone for a gift"
+        ],
+        "correctIndex": 0,
+        "explanation": "The writer closes by asking the principal for a longer recess, so urge means to strongly ask.",
+        "set": 2
+      },
+      {
+        "question": "Which heading introduces the reason about staying healthy?",
+        "options": [
+          "\"Reason 2: Recess keeps us healthy.\"",
+          "\"Opinion: Our School Needs a Longer Recess\"",
+          "\"Reason 3: Recess teaches us to get along.\"",
+          "\"Reason 1: Breaks help us focus.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "The heading \"Reason 2: Recess keeps us healthy\" begins the paragraph about exercise.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that kids need more exercise?",
+        "options": [
+          "Many students start to fidget, wiggling in their seats.",
+          "Doctors say kids should move for about an hour every day.",
+          "On the playground, we make up rules and take turns.",
+          "A school in our county tried a longer recess for a semester."
+        ],
+        "correctIndex": 1,
+        "explanation": "Doctors recommending an hour of movement every day supports the claim that kids need exercise.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author mention a school in the county that tried a longer recess?",
+        "options": [
+          "to explain how to build a larger playground",
+          "to prove that the principal agrees with the writer",
+          "to complain that other schools have more homework",
+          "to answer the worry that more recess means less learning"
+        ],
+        "correctIndex": 3,
+        "explanation": "The example answers the people who worry that recess takes time away from learning.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Reason 1: Breaks help us focus\"?",
+        "options": [
+          "Teachers should give students more homework to focus on.",
+          "Students who fidget are not smart enough for school.",
+          "Short breaks let the brain rest so students can pay attention.",
+          "Sitting still all day is the best way to learn well."
+        ],
+        "correctIndex": 2,
+        "explanation": "The section says short breaks give the brain a rest, so students are ready to pay attention again.",
+        "set": 2
       }
     ]
   },
@@ -34777,6 +36546,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The text says if more than one finger fits under the strap, \"tighten it,\" so snug means close-fitting."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"swerves\" mean as used in the passage?",
+        "options": [
+          "turns suddenly to avoid something",
+          "falls over onto the ground",
+          "stops quickly and stands still",
+          "speeds up on a straight road"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says a rider swerves around a dog, so the word means a quick turn to get out of the way.",
+        "set": 2
+      },
+      {
+        "question": "Which heading would help a reader find out why some kids do not wear helmets?",
+        "options": [
+          "\"The bottom line.\"",
+          "\"How to wear it right.\"",
+          "\"Why some kids skip it.\"",
+          "\"What a helmet does.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "The section \"Why some kids skip it\" lists the reasons riders give for going without a helmet.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that a helmet protects your head in a fall?",
+        "options": [
+          "A helmet should sit level and low on your forehead.",
+          "In a fall, the foam is crushed instead of your head.",
+          "Some riders say that helmets are hot, itchy, or not cool.",
+          "A helmet costs much less than a hospital visit."
+        ],
+        "correctIndex": 1,
+        "explanation": "The foam taking the crush instead of the head shows how a helmet protects you.",
+        "set": 2
+      },
+      {
+        "question": "What does the author want readers to do after reading this passage?",
+        "options": [
+          "ride bikes only on sidewalks",
+          "buy the most expensive helmet",
+          "stop riding scooters and skateboards",
+          "wear a helmet every time they ride"
+        ],
+        "correctIndex": 3,
+        "explanation": "The author ends with \"every ride, every time,\" asking readers to always wear a helmet.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Why some kids skip it\"?",
+        "options": [
+          "Crashes often happen near home, so skipping a helmet is unwise.",
+          "Most kids skip helmets because they cost far too much money.",
+          "Helmets are too hot and itchy for anyone to wear on a ride.",
+          "Kids who ride only near home never need a helmet at all."
+        ],
+        "correctIndex": 0,
+        "explanation": "The section answers each excuse by pointing out that many crashes happen close to home.",
+        "set": 2
       }
     ]
   },
@@ -34876,6 +36706,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 3,
         "explanation": "The last paragraph of \"How people help\" says visitors can help \"by watching quietly and never touching the animals.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"refuges\" mean as used in the passage?",
+        "options": [
+          "safe places that give shelter from danger",
+          "cold spots where food is hard to find",
+          "tanks where scientists count animals",
+          "open waters where boats travel fast"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says warm spots are called refuges because they give the animals shelter from danger.",
+        "set": 2
+      },
+      {
+        "question": "Which heading would help a reader find out where manatees go when winter comes?",
+        "options": [
+          "\"Why cold is dangerous.\"",
+          "\"Fast Facts\"",
+          "\"Finding a warm place.\"",
+          "\"How people help.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "The section \"Finding a warm place\" tells how manatees swim to springs and warm water near power plants.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that warm springs are good winter homes for manatees?",
+        "options": [
+          "Scientists count manatees from airplanes each winter.",
+          "Rangers mark protected areas where boats must go slowly.",
+          "The water in Florida's springs stays about 72 degrees all year.",
+          "Manatees graze on seagrass and other underwater plants."
+        ],
+        "correctIndex": 2,
+        "explanation": "A spring that stays about 72 degrees all year is warm enough to keep manatees from getting sick.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author end the passage with a sentence about manatees being slow?",
+        "options": [
+          "to prove manatees can outswim boats",
+          "to explain why manatees eat seagrass",
+          "to warn readers to stay far from springs",
+          "to show that they need human help"
+        ],
+        "correctIndex": 3,
+        "explanation": "The last sentence says manatees may be slow, but with a little help from people they can find warm water.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Why cold is dangerous\"?",
+        "options": [
+          "Cold water helps manatees find more seagrass to eat.",
+          "Manatees have little body fat, so cold water can make them sick.",
+          "Manatees grow extra fat in winter so they can stay warm.",
+          "Manatees prefer cold water because it is clean and calm."
+        ],
+        "correctIndex": 1,
+        "explanation": "The section explains that with very little body fat, manatees cannot stay warm and can get sick in cold water.",
+        "set": 2
       }
     ]
   },
@@ -34975,6 +36866,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 2,
         "explanation": "The sentence says the water \"rises into the air as warm, wet vapor.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"vapor\" mean as used in the passage?",
+        "options": [
+          "a strong wind near the ocean surface",
+          "a thick layer of dark storm clouds",
+          "a drop of rain falling very fast",
+          "water that has turned into a gas"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says warm ocean water evaporates and rises into the air as warm, wet vapor, so vapor is water in the form of a gas.",
+        "set": 2
+      },
+      {
+        "question": "Which section of the passage would a reader use to find out why a hurricane loses strength?",
+        "options": [
+          "\"The eye of the storm.\"",
+          "\"Staying safe.\"",
+          "\"Why hurricanes weaken.\"",
+          "\"Step by step: how a hurricane forms\""
+        ],
+        "correctIndex": 2,
+        "explanation": "The section \"Why hurricanes weaken\" explains that a hurricane loses power over cool water or land.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the idea that people have time to get ready for a hurricane?",
+        "options": [
+          "Forecasters track storms and can warn people days ahead.",
+          "Winds of 74 miles per hour make a storm a hurricane.",
+          "The strongest winds blow in the ring of clouds around the eye.",
+          "A hurricane is a huge, spinning storm that forms over warm water."
+        ],
+        "correctIndex": 0,
+        "explanation": "Being warned days ahead gives families time to prepare or move to safety.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author describe the eye of the storm as \"calm\" and \"clear\"?",
+        "options": [
+          "to prove that hurricanes are never dangerous to people",
+          "to show how the center differs from the winds around it",
+          "to explain why a storm turns toward land",
+          "to tell readers that the eye is where a hurricane begins"
+        ],
+        "correctIndex": 1,
+        "explanation": "Calling the eye calm and clear sets it against the \"strongest winds\" in the ring of clouds around it.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Why hurricanes weaken\"?",
+        "options": [
+          "Hurricanes are always strongest when they move over land.",
+          "A hurricane falls apart without warm ocean water to feed it.",
+          "Forecasters can stop a hurricane from ever forming.",
+          "Cool water makes a hurricane spin faster."
+        ],
+        "correctIndex": 1,
+        "explanation": "The section says that without warm water to feed it, a storm slowly falls apart.",
+        "set": 2
       }
     ]
   },
@@ -35074,6 +37026,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The section turns the facts into a lesson: inventors learn from each other, and failures give clues."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"gradually\" mean as used in the passage?",
+        "options": [
+          "a little at a time over a long period",
+          "by accident while no one was working",
+          "only when the weather is warm",
+          "all at once on a single lucky day"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says inventors learned from those before them over almost eighty years, so gradually means slowly, step by step.",
+        "set": 2
+      },
+      {
+        "question": "On the timeline, which event happened right before power stations were built in the 1880s?",
+        "options": [
+          "Inventors test bulbs with the air pumped out",
+          "Humphry Davy makes light with a metal strip",
+          "Joseph Swan builds a carbon thread bulb",
+          "Edison tests his bulb with a carbon thread"
+        ],
+        "correctIndex": 3,
+        "explanation": "The timeline lists Edison's 1879 bulb just before the 1880s entry about power stations.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that Edison's work was about more than the bulb itself?",
+        "options": [
+          "Many inventors worked on the idea for almost eighty years.",
+          "Joseph Swan built a bulb in England in 1878.",
+          "His team also built the system of wires and generators.",
+          "Humphry Davy made a bright light in 1802 with a metal strip."
+        ],
+        "correctIndex": 2,
+        "explanation": "Building wires and generators shows Edison's team made a whole system that brought electricity to homes.",
+        "set": 2
+      },
+      {
+        "question": "What does the author want readers to understand about how big inventions happen?",
+        "options": [
+          "that only scientists in England can invent things",
+          "that big inventions grow from the work of many people",
+          "that a failed test is a sign it is time to quit",
+          "that great inventions are always made in a single day"
+        ],
+        "correctIndex": 1,
+        "explanation": "The last section says each inventor learned from those before, and failures were clues about what to try next.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Why Edison is remembered\"?",
+        "options": [
+          "Edison is remembered only because he had many helpers.",
+          "Edison made a long-lasting bulb that people could buy and use.",
+          "Edison invented the very first light bulb ever built in history.",
+          "Edison is remembered because he made electricity itself."
+        ],
+        "correctIndex": 1,
+        "explanation": "The section says Edison did not make the first bulb, but his bulb lasted long enough to be useful and cheap enough to sell.",
+        "set": 2
       }
     ]
   },
@@ -35173,6 +37186,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 3,
         "explanation": "The passage says the coral \"turns white\" when it pushes out the algae."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"algae\" mean as used in the passage?",
+        "options": [
+          "hard shells that protect baby fish",
+          "chemicals in sunscreen that harm reefs",
+          "nets used by scientists in nurseries",
+          "tiny plant-like living things inside coral"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says algae live inside corals, give them food and color, and when they are pushed out the coral turns white.",
+        "set": 2
+      },
+      {
+        "question": "Why is the word \"bleaching\" printed in bold?",
+        "options": [
+          "to show it is the name of a place in Florida",
+          "to warn readers that something is dangerous",
+          "to show it is a key word the passage explains",
+          "to show that the author is angry about it"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bold words in a passage point out important terms that the text goes on to explain.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that healthy reefs protect people?",
+        "options": [
+          "Reefs give fish places to hide and raise their young.",
+          "Reefs protect shorelines by slowing waves during storms.",
+          "Each polyp builds a hard skeleton around its soft body.",
+          "Reefs bring visitors who like to snorkel and dive."
+        ],
+        "correctIndex": 1,
+        "explanation": "Slowing storm waves keeps shorelines, and the people living near them, safer.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author compare coral reefs to \"underwater gardens\"?",
+        "options": [
+          "to help readers picture the colorful life of a reef",
+          "to prove that reefs are really made of plants",
+          "to say that people can grow reefs in yards",
+          "to warn readers that reefs can hurt swimmers"
+        ],
+        "correctIndex": 0,
+        "explanation": "The comparison paints a picture of bright colors and many living things, even though reefs are made of animals.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Why reefs matter\"?",
+        "options": [
+          "Reefs are small but very important to ocean animals and people.",
+          "Reefs cover most of the ocean floor around the world.",
+          "Reefs are mostly useful to people who snorkel and dive.",
+          "Reefs matter only to the fish that are born in them."
+        ],
+        "correctIndex": 0,
+        "explanation": "The section says reefs cover little space but support many animals, protect shores, and bring visitors.",
+        "set": 2
       }
     ]
   },
@@ -35272,6 +37346,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "The passage says batteries \"can store extra electricity for times when neither is working.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"store\" mean as used in the passage?",
+        "options": [
+          "to make from sunlight",
+          "to use up all at once",
+          "to sell to a nearby town",
+          "to save for later use"
+        ],
+        "correctIndex": 3,
+        "explanation": "Batteries can store extra electricity for times when neither the sun nor the wind is working, so store means to save it for later.",
+        "set": 2
+      },
+      {
+        "question": "Which heading would help a reader find the differences between the two kinds of power?",
+        "options": [
+          "\"How they are alike.\"",
+          "\"How solar power works.\"",
+          "\"How they are different.\"",
+          "\"Looking ahead.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "The section \"How they are different\" compares what each kind of power needs.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that wind turbines need a lot of space?",
+        "options": [
+          "Solar panels can sit on rooftops, in fields, or on lakes.",
+          "Turbines are very tall and need much more land or open water.",
+          "Turbines work best where the wind blows hard and steady.",
+          "A wind turbine looks like a giant fan on a tall tower."
+        ],
+        "correctIndex": 1,
+        "explanation": "Needing \"much more land or open water\" is a direct detail about space.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author begin by describing how most electricity is made today?",
+        "options": [
+          "to explain why people want cleaner choices",
+          "to show that coal is the best fuel to use",
+          "to prove that solar panels are very costly",
+          "to tell readers how to build a power plant"
+        ],
+        "correctIndex": 0,
+        "explanation": "Burning fuels makes smoke and gases that harm the air, which is why communities look at renewable energy.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"How they are alike\"?",
+        "options": [
+          "Both are clean sources that come from nature.",
+          "Both burn a little fuel to make electricity.",
+          "Both work best in the darkest hours of night.",
+          "Both need the same amount of land to work."
+        ],
+        "correctIndex": 0,
+        "explanation": "The section says both come from nature, are free once built, and put no smoke into the air.",
+        "set": 2
       }
     ]
   },
@@ -35371,6 +37506,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 3,
         "explanation": "The author admits a garden takes money but says stores and families \"often donate seeds, soil, and tools.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"donate\" mean as used in the letter?",
+        "options": [
+          "to plant in the ground",
+          "to sell at a lower price",
+          "to give something freely to help",
+          "to borrow something for a short time"
+        ],
+        "correctIndex": 2,
+        "explanation": "The letter says stores and families often donate seeds, soil, and tools, so the word means they give them to help.",
+        "set": 2
+      },
+      {
+        "question": "Which text feature tells the reader who wrote the letter and who it is meant for?",
+        "options": [
+          "the greeting and the closing",
+          "the title at the top only",
+          "the bold words in the letter",
+          "the numbered list of steps"
+        ],
+        "correctIndex": 0,
+        "explanation": "A letter opens with \"Dear Members of the School Board\" and ends with the writer's name.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best supports the claim that a garden teaches responsibility?",
+        "options": [
+          "Some of the vegetables could be served in our cafeteria.",
+          "Plants need water and care every week.",
+          "Behind our cafeteria is a big, empty patch of grass.",
+          "Local stores and families often donate supplies."
+        ],
+        "correctIndex": 1,
+        "explanation": "If plants need care every week, the students tending them must take on a duty.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author mention the bean plant she grew in a cup?",
+        "options": [
+          "to complain that science books are too boring",
+          "to explain why every garden needs some cups",
+          "to prove that beans are the best vegetable to grow",
+          "to show she learned more by doing than by reading"
+        ],
+        "correctIndex": 3,
+        "explanation": "The bean plant is her example of learning by doing, which supports the \"living classroom\" reason.",
+        "set": 2
+      },
+      {
+        "question": "What does the author think the school board might worry about?",
+        "options": [
+          "how tall the bean plants will grow",
+          "whether students like vegetables",
+          "whether the grass behind the cafeteria is safe",
+          "the time and money a garden would take"
+        ],
+        "correctIndex": 3,
+        "explanation": "She writes \"I know a garden takes time and money\" and then answers that worry.",
+        "set": 2
       }
     ]
   },
@@ -35470,6 +37666,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 1,
         "explanation": "The sentence says panthers once roamed \"across much of the southeastern United States,\" which means they traveled widely."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"genes\" mean as used in the passage?",
+        "options": [
+          "parts of living things that pass on traits",
+          "places where animals hide from hunters",
+          "special tunnels that go under roads",
+          "groups of animals that hunt together"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says new panthers \"added healthy genes\" so kittens grew up stronger, which means genes are traits passed on to young.",
+        "set": 2
+      },
+      {
+        "question": "Which section of the passage tells what scientists and wildlife officers did to help the panthers?",
+        "options": [
+          "\"Good news.\"",
+          "\"A new plan.\"",
+          "\"A big drop.\"",
+          "\"What remains hard.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "The section \"A new plan\" describes protecting land, building tunnels, and bringing in panthers from Texas.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that cars are still a danger to panthers?",
+        "options": [
+          "Panthers have tawny brown fur and a long tail.",
+          "Scientists protected thousands of acres of land.",
+          "Florida's population keeps growing.",
+          "Cars remain the leading danger for panthers."
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says directly that cars remain the leading danger.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author write, \"That is still a small number, but it shows the plan has worked\"?",
+        "options": [
+          "to tell readers that panthers no longer need any help",
+          "to show the news is good, but panthers are still at risk",
+          "to say that the rescue plan did not work at all",
+          "to prove that panthers are now as common as deer"
+        ],
+        "correctIndex": 1,
+        "explanation": "The sentence admits the number is small, yet calls the rise a sign of success.",
+        "set": 2
+      },
+      {
+        "question": "What does the author want readers to do to help panthers?",
+        "options": [
+          "bring more panthers in from Texas this year",
+          "adopt a panther kitten and keep it at home",
+          "slow down when driving in marked panther zones",
+          "build new farms near the swamps and forests"
+        ],
+        "correctIndex": 2,
+        "explanation": "The last paragraph says drivers can help by slowing down in marked panther zones.",
+        "set": 2
       }
     ]
   },
@@ -35569,6 +37826,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 2,
         "explanation": "The author says \"the best choice is to make less trash in the first place.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"spoil\" mean as used in the passage?",
+        "options": [
+          "to ruin something so it is useless",
+          "to melt something into tiny pellets",
+          "to wash something until it is clean",
+          "to make something brand new again"
+        ],
+        "correctIndex": 0,
+        "explanation": "A greasy pizza box can \"spoil a whole batch of paper,\" which means ruin it.",
+        "set": 2
+      },
+      {
+        "question": "What is the purpose of the bold heading \"Why sorting matters.\"?",
+        "options": [
+          "to name the person who wrote the passage",
+          "to tell what the next paragraph is about",
+          "to show how big a landfill can be",
+          "to list the steps of the journey in order"
+        ],
+        "correctIndex": 1,
+        "explanation": "A heading tells readers what the section that follows will explain.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that recycled materials can become many different things?",
+        "options": [
+          "Trucks pick up the recycling from homes and schools.",
+          "Magnets pull steel cans out at the center.",
+          "Recycled material becomes bottles, cans, boxes, and jackets.",
+          "Rinse containers and keep food out of the bin."
+        ],
+        "correctIndex": 2,
+        "explanation": "Listing bottles, cans, boxes, and jackets shows the many things recycled material can become.",
+        "set": 2
+      },
+      {
+        "question": "How does the author begin the passage to get the reader's attention?",
+        "options": [
+          "by telling a story about a landfill truck",
+          "by giving a rule for sorting the paper and plastic",
+          "by listing all five steps in the right order",
+          "by asking a question about a plastic bottle"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage opens with the question \"where does it go?\" to make the reader curious.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Reduce and reuse first\"?",
+        "options": [
+          "People should recycle everything they own.",
+          "Making less trash is even better than recycling.",
+          "Recycling is harmful to the environment.",
+          "Lunch containers cannot be recycled."
+        ],
+        "correctIndex": 1,
+        "explanation": "The section says recycling helps, but reducing and reusing are the best choices.",
+        "set": 2
       }
     ]
   },
@@ -35668,6 +37986,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 2,
         "explanation": "The next sentence explains that \"an adult leads a group of kids along a safe route.\""
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"route\" mean as used in the passage?",
+        "options": [
+          "a rule about when to walk",
+          "a place where cars can park",
+          "the path taken to get somewhere",
+          "a loud warning signal near roads"
+        ],
+        "correctIndex": 2,
+        "explanation": "In a \"walking school bus,\" an adult leads kids along a safe route, so route means the way they travel.",
+        "set": 2
+      },
+      {
+        "question": "Which section of the passage describes the problems with walking to school?",
+        "options": [
+          "\"What do you think?\"",
+          "\"A middle path.\"",
+          "\"The case for walking.\"",
+          "\"The case against walking.\""
+        ],
+        "correctIndex": 3,
+        "explanation": "The section \"The case against walking\" lists worries such as no sidewalks, busy roads, and long distances.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that walking is good for the body?",
+        "options": [
+          "Heavy rain, which is common in Florida summers, can make walking hard.",
+          "A ten-minute walk each way adds up to twenty minutes of movement.",
+          "Walking with friends is a nice way to talk and start the day.",
+          "Some schools set up drop-off spots a few blocks away."
+        ],
+        "correctIndex": 1,
+        "explanation": "Twenty minutes of movement a day is a detail about exercise, which helps the body.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author end with the section \"What do you think?\"",
+        "options": [
+          "to invite readers to decide after weighing facts",
+          "to ask readers to vote in a school election",
+          "to prove that walking is the best choice",
+          "to show that the author has no interest in the topic"
+        ],
+        "correctIndex": 0,
+        "explanation": "The author gives both sides and then asks readers to look at all the facts before deciding.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"A middle path\"?",
+        "options": [
+          "Every school should stop using buses and cars.",
+          "Adults should never lead groups of children.",
+          "Drop-off spots make walking to school impossible.",
+          "Some schools find ways to make walking safer and easier."
+        ],
+        "correctIndex": 3,
+        "explanation": "The walking school bus and the drop-off spots are two ideas that make walking safer and easier.",
+        "set": 2
       }
     ]
   },
@@ -35767,6 +38146,67 @@ The student at UCLA typed "L" and "O" — and the network crashed. He called the
         ],
         "correctIndex": 0,
         "explanation": "The first sentence says books \"had to be copied by hand,\" and the scribe took months to copy one."
+      },
+      // ── set 2: alternate questions ──
+      {
+        "question": "What does the word \"foundation\" mean as used in the passage?",
+        "options": [
+          "the highest part of a very tall building",
+          "the base that something else is built on",
+          "a machine that prints many pages fast",
+          "a shop where people buy and sell books"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says Gutenberg's idea is the foundation of how we share information, so it is the base for later ways of sharing.",
+        "set": 2
+      },
+      {
+        "question": "Which heading tells the reader where to find how printing works today compared with long ago?",
+        "options": [
+          "\"Why it matters.\"",
+          "\"Cause and effect.\"",
+          "\"A new invention.\"",
+          "\"Printing then and now.\""
+        ],
+        "correctIndex": 3,
+        "explanation": "The section \"Printing then and now\" compares Gutenberg's Bible with machines that print thousands of pages a minute.",
+        "set": 2
+      },
+      {
+        "question": "Which detail best supports the claim that the printing press was faster than copying by hand?",
+        "options": [
+          "Gutenberg built the machine around the year 1450.",
+          "Many copies could be made quickly.",
+          "Blocks could be rearranged to print a different page.",
+          "Gutenberg's first big project was a Bible."
+        ],
+        "correctIndex": 1,
+        "explanation": "Making many copies quickly is a direct detail about speed, compared with a scribe taking months for one book.",
+        "set": 2
+      },
+      {
+        "question": "Why does the author include the sentence about machines that print thousands of pages every minute?",
+        "options": [
+          "to warn that printing machines are unsafe",
+          "to explain how scribes once copied a Bible",
+          "to show how far printing has come since Gutenberg",
+          "to prove that screens are better than books"
+        ],
+        "correctIndex": 2,
+        "explanation": "The sentence compares today's fast machines with Gutenberg's first press to show how much printing has grown.",
+        "set": 2
+      },
+      {
+        "question": "Which sentence best states the central idea of the section \"Why it matters\"?",
+        "options": [
+          "The press helped spread knowledge to ordinary people.",
+          "The printing press was invented by many historians.",
+          "Only rich people and churches gained from the press.",
+          "Historians think Gutenberg was a poor goldsmith."
+        ],
+        "correctIndex": 0,
+        "explanation": "The section says the printing press spread knowledge and put reading into the hands of ordinary people.",
+        "set": 2
       }
     ]
   },

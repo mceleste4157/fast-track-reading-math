@@ -776,6 +776,68 @@ try {
   if (!/loadThisWeek\(children, false\)/.test(portalSrc)) fail('this-week', 'the portal does not build the This week cards after the children load');
 } catch (e) { fail('this-week', 'could not run the this-week checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 
+// 2o. Second question sets for stories (story-variants.js + the `set: 2` questions in stories.js): which set a quiz shows, how each saved answer maps back to its
+//     question, and the data itself (5 + 5 questions, no repeats, answer positions mixed, every skill tag known).
+{
+  const SV = require(path.join(pub, 'story-variants.js'));
+  const SR = require(path.join(pub, 'skill-report.js'));
+  const MT = require(path.join(pub, 'miss-tracker.js'));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('story-variants', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const mk = (n1, n2) => ({ id: 's', questions: [].concat(Array.from({ length: n1 }, (_, i) => ({ question: 'a' + i })), Array.from({ length: n2 }, (_, i) => ({ question: 'b' + i, set: 2 }))) });
+  const two = mk(5, 5), one = mk(5, 0);
+  eq('hasAlt', [SV.hasAlt(two), SV.hasAlt(one), SV.hasAlt(null)], [true, false, false]);
+  eq('indices set 1', SV.indices(two, 0), [0, 1, 2, 3, 4]);
+  eq('indices set 2', SV.indices(two, 1), [5, 6, 7, 8, 9]);
+  eq('no second set: always the originals', SV.indices(one, 1), [0, 1, 2, 3, 4]);
+  eq('first read = set 1', SV.pickSet(two, undefined, '2026-12-18'), 0);
+  eq('second read, another day = set 2', SV.pickSet(two, { n: 1, s: 0, d: '2026-12-17' }, '2026-12-18'), 1);
+  eq('third read = set 1 again', SV.pickSet(two, { n: 2, s: 1, d: '2026-12-18' }, '2026-12-19'), 0);
+  eq('retry on the same day repeats the set', [SV.pickSet(two, { n: 1, s: 0, d: '2026-12-18' }, '2026-12-18'), SV.pickSet(two, { n: 2, s: 1, d: '2026-12-18' }, '2026-12-18')], [0, 1]);
+  eq('a story with one set never alternates', SV.pickSet(one, { n: 3, s: 0, d: '2026-01-01' }, '2026-12-18'), 0);
+  const m1 = SV.record({}, 's', 0, '2026-12-17'); eq('record', m1, { s: { n: 1, s: 0, d: '2026-12-17' } });
+  eq('record again', SV.record(m1, 's', 1, '2026-12-18'), { s: { n: 2, s: 1, d: '2026-12-18' } });
+  eq('merge: Progress docs raise the count', SV.merge({ s: { n: 1, s: 0, d: '2026-12-17' } }, { s: { n: 3, d: '2026-12-16' }, t: { n: 1, d: '2026-12-01' } }),
+    { s: { n: 3, s: 0, d: '2026-12-16' }, t: { n: 1, s: 0, d: '2026-12-01' } });
+  eq('merge: never lowers the local count', SV.merge({ s: { n: 4, s: 1, d: 'x' } }, { s: { n: 2, d: 'y' } }), { s: { n: 4, s: 1, d: 'x' } });
+  eq('questionIndex', [SV.questionIndex({ qidx: [5, 6] }, 1), SV.questionIndex({}, 1), SV.questionIndex(null, 2)], [6, 1, 2]);
+  // a quiz on the second set: saved answers must reach the right question in Fix My Misses and the skills report
+  const bf = MT.fromProgress([{ storyId: 's', date: '2026-12-18', qidx: [5, 6, 7, 8, 9], answers: [{ correct: true, attempts: 2 }, { correct: true, attempts: 1 }, null, null, { correct: true, attempts: 3 }] }]);
+  eq('miss-tracker maps qidx', Object.keys(bf).sort(), ['s#5', 's#9']);
+  const meta = [{ id: 's', qs: 'ddddd' + 'vxeuc' }];
+  const tally = SR.storyTallies([{ storyId: 's', qidx: [5, 6, 7, 8, 9], completedAt: 5, answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 1 }, { correct: false, attempts: 2 }, { correct: true, attempts: 1 }, { correct: true, attempts: 1 }] }], meta);
+  eq('skill-report maps qidx', [tally['context-clues'], tally['text-features'], tally['claim-evidence'], tally['author-perspective'], tally['central-idea'], tally.details], [{ c: 1, t: 1 }, { c: 1, t: 1 }, { c: 0, t: 1 }, { c: 1, t: 1 }, { c: 1, t: 1 }, undefined]);
+  const tOld = SR.storyTallies([{ storyId: 's', completedAt: 5, answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 1 }] }], meta);
+  eq('skill-report: old docs without qidx count the first questions', tOld.details, { c: 2, t: 2 });
+
+  // the data: every story that has a second set has exactly 5 + 5 questions, in that order, with no repeats and good answer keys
+  const withAlt = STORIES.filter(s => SV.hasAlt(s));
+  if (withAlt.length < 40) fail('story-variants', `only ${withAlt.length} stories have a second question set (expected 40+)`);
+  const pos = [0, 0, 0, 0], codes = {};
+  withAlt.forEach(s => {
+    const a = SV.indices(s, 0), b = SV.indices(s, 1);
+    if (a.length !== 5 || b.length !== 5 || Math.min(...b) !== 5) fail('story-variants', `${s.id}: expected 5 original questions then 5 second-set questions (got ${a.length} + ${b.length})`);
+    const seen = new Set(s.questions.map(q => q.question)); if (seen.size !== s.questions.length) fail('story-variants', `${s.id}: a question is repeated`);
+    b.forEach(i => {
+      const q = s.questions[i];
+      if (q.options.length !== 4 || new Set(q.options).size !== 4) fail('story-variants', `${s.id} Q${i + 1}: needs 4 different options`);
+      if (!q.explanation || q.explanation.length < 20) fail('story-variants', `${s.id} Q${i + 1}: needs a real explanation`);
+      pos[q.correctIndex]++;
+      const L = q.options.map(o => o.length), right = L[q.correctIndex], second = Math.max(...L.filter((_, j) => j !== q.correctIndex));
+      if (right - second >= Math.max(6, 0.15 * right)) fail('story-variants', `${s.id} Q${i + 1}: the correct answer is clearly the longest option (shorten it or lengthen the others)`);
+      const c = SR.codeFor(q.question); codes[c] = (codes[c] || 0) + 1;
+    });
+  });
+  const tot = pos.reduce((x, y) => x + y, 0);
+  pos.forEach((n, i) => { if (n / tot < 0.15 || n / tot > 0.35) fail('story-variants', `second-set answers: option ${'ABCD'[i]} is correct ${Math.round(100 * n / tot)}% of the time`); });
+  ['x', 'e', 'u', 'c', 'v'].forEach(k => { if ((codes[k] || 0) < 30) fail('story-variants', `second sets practise skill "${k}" only ${codes[k] || 0} times (expected 30+): keep the stems in SkillReport.RULES`); });
+  // the quiz and results pages are wired to it (a missing script tag would silently fall back to the first set / lose the answer mapping)
+  const quizSrc = read(path.join(pub, 'quiz.html')), resSrc = read(path.join(pub, 'results.html')), libSrc = read(path.join(pub, 'library.html'));
+  ['quiz.html', 'results.html', 'library.html'].forEach(f => { if (!read(path.join(pub, f)).includes('<script src="story-variants.js"></script>')) fail('story-variants', `${f} must load story-variants.js`); });
+  if (!/StoryVariants\.indices\(story, StoryVariants\.pickSet\(/.test(quizSrc) || !/answers, qidx\s*\}\)\);/.test(quizSrc)) fail('story-variants', 'quiz.html must pick a question set and save qidx with the result');
+  if (!/qidx: qidx,/.test(resSrc) || !/MissTracker\.key\(story\.id, qidx\[i\]\)/.test(resSrc)) fail('story-variants', 'results.html must store qidx on the Progress doc and key Fix My Misses by the real question index');
+  if (!/StoryVariants\.merge\(/.test(libSrc)) fail('story-variants', 'library.html must top up the story run counts from the Progress docs');
+}
+
 // 4. Service worker + offline-download list must agree, and every file they name must exist.
 try {
   const swSrc = read(path.join(pub, 'sw.js'));

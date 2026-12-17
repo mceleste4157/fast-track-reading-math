@@ -201,6 +201,7 @@
   </div>
 
   <script src="stories.js?v=20260705"></script>
+  <script src="story-variants.js"></script>
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
     if (!profile) { window.location.href = 'index.html'; }
@@ -213,7 +214,19 @@
     document.getElementById('nav-back').href        = 'read.html?story=' + storyId;
     document.getElementById('nav-title').textContent = story.title;
 
-    const questions = story.questions;
+    // Some stories have a second set of questions (see story-variants.js): the first read shows the original five, a later read on another day
+    // shows the second set, and a retry the same day repeats what was just taken. A quiz left mid-way keeps its set.
+    const todayLocal = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+    const RUNS_KEY = 'storyRuns_' + (profile ? profile.readerId : '');
+    const readRuns = () => { try { return JSON.parse(localStorage.getItem(RUNS_KEY)) || {}; } catch (e) { return {}; } };
+    let qidx = null;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('quizInProgress_' + storyId));
+      if (saved && Array.isArray(saved.qidx) && saved.qidx.length && saved.qidx.every(i => story.questions[i])) qidx = saved.qidx;
+    } catch (e) { /* ignore */ }
+    if (!qidx) qidx = StoryVariants.indices(story, StoryVariants.pickSet(story, readRuns()[storyId], todayLocal));
+    const quizSet = qidx.length && story.questions[qidx[0]].set === 2 ? 1 : 0;
+    const questions = qidx.map(i => story.questions[i]);
 
     // ── Config ────────────────────────────────────────────────────────────────
     const THINK_SECONDS       = 3;
@@ -258,7 +271,7 @@
 
     function saveQuizState() {
       sessionStorage.setItem(QUIZ_STATE_KEY, JSON.stringify({
-        currentQ, answers, totalWrongs, wrongsThisQuestion
+        currentQ, answers, totalWrongs, wrongsThisQuestion, qidx
       }));
     }
 
@@ -547,8 +560,9 @@
 
       sessionStorage.setItem('quizResult', JSON.stringify({
         storyId, storyTitle: story.title, storyTopic: story.topic,
-        score, total: questions.length, earnedXP, perfectFirstTry, answers
+        score, total: questions.length, earnedXP, perfectFirstTry, answers, qidx
       }));
+      try { localStorage.setItem(RUNS_KEY, JSON.stringify(StoryVariants.record(readRuns(), storyId, quizSet, todayLocal))); } catch (e) { /* storage full or blocked */ }
       sessionStorage.removeItem('quizWritten');
       window.location.href = 'results.html';
     }

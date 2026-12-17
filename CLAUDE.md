@@ -112,6 +112,13 @@ Branch naming for larger features: `feature/`, `fix/`, or `chore/` prefix.
 - Used by: parent.html (the "FAST Skills Report" section), skills.html ("Up next" + "why this one") and mission.js (`nextSkill(skills, skillStats, combined)`). "Got it" on the hub still comes from the rounds alone.
 - A skill needs 5+ answers (`MIN_EVIDENCE`) before it is flagged; 80%+ = strong, 60-79% = building, under 60% = needs practice.
 
+## Second question sets (read a story again, get new questions)
+- 40 informational stories at the Reading Course level (rg <= 5.6, the whole pool the course offers) carry a SECOND set of 5 quiz questions: each extra question has `set: 2` and sits after the original five in `stories.js` (indexes 5-9). They practise the same Nonfiction Power skills
+  (vocabulary in context, text features/structure, claim & evidence, author's purpose, central idea of a section); `garden-after-storm` (fiction) uses story skills instead.
+- `story-variants.js` (`StoryVariants`, Node-requirable) decides which set a quiz shows: first read = originals, each later read on a LATER day alternates, a retry the same day repeats the set just taken. Runs are counted in localStorage `storyRuns_<readerId>` = { storyId: {n, s, d} } (quiz.html records a finished quiz; library.html tops it up from the Progress docs it already loads, so a new device knows what was read).
+- Question indexes never change, so everything that uses `story.questions` just sees a bigger pool (daily test, trivia, Fix My Misses keys `storyId#index`). The quiz saves `qidx` (which story questions it asked, in order) on its result and on the Progress doc; results.html, `MissTracker.fromProgress` and `SkillReport.storyTallies` map answer i to `qidx[i]` (docs without `qidx` mean 0,1,2…). The skills report still counts only each story's FIRST quiz.
+- Add or change a set: edit `scripts/second-sets/*.js` ({ storyId: [[question, CORRECT answer, wrong1, wrong2, wrong3, explanation] x 5] }), run `node scripts/add-second-sets.js` (checks stems, answer length, repeats) then `--apply` (puts the correct answer in a balanced but scrambled position, re-running replaces the old set 2), then `npm run build:data` and `npm run check` (section 2o), bump the sw.js cache name. Use the stems in `SkillReport.RULES`, and keep the correct answer from being clearly the longest option.
+
 ## Chapter books
 - A chapter is an ordinary story in `stories.js` with extra fields `book` (id from `public/books.js`), `chapter` (1, 2, 3…) and, for chapters 2+, `recap` ("Last time…").
   Everything else (quiz, results, XP, vocab, Daily Check) treats it like any story. `books.js` holds `BOOKS` (title, blurb, emoji, color) plus `bookChapters`/`bookStatus`.

@@ -71,8 +71,11 @@
     var out = {};
     Object.keys(first).forEach(function (id) {
       var qs = meta[id], answers = first[id].answers;
-      for (var i = 0; i < answers.length && i < qs.length; i++) {
-        var a = answers[i], sk = CODE_TO_ID[qs.charAt(i)];
+      var qidx = first[id].qidx;   // set when the quiz showed a story's second question set: answer i is about story question qidx[i]
+      for (var i = 0; i < answers.length; i++) {
+        var qi = qidx && qidx[i] != null ? qidx[i] : i;
+        if (qi >= qs.length) continue;
+        var a = answers[i], sk = CODE_TO_ID[qs.charAt(qi)];
         if (!a || !sk) continue;
         var o = out[sk] = out[sk] || { c: 0, t: 0 };
         o.t++;

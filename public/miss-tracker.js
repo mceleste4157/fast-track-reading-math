@@ -44,8 +44,9 @@
     var map = {};
     (docs || []).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).forEach(function (p) {
       var items = [];
-      (p.answers || []).forEach(function (a, qi) {
+      (p.answers || []).forEach(function (a, i) {
         if (!a) return;
+        var qi = p.qidx && p.qidx[i] != null ? p.qidx[i] : i;   // a quiz that showed a story's second question set says which questions it asked
         var k = key(p.storyId, qi);
         if (validQ && !validQ(p.storyId, qi)) return;
         items.push({ key: k, correct: a.correct === true && a.attempts === 1 });

@@ -378,6 +378,7 @@
   <script src="auth-guard.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
+  <script src="story-variants.js"></script>
   <script>
     const BADGES = [
       { id: 'first_story',   emoji: '📖', name: 'First Story',    desc: 'Read your first story' },
@@ -822,8 +823,9 @@
       saveFailed = true;
     });
 
-    // Answers
-    const questions = story.questions;
+    // Answers. A quiz may have shown the story's second question set (story-variants.js): `qidx` says which story questions were asked, in order.
+    const qidx = Array.isArray(result.qidx) && result.qidx.length === (result.answers || []).length ? result.qidx : (result.answers || []).map((_, i) => i);
+    const questions = qidx.map(qi => story.questions[qi]);
     const answersEl = document.getElementById('answers-list');
     answersEl.innerHTML = result.answers.map((a, i) => {
       const q = questions[i];
@@ -844,18 +846,18 @@
       // "What does X mean?" questions feed the child's spelling list: missed on the first try = a word to practice.
       try {
         const vocabResults = [];
-        (story.questions || []).forEach((q, i) => {
+        questions.forEach((q, i) => {
           const a = (result.answers || [])[i];
-          const w = WordTracker.vocabWordFor(story, q.question);
+          const w = q && WordTracker.vocabWordFor(story, q.question);
           if (w && a) vocabResults.push({ word: w, correct: a.attempts === 1 });
         });
         if (vocabResults.length) WordTracker.record(profile.readerId, vocabResults);
       } catch (e) { console.warn('vocab tracking skipped:', e && e.message); }
       // Every question that was not right on the first try goes on the "Fix My Misses" review list (see miss-tracker.js).
       try {
-        const missItems = (story.questions || []).map((q, i) => {
+        const missItems = questions.map((q, i) => {
           const a = (result.answers || [])[i];
-          return a ? { key: MissTracker.key(story.id, i), correct: a.correct === true && a.attempts === 1 } : null;
+          return a ? { key: MissTracker.key(story.id, qidx[i]), correct: a.correct === true && a.attempts === 1 } : null;
         }).filter(Boolean);
         if (missItems.length) MissTracker.record(profile.readerId, missItems);
       } catch (e) { console.warn('missed-question tracking skipped:', e && e.message); }
@@ -871,6 +873,7 @@
         xpEarned: xp,
         perfectFirstTry: result.perfectFirstTry || false,
         answers: result.answers || [],
+        qidx: qidx,
         completedAt: firebase.firestore.FieldValue.serverTimestamp(),
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
       }).then(() => {

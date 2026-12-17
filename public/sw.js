@@ -1,8 +1,8 @@
-// FAST Track — Service Worker v51
+// FAST Track — Service Worker v52
 // HTML: network-first (always fresh after deploys)
 // JS/CSS/other assets: cache-first (fast loads)
 // Offline: core pages + stories/math data + Firebase SDK pre-cached
-const CACHE = 'fast-track-v51';
+const CACHE = 'fast-track-v52';
 const STATIC_ASSETS = [
   // Core data
   '/stories-meta.js',
@@ -34,6 +34,7 @@ const STATIC_ASSETS = [
   '/mission.js',
   '/word-tracker.js',
   '/miss-tracker.js',
+  '/story-variants.js',
   '/fluency.js',
   '/discussion.js',
   '/practice-tests.js',
