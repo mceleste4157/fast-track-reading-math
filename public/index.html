@@ -236,6 +236,7 @@
     }
   </style>
   <link rel="stylesheet" href="dark.css" />
+  <script src="break-plan.js"></script><script src="plan-lock.js"></script>
 </head>
 <body>
   <!-- Offline banner -->
@@ -944,7 +945,7 @@
         const profileP = profile.profileDocId ? db.collection('StudentProfiles').doc(profile.profileDocId).get().catch(() => null) : Promise.resolve(null);
         Promise.all([db.collection('Progress').where('readerId', '==', profile.readerId).get(), profileP]).then(([snap, pd]) => {
           const progress = []; snap.forEach(d => progress.push(d.data()));
-          if (pd && pd.exists) { profile.fastResults = pd.data().fastResults || null; profile.breakPlan = pd.data().breakPlan || null; showPlanCard(); try { localStorage.setItem('readerProfile', JSON.stringify(profile)); } catch (e) {} }
+          if (pd && pd.exists) { profile.fastResults = pd.data().fastResults || null; profile.breakPlan = pd.data().breakPlan || null; showPlanCard(); try { localStorage.setItem('readerProfile', JSON.stringify(profile)); } catch (e) {} if (typeof PlanLock !== 'undefined') PlanLock.check(); }
           const course = typeof ReadingCourse !== 'undefined' ? ReadingCourse.status({ skills: SKILLS, skillStats: sd.skillStats, ptHistory: sd.ptHistory, progress, meta: STORIES_META, fastResults: profile.fastResults, grade: parseInt(profile.gradeLevel) || 4 }) : null;
           const M = Mission.build({ today: todayIso, grade: parseInt(profile.gradeLevel) || 4, stories: STORIES_META, progress, stats: sd, skills: SKILLS, course });
           if (!M.tasks.length) return;
@@ -1457,7 +1458,7 @@
       const status   = document.getElementById('offline-dl-status');
 
       const ASSETS = [
-        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/math-grade4.js', '/math-fresh.js', '/math-course.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/skill-report.js', '/reading-course.js', '/reading-course.html', '/break-plan.js', '/session-bar.js', '/plan.html', '/checkup.html', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/this-week.js', '/setting-presets.js', '/miss-tracker.js', '/story-variants.js', '/fluency.js', '/discussion.js', '/practice-tests.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
+        '/stories-meta.js', '/stories-vocab.js', '/stories.js?v=20260705', '/math-data.js', '/math-topics.js', '/division-engine.js', '/math-practice.js', '/math-grade4.js', '/math-fresh.js', '/math-course.js', '/skills-data.js', '/skills-literary.js', '/skills-informational.js', '/skills-more.js', '/skills-poetry.js', '/skills-extra.js', '/skills-extra2.js', '/skill-report.js', '/reading-course.js', '/reading-course.html', '/break-plan.js', '/plan-lock.js', '/session-bar.js', '/plan.html', '/checkup.html', '/mission.js', '/daily-goal.js', '/books.js', '/word-tracker.js', '/weekly-summary.js', '/this-week.js', '/setting-presets.js', '/miss-tracker.js', '/story-variants.js', '/fluency.js', '/discussion.js', '/practice-tests.js', '/dark.css', '/app-errors.js', '/auth-guard.js',
         '/__/firebase/10.0.0/firebase-app-compat.js',
         '/__/firebase/10.0.0/firebase-auth-compat.js',
         '/__/firebase/10.0.0/firebase-firestore-compat.js',
@@ -1479,7 +1480,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v56'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v57'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

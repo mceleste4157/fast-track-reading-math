@@ -48,7 +48,9 @@
     var a = parseIso(raw.start), b = parseIso(raw.end);
     if (!raw.on || !a || !b || a > b) return null;
     var min = parseInt(raw.blockMin, 10);
-    return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6' };
+    var lockSince = parseIso(raw.lockSince) ? raw.lockSince : null, unlockedOn = parseIso(raw.unlockedOn) ? raw.unlockedOn : null;
+    return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
+      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn };
   }
   function planDays(s) {
     var out = [], d = s.start;
@@ -67,6 +69,73 @@
   }
   function blockSpecs(s) {
     return BLOCKS.map(function (b) { var minutes = s.blockMin; return { id: b.id, session: b.session, subject: b.subject, label: b.label, emoji: b.emoji, minutes: minutes, minSecs: Math.round(minutes * 60 * MIN_SHARE) }; });
+  }
+
+  // ── make-up work (break mode) ───────────────────────────────────────────────
+  // With the app lock on, a block that was not finished on a plan day (from the day the lock was switched on, `lockSince`) is owed: it comes back the next
+  // plan day as an extra "make-up" block of the same subject (ids mu1-reading, mu1-math, mu2-reading ...). Make-up blocks done on earlier days pay the debt off.
+  // At most MAKEUP_MAX make-up blocks per subject on one day, so a long absence is worked off over several days instead of in one sitting.
+  var MAKEUP_MAX = 2;
+  // -> { reading, math (blocks still owed), slots: { reading, math } (make-up blocks for today), days: [{ date, missed: [blockId] }] }
+  function makeupOwed(s, planLog, today) {
+    planLog = planLog || {};
+    var out = { reading: 0, math: 0, slots: { reading: 0, math: 0 }, days: [] };
+    if (!s || !s.lock || !s.lockSince) return out;
+    var missed = { reading: 0, math: 0 }, paid = { reading: 0, math: 0 };
+    planDays(s).forEach(function (d) {
+      if (d >= today || d < s.lockSince) return;
+      var day = planLog[d] || {}, miss = [];
+      BLOCKS.forEach(function (b) { if (!(day[b.id] || {}).done) { miss.push(b.id); missed[b.subject]++; } });
+      if (miss.length) out.days.push({ date: d, missed: miss });
+    });
+    Object.keys(planLog).forEach(function (d) {
+      if (d >= today) return;
+      var day = planLog[d] || {};
+      Object.keys(day).forEach(function (id) { var m = /^mu\d+-(reading|math)$/.exec(id); if (m && day[id] && day[id].done) paid[m[1]]++; });
+    });
+    out.reading = Math.max(0, missed.reading - paid.reading); out.math = Math.max(0, missed.math - paid.math);
+    out.slots = { reading: Math.min(MAKEUP_MAX, out.reading), math: Math.min(MAKEUP_MAX, out.math) };
+    return out;
+  }
+  // the extra blocks for today, same shape as blockSpecs
+  function makeupSpecs(s, slots) {
+    var out = [], n = Math.max(slots.reading || 0, slots.math || 0);
+    for (var i = 1; i <= n; i++) ['reading', 'math'].forEach(function (sub) {
+      if (i > (slots[sub] || 0)) return;
+      out.push({ id: 'mu' + i + '-' + sub, session: 'makeup', subject: sub, label: 'Make-up ' + sub, emoji: sub === 'reading' ? '🔁' : '🔂', minutes: s.blockMin, minSecs: Math.round(s.blockMin * 60 * MIN_SHARE) });
+    });
+    return out;
+  }
+  // goals for the make-up blocks: new stories / lessons that today's own blocks do not use. A block that already started keeps its goal (frozen = { id: goal }).
+  // o: { course, RC, meta, readIds, grade, queue, usedStories: [ids], usedSetIds: [ids], frozen: {} }
+  function makeupGoals(o, specs) {
+    var goals = {}, skipStories = (o.usedStories || []).slice(), used = (o.usedSetIds || []).slice(), frozen = o.frozen || {};
+    specs.forEach(function (sp) {
+      if (frozen[sp.id]) {
+        goals[sp.id] = frozen[sp.id];
+        if (frozen[sp.id].type === 'story') frozen[sp.id].picks.forEach(function (p) { skipStories.push(p.id); });
+        if (frozen[sp.id].type === 'math') frozen[sp.id].items.forEach(function (i) { used.push(i.setId); });
+        return;
+      }
+      if (sp.subject === 'reading') {
+        var g = storyGoal({ course: o.course, RC: o.RC, meta: o.meta, readIds: o.readIds, grade: o.grade }, skipStories);
+        g.picks.forEach(function (p) { skipStories.push(p.id); });
+        goals[sp.id] = g;
+      } else {
+        var left = ((o.queue && o.queue.items) || []).filter(function (i) { return used.indexOf(i.setId) < 0; });
+        var g2 = mathGoal({ items: left }, 0);
+        if (g2.type === 'math') g2.items.forEach(function (i) { used.push(i.setId); });
+        goals[sp.id] = g2;
+      }
+    });
+    return goals;
+  }
+  // Is the app open right now? `unlockedDay` = the local date plan.html saved when everything was done (or the parent opened the day). Pure, shared with plan-lock.js.
+  function locked(s, today, unlockedDay) {
+    if (!s || !s.lock) return false;
+    if (where(s, today).state !== 'active') return false;
+    if (s.unlockedOn === today || unlockedDay === today) return false;
+    return true;
   }
 
   // ── check-up and placement ───────────────────────────────────────────────────
@@ -261,7 +330,8 @@
     BLOCKS: BLOCKS, CHECKUP_PARTS: CHECKUP_PARTS, MIN_SHARE: MIN_SHARE, READ_Q: READ_Q, READ_PCT: READ_PCT, STORY_PCT: STORY_PCT, MATH_ITEMS: MATH_ITEMS, STUCK_TRIES: STUCK_TRIES, STRONG: STRONG, REVIEW: REVIEW,
     iso: iso, parseIso: parseIso, addDays: addDays, isWeekend: isWeekend, settings: settings, planDays: planDays, where: where, blockSpecs: blockSpecs,
     levelOf: levelOf, checkupParts: checkupParts, placement: placement, mathQueue: mathQueue, readingGoals: readingGoals, mathGoal: mathGoal, mathGoals: mathGoals,
-    evaluate: evaluate, blockState: blockState, summarize: summarize
+    evaluate: evaluate, blockState: blockState, summarize: summarize,
+    MAKEUP_MAX: MAKEUP_MAX, makeupOwed: makeupOwed, makeupSpecs: makeupSpecs, makeupGoals: makeupGoals, locked: locked
   };
   if (typeof window !== 'undefined') window.BreakPlan = api;
   if (typeof module !== 'undefined') module.exports = api;

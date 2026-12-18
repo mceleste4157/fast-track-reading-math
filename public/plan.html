@@ -140,6 +140,10 @@
         // records for today: Firestore + this device (the timer lives here)
         const remote = (stats.planLog || {})[todayIso] || {}, local = (lsGet(LOGKEY) || {})[todayIso] || {}, recs = {};
         BreakPlan.BLOCKS.forEach(b => { recs[b.id] = mergeRec(remote[b.id], local[b.id]); });
+        // break mode: blocks missed on earlier days come back as make-up blocks (see makeupOwed in break-plan.js)
+        const pastLog = {}; [stats.planLog || {}, lsGet(LOGKEY) || {}].forEach((src, k) => Object.keys(src).forEach(d => { pastLog[d] = pastLog[d] || {}; Object.keys(src[d] || {}).forEach(id => { pastLog[d][id] = k ? mergeRec(pastLog[d][id], src[d][id]) : mergeRec(src[d][id], null); }); }));
+        const owed = BreakPlan.makeupOwed(S, pastLog, todayIso), muSpecs = BreakPlan.makeupSpecs(S, owed.slots);
+        muSpecs.forEach(sp => { recs[sp.id] = mergeRec(remote[sp.id], local[sp.id]); });
         const act = lsGet(ACTKEY);
         if (act && act.date === todayIso && recs[act.blockId]) recs[act.blockId].secs = Math.max(recs[act.blockId].secs || 0, act.secs || 0);
         // goals: a block that has started keeps the goal it started with; the rest are previews from the live queue
@@ -149,7 +153,14 @@
         const mg = BreakPlan.mathGoals(queue, recs['am-math'].goal ? recs['am-math'].goal.items : null);
         const amMath = recs['am-math'].goal || mg.am, pmMath = recs['pm-math'].goal || mg.pm;
         const goals = { 'am-reading': rg['am-reading'], 'am-math': amMath, 'pm-reading': rg['pm-reading'], 'pm-math': pmMath };
-        const specs = BreakPlan.blockSpecs(S);
+        { // make-up goals: stories and lessons that today's own blocks do not use
+          const usedStories = [], usedSetIds = [], frozen = {};
+          ['am-reading', 'pm-reading'].forEach(id => { const g = recs[id].goal || goals[id]; if (g && g.type === 'story') g.picks.forEach(p => usedStories.push(p.id)); });
+          ['am-math', 'pm-math'].forEach(id => { const g = recs[id].goal || goals[id]; if (g && g.type === 'math') g.items.forEach(i => usedSetIds.push(i.setId)); });
+          muSpecs.forEach(sp => { if (recs[sp.id].goal) frozen[sp.id] = recs[sp.id].goal; });
+          Object.assign(goals, BreakPlan.makeupGoals({ course, RC: ReadingCourse, meta: STORIES_META, readIds, grade, queue, usedStories, usedSetIds, frozen }, muSpecs));
+        }
+        const specs = BreakPlan.blockSpecs(S).concat(muSpecs);
         const morningDone = ['am-reading', 'am-math'];
         let changed = false;
         const blocks = specs.map(sp => {
@@ -164,12 +175,13 @@
         // morning blocks first, so the afternoon can see whether they finished
         var blocksDone = {};
         blocks.forEach(b => {
+          if (b.sp.session === 'makeup') { b.state = BreakPlan.blockState(b.sp, b.rec, b.result, cp.complete); return; }
           if (b.sp.session !== 'morning') return;
           b.state = BreakPlan.blockState(b.sp, b.rec, b.result, cp.complete);
           if (b.state.state === 'done') blocksDone[b.sp.id] = true;
         });
         blocks.forEach(b => {
-          if (b.sp.session === 'morning') return;
+          if (b.sp.session !== 'afternoon') return;
           const unlocked = cp.complete && morningDone.every(id => blocksDone[id]);
           b.state = BreakPlan.blockState(b.sp, b.rec, b.result, unlocked);
         });
@@ -180,7 +192,10 @@
             changed = true;
           }
         });
-        ctx.day = { S, W, blocks, recs, goals, queue, course, act };
+        // break mode: the rest of the app opens when every block (make-up included) is done, or the parent opened today in the portal. Only this page writes the flag (plan-lock.js reads it).
+        const allDone = blocks.every(b => b.state.state === 'done'), openToday = allDone || S.unlockedOn === todayIso;
+        try { if (openToday) localStorage.setItem('planUnlocked_' + rid, todayIso); else localStorage.removeItem('planUnlocked_' + rid); } catch (e) {}
+        ctx.day = { S, W, blocks, recs, goals, queue, course, act, owed, muSpecs, allDone, openToday };
         if (changed || blocks.some(b => b.rec.startedAt)) persist(recs);
       }
 
@@ -241,12 +256,19 @@
           const sm = BreakPlan.summarize(S, stats.planLog || {}, todayIso);
           html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>';
         } else {
-          const d = ctx.day, done = d.blocks.filter(b => b.state.state === 'done').length;
+          const d = ctx.day, total = d.blocks.length, done = d.blocks.filter(b => b.state.state === 'done').length, all = done === total, mu = d.blocks.filter(b => b.sp.session === 'makeup');
           const secsToday = d.blocks.reduce((a, b) => a + (b.rec.secs || 0), 0);
-          html = '<div class="hero"><div class="eb">Day ' + W.day + ' of ' + W.total + ' · ' + esc(dateLabel(todayIso)) + '</div><h1>' + (done === 4 ? 'All done today! 🎉' : 'Today: ' + done + ' of 4 blocks') + '</h1>'
-            + '<p>' + (done === 4 ? 'You finished both sessions. Great work, see you next time.' : 'Two sessions, each with a reading block and a math block. A block is finished when you meet its goal and have worked enough of its time.') + '</p>'
-            + '<div class="bar"><div style="width:' + (done * 25) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>';
+          const lockMsg = !S.lock ? '' : d.openToday ? '<div class="msg green" style="margin:0 0 14px;">🔓 ' + (all ? 'Everything for today is done, so the rest of the app is open.' : 'A grown-up opened the app for today.') + '</div><a class="btn" style="margin:0 0 14px;" href="index.html">Go to the home screen →</a>'
+            : '<div class="msg amber" style="margin:0 0 14px;">🔒 The rest of the app opens when every block below is finished' + (mu.length ? ', including the make-up blocks' : '') + '. Work through them in order.' + (new URLSearchParams(location.search).get('locked') ? ' That page is locked until then.' : '') + '</div>';
+          html = '<div class="hero"><div class="eb">Day ' + W.day + ' of ' + W.total + ' · ' + esc(dateLabel(todayIso)) + '</div><h1>' + (all ? 'All done today! 🎉' : 'Today: ' + done + ' of ' + total + ' blocks') + '</h1>'
+            + '<p>' + (all ? 'You finished every session. Great work, see you next time.' : 'Two sessions, each with a reading block and a math block' + (mu.length ? ', plus make-up blocks for sessions you missed' : '') + '. A block is finished when you meet its goal and have worked all of its time.') + '</p>'
+            + '<div class="bar"><div style="width:' + Math.round(100 * done / total) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>' + lockMsg;
           if (!cp.complete) html += checkupCard();
+          if (mu.length) {
+            const lbl = id => (BreakPlan.BLOCKS.find(b => b.id === id) || {}).label || id;
+            html += '<div class="sess">🔁 Make-up from missed sessions</div><div class="msg amber" style="margin:0 0 12px;">You did not finish these earlier, so they come back first: ' + d.owed.days.slice(-4).map(x => esc(dateLabel(x.date)) + ' (' + x.missed.map(lbl).join(', ').toLowerCase() + ')').join('; ') + '.'
+              + (d.owed.reading > d.owed.slots.reading || d.owed.math > d.owed.slots.math ? ' Some are still waiting for tomorrow.' : '') + '</div>' + mu.map(blockCard).join('');
+          }
           html += '<div class="sess">☀️ Morning session</div>' + d.blocks.filter(b => b.sp.session === 'morning').map(blockCard).join('')
             + '<div class="sess">🌤️ Afternoon session</div>' + d.blocks.filter(b => b.sp.session === 'afternoon').map(blockCard).join('');
           if (d.queue.stuck.length) html += '<div class="card"><h2>🤝 Ask a grown-up</h2><p>These lessons were hard even after 3 tries. A grown-up will help you with them: ' + d.queue.stuck.map(s => esc(s.title)).join(', ') + '.</p></div>';

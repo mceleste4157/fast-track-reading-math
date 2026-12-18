@@ -898,6 +898,78 @@ try {
   if (!/<script src="setting-presets\.js"><\/script>/.test(portal) || !/SettingPresets\.fields\(id/.test(portal) || !/id="preset-buttons"/.test(portal)) fail('presets', 'parent-portal.html must load setting-presets.js and show the quick setups');
 } catch (e) { fail('presets', 'could not run the preset checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 
+// 2r. Break mode (app lock + make-up blocks): break-plan.js makeupOwed / makeupSpecs / makeupGoals / locked, plan-lock.js, plan.html, the portal fields.
+try {
+  const BP = require(path.join(pub, 'break-plan.js')), PL = require(path.join(pub, 'plan-lock.js'));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('break-mode', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const base = { on: true, start: '2026-12-21', end: '2027-01-08', blockMin: 23 };
+  const S = BP.settings(Object.assign({ lock: true, lockSince: '2026-12-21' }, base)), S0 = BP.settings(base);
+  eq('settings keep the lock fields', [S.lock, S.lockSince, S0.lock, S0.lockSince, S0.unlockedOn], [true, '2026-12-21', false, null, null]);
+  eq('a bad lockSince is dropped', BP.settings(Object.assign({ lock: true, lockSince: 'soon' }, base)).lockSince, null);
+  const ids = ['am-reading', 'am-math', 'pm-reading', 'pm-math'], full = {}; ids.forEach(i => { full[i] = { done: true }; });
+  // nothing owed when every block was done, or when the lock is off, or on the first day
+  eq('all done -> nothing owed', BP.makeupOwed(S, { '2026-12-21': full }, '2026-12-22').slots, { reading: 0, math: 0 });
+  eq('lock off -> nothing owed', BP.makeupOwed(S0, {}, '2026-12-23').days, []);
+  eq('today itself is not owed yet', BP.makeupOwed(S, {}, '2026-12-21').days, []);
+  // a missed afternoon comes back as one reading + one math make-up block
+  const half = { '2026-12-21': { 'am-reading': { done: true }, 'am-math': { done: true } } };
+  const o1 = BP.makeupOwed(S, half, '2026-12-22');
+  eq('missed afternoon -> 1 + 1 make-up', [o1.reading, o1.math, o1.slots], [1, 1, { reading: 1, math: 1 }]);
+  eq('make-up specs', BP.makeupSpecs(S, o1.slots).map(x => [x.id, x.session, x.minutes, x.minSecs]), [['mu1-reading', 'makeup', 23, 1380], ['mu1-math', 'makeup', 23, 1380]]);
+  // a whole missed day: 2 reading + 2 math owed
+  const o2 = BP.makeupOwed(S, {}, '2026-12-22');
+  eq('a whole missed day -> 2 + 2', [o2.reading, o2.math, o2.slots, o2.days.length], [2, 2, { reading: 2, math: 2 }, 1]);
+  // two missed days -> 4 + 4 owed but only 2 + 2 per day (the cap), the rest waits
+  const o3 = BP.makeupOwed(S, {}, '2026-12-23');
+  eq('two missed days: debt 4+4, today 2+2', [o3.reading, o3.math, o3.slots], [4, 4, { reading: 2, math: 2 }]);
+  // make-up blocks finished on an earlier day pay the debt off
+  const paid = { '2026-12-22': { 'mu1-reading': { done: true }, 'mu1-math': { done: true }, 'mu2-reading': { done: true }, 'mu2-math': { done: true } } };
+  eq('make-up done yesterday reduces the debt', (() => { const o = BP.makeupOwed(S, Object.assign({ '2026-12-22': Object.assign({}, full, paid['2026-12-22']) }, {}), '2026-12-23'); return [o.reading, o.math]; })(), [0, 0]);
+  eq('make-up done TODAY does not shrink today\'s slots', BP.makeupOwed(S, Object.assign({ '2026-12-23': { 'mu1-reading': { done: true } } }, half), '2026-12-23').slots.reading, 2);
+  eq('days before lockSince are forgiven', BP.makeupOwed(BP.settings(Object.assign({ lock: true, lockSince: '2026-12-23' }, base)), {}, '2026-12-23').days, []);
+  eq('weekends off: Monday owes Friday only', BP.makeupOwed(S, (() => { const l = {}; ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'].forEach(d => { l[d] = full; }); return l; })(), '2026-12-28').days.map(x => x.date), ['2026-12-25']);
+  // make-up goals never reuse today's stories or lessons
+  const queue = { items: [1, 2, 3, 4, 5, 6].map(n => ({ setId: 'set' + n, title: 'S' + n, emoji: '', kind: 'lesson', pass: 0.75, unitN: 1, unitTitle: 'U', review: false, href: 'math-quiz.html?set=set' + n })) };
+  const meta = [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ id: 'st' + n, title: 'T' + n, rg: 4, coverEmoji: '📖' }));
+  const specs = BP.makeupSpecs(S, { reading: 2, math: 2 });
+  const g = BP.makeupGoals({ course: null, RC: null, meta, readIds: {}, grade: 4, queue, usedStories: ['st1'], usedSetIds: ['set1', 'set2'], frozen: {} }, specs);
+  const stories = [].concat(...['mu1-reading', 'mu2-reading'].map(i => g[i].picks.map(p => p.id))), sets = [].concat(...['mu1-math', 'mu2-math'].map(i => g[i].items.map(x => x.setId)));
+  eq('make-up stories are new and distinct', [stories.indexOf('st1'), new Set(stories).size === stories.length], [-1, true]);
+  eq('make-up lessons are the next ones, distinct', sets, ['set3', 'set4', 'set5', 'set6']);
+  eq('empty queue -> a math review goal that can be finished', BP.makeupGoals({ queue: { items: [] }, usedSetIds: [] }, [BP.makeupSpecs(S, { reading: 0, math: 1 })[0]])['mu1-math'].type, 'mathAny');
+  const fz = { type: 'math', items: [{ setId: 'set6' }], title: 'x', href: 'x' };
+  eq('a started make-up block keeps its goal', BP.makeupGoals({ queue, usedSetIds: [], frozen: { 'mu1-math': fz } }, [BP.makeupSpecs(S, { reading: 0, math: 1 })[0]])['mu1-math'], fz);
+  // the lock itself
+  eq('locked on a plan day', BP.locked(S, '2026-12-22', null), true);
+  eq('open once the day is done', BP.locked(S, '2026-12-22', '2026-12-22'), false);
+  eq('yesterday\'s unlock flag does not open today', BP.locked(S, '2026-12-22', '2026-12-21'), true);
+  eq('open on a weekend rest day, before the plan, after the plan', [BP.locked(S, '2026-12-26', null), BP.locked(S, '2026-12-18', null), BP.locked(S, '2027-01-12', null)], [false, false, false]);
+  eq('lock off -> never locked', BP.locked(S0, '2026-12-22', null), false);
+  eq('the parent opening today unlocks it', BP.locked(BP.settings(Object.assign({ lock: true, lockSince: '2026-12-21', unlockedOn: '2026-12-22' }, base)), '2026-12-22', null), false);
+  const prof = { readerId: 'r1', breakPlan: Object.assign({ lock: true, lockSince: '2026-12-21' }, base) };
+  eq('plan-lock blocks a game page, lets the work pages through', [PL.blocked(BP, prof, 'vocab-game', null, '2026-12-22'), PL.blocked(BP, prof, 'index', null, '2026-12-22'), PL.blocked(BP, prof, 'read', null, '2026-12-22'), PL.blocked(BP, prof, 'math-quiz', null, '2026-12-22'), PL.blocked(BP, prof, 'plan', null, '2026-12-22')], [true, true, false, false, false]);
+  eq('plan-lock does nothing without a profile or when open', [PL.blocked(BP, null, 'index', null, '2026-12-22'), PL.blocked(BP, prof, 'index', '2026-12-22', '2026-12-22')], [false, false]);
+  eq('page names', [PL.pageName('/'), PL.pageName('/vocab.html'), PL.pageName('/a/b/math-quiz.html')], ['index', 'vocab', 'math-quiz']);
+  // every kid page is either one the plan needs (ALLOW) or carries the guard, loaded AFTER break-plan.js
+  const NOT_KID = ['404', 'admin-dashboard', 'demo-seed', 'parent-auth', 'parent-portal', 'parent'];
+  fs.readdirSync(pub).filter(f => /\.html$/.test(f)).map(f => f.replace(/\.html$/, '')).filter(n => NOT_KID.indexOf(n) < 0).forEach(n => {
+    const html = read(path.join(pub, n + '.html')), a = html.indexOf('<script src="break-plan.js"></script>'), b = html.indexOf('<script src="plan-lock.js"></script>');
+    if (PL.ALLOW.indexOf(n) >= 0) return;
+    if (b < 0) fail('break-mode', `${n}.html is neither an allowed page nor loads plan-lock.js, so the app lock can be walked around`);
+    else if (a < 0 || a > b) fail('break-mode', `${n}.html must load break-plan.js before plan-lock.js`);
+    else if (b > html.indexOf('</head>')) fail('break-mode', `${n}.html: plan-lock.js belongs in the <head> so the redirect happens before the page runs`);
+  });
+  // pages the plan sends him to must stay reachable
+  ['plan', 'checkup', 'read', 'quiz', 'results', 'math-quiz', 'math-results', 'math-course', 'skills', 'skills-quiz', 'reading-course', 'practice-test', 'library', 'login'].forEach(n => { if (PL.ALLOW.indexOf(n) < 0) fail('break-mode', `${n}.html must stay open while locked (the plan uses it)`); });
+  const plan = read(path.join(pub, 'plan.html')), portal = read(path.join(pub, 'parent-portal.html')), sw = read(path.join(pub, 'sw.js'));
+  if (!/planUnlocked_/.test(plan)) fail('break-mode', 'plan.html must write the planUnlocked_ flag');
+  fs.readdirSync(pub).filter(f => /\.(html|js)$/.test(f) && f !== 'plan.html' && f !== 'plan-lock.js').forEach(f => { if (/setItem\(\s*['"]planUnlocked_/.test(read(path.join(pub, f)))) fail('break-mode', `${f} must not write the planUnlocked_ flag (only plan.html, after reading the day)`); });
+  ['f-bp-lock', 'f-bp-unlock-today'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portal)) fail('break-mode', `parent-portal.html is missing #${id}`); });
+  if (!/lockSince/.test(portal) || !/unlockedOn/.test(portal)) fail('break-mode', 'parent-portal.html must save lockSince and unlockedOn');
+  if (!/'\/plan-lock\.js'/.test(sw)) fail('break-mode', 'sw.js must precache /plan-lock.js');
+  if (!/\bmu\$\{?|mu1|makeup/.test(plan)) fail('break-mode', 'plan.html must show the make-up blocks');
+} catch (e) { fail('break-mode', 'could not run the break-mode checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+
 // 2q. AI grading of typed answers (functions/grader.js + functions/index.js + daily-test.html): opt-in, only for answers the built-in grader cannot place,
 //     and a bad or missing AI reply can never mark an answer right.
 try {

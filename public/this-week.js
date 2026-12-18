@@ -79,6 +79,11 @@
         var yRow = sm.rows.filter(function (r) { return r.date < today; }).slice(-1)[0];
         if (yRow && yRow.done < 4) notes.push({ tone: 'info', text: 'Last plan day: ' + yRow.done + ' of 4 blocks finished.' });
       }
+      if (S.lock && at.state !== 'before' && at.state !== 'after') {
+        plan.breakMode = true;
+        var ow = BP.makeupOwed(S, stats.planLog || {}, today), owedN = ow.reading + ow.math;
+        if (owedN > 0) notes.push({ tone: 'act', text: 'Break mode: ' + (o.name || profile.name || 'your child') + ' still owes ' + owedN + ' block' + (owedN === 1 ? '' : 's') + ' from missed sessions (' + ow.reading + ' reading, ' + ow.math + ' math). They come back as make-up blocks on the next plan days, and the app stays locked until each day is done.' });
+      }
     }
 
     // practice notes, most useful first

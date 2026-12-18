@@ -591,6 +591,11 @@
           <label for="f-bp-unit" style="font-size:0.85rem;margin-top:8px;display:block;">Math unit he is on at school right now</label>
           <select id="f-bp-unit" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="u1">Unit 1: Place Value & Rounding</option><option value="u2">Unit 2: Multiplication</option><option value="u3">Unit 3: Division</option><option value="u4">Unit 4: Equations & Problem Solving</option><option value="u5">Unit 5: Factors, Multiples & Patterns (school Topic 7)</option><option value="u6">Unit 6: Fractions: Equal & Comparing (school Topic 8)</option><option value="u7">Unit 7: Fractions: Adding & Multiplying</option><option value="u8">Unit 8: Decimals & Money</option><option value="u9">Unit 9: Measurement & Time</option><option value="u10">Unit 10: Angles & Shapes</option><option value="u11">Unit 11: Area & Perimeter</option><option value="u12">Unit 12: Data & Graphs</option></select>
           <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">The math plan starts here, then fills any gaps the check-up finds, then moves forward.</div>
+          <label for="f-bp-lock" style="font-size:0.85rem;margin-top:10px;display:block;">Mode</label>
+          <select id="f-bp-lock" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">School mode: the app stays open, the plan is only a guide</option><option value="on">Break mode: the app is locked until the day's sessions are done</option></select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">Break mode only applies on plan days (between the first and last day above, and on weekends only if they are included). Until every block of the day is finished he can only open the plan, reading, quizzes and math lessons. A block he does not finish comes back the next plan day as a make-up block (up to 2 reading and 2 math make-up blocks a day). It counts from the day you turn Break mode on.</div>
+          <label for="f-bp-unlock-today" style="font-size:0.85rem;margin-top:10px;display:block;">Today only</label>
+          <select id="f-bp-unlock-today" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="">Locked as usual</option><option value="today">Open the app for today only (sick day, outing...)</option></select>
         </div>
 
         <div class="form-group">
@@ -777,6 +782,7 @@
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
       { date: 'December 17, 2026', label: 'Latest Update', items: [
+        { icon: '🔒', title: 'Break mode: the app stays locked until the day\'s sessions are done', text: 'In a child\'s Winter break plan settings there is a new Mode: School mode (nothing changes) or Break mode. In Break mode, on every plan day the home screen and every other page send your child to the plan until all the blocks of the day are finished (only the plan, reading, quizzes, math lessons and skill practice stay open). A block that was not finished comes back the next plan day as a make-up block (up to 2 reading and 2 math make-ups a day, so a long absence is worked off over several days). "Open the app for today only" is your override for a sick day. The This week card tells you what is still owed. The Full catch-up program quick setup now turns Break mode on.' },
         { icon: '⏱️', title: 'Winter Break Plan: at least 45 real minutes every session', text: 'A plan block is now finished only when its goal is met AND the whole block time has been worked (before, 60% was enough). The setting is now called "Learning time per session" and the new default and the Full catch-up program use 45+ minutes (23 minutes per block, reading plus math). Only time with the page open and in use counts. A plan you already saved with a shorter time keeps it until you change it.' },
         { icon: '🤖', title: 'Optional AI helper for typed answers', text: 'In a child\'s Daily Goal settings there is now an "AI helper for typed answers" option. It is off by default and does nothing until the server part has been set up. When it is on, a typed Daily Check answer that the app\'s own checker cannot place is judged by Google\'s Gemini service, using only that question, its answer choices and what your child typed. If the helper is unavailable, the usual Show choices step is used. The full report shows how many answers the helper decided.' },
         { icon: '⚡', title: 'Quick setups for a child\'s settings', text: 'At the top of a child\'s settings there are now three one-tap setups: Unlock everything (no gates or limits, good for testing), Full catch-up program (reading goal and typed Daily Check, math time, and the Winter Break Plan all switched on) and Recommended settings (back to the suggested values). Each one fills in the form and shows exactly what it changed. Nothing is saved until you press Save, so you can adjust anything first or close the form to cancel.' },
@@ -1081,6 +1087,7 @@
 
     let currentUser = null;
     let editingDocId = null; // null = adding new
+    let editBreakPlan = null; // the saved breakPlan of the child being edited (Break mode needs lockSince from it)
 
     // ── Auth + Portal PIN guard ────────────────────────────────────────────────
     // PIN verified by the Parent button on index.html (requireParentPin) carries over.
@@ -1657,7 +1664,7 @@
       document.getElementById('f-math-focus').value   = child.mathFocus || '';
       document.getElementById('f-course-unlock').value = child.courseUnlockAll === true ? 'on' : 'off';
       ['rgv', 'ri', 'rp'].forEach(k => { document.getElementById('f-fast-' + k).value = (child.fastResults && child.fastResults[k]) || ''; });
-      { const bp = child.breakPlan || {}; document.getElementById('f-bp-on').value = bp.on ? 'on' : 'off'; document.getElementById('f-bp-start').value = bp.start || ''; document.getElementById('f-bp-end').value = bp.end || '';
+      { const bp = child.breakPlan || {}; editBreakPlan = child.breakPlan || null; document.getElementById('f-bp-lock').value = bp.lock ? 'on' : 'off'; document.getElementById('f-bp-unlock-today').value = bp.unlockedOn && bp.unlockedOn === localIsoToday() ? 'today' : ''; document.getElementById('f-bp-on').value = bp.on ? 'on' : 'off'; document.getElementById('f-bp-start').value = bp.start || ''; document.getElementById('f-bp-end').value = bp.end || '';
         document.getElementById('f-bp-weekends').value = bp.weekends ? 'on' : 'off'; document.getElementById('f-bp-min').value = String(bp.blockMin || 23); document.getElementById('f-bp-unit').value = bp.schoolUnit || 'u6'; }
       document.getElementById('f-trivia-min').value     = child.triviaMinStories || '5';
       document.getElementById('f-read-aloud').value     = child.readAloudMode || (child.readAloudEnabled === false ? 'off' : 'on');
@@ -1709,6 +1716,7 @@
       document.getElementById('f-math-focus').value    = '';
       document.getElementById('f-course-unlock').value = 'off';
       ['rgv', 'ri', 'rp'].forEach(k => { document.getElementById('f-fast-' + k).value = ''; });
+      editBreakPlan = null; document.getElementById('f-bp-lock').value = 'off'; document.getElementById('f-bp-unlock-today').value = '';
       document.getElementById('f-bp-on').value = 'off'; document.getElementById('f-bp-start').value = ''; document.getElementById('f-bp-end').value = ''; document.getElementById('f-bp-weekends').value = 'off'; document.getElementById('f-bp-min').value = '23'; document.getElementById('f-bp-unit').value = 'u6';
       document.getElementById('f-screen-mins').value   = '60';
       document.getElementById('f-message').value       = '';
@@ -1735,6 +1743,8 @@
       });
     })();
 
+    function localIsoToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
     function submitChildForm() {
       const name     = document.getElementById('f-name').value.trim();
       const grade    = parseInt(document.getElementById('f-grade').value);
@@ -1757,7 +1767,10 @@
       const fastResultsOrNull = Object.keys(fastResults).length ? fastResults : null;
       const bpStart = document.getElementById('f-bp-start').value, bpEnd = document.getElementById('f-bp-end').value, bpOn = document.getElementById('f-bp-on').value === 'on';
       if (bpOn && (!bpStart || !bpEnd || bpStart > bpEnd)) { alert('Winter break plan: pick a first day and a last day (the last day cannot be before the first).'); return; }
-      const breakPlan = (bpOn || bpStart || bpEnd) ? { on: bpOn, start: bpStart, end: bpEnd, weekends: document.getElementById('f-bp-weekends').value === 'on', blockMin: parseInt(document.getElementById('f-bp-min').value, 10) || 23, schoolUnit: document.getElementById('f-bp-unit').value } : null;
+      const bpLock = bpOn && document.getElementById('f-bp-lock').value === 'on', bpToday = localIsoToday();
+      const breakPlan = (bpOn || bpStart || bpEnd) ? { on: bpOn, start: bpStart, end: bpEnd, weekends: document.getElementById('f-bp-weekends').value === 'on', blockMin: parseInt(document.getElementById('f-bp-min').value, 10) || 23, schoolUnit: document.getElementById('f-bp-unit').value,
+        lock: bpLock, lockSince: bpLock ? ((editBreakPlan && editBreakPlan.lock && editBreakPlan.lockSince) || (bpToday > bpStart ? bpToday : bpStart)) : null,
+        unlockedOn: bpLock && document.getElementById('f-bp-unlock-today').value === 'today' ? bpToday : null } : null;
       const triviaMinStories = document.getElementById('f-trivia-min').value;
       const readAloudMode    = document.getElementById('f-read-aloud').value;
       const readingTimerMode = document.getElementById('f-reading-timer').value;
