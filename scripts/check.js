@@ -639,8 +639,16 @@ try {
   eq('where: before / active / rest / after', [BP.where(S, '2026-12-18').state, BP.where(S, '2026-12-23').state, BP.where(S, '2026-12-26').state, BP.where(S, '2027-01-04').state], ['before', 'active', 'rest', 'after']);
   eq('day number', [BP.where(S, '2026-12-21').day, BP.where(S, '2026-12-22').day, BP.where(S, '2026-12-23').total], [1, 2, 10]);
   eq('rest day points to Monday', BP.where(S, '2026-12-26').next, '2026-12-28');
-  eq('block length is clamped', BP.settings({ on: true, start: '2026-12-21', end: '2026-12-22', blockMin: 3 }).blockMin, 20);
-  eq('4 blocks, 2 sessions, 60% minimum time', [BP.blockSpecs(S).map(b => b.session).join(','), BP.blockSpecs(S)[0].minSecs], ['morning,morning,afternoon,afternoon', 720]);
+  eq('block length is clamped', BP.settings({ on: true, start: '2026-12-21', end: '2026-12-22', blockMin: 3 }).blockMin, 23);
+  eq('4 blocks, 2 sessions, the whole block must be worked', [BP.blockSpecs(S).map(b => b.session).join(','), BP.blockSpecs(S)[0].minSecs], ['morning,morning,afternoon,afternoon', 1200]);
+  { // a session (reading + math block) is at least 45 active minutes with the default and with the preset
+    const S23 = BP.settings({ on: true, start: '2026-12-21', end: '2027-01-03', blockMin: 23 }), sp = BP.blockSpecs(S23);
+    eq('default plan = at least 45 active minutes per session', [BP.settings({ on: true, start: '2026-12-21', end: '2027-01-03' }).blockMin, (sp[0].minSecs + sp[1].minSecs) / 60 >= 45, (sp[2].minSecs + sp[3].minSecs) / 60 >= 45], [23, true, true]);
+    const st = BP.blockState(sp[0], { startedAt: 1, secs: 12 * 60 }, { met: true }, true);
+    eq('goal met at 12 minutes is NOT done (needs the full block)', [st.state, st.timeOk], ['goalmet', false]);
+    eq('done only after all the minutes', BP.blockState(sp[0], { startedAt: 1, secs: 23 * 60 }, { met: true }, true).state, 'done');
+    eq('time without the goal never finishes it', BP.blockState(sp[0], { startedAt: 1, secs: 40 * 60 }, { met: false }, true).state, 'overtime');
+  }
 
   // check-up status + placement
   eq('check-up: nothing done', BP.checkupParts({}).doneCount, 0);
@@ -694,7 +702,8 @@ try {
   const met = BP.evaluate(g, { startedAt: T0, mathAll: [mk(0, 7), mk(1, 7)], planStartMs: 1 }), notMet = { met: false };
   eq('TIMER RUNS OUT, goal not met -> stays open (overtime)', BP.blockState(spec, { startedAt: T0, secs: 1500 }, notMet, true).state, 'overtime');
   eq('goal met too early (5 min) -> keep practising, not done', BP.blockState(spec, { startedAt: T0, secs: 300 }, met, true).state, 'goalmet');
-  eq('goal met and 12+ minutes worked -> done', BP.blockState(spec, { startedAt: T0, secs: 760 }, met, true).state, 'done');
+  eq('goal met but only 60% of the time worked -> still goalmet, not done', BP.blockState(spec, { startedAt: T0, secs: 760 }, met, true).state, 'goalmet');
+  eq('goal met and the whole block worked -> done', BP.blockState(spec, { startedAt: T0, secs: 1200 }, met, true).state, 'done');
   eq('time worked but goal not met, still within the block -> running', BP.blockState(spec, { startedAt: T0, secs: 760 }, notMet, true).state, 'running');
   eq('locked / ready / done flag', [BP.blockState(spec, {}, null, false).state, BP.blockState(spec, {}, null, true).state, BP.blockState(spec, { done: true }, null, true).state], ['locked', 'ready', 'done']);
   const hard = BP.evaluate(g, { startedAt: T0, mathAll: [1, 2, 3].map(i => ({ setId: g.items[0].setId, score: 2, total: 8, ts: T0 + i * 1000 })).concat([mk(1, 8)]), planStartMs: 1 });
@@ -883,7 +892,7 @@ try {
   eqp('program: plan on for two weeks from today', [P0['f-bp-on'], P0['f-bp-start'], P0['f-bp-end']], ['on', '2026-12-17', '2026-12-30']);
   eqp('program keeps plan dates that are still running', [SP.fields('program', { today: '2026-12-17', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-start'], SP.fields('program', { today: '2026-12-17', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-end']], ['2026-12-14', '2026-12-28']);
   eqp('program restarts a plan that is over', [SP.fields('program', { today: '2027-01-05', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-start'], SP.fields('program', { today: '2027-01-05', bpStart: '2026-12-14', bpEnd: '2026-12-28' })['f-bp-end']], ['2027-01-05', '2027-01-18']);
-  eqp('program time limits leave room for the plan (4 blocks of 20 min) ', Number(P0['f-screen-mins']) >= 4 * Number(P0['f-bp-min']) + 20, true);
+  eqp('program time limits leave room for the plan (4 blocks of the plan minutes) ', Number(P0['f-screen-mins']) >= 4 * Number(P0['f-bp-min']) + 20, true);
   eqp('standard leaves the winter plan alone', Object.keys(SP.fields('standard')).filter(k => /^f-bp/.test(k)), []);
   eqp('addDays crosses a year', SP.addDays('2026-12-30', 5), '2027-01-04');
   if (!/<script src="setting-presets\.js"><\/script>/.test(portal) || !/SettingPresets\.fields\(id/.test(portal) || !/id="preset-buttons"/.test(portal)) fail('presets', 'parent-portal.html must load setting-presets.js and show the quick setups');

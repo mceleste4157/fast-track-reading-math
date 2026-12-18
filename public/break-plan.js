@@ -2,7 +2,7 @@
 //
 //   A BLOCK is finished only when BOTH are true:
 //     1. GOAL met  — real evidence in his saved results (a lesson passed, skill-round questions answered at 70%+, a new story quiz at 80%+ ...), and
-//     2. TIME done — at least 60% of the block's minutes worked (active time; idle and hidden-tab time does not count).
+//     2. TIME done — ALL of the block's minutes worked (active time; idle and hidden-tab time does not count). Two blocks a session, so blockMin 23 = at least 46 active minutes per session.
 //   The timer running out does NOT finish a block. If time is up and the goal is not met, the block stays open.
 //   A lesson he has tried 3 times without passing counts as "needs a grown-up" (it is handled, and flagged for the parent), so one hard lesson cannot trap him.
 //
@@ -12,7 +12,7 @@
 // All dates are LOCAL dates (YYYY-MM-DD), not UTC, so an afternoon session never lands on "tomorrow".
 // Pure functions (no DOM, no Firebase). Browser: window.BreakPlan. Node: require().
 (function () {
-  var MIN_SHARE = 0.6;                       // share of the block's minutes that must be worked
+  var MIN_SHARE = 1;                         // share of the block's minutes that must be worked (the whole block, so a session is never shorter than 2 x blockMin)
   var READ_Q = 8, READ_PCT = 0.7;            // skill round goal: 8 questions answered, 70% right on the first try
   var STORY_PCT = 0.8;                       // new story quiz goal
   var MATH_ITEMS = 2;                        // lessons/checkpoint sets per math block
@@ -48,7 +48,7 @@
     var a = parseIso(raw.start), b = parseIso(raw.end);
     if (!raw.on || !a || !b || a > b) return null;
     var min = parseInt(raw.blockMin, 10);
-    return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 20, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6' };
+    return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6' };
   }
   function planDays(s) {
     var out = [], d = s.start;
