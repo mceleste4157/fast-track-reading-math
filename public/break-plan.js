@@ -50,7 +50,7 @@
     var min = parseInt(raw.blockMin, 10);
     var lockSince = parseIso(raw.lockSince) ? raw.lockSince : null, unlockedOn = parseIso(raw.unlockedOn) ? raw.unlockedOn : null;
     return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
-      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn };
+      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay) };
   }
   function planDays(s) {
     var out = [], d = s.start;
@@ -70,6 +70,68 @@
   function blockSpecs(s) {
     return BLOCKS.map(function (b) { var minutes = s.blockMin; return { id: b.id, session: b.session, subject: b.subject, label: b.label, emoji: b.emoji, minutes: minutes, minSecs: Math.round(minutes * 60 * MIN_SHARE) }; });
   }
+
+  // ── money (optional): the child earns for questions right on the FIRST try and loses for questions wrong on the first try ─────────────
+  //   rates are whole cents. A block also pays a bonus when it is finished. Each plan DAY is floored at $0 (he can never owe money and a bad day never eats an earlier day),
+  //   and the saved total is paid out by the parent at the end of the break. A question counts once however many tries it took.
+  var PAY_DEFAULT = { right: 2, wrong: 5, block: 25 };
+  function cents(v, d) { var n = parseInt(v, 10); return n >= 0 && n <= 500 ? n : d; }
+  function payRates(raw) {
+    if (!raw || raw.on !== true) return { on: false, right: PAY_DEFAULT.right, wrong: PAY_DEFAULT.wrong, block: PAY_DEFAULT.block, since: null };
+    return { on: true, right: cents(raw.right, PAY_DEFAULT.right), wrong: cents(raw.wrong, PAY_DEFAULT.wrong), block: cents(raw.block, PAY_DEFAULT.block), since: parseIso(raw.since) ? raw.since : null };
+  }
+  // saved results -> [{ ts, r, w }] (first-try right, first-try wrong). Results saved without first-try detail (older math sets) are skipped, never guessed.
+  // ev: { mathAll:[{ts,total,firstTry}], progressDocs:[{ts,answers:[{correct,attempts}]}], activity:[{ts,n,firstTry}] }
+  function payDocs(ev) {
+    var out = [];
+    (ev.mathAll || []).forEach(function (d) { if (typeof d.firstTry === 'number' && d.total > 0) out.push({ ts: d.ts, r: Math.min(d.firstTry, d.total), w: Math.max(0, d.total - d.firstTry) }); });
+    (ev.progressDocs || []).forEach(function (p) {
+      var a = p.answers; if (!a || !a.length) return;
+      var r = a.filter(function (x) { return x && x.correct !== false && x.attempts === 1; }).length; out.push({ ts: p.ts, r: r, w: a.length - r });
+    });
+    (ev.activity || []).forEach(function (d) { if (d.n > 0) out.push({ ts: d.ts, r: Math.min(d.firstTry || 0, d.n), w: Math.max(0, d.n - (d.firstTry || 0)) }); });
+    return out;
+  }
+  // one plan day. recs = { blockId: { startedAt, done, doneAt } }  -> { blockId: { r, w, c } } for the blocks that started.
+  // A result belongs to the LATEST-started block whose window contains it (from its start to when it was finished, or to the end of that day while it is open),
+  // so nothing is counted twice and work done after the day's blocks were finished (the app is open then) earns and costs nothing.
+  function blockPays(rates, date, recs, docs) {
+    var end = parseIso(date); end.setHours(24, 0, 0, 0); var dayEnd = end.getTime();
+    var ids = Object.keys(recs || {}).filter(function (id) { return recs[id] && recs[id].startedAt; }), out = {};
+    ids.forEach(function (id) { out[id] = { r: 0, w: 0, c: 0 }; });
+    (docs || []).forEach(function (d) {
+      var best = null;
+      ids.forEach(function (id) {
+        var rec = recs[id], from = rec.startedAt - GRACE_MS, to = rec.done && rec.doneAt ? rec.doneAt + GRACE_MS : dayEnd;
+        if (d.ts >= from && d.ts <= to && (best === null || rec.startedAt > recs[best].startedAt)) best = id;
+      });
+      if (best !== null) { out[best].r += d.r; out[best].w += d.w; }
+    });
+    ids.forEach(function (id) { var p = out[id]; p.c = p.r * rates.right - p.w * rates.wrong + (recs[id].done ? rates.block : 0); });
+    return out;
+  }
+  // planLog (every block rec may carry `pay` = { r, w, c, f }) -> the wallet, folded day by day:
+  //   a day adds max(0, its net)  (a bad day never goes below $0), and a MISSED plan day then HALVES everything saved so far (rounded down).
+  //   A plan day is missed when fewer than all 4 regular blocks were finished by the end of it. Only days after the day the money was switched on (pay.since) can be missed,
+  //   today is never missed yet, rest days and weekends that are off are not plan days. paid = cents the parent already paid out (the plan expects one payout at the end).
+  function wallet(S, planLog, paid, today) {
+    planLog = planLog || {};
+    var since = S && S.pay && S.pay.since, dates = {}, planSet = {}, days = [], bal = 0, earned = 0, lostTotal = 0;
+    if (S) planDays(S).forEach(function (d) { planSet[d] = 1; if (since && d > since && d < today) dates[d] = 1; });
+    Object.keys(planLog).forEach(function (d) { dates[d] = 1; });
+    Object.keys(dates).sort().forEach(function (date) {
+      var day = planLog[date] || {}, r = 0, w = 0, c = 0, any = false, done = 0;
+      BLOCKS.forEach(function (b) { if ((day[b.id] || {}).done) done++; });
+      Object.keys(day).forEach(function (id) { var p = (day[id] || {}).pay; if (p) { r += p.r || 0; w += p.w || 0; c += p.c || 0; any = true; } });
+      var cs = Math.max(0, c), missed = !!(S && since && planSet[date] && date > since && date < today && done < BLOCKS.length), lost = 0;
+      bal += cs; earned += cs;
+      if (missed) { lost = bal - Math.floor(bal / 2); bal -= lost; lostTotal += lost; }
+      if (any || missed) days.push({ date: date, r: r, w: w, net: c, cents: cs, missed: missed, lost: lost, saved: bal });
+    });
+    paid = paid || 0;
+    return { days: days, earned: earned, lost: lostTotal, paid: paid, balance: Math.max(0, bal - paid) };
+  }
+  function money(c) { c = Math.round(c || 0); return (c < 0 ? '-' : '') + '$' + (Math.abs(c) / 100).toFixed(2); }
 
   // ── make-up work (break mode) ───────────────────────────────────────────────
   // With the app lock on, a block that was not finished on a plan day (from the day the lock was switched on, `lockSince`) is owed: it comes back the next
@@ -331,6 +393,7 @@
     iso: iso, parseIso: parseIso, addDays: addDays, isWeekend: isWeekend, settings: settings, planDays: planDays, where: where, blockSpecs: blockSpecs,
     levelOf: levelOf, checkupParts: checkupParts, placement: placement, mathQueue: mathQueue, readingGoals: readingGoals, mathGoal: mathGoal, mathGoals: mathGoals,
     evaluate: evaluate, blockState: blockState, summarize: summarize,
+    PAY_DEFAULT: PAY_DEFAULT, payRates: payRates, payDocs: payDocs, blockPays: blockPays, wallet: wallet, money: money,
     MAKEUP_MAX: MAKEUP_MAX, makeupOwed: makeupOwed, makeupSpecs: makeupSpecs, makeupGoals: makeupGoals, locked: locked
   };
   if (typeof window !== 'undefined') window.BreakPlan = api;

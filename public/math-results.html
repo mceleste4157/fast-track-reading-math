@@ -532,6 +532,8 @@
         setTopic:    result.setTopic || mathSet.topic,
         quizScore:   result.score,
         quizTotal:   result.total,
+        // questions answered right on the FIRST try (score counts every question, because a question is only finished once it is right). Used by the plan's money.
+        firstTry:    (result.answers || []).filter(a => a && a.correct && a.attempts === 1).length,
         starsEarned,
         xpEarned:    xp,
         completedAt: firebase.firestore.FieldValue.serverTimestamp(),

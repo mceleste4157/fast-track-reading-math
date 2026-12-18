@@ -806,6 +806,20 @@
                 + '<div style="font-size:0.74rem;color:#9ca3af;margin-bottom:6px;">✅ finished (goal met and time worked) · 🟡 started, not finished · ⚪ not started. Order: morning reading, morning math, afternoon reading, afternoon math.</div>'
                 + sm.rows.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span>' + r.blocks.map(dot).join(' ') + '</span><span style="color:#6b7280;white-space:nowrap;">' + Math.round(r.secs / 60) + ' min</span></div>').join(''));
             }
+            // money (only when it was switched on): first-try right answers earn, first-try wrong ones cost, each day floors at $0, paid out by you at the end of the break
+            const wal = BreakPlan.wallet(S, sd.planLog || {}, sd.moneyPaid || 0, today), mny = BreakPlan.money;
+            if (S.pay.on || wal.days.length) {
+              html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">💰 Money: ' + mny(wal.balance) + ' saved' + (wal.paid ? ' <span style="font-weight:600;color:#6b7280;">(' + mny(wal.paid) + ' already paid out)</span>' : '') + '</div>'
+                + '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:6px;line-height:1.5;">' + (S.pay.on ? 'Right on the first try ' + mny(S.pay.right) + ' · wrong on the first try -' + mny(S.pay.wrong) + ' · finished block +' + mny(S.pay.block) : 'Money is off now; days already counted are kept') + '. A day never goes below $0, but a <b>missed day halves everything saved</b> (a day is missed unless all 4 of its blocks were finished)' + (wal.lost ? ' (' + mny(wal.lost) + ' lost so far)' : '') + '. Nothing is paid out until you press the button at the end of the break.</div>'
+                + (wal.days.length ? wal.days.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span style="color:#6b7280;">' + r.r + ' right first try, ' + r.w + ' not</span><span style="font-weight:700;">' + (r.missed ? '<span style="color:#b91c1c;">missed: -' + mny(r.lost) + '</span> ' : '') + (r.net < 0 ? mny(0) + ' <span style="font-weight:500;color:#9ca3af;">(' + mny(r.net) + ')</span>' : mny(r.cents)) + '</span></div>').join('') : '<div style="font-size:0.85rem;color:#9ca3af;">Nothing counted yet.</div>')
+                + (wal.balance > 0 ? '<button id="pay-out-btn" style="margin-top:10px;padding:10px 16px;border:none;border-radius:10px;background:#10b981;color:#fff;font-weight:800;cursor:pointer;">Mark ' + mny(wal.balance) + ' as paid out</button>' : ''));
+              setTimeout(() => { const b = document.getElementById('pay-out-btn'); if (b) b.onclick = () => {
+                if (!confirm('Mark ' + mny(wal.balance) + ' as paid out? Do this only after you have handed him the money. It cannot be undone here.')) return;
+                b.disabled = true;
+                db.collection('StudentStats').doc(STUDENT_ID).set({ readerId: STUDENT_ID, moneyPaid: firebase.firestore.FieldValue.increment(wal.balance), moneyPaidLog: firebase.firestore.FieldValue.arrayUnion({ d: today, c: wal.balance }), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+                  .then(() => location.reload()).catch(e => { b.disabled = false; alert('Could not save: ' + (e && e.message)); });
+              }; }, 0);
+            }
             if (sm.stuck.length) {
               const title = id => { const s = MATH_SETS.find(x => x.id === id); return s ? s.title : id; };
               html += '<div style="background:#fef3c7;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:0.85rem;line-height:1.6;"><b>🤝 Needs you:</b> he tried these 3 times without passing, so the plan moved on. Sit with him on: ' + sm.stuck.map(x => esc(title(x))).join(', ') + '.</div>';

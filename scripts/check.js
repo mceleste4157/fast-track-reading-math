@@ -970,6 +970,57 @@ try {
   if (!/\bmu\$\{?|mu1|makeup/.test(plan)) fail('break-mode', 'plan.html must show the make-up blocks');
 } catch (e) { fail('break-mode', 'could not run the break-mode checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 
+// 2s. Plan money (break-plan.js payRates / payDocs / blockPays / wallet): first-try right earns, first-try wrong costs, a day floors at $0.
+try {
+  const BP = require(path.join(pub, 'break-plan.js'));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('plan-money', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const base = { on: true, start: '2026-12-21', end: '2027-01-08' };
+  eq('money is off by default', BP.settings(base).pay.on, false);
+  eq('rates are read and clamped', [BP.settings(Object.assign({ pay: { on: true, right: 3, wrong: 7, block: 40, since: '2026-12-21' } }, base)).pay, BP.settings(Object.assign({ pay: { on: true, right: -1, wrong: 'x', block: 9999 } }, base)).pay],
+    [{ on: true, right: 3, wrong: 7, block: 40, since: '2026-12-21' }, { on: true, right: 2, wrong: 5, block: 25, since: null }]);
+  const R = { right: 2, wrong: 5, block: 25 }, T = new Date(2026, 11, 22, 9, 0).getTime(), H = 3600000;
+  const docs = BP.payDocs({
+    mathAll: [{ ts: T + 600000, total: 8, firstTry: 6 }, { ts: T + 650000, total: 8 } /* old doc without firstTry: skipped */, { ts: T + 2 * H, total: 8, firstTry: 0 }, { ts: T + 5 * H, total: 8, firstTry: 8 }],
+    progressDocs: [{ ts: T + 700000, answers: [{ correct: true, attempts: 1 }, { correct: true, attempts: 3 }, { correct: true, attempts: 2 }] }, { ts: T + 710000, answers: [] }],
+    activity: [{ ts: T + 800000, n: 10, firstTry: 9 }] });
+  eq('first-try counts per saved result', docs.map(d => [d.r, d.w]), [[6, 2], [0, 8], [8, 0], [1, 2], [9, 1]]);
+  const recs = { 'am-math': { startedAt: T, done: true, doneAt: T + 30 * 60000 }, 'pm-math': { startedAt: T + 4 * H } };
+  const bp = BP.blockPays(R, '2026-12-22', recs, docs);
+  eq('results go to the block they were done in; work after the block was finished counts for nothing', [bp['am-math'], bp['pm-math']], [{ r: 16, w: 5, c: 16 * 2 - 5 * 5 + 25 }, { r: 8, w: 0, c: 16 }]);
+  eq('an unfinished block earns no bonus', bp['pm-math'].c, 8 * 2);
+  eq('a block that never started has no entry', Object.keys(BP.blockPays(R, '2026-12-22', { 'am-math': {} }, docs)), []);
+  // the wallet: a day adds max(0, net); a MISSED plan day (fewer than 4 regular blocks finished) halves everything saved, rounded down
+  const SW = BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', pay: { on: true, right: 2, wrong: 5, block: 25, since: '2026-12-21' } });
+  const four = pay => ({ 'am-reading': { done: true, pay }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } });
+  const log = {
+    '2026-12-21': four({ r: 50, w: 0, c: 100 }),                                    // the first day: earns 100, can never be "missed" (the money started that day)
+    '2026-12-22': four({ r: 20, w: 0, c: 40 }),                                     // +40 -> 140
+    /* 2026-12-23: nothing at all */                                                // missed: 140 -> 70
+    '2026-12-24': { 'am-reading': { done: true, pay: { r: 15, w: 0, c: 30 } }, 'am-math': { done: true }, 'pm-reading': { done: true } }   // 3 of 4: +30 = 100, missed -> 50
+  };
+  const w = BP.wallet(SW, log, 0, '2026-12-25');
+  eq('missed days halve the total', [w.days.map(d => [d.date, d.cents, d.missed, d.lost, d.saved]), w.earned, w.lost, w.balance],
+    [[['2026-12-21', 100, false, 0, 100], ['2026-12-22', 40, false, 0, 140], ['2026-12-23', 0, true, 70, 70], ['2026-12-24', 30, true, 50, 50]], 170, 120, 50]);
+  eq('today is never missed yet', BP.wallet(SW, log, 0, '2026-12-24').balance, 70 + 30);
+  eq('Friday missed halves, the weekend off does not', BP.wallet(SW, log, 0, '2026-12-28').balance, 25);
+  eq('odd totals round down', BP.wallet(SW, { '2026-12-22': four({ r: 1, w: 0, c: 7 }) }, 0, '2026-12-24').balance, 3);
+  eq('a bad day floors at 0 and does not touch earlier days', [BP.wallet(SW, { '2026-12-21': four({ r: 50, w: 0, c: 100 }), '2026-12-22': four({ r: 2, w: 10, c: -46 }) }, 0, '2026-12-23').balance], [100]);
+  eq('paid out is subtracted and never goes negative', [BP.wallet(SW, log, 20, '2026-12-25').balance, BP.wallet(SW, log, 500, '2026-12-25').balance], [30, 0]);
+  eq('money switched on later: earlier days are not missed', BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', pay: { on: true, since: '2026-12-23' } }), {}, 0, '2026-12-24').lost, 0);
+  eq('money off: no ledger and nothing lost', [BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08' }), {}, 0, '2026-12-30').days.length], [0]);
+  eq('money formatting', [BP.money(5), BP.money(250), BP.money(0), BP.money(-30)], ['$0.05', '$2.50', '$0.00', '-$0.30']);
+  // wiring
+  const plan = read(path.join(pub, 'plan.html')), portal = read(path.join(pub, 'parent-portal.html')), parent = read(path.join(pub, 'parent.html')), mres = read(path.join(pub, 'math-results.html'));
+  ['f-pay-on', 'f-pay-right', 'f-pay-wrong', 'f-pay-block'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portal)) fail('plan-money', `parent-portal.html is missing #${id}`); });
+  const opts = id => [...new RegExp('id="' + id + '"[^>]*>(.*?)</select>', 's').exec(portal)[1].matchAll(/value="(\d+)"/g)].map(m => m[1]);
+  [['f-pay-right', BP.PAY_DEFAULT.right], ['f-pay-wrong', BP.PAY_DEFAULT.wrong], ['f-pay-block', BP.PAY_DEFAULT.block]].forEach(([id, d]) => { if (opts(id).indexOf(String(d)) < 0) fail('plan-money', `the default ${d} must be an option of #${id}`); });
+  if (!/pay:\s*bpPay/.test(portal) || !/since:/.test(portal)) fail('plan-money', 'parent-portal.html must save breakPlan.pay with its start date (since)');
+  if (!/firstTry:\s*\(result\.answers/.test(mres)) fail('plan-money', 'math-results.html must save firstTry on the MathProgress doc');
+  if (!/BreakPlan\.payDocs/.test(plan) || !/BreakPlan\.wallet/.test(plan) || !/walletCard/.test(plan)) fail('plan-money', 'plan.html must compute and show the wallet');
+  if (!/BreakPlan\.wallet/.test(parent) || !/moneyPaid/.test(parent)) fail('plan-money', 'parent.html must show the ledger and the paid-out button');
+  if (/\bpay\b/.test(read(path.join(pub, 'setting-presets.js')).replace(/\/\/.*$/gm, ''))) fail('plan-money', 'quick setups must never switch the money on');
+} catch (e) { fail('plan-money', 'could not run the money checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+
 // 2q. AI grading of typed answers (functions/grader.js + functions/index.js + daily-test.html): opt-in, only for answers the built-in grader cannot place,
 //     and a bad or missing AI reply can never mark an answer right.
 try {
