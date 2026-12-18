@@ -87,6 +87,8 @@
       // rewards he earned but you have not handed over yet; and how the mid-break re-check went
       var rw = BP.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, today).list.filter(function (r) { return r.earned && !r.given; });
       if (rw.length) notes.push({ tone: 'act', text: (o.name || profile.name || 'Your child') + ' earned ' + (rw.length === 1 ? 'a reward' : rw.length + ' rewards') + ': ' + rw.slice(0, 3).map(function (r) { return r.title; }).join(', ') + '. Tap "Given" in the Parent page once you have handed ' + (rw.length === 1 ? 'it' : 'them') + ' over.' });
+      var fr2 = BP.finalReport(stats);
+      if (fr2) notes.push({ tone: 'good', text: 'FAST practice test: ' + fr2.before.pct + '% at the start, ' + fr2.after.pct + '% at the end of the break.' });
       var gr = BP.growth(stats);
       if (gr.up + gr.same + gr.down > 0 && BP.recheckParts(stats).complete) notes.push({ tone: 'good', text: 'Mid-break re-check: ' + (gr.pctBefore !== null ? gr.pctBefore + '% right at the start, ' + gr.pctAfter + '% now; ' : '') + gr.up + ' unit' + (gr.up === 1 ? '' : 's') + ' got stronger.' });
     }

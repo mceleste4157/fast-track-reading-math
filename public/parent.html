@@ -829,6 +829,11 @@
                   + (rows.length ? '<div style="font-size:0.82rem;color:#6b7280;margin-bottom:6px;line-height:1.5;">' + (g.pctBefore !== null ? 'First check-up ' + g.pctBefore + '% right, re-check ' + g.pctAfter + '%. ' : '') + g.up + ' up, ' + g.same + ' same, ' + g.down + ' down. Only 4 new questions per unit each time, so a single unit can swing by luck.</div>'
                     + rows.map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r[0]) + '</span><span style="white-space:nowrap;">' + L2[r[1].before.level] + ' (' + r[1].before.c + '/' + r[1].before.t + ') ' + { up: '⬆️', same: '➡️', down: '⬇️' }[r[1].change] + ' ' + L2[r[1].after.level] + ' (' + r[1].after.c + '/' + r[1].after.t + ')</span></div>').join('')
                     : '<div style="font-size:0.82rem;color:#6b7280;line-height:1.5;">On that day his afternoon math block becomes the same check-up with new questions. If he misses it, it comes on his next plan day.</div>')); } }
+            // final FAST practice test (last plan day) against the first one
+            { const f = BreakPlan.finalReport(sd);
+              if (f) html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">📝 FAST practice test: ' + f.before.pct + '% at the start, ' + f.after.pct + '% at the end (' + (f.change >= 0 ? '+' : '') + f.change + ' points)</div>'
+                + '<div style="font-size:0.78rem;color:#6b7280;line-height:1.5;">Two different practice tests (' + f.before.c + '/' + f.before.n + ' then ' + f.after.c + '/' + f.after.n + '), so a few points either way is normal. The real FAST test is the number that counts.</div>'
+                + (f.skills.length ? f.skills.map(x => { const k = SKILLS.find(z => z.id === x.id); return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(k ? k.emoji + ' ' + k.title : x.id) + '</span><span>' + x.before + '% → ' + x.after + '%</span></div>'; }).join('') : '')); }
             // rewards (no money): earned after N full days; you tap Given once you have handed it over
             { const rs = BreakPlan.rewardStatus(S, sd.planLog || {}, sd.rewardsGiven, today);
               if (rs.list.length) {

@@ -154,7 +154,7 @@
         const mg = BreakPlan.mathGoals(queue, recs['am-math'].goal ? recs['am-math'].goal.items : null);
         const rcDue = BreakPlan.recheckDue(S, todayIso, stats);   // halfway through the break the afternoon math block is the re-check (same quizzes as the check-up, new questions)
         const amMath = recs['am-math'].goal || mg.am, pmMath = recs['pm-math'].goal || (rcDue ? BreakPlan.recheckGoal(stats) : mg.pm);
-        const goals = { 'am-reading': rg['am-reading'], 'am-math': amMath, 'pm-reading': rg['pm-reading'], 'pm-math': pmMath };
+        const goals = { 'am-reading': rg['am-reading'], 'am-math': amMath, 'pm-reading': recs['pm-reading'].goal || (BreakPlan.finalDue(S, todayIso, stats) ? BreakPlan.finalGoal(stats) : rg['pm-reading']), 'pm-math': pmMath };   // last plan day: the afternoon reading block is a full FAST practice test
         { // make-up goals: stories and lessons that today's own blocks do not use
           const usedStories = [], usedSetIds = [], frozen = {};
           ['am-reading', 'pm-reading'].forEach(id => { const g = recs[id].goal || goals[id]; if (g && g.type === 'story') g.picks.forEach(p => usedStories.push(p.id)); });
@@ -267,6 +267,11 @@
           + rs.list.map(r => '<div class="part" style="border-top:1px solid #fce7f3;"><span class="k">' + (r.given ? '🎉' : r.earned ? '🎁' : '⚪') + '</span><span style="flex:1;"><b>' + esc(r.title) + '</b><div class="d">' + (r.given ? 'You got it. Great job!' : r.earned ? 'You earned it! Ask a grown-up.' : r.have + ' of ' + r.need + ' full days') + '</div>'
             + '<div class="bar" style="background:#fce7f3;margin-top:6px;"><div style="width:' + Math.round(100 * r.have / r.need) + '%;background:#db2777;"></div></div></span></div>').join('') + '</div>';
       }
+      function finalCard() {
+        const f = BreakPlan.finalReport(ctx.stats);
+        if (!f) return '';
+        return '<div class="card" style="border:2px solid #bfdbfe;background:#eff6ff;"><h2>📝 FAST practice test</h2><p>First practice test: <b>' + f.before.pct + '%</b> (' + f.before.c + ' of ' + f.before.n + '). Final practice test: <b>' + f.after.pct + '%</b> (' + f.after.c + ' of ' + f.after.n + '). ' + (f.change > 0 ? 'That is ' + f.change + ' points higher. Great work!' : f.change === 0 ? 'About the same. Keep practicing!' : 'A little lower this time. Tests vary, so keep practicing.') + '</p></div>';
+      }
       function growthCard() {
         const st = ctx.stats, rp = BreakPlan.recheckParts(st);
         if (!rp.complete) return '';
@@ -325,10 +330,10 @@
         } else if (W.state === 'before') {
           html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Starts ' + esc(dateLabel(W.next)) + '</h1><p>' + W.total + ' school-free days, two sessions a day. Each session has a reading block and a math block of ' + S.blockMin + ' minutes. A block is finished when you meet the goal AND have worked enough of the time.</p></div>' + (cp.complete ? '<div class="card"><h2>✅ The check-up is done</h2><p>Your plan is ready. See you on ' + esc(dateLabel(W.next)) + '!</p><a class="btn ghost" href="checkup.html">See my check-up results</a></div>' : checkupCard());
         } else if (W.state === 'rest') {
-          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Rest day 🎉</h1><p>' + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard();
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>' + (S.excused.indexOf(todayIso) >= 0 ? 'Day off 🌴' : 'Rest day 🎉') + '</h1><p>' + (S.excused.indexOf(todayIso) >= 0 ? 'A grown-up gave you today off, so nothing is owed and nothing is lost. ' : '') + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard() + finalCard();
         } else if (W.state === 'after') {
           const sm = BreakPlan.summarize(S, stats.planLog || {}, todayIso);
-          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard();
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard() + finalCard();
         } else {
           const d = ctx.day, total = d.blocks.length, done = d.blocks.filter(b => b.state.state === 'done').length, all = done === total, mu = d.blocks.filter(b => b.sp.session === 'makeup');
           const secsToday = d.blocks.reduce((a, b) => a + (b.rec.secs || 0), 0);
@@ -336,7 +341,7 @@
             : '<div class="msg amber" style="margin:0 0 14px;">🔒 The rest of the app opens when every block below is finished' + (mu.length ? ', including the make-up blocks' : '') + '. Work through them in order.' + (new URLSearchParams(location.search).get('locked') ? ' That page is locked until then.' : '') + '</div>';
           html = '<div class="hero"><div class="eb">Day ' + W.day + ' of ' + W.total + ' · ' + esc(dateLabel(todayIso)) + '</div><h1>' + (all ? 'All done today! 🎉' : 'Today: ' + done + ' of ' + total + ' blocks') + '</h1>'
             + '<p>' + (all ? 'You finished every session. Great work, see you next time.' : 'Two sessions, each with a reading block and a math block' + (mu.length ? ', plus make-up blocks for sessions you missed' : '') + '. A block is finished when you meet its goal and have worked all of its time.') + '</p>'
-            + '<div class="bar"><div style="width:' + Math.round(100 * done / total) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>' + lockMsg + (d.wal ? walletCard(d.wal) : '') + rewardCard(d.rewards) + growthCard();
+            + '<div class="bar"><div style="width:' + Math.round(100 * done / total) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>' + lockMsg + (d.wal ? walletCard(d.wal) : '') + rewardCard(d.rewards) + growthCard() + finalCard();
           if (!cp.complete) html += checkupCard();
           if (mu.length) {
             const lbl = id => (BreakPlan.BLOCKS.find(b => b.id === id) || {}).label || id;

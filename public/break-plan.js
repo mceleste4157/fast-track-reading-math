@@ -60,6 +60,14 @@
     return out.sort(function (a, b) { return a.d - b.d; });
   }
 
+  // days the parent excused (sick day, a trip): [YYYY-MM-DD] inside the break. An excused day is simply not a plan day: no sessions, no lock, no make-up owed, nothing missed
+  // for the money or the rewards, and the money rates are worked out over the remaining plan days.
+  function cleanDates(list, start, end) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (d) { if (parseIso(d) && d >= start && d <= end && out.indexOf(d) < 0 && out.length < 60) out.push(d); });
+    return out.sort();
+  }
+
   // raw = StudentProfiles.breakPlan -> normalised settings, or null when the plan is not set up
   function settings(raw) {
     raw = raw || {};
@@ -67,8 +75,10 @@
     if (!raw.on || !a || !b || a > b) return null;
     var min = parseInt(raw.blockMin, 10);
     var lockSince = parseIso(raw.lockSince) ? raw.lockSince : null, unlockedOn = parseIso(raw.unlockedOn) ? raw.unlockedOn : null;
-    var out = { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
-      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true }),
+    var ex = cleanDates(raw.excused, raw.start, raw.end);
+    if (!planDays({ start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: [] }).filter(function (d) { return ex.indexOf(d) < 0; }).length) ex = [];   // never excuse every day
+    var out = { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
+      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex }),
       rest: restMin(raw.rest), recheck: raw.recheck !== false, rewards: rewardList(raw.rewards), recheckDate: null };
     var days = planDays(out);
     if (out.recheck && days.length >= RECHECK_MIN_DAYS) out.recheckDate = days[Math.floor(days.length / 2)];   // the middle of the break
@@ -76,7 +86,7 @@
   }
   function planDays(s) {
     var out = [], d = s.start;
-    for (var i = 0; i < 120 && d <= s.end; i++, d = addDays(d, 1)) if (s.weekends || !isWeekend(d)) out.push(d);
+    for (var i = 0; i < 120 && d <= s.end; i++, d = addDays(d, 1)) if ((s.weekends || !isWeekend(d)) && (s.excused || []).indexOf(d) < 0) out.push(d);
     return out;
   }
   // where are we? state: before | active | rest (a weekend off) | after
@@ -113,7 +123,7 @@
     var since = parseIso(raw.since) ? raw.since : null, budget = parseInt(raw.budget, 10);
     budget = budget >= 100 && budget <= 100000 ? budget : 0;
     if (budget && plan && parseIso(plan.start) && parseIso(plan.end)) {
-      var days = planDays({ start: plan.start, end: plan.end, weekends: plan.weekends }).filter(function (d) { return d >= (since || plan.start); }).length;
+      var days = planDays({ start: plan.start, end: plan.end, weekends: plan.weekends, excused: plan.excused }).filter(function (d) { return d >= (since || plan.start); }).length;
       var r = deriveRates(budget, days);
       return { on: true, right: r.right, wrong: r.wrong, block: r.block, since: since, budget: budget };
     }
@@ -305,6 +315,36 @@
     });
     if (tb && ta) { out.pctBefore = Math.round(100 * cb / tb); out.pctAfter = Math.round(100 * ca / ta); }
     return out;
+  }
+
+  // ── final practice test (the last plan day) ─────────────────────────────────
+  // On the LAST plan day the afternoon reading block is a full FAST practice test he has not taken yet (a different one from the check-up's Practice Test 2), so the parent has
+  // one more real number next to the first. If the last day is missed or excused it is simply not given (excused days are not plan days, so the last day moves back).
+  var FINAL_TESTS = ['pt-7', 'pt-6', 'pt-4'];
+  function finalTest(stats) {
+    var h = (stats && stats.ptHistory) || [];
+    for (var i = 0; i < FINAL_TESTS.length; i++) if (!h.some(function (x) { return x.id === FINAL_TESTS[i]; })) return FINAL_TESTS[i];
+    return null;
+  }
+  function finalDue(s, today, stats) {
+    var days = s ? planDays(s) : [];
+    return !!(days.length >= 3 && days[days.length - 1] === today && finalTest(stats));
+  }
+  function finalGoal(stats) {
+    var id = finalTest(stats);
+    return { type: 'test', testId: id, final: true, title: 'Final FAST practice test: see how much you have grown', href: 'practice-test.html?test=' + id, emoji: '📝' };
+  }
+  // first practice test (the check-up's pt-2) against the latest final one -> { before, after, change, skills: [{ id, before, after }] } or null
+  function finalReport(stats) {
+    var h = (stats && stats.ptHistory) || [], pre = null, fin = null;
+    h.forEach(function (x) { if (x.id === 'pt-2') pre = x; if (FINAL_TESTS.indexOf(x.id) >= 0) fin = x; });
+    if (!pre || !fin) return null;
+    var skills = [];
+    Object.keys(fin.k || {}).forEach(function (id) {
+      var a = (pre.k || {})[id], b = fin.k[id];
+      if (a && b && a[1] >= 2 && b[1] >= 2) skills.push({ id: id, before: Math.round(100 * a[0] / a[1]), after: Math.round(100 * b[0] / b[1]) });
+    });
+    return { before: { pct: pre.pct, c: pre.c, n: pre.n, d: pre.d }, after: { pct: fin.pct, c: fin.c, n: fin.n, d: fin.d }, change: (fin.pct || 0) - (pre.pct || 0), skills: skills };
   }
 
   // ── rewards (no money): earned after N full days ─────────────────────────────
@@ -499,7 +539,7 @@
     evaluate: evaluate, blockState: blockState, summarize: summarize,
     PAY_DEFAULT: PAY_DEFAULT, deriveRates: deriveRates, payRates: payRates, payDocs: payDocs, blockPays: blockPays, wallet: wallet, money: money,
     MAKEUP_MAX: MAKEUP_MAX, makeupOwed: makeupOwed, makeupSpecs: makeupSpecs, makeupGoals: makeupGoals, locked: locked,
-    REST_OPTIONS: REST_OPTIONS, REST_FRESH_MS: REST_FRESH_MS, RECHECK_MIN_DAYS: RECHECK_MIN_DAYS, REWARD_MAX: REWARD_MAX, rewardKey: rewardKey, rewardList: rewardList,
+    cleanDates: cleanDates, FINAL_TESTS: FINAL_TESTS, finalTest: finalTest, finalDue: finalDue, finalGoal: finalGoal, finalReport: finalReport, REST_OPTIONS: REST_OPTIONS, REST_FRESH_MS: REST_FRESH_MS, RECHECK_MIN_DAYS: RECHECK_MIN_DAYS, REWARD_MAX: REWARD_MAX, rewardKey: rewardKey, rewardList: rewardList,
     recheckParts: recheckParts, recheckDue: recheckDue, recheckGoal: recheckGoal, growth: growth, rewardStatus: rewardStatus, breakOffered: breakOffered
   };
   if (typeof window !== 'undefined') window.BreakPlan = api;

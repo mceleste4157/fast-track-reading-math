@@ -1092,6 +1092,26 @@ try {
   eq('growth totals (3 math units + 1 word skill: u1 weak to review, u3 review to weak, the skill weak to strong)', [g.up, g.same, g.down, g.pctBefore, g.pctAfter], [2, 1, 1, Math.round(100 * 10 / 16), Math.round(100 * 12 / 16)]);
   eq('growth is empty without a re-check', BP.growth(doneCheckup).up, 0);
   eq('placement pools the first check-up and the re-check (8 answers a unit)', [BP.placement(rc1).math.u1, BP.placement(rc1).math.u3.level, BP.placement(doneCheckup).math.u1.level], [{ c: 4, t: 8, pct: 50, level: 'weak' }, 'weak', 'weak']);
+  // excused days (a day off is not a plan day)
+  const EX = BP.settings(Object.assign({ excused: ['2026-12-21', '2026-12-21', '2025-01-01', '2027-02-02', 'nope', '2026-12-19'], lock: true, lockSince: '2026-12-17', pay: { on: true, budget: 3000, since: '2026-12-17' } }, base));
+  eq('excused days are cleaned (valid, inside the break, unique)', EX.excused, ['2026-12-19', '2026-12-21']);
+  eq('an excused day is not a plan day (and a weekend one changes nothing)', [BP.planDays(EX).length, BP.planDays(EX).indexOf('2026-12-21'), BP.where(EX, '2026-12-21').state, BP.where(EX, '2026-12-21').next], [9, -1, 'rest', '2026-12-22']);
+  eq('the app is not locked on an excused day', [BP.locked(EX, '2026-12-21', null), BP.locked(EX, '2026-12-22', null)], [false, true]);
+  const okDay = { 'am-reading': { done: true }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } };
+  eq('an excused day owes no make-up, a normal missed day does', [BP.makeupOwed(EX, { '2026-12-17': okDay, '2026-12-18': okDay }, '2026-12-22').reading, BP.makeupOwed(BP.settings(Object.assign({ lock: true, lockSince: '2026-12-17' }, base)), { '2026-12-17': okDay, '2026-12-18': okDay }, '2026-12-22').reading], [0, 2]);
+  const pd = c => ({ 'am-reading': { done: true, pay: { r: 10, w: 0, c } }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } });
+  const wlog = { '2026-12-17': pd(400), '2026-12-18': pd(400) };
+  eq('an excused day halves nothing; the same empty day not excused does', [BP.wallet(EX, wlog, 0, '2026-12-22').balance, BP.wallet(BP.settings(Object.assign({ pay: { on: true, budget: 3000, since: '2026-12-17' } }, base)), wlog, 0, '2026-12-22').balance], [800, 400]);
+  eq('excusing every day is ignored', BP.settings({ on: true, start: '2026-12-21', end: '2026-12-21', excused: ['2026-12-21'] }).excused, []);
+  eq('the money per answer is spread over the remaining days (more per day when days are excused)', [BP.settings(Object.assign({ pay: { on: true, budget: 3000, since: '2026-12-17' } }, base)).pay.right < EX.pay.right, EX.pay.since], [true, '2026-12-17']);
+  // final practice test on the last plan day
+  const hist = id => ({ ptHistory: [{ id: 'pt-2', d: '2026-12-17', c: 6, n: 10, pct: 60, k: { 'context-clues': [1, 3], 'central-idea': [2, 2] } }].concat(id ? [{ id, d: '2026-12-30', c: 8, n: 10, pct: 80, k: { 'context-clues': [3, 3], 'central-idea': [1, 2] } }] : []) });
+  eq('the last plan day gets a final practice test (not pt-2)', [BP.finalDue(S, '2026-12-30', hist()), BP.finalDue(S, '2026-12-29', hist()), BP.finalGoal(hist()).testId, BP.finalGoal(hist()).type], [true, false, 'pt-7', 'test']);
+  eq('the last day moves back when the last day is excused', [BP.finalDue(BP.settings(Object.assign({}, base, { excused: ['2026-12-30'] })), '2026-12-29', hist()), BP.finalDue(BP.settings(Object.assign({}, base, { excused: ['2026-12-30'] })), '2026-12-30', hist())], [true, false]);
+  eq('a test already taken is never chosen again, and none left means no final', [BP.finalTest(hist('pt-7')), BP.finalTest({ ptHistory: ['pt-7', 'pt-6', 'pt-4'].map(id => ({ id })) })], ['pt-6', null]);
+  eq('the final goal counts when the test was taken that day', [BP.evaluate(BP.finalGoal(hist()), { startedAt: 1, date: '2026-12-30', ptHistory: hist('pt-7').ptHistory }).met, BP.evaluate(BP.finalGoal(hist()), { startedAt: 1, date: '2026-12-30', ptHistory: hist().ptHistory }).met], [true, false]);
+  eq('the report compares the first and the final test, skill by skill', BP.finalReport(hist('pt-7')), { before: { pct: 60, c: 6, n: 10, d: '2026-12-17' }, after: { pct: 80, c: 8, n: 10, d: '2026-12-30' }, change: 20, skills: [{ id: 'context-clues', before: 33, after: 100 }, { id: 'central-idea', before: 100, after: 50 }] });
+  eq('no report before the final test', BP.finalReport(hist()), null);
   // pages
   const plan = read(path.join(pub, 'plan.html')), cu = read(path.join(pub, 'checkup.html')), sb = read(path.join(pub, 'session-bar.js')), portal = read(path.join(pub, 'parent-portal.html')), par = read(path.join(pub, 'parent.html')), tw = read(path.join(pub, 'this-week.js'));
   if (!/recheckDue\(S, todayIso, stats\)/.test(plan) || !/recheckGoal\(stats\)/.test(plan) || !/recheck: stats\.recheck/.test(plan)) fail('plan-extras', 'plan.html must turn the afternoon math block into the re-check and pass the evidence to evaluate');
@@ -1102,6 +1122,8 @@ try {
   ['f-bp-rest', 'f-bp-recheck', 'f-rw-1-t', 'f-rw-4-d'].forEach(id => { if (!new RegExp(`id="${id}"`).test(portal)) fail('plan-extras', `parent-portal.html is missing #${id}`); });
   if ((portal.match(/rewards: \[1, 2, 3, 4\]/g) || []).length !== 1 || !/rest: parseInt\(document\.getElementById\('f-bp-rest'\)/.test(portal) || !/recheck: document\.getElementById\('f-bp-recheck'\)/.test(portal)) fail('plan-extras', 'parent-portal.html must save rest, recheck and rewards');
   if (!/rewardsGiven/.test(par) || !/rewardStatus/.test(par) || !/growth\(sd\)/.test(par)) fail('plan-extras', 'parent.html must show rewards (with a Given button) and the re-check growth');
+  if (!/finalDue\(S, todayIso, stats\)/.test(plan) || !/finalCard\(\)/.test(plan) || !/finalReport/.test(par) || !/finalReport/.test(tw)) fail('plan-extras', 'plan.html must give the last day a final practice test and show the result; parent.html and This week must report it');
+  if (!/id="f-bp-ex-add"/.test(portal) || !/excused: excusedDraft\.slice\(\)/.test(portal) || !/S\.excused\.indexOf\(todayIso\)/.test(plan)) fail('plan-extras', 'the portal must edit and save excused days and plan.html must say it is a day off');
   if (!/rewardStatus/.test(tw)) fail('plan-extras', 'this-week.js must tell the parent about earned rewards');
 } catch (e) { fail('plan-extras', 'could not run the breaks / rewards / re-check checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 
