@@ -50,7 +50,7 @@
     var min = parseInt(raw.blockMin, 10);
     var lockSince = parseIso(raw.lockSince) ? raw.lockSince : null, unlockedOn = parseIso(raw.unlockedOn) ? raw.unlockedOn : null;
     return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
-      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay) };
+      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true }) };
   }
   function planDays(s) {
     var out = [], d = s.start;
@@ -76,9 +76,26 @@
   //   and the saved total is paid out by the parent at the end of the break. A question counts once however many tries it took.
   var PAY_DEFAULT = { right: 2, wrong: 5, block: 25 };
   function cents(v, d) { var n = parseInt(v, 10); return n >= 0 && n <= 500 ? n : d; }
-  function payRates(raw) {
-    if (!raw || raw.on !== true) return { on: false, right: PAY_DEFAULT.right, wrong: PAY_DEFAULT.wrong, block: PAY_DEFAULT.block, since: null };
-    return { on: true, right: cents(raw.right, PAY_DEFAULT.right), wrong: cents(raw.wrong, PAY_DEFAULT.wrong), block: cents(raw.block, PAY_DEFAULT.block), since: parseIso(raw.since) ? raw.since : null };
+  // The parent sets ONE number: the most he can ever be paid for the whole break (budget, in cents). The per-answer amounts are worked out from it and
+  // the number of plan days left, assuming about PAY_QS questions a day: half of a perfect day's pay comes from the four block bonuses, half from first-try answers,
+  // and a miss costs 2.5x a right answer. The saved total is also capped at the budget (see wallet), so the payout can never pass it.
+  var PAY_QS = 45;
+  function deriveRates(budget, days) {
+    var perDay = budget / Math.max(1, days);
+    var right = Math.max(1, Math.round(perDay * 0.5 / PAY_QS));
+    return { right: right, wrong: Math.max(2, Math.round(right * 2.5)), block: Math.round(perDay * 0.5 / 4) };
+  }
+  function payRates(raw, plan) {
+    var off = { on: false, right: PAY_DEFAULT.right, wrong: PAY_DEFAULT.wrong, block: PAY_DEFAULT.block, since: null, budget: 0 };
+    if (!raw || raw.on !== true) return off;
+    var since = parseIso(raw.since) ? raw.since : null, budget = parseInt(raw.budget, 10);
+    budget = budget >= 100 && budget <= 100000 ? budget : 0;
+    if (budget && plan && parseIso(plan.start) && parseIso(plan.end)) {
+      var days = planDays({ start: plan.start, end: plan.end, weekends: plan.weekends }).filter(function (d) { return d >= (since || plan.start); }).length;
+      var r = deriveRates(budget, days);
+      return { on: true, right: r.right, wrong: r.wrong, block: r.block, since: since, budget: budget };
+    }
+    return { on: true, right: cents(raw.right, PAY_DEFAULT.right), wrong: cents(raw.wrong, PAY_DEFAULT.wrong), block: cents(raw.block, PAY_DEFAULT.block), since: since, budget: budget };
   }
   // saved results -> [{ ts, r, w }] (first-try right, first-try wrong). Results saved without first-try detail (older math sets) are skipped, never guessed.
   // ev: { mathAll:[{ts,total,firstTry}], progressDocs:[{ts,answers:[{correct,attempts}]}], activity:[{ts,n,firstTry}] }
@@ -116,7 +133,7 @@
   //   today is never missed yet, rest days and weekends that are off are not plan days. paid = cents the parent already paid out (the plan expects one payout at the end).
   function wallet(S, planLog, paid, today) {
     planLog = planLog || {};
-    var since = S && S.pay && S.pay.since, dates = {}, planSet = {}, days = [], bal = 0, earned = 0, lostTotal = 0;
+    var since = S && S.pay && S.pay.since, cap = (S && S.pay && S.pay.budget) || 0, dates = {}, planSet = {}, days = [], bal = 0, earned = 0, lostTotal = 0;
     if (S) planDays(S).forEach(function (d) { planSet[d] = 1; if (since && d > since && d < today) dates[d] = 1; });
     Object.keys(planLog).forEach(function (d) { dates[d] = 1; });
     Object.keys(dates).sort().forEach(function (date) {
@@ -125,6 +142,7 @@
       Object.keys(day).forEach(function (id) { var p = (day[id] || {}).pay; if (p) { r += p.r || 0; w += p.w || 0; c += p.c || 0; any = true; } });
       var cs = Math.max(0, c), missed = !!(S && since && planSet[date] && date > since && date < today && done < BLOCKS.length), lost = 0;
       bal += cs; earned += cs;
+      if (cap && bal > cap) bal = cap;                       // never more than the budget
       if (missed) { lost = bal - Math.floor(bal / 2); bal -= lost; lostTotal += lost; }
       if (any || missed) days.push({ date: date, r: r, w: w, net: c, cents: cs, missed: missed, lost: lost, saved: bal });
     });
@@ -393,7 +411,7 @@
     iso: iso, parseIso: parseIso, addDays: addDays, isWeekend: isWeekend, settings: settings, planDays: planDays, where: where, blockSpecs: blockSpecs,
     levelOf: levelOf, checkupParts: checkupParts, placement: placement, mathQueue: mathQueue, readingGoals: readingGoals, mathGoal: mathGoal, mathGoals: mathGoals,
     evaluate: evaluate, blockState: blockState, summarize: summarize,
-    PAY_DEFAULT: PAY_DEFAULT, payRates: payRates, payDocs: payDocs, blockPays: blockPays, wallet: wallet, money: money,
+    PAY_DEFAULT: PAY_DEFAULT, deriveRates: deriveRates, payRates: payRates, payDocs: payDocs, blockPays: blockPays, wallet: wallet, money: money,
     MAKEUP_MAX: MAKEUP_MAX, makeupOwed: makeupOwed, makeupSpecs: makeupSpecs, makeupGoals: makeupGoals, locked: locked
   };
   if (typeof window !== 'undefined') window.BreakPlan = api;

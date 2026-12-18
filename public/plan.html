@@ -263,7 +263,7 @@
         const today = t ? (t.net < 0 ? m(0) + ' (guesses cost more than you earned)' : m(t.cents)) : m(0);
         const lostDays = (w.days || []).filter(d => d.missed).slice(-2);
         return '<div class="card" style="border:2px solid #fde68a;background:#fffbeb;"><h2>💰 My money: ' + m(w.balance) + '</h2>' + lostDays.map(d => '<div class="msg amber" style="margin:6px 0;">😬 ' + esc(dateLabel(d.date)) + ' was missed, so half of your money (' + m(d.lost) + ') disappeared.</div>').join('') + '<p>Today so far: <b>' + today + '</b>. It stays saved and is paid out at the end of winter break.</p>'
-          + '<p style="font-size:.8rem;margin-top:6px;">A question you get right on the <b>first try</b> earns ' + m(P.right) + '. A question you get wrong on the first try costs ' + m(P.wrong) + ', so guessing loses money. Finishing a block earns ' + m(P.block) + '. A day can never go below ' + m(0) + '. <b>If you miss a day, half of your saved money disappears</b> (a day counts as missed unless you finish all four of its blocks).</p></div>';
+          + '<p style="font-size:.8rem;margin-top:6px;">A question you get right on the <b>first try</b> earns ' + m(P.right) + '. A question you get wrong on the first try costs ' + m(P.wrong) + ', so guessing loses money. Finishing a block earns ' + m(P.block) + '. ' + (P.budget ? 'You can save up to ' + m(P.budget) + ' in all. ' : '') + 'A day can never go below ' + m(0) + '. <b>If you miss a day, half of your saved money disappears</b> (a day counts as missed unless you finish all four of its blocks).</p></div>';
       }
       function previewParts(b) {
         const g = b.goal;

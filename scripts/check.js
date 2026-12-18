@@ -977,7 +977,16 @@ try {
   const base = { on: true, start: '2026-12-21', end: '2027-01-08' };
   eq('money is off by default', BP.settings(base).pay.on, false);
   eq('rates are read and clamped', [BP.settings(Object.assign({ pay: { on: true, right: 3, wrong: 7, block: 40, since: '2026-12-21' } }, base)).pay, BP.settings(Object.assign({ pay: { on: true, right: -1, wrong: 'x', block: 9999 } }, base)).pay],
-    [{ on: true, right: 3, wrong: 7, block: 40, since: '2026-12-21' }, { on: true, right: 2, wrong: 5, block: 25, since: null }]);
+    [{ on: true, right: 3, wrong: 7, block: 40, since: '2026-12-21', budget: 0 }, { on: true, right: 2, wrong: 5, block: 25, since: null, budget: 0 }]);
+  // one number from the parent: the most he can be paid for the whole break. The rates come from it, and a perfect break must land at or just under it.
+  [[false, '2026-12-30'], [true, '2026-12-30'], [false, '2027-01-08'], [true, '2027-01-08']].forEach(([wk, end]) => {
+    const Sb = BP.settings({ on: true, start: '2026-12-17', end, weekends: wk, pay: { on: true, budget: 3000, since: '2026-12-17' } }), p = Sb.pay, nd = BP.planDays(Sb).length;
+    const perfect = nd * (4 * p.block + 45 * p.right);
+    if (!(perfect <= 3000 * 1.05 && perfect >= 3000 * 0.8)) fail('plan-money', `a perfect break (${nd} days, ${JSON.stringify(p)}) would pay ${perfect}c, far from the $30 budget`);
+    if (!(p.wrong > p.right && p.right >= 1)) fail('plan-money', 'a miss must cost more than a right answer earns: ' + JSON.stringify(p));
+  });
+  eq('budget rates for 10 weekdays', (({ right, wrong, block, budget }) => [right, wrong, block, budget])(BP.settings({ on: true, start: '2026-12-17', end: '2026-12-30', pay: { on: true, budget: 3000, since: '2026-12-17' } }).pay), [3, 8, 38, 3000]);
+  eq('the saved total can never pass the budget', BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', pay: { on: true, budget: 3000, since: '2026-12-21' } }), { '2026-12-21': { 'am-reading': { done: true, pay: { r: 1, w: 0, c: 2500 } }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } }, '2026-12-22': { 'am-reading': { done: true, pay: { r: 1, w: 0, c: 2500 } }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } } }, 0, '2026-12-23').balance, 3000);
   const R = { right: 2, wrong: 5, block: 25 }, T = new Date(2026, 11, 22, 9, 0).getTime(), H = 3600000;
   const docs = BP.payDocs({
     mathAll: [{ ts: T + 600000, total: 8, firstTry: 6 }, { ts: T + 650000, total: 8 } /* old doc without firstTry: skipped */, { ts: T + 2 * H, total: 8, firstTry: 0 }, { ts: T + 5 * H, total: 8, firstTry: 8 }],
@@ -1011,9 +1020,8 @@ try {
   eq('money formatting', [BP.money(5), BP.money(250), BP.money(0), BP.money(-30)], ['$0.05', '$2.50', '$0.00', '-$0.30']);
   // wiring
   const plan = read(path.join(pub, 'plan.html')), portal = read(path.join(pub, 'parent-portal.html')), parent = read(path.join(pub, 'parent.html')), mres = read(path.join(pub, 'math-results.html'));
-  ['f-pay-on', 'f-pay-right', 'f-pay-wrong', 'f-pay-block'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portal)) fail('plan-money', `parent-portal.html is missing #${id}`); });
-  const opts = id => [...new RegExp('id="' + id + '"[^>]*>(.*?)</select>', 's').exec(portal)[1].matchAll(/value="(\d+)"/g)].map(m => m[1]);
-  [['f-pay-right', BP.PAY_DEFAULT.right], ['f-pay-wrong', BP.PAY_DEFAULT.wrong], ['f-pay-block', BP.PAY_DEFAULT.block]].forEach(([id, d]) => { if (opts(id).indexOf(String(d)) < 0) fail('plan-money', `the default ${d} must be an option of #${id}`); });
+  ['f-pay-on', 'f-pay-budget'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portal)) fail('plan-money', `parent-portal.html is missing #${id}`); });
+  if (!/value="3000"/.test(/id="f-pay-budget"[^>]*>(.*?)<\/select>/s.exec(portal)[1])) fail('plan-money', 'the $30 budget must be an option of #f-pay-budget');
   if (!/pay:\s*bpPay/.test(portal) || !/since:/.test(portal)) fail('plan-money', 'parent-portal.html must save breakPlan.pay with its start date (since)');
   if (!/firstTry:\s*\(result\.answers/.test(mres)) fail('plan-money', 'math-results.html must save firstTry on the MathProgress doc');
   if (!/BreakPlan\.payDocs/.test(plan) || !/BreakPlan\.wallet/.test(plan) || !/walletCard/.test(plan)) fail('plan-money', 'plan.html must compute and show the wallet');
