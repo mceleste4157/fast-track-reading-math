@@ -1018,6 +1018,23 @@ try {
   eq('money switched on later: earlier days are not missed', BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', pay: { on: true, since: '2026-12-23' } }), {}, 0, '2026-12-24').lost, 0);
   eq('money off: no ledger and nothing lost', [BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08' }), {}, 0, '2026-12-30').days.length], [0]);
   eq('money formatting', [BP.money(5), BP.money(250), BP.money(0), BP.money(-30)], ['$0.05', '$2.50', '$0.00', '-$0.30']);
+  // plan blocks need FIRST-TRY accuracy (score always equals total, so it cannot tell a careful answer from a guess)
+  { const T0 = 1000000, mg = { type: 'math', items: [{ setId: 'm1', title: 'M1', pass: 0.75, href: 'x' }], title: 't', href: 'x' };
+    const m = (firstTry, extra) => Object.assign({ setId: 'm1', score: 8, total: 8, ts: T0 + 5000, firstTry }, extra || {});
+    const ev = docs => ({ startedAt: T0, mathAll: docs, planStartMs: 1 });
+    eq('math: 5/8 first try is not a pass even though the score is 8/8', BP.evaluate(mg, ev([m(5)])).met, false);
+    eq('math: 6/8 first try passes', BP.evaluate(mg, ev([m(6)])).met, true);
+    eq('math: a result saved before firstTry existed falls back to the score', BP.evaluate(mg, ev([m(undefined)])).met, true);
+    eq('math: three tries under the mark = needs a grown-up, and it is flagged', (r => [r.met, r.stuck])(BP.evaluate(mg, ev([m(3), m(4, { ts: T0 + 6000 }), m(2, { ts: T0 + 7000 })]))), [true, ['m1']]);
+    const any = { type: 'mathAny', need: 16, pct: 0.75, title: 't', href: 'x' };
+    eq('math review counts first-try answers (12/16 passes, 10/16 does not)', [BP.evaluate(any, ev([m(6), m(6, { ts: T0 + 6000 })])).met, BP.evaluate(any, ev([m(5), m(5, { ts: T0 + 6000 })])).met], [true, false]);
+    const sg = { type: 'story', pct: 0.8, picks: [], title: 't', href: 'x' };
+    const st = (firstTry, n) => ({ storyId: 's' + n, score: 5, total: 5, firstTry, ts: T0 + n * 1000 });
+    const evs = list => ({ startedAt: T0, progress: list, priorStoryIds: {}, planStartMs: 1 });
+    eq('story: 3/5 first try fails, 4/5 passes', [BP.evaluate(sg, evs([st(3, 1)])).met, BP.evaluate(sg, evs([st(4, 1)])).met], [false, true]);
+    eq('story: a result without first-try detail falls back to the score', BP.evaluate(sg, evs([st(undefined, 1)])).met, true);
+    eq('story: two misses are not enough, three flag a grown-up and let the block finish', [BP.evaluate(sg, evs([st(1, 1), st(2, 2)])).met, (r => [r.met, r.stuck])(BP.evaluate(sg, evs([st(1, 1), st(2, 2), st(3, 3)])))], [false, [true, ['Story quizzes (first try)']]]);
+  }
   // wiring
   const plan = read(path.join(pub, 'plan.html')), portal = read(path.join(pub, 'parent-portal.html')), parent = read(path.join(pub, 'parent.html')), mres = read(path.join(pub, 'math-results.html'));
   ['f-pay-on', 'f-pay-budget'].forEach(id => { if (!new RegExp('id="' + id + '"').test(portal)) fail('plan-money', `parent-portal.html is missing #${id}`); });

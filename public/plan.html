@@ -118,7 +118,7 @@
           const mathAll = [], progress = [], progressRaw = [], progressDocs = [], activity = [], best = {};
           mp.forEach(d => { const x = d.data(); const r = { setId: x.setId, score: x.quizScore, total: x.quizTotal, firstTry: typeof x.firstTry === 'number' ? x.firstTry : undefined, ts: ms(x.completedAt || x.timestamp) }; mathAll.push(r);
             const ratio = r.total ? r.score / r.total : 0; if (!best[r.setId] || ratio > best[r.setId].r) best[r.setId] = { quizScore: r.score, quizTotal: r.total, r: ratio }; });
-          pr.forEach(d => { const x = d.data(); progressRaw.push(x); if (x.quizTotal > 0) progressDocs.push({ ts: ms(x.completedAt || x.timestamp), answers: x.answers || [] }); progress.push({ storyId: x.storyId, score: x.quizScore, total: x.quizTotal, ts: ms(x.completedAt || x.timestamp) }); });
+          pr.forEach(d => { const x = d.data(); progressRaw.push(x); if (x.quizTotal > 0) progressDocs.push({ ts: ms(x.completedAt || x.timestamp), answers: x.answers || [] }); progress.push({ storyId: x.storyId, score: x.quizScore, total: x.quizTotal, firstTry: (x.answers && x.answers.length) ? x.answers.filter(a => a && a.correct !== false && a.attempts === 1).length : undefined, ts: ms(x.completedAt || x.timestamp) }); });
           progress.sort((a, b) => a.ts - b.ts);
           ac.forEach(d => { const x = d.data(); if (x.type === 'skills') activity.push({ skillId: x.setId, firstTry: x.starsEarned || 0, n: x.quizTotal || 0, ts: ms(x.timestamp) }); });
 
@@ -267,9 +267,9 @@
       }
       function previewParts(b) {
         const g = b.goal;
-        if (g.type === 'math') return g.items.length ? g.items.map(i => ({ label: i.title + (i.review ? ' (review)' : ''), done: false, detail: 'Pass at ' + Math.round(i.pass * 100) + '% or better' })) : [{ label: 'Math review', done: false, detail: 'You finished everything in the queue. Pick any lesson to review.' }];
+        if (g.type === 'math') return g.items.length ? g.items.map(i => ({ label: i.title + (i.review ? ' (review)' : ''), done: false, detail: 'At least ' + Math.round(i.pass * 100) + '% right on the first try' })) : [{ label: 'Math review', done: false, detail: 'You finished everything in the queue. Pick any lesson to review.' }];
         if (g.type === 'skillRound') return [{ label: 'Skill rounds', done: false, detail: 'Answer ' + g.need + ' questions, 70% right on the first try' }];
-        if (g.type === 'story') return [{ label: 'New story + quiz', done: false, detail: 'A story you have not read yet, quiz 80% or better' }];
+        if (g.type === 'story') return [{ label: 'New story + quiz', done: false, detail: 'A story you have not read yet, at least 80% of the quiz right on the first try' }];
         return [{ label: g.title, done: false, detail: 'Take the test' }];
       }
 

@@ -245,7 +245,10 @@
   }
 
   // ── math queue ───────────────────────────────────────────────────────────────
-  function ratio(d) { var t = d.total || d.quizTotal || 0; var s = d.score !== undefined ? d.score : d.quizScore; return t ? (s || 0) / t : 0; }
+  // Accuracy of one saved result = questions right on the FIRST try. (`score` is always = `total` for story and math quizzes, because a question only finishes once it is
+  // right, so it cannot tell a careful answer from a guess. Results saved before `firstTry` existed fall back to `score`.)
+  function right1(d) { return typeof d.firstTry === 'number' ? d.firstTry : (d.score !== undefined ? d.score : d.quizScore) || 0; }
+  function ratio(d) { var t = d.total || d.quizTotal || 0; return t ? right1(d) / t : 0; }
 
   // o: { MC: MathCourse, status: MathCourse.status(best), placement, schoolUnit, planStartMs, mathDocs: [{ setId, score, total, ts }] }
   // -> { items: [...], stuck: [{ setId, title, tries }], remaining }
@@ -300,7 +303,7 @@
     if (!picks.length) picks = fallbackStories(o.meta, o.readIds, o.grade || 4, 9).filter(keep);
     picks = picks.slice(0, 3);
     return { type: 'story', pct: STORY_PCT, picks: picks.map(function (m) { return { id: m.id, title: m.title, emoji: m.coverEmoji || '📖' }; }), skillId: n && n.skillId || '',
-      title: 'Read a new story and score 80% on its quiz', href: picks.length ? 'read.html?story=' + picks[0].id : 'library.html' };
+      title: 'Read a new story and get 80% right on the first try in its quiz', href: picks.length ? 'read.html?story=' + picks[0].id : 'library.html' };
   }
   function readingGoals(o) {
     var n = o.course && o.course.next, am;
@@ -316,9 +319,9 @@
   function mathGoal(queue, takeFrom) {
     var items = queue.items.slice(takeFrom || 0, (takeFrom || 0) + MATH_ITEMS);
     // Nothing left in the queue: a review goal that can still be finished (16 math questions at 75%)
-    if (!items.length) return { type: 'mathAny', need: 16, pct: 0.75, title: 'Math review: answer 16 questions, 75% right', href: 'math-course.html' };
+    if (!items.length) return { type: 'mathAny', need: 16, pct: 0.75, title: 'Math review: answer 16 questions, 75% right on the first try', href: 'math-course.html' };
     return { type: 'math', items: items.map(function (i) { return { setId: i.setId, title: i.title, emoji: i.emoji, kind: i.kind, pass: i.pass, unitN: i.unitN, unitTitle: i.unitTitle, review: i.review, href: i.href }; }),
-      title: 'Pass ' + items.length + ' math ' + (items.length === 1 ? 'set' : 'sets') + ' (75% or better)', href: items[0].href };
+      title: 'Pass ' + items.length + ' math ' + (items.length === 1 ? 'set' : 'sets') + ' (75% right on the first try)', href: items[0].href };
   }
   // Morning math keeps pace with SCHOOL (his current unit, then what comes next); afternoon math fills the GAPS the check-up found
   // (earlier units he was weak in). If one list is empty the other covers it. amItems = the morning block's frozen items, if it already started.
@@ -347,15 +350,15 @@
         var tries = mine.filter(function (d) { return d.ts >= (ev.planStartMs || 0) - GRACE_MS; }).length;
         var needsHelp = !ok && tries >= STUCK_TRIES;
         if (needsHelp) stuck.push(it.setId);
-        return { label: it.title, done: ok || needsHelp, detail: ok ? 'Passed (' + Math.round(best * 100) + '%)' : needsHelp ? 'Needs a grown-up\'s help (' + tries + ' tries)' : best >= 0 ? 'Best so far ' + Math.round(best * 100) + '%, need ' + Math.round(it.pass * 100) + '%. Try again.' : 'Not tried yet', href: it.href, helped: needsHelp };
+        return { label: it.title, done: ok || needsHelp, detail: ok ? 'Passed (' + Math.round(best * 100) + '% right on the first try)' : needsHelp ? 'Needs a grown-up\'s help (' + tries + ' tries)' : best >= 0 ? 'Best so far ' + Math.round(best * 100) + '% right on the first try, need ' + Math.round(it.pass * 100) + '%. Take it again and think before you answer.' : 'Not tried yet', href: it.href, helped: needsHelp };
       });
       return { met: parts.length > 0 && parts.every(function (p) { return p.done; }), parts: parts, stuck: stuck, empty: parts.length === 0 };
     }
     if (goal.type === 'mathAny') {
       var md = (ev.mathAll || []).filter(function (d) { return d.ts >= from; });
-      var mt = md.reduce(function (a, d) { return a + (d.total || 0); }, 0), ms2 = md.reduce(function (a, d) { return a + (d.score || 0); }, 0);
+      var mt = md.reduce(function (a, d) { return a + (d.total || 0); }, 0), ms2 = md.reduce(function (a, d) { return a + right1(d); }, 0);
       var mok = mt >= goal.need && ms2 / mt >= goal.pct;
-      return { met: mok, stuck: [], parts: [{ label: 'Math review', done: mok, detail: mt ? Math.min(mt, goal.need) + ' of ' + goal.need + ' questions · ' + Math.round(100 * ms2 / mt) + '% right' + (mt >= goal.need && !mok ? ' (need 75%: do another set)' : '') : 'Not started', href: goal.href }] };
+      return { met: mok, stuck: [], parts: [{ label: 'Math review', done: mok, detail: mt ? Math.min(mt, goal.need) + ' of ' + goal.need + ' questions · ' + Math.round(100 * ms2 / mt) + '% right on the first try' + (mt >= goal.need && !mok ? ' (need 75%: do another set and think before you answer)' : '') : 'Not started', href: goal.href }] };
     }
     if (goal.type === 'skillRound') {
       var docs = (ev.activity || []).filter(function (d) { return d.skillId === goal.skillId && d.ts >= from; });
@@ -366,10 +369,12 @@
     }
     if (goal.type === 'story') {
       var read = (ev.progress || []).filter(function (p) { return p.ts >= from && p.total > 0 && !(ev.priorStoryIds || {})[p.storyId]; });   // total 0 = the daily login bonus record, not a quiz
-      var good = read.filter(function (p) { return p.total && p.score / p.total >= goal.pct; });
-      var last = read.length ? read[read.length - 1] : null;
-      return { met: good.length > 0, stuck: [], parts: [{ label: 'New story + quiz', done: good.length > 0,
-        detail: good.length ? 'Quiz ' + good[0].score + '/' + good[0].total : last ? 'Quiz ' + last.score + '/' + last.total + ', need 80%. Read another story.' : 'Not started', href: last && !good.length ? 'library.html' : goal.href }] };
+      var firstOk = function (p) { return p.total && right1(p) / p.total >= goal.pct; };
+      var good = read.filter(firstOk), last = read.length ? read[read.length - 1] : null;
+      // three new stories without reaching the mark on the first try = needs a grown-up (so one hard quiz cannot trap him)
+      var helpedS = !good.length && read.length >= STUCK_TRIES;
+      return { met: good.length > 0 || helpedS, stuck: helpedS ? ['Story quizzes (first try)'] : [], parts: [{ label: 'New story + quiz', done: good.length > 0 || helpedS, helped: helpedS,
+        detail: good.length ? 'Quiz ' + right1(good[0]) + '/' + good[0].total + ' right on the first try' : helpedS ? 'Needs a grown-up\'s help (3 stories under 80% on the first try)' : last ? 'Quiz ' + right1(last) + '/' + last.total + ' right on the first try, need 80%. Read another story and think before you answer.' : 'Not started', href: last && !good.length ? 'library.html' : goal.href }] };
     }
     if (goal.type === 'test') {
       var taken = (ev.ptHistory || []).some(function (h) { return h.id === goal.testId && h.d === ev.date; });
