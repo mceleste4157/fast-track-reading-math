@@ -57,6 +57,7 @@
   <script src="skills-extra.js"></script>
   <script src="skills-extra2.js"></script>
   <script src="break-plan.js"></script>
+  <script src="session-bar.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -73,6 +74,8 @@
       const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       const today = BreakPlan.iso(new Date());
       const LEVEL = { strong: 'Already strong', review: 'Quick review', weak: 'New to learn' };
+      const ROUND2 = new URLSearchParams(location.search).get('round') === '2';      // the mid-break re-check (same quizzes, new questions, saved apart in StudentStats.recheck)
+      const HUB = ROUND2 ? 'checkup.html?round=2' : 'checkup.html', ROOT = ROUND2 ? 'recheck' : 'checkup';
       let stats = {};
 
       // ── hub ──
@@ -95,6 +98,28 @@
         page.innerHTML = html;
       }
 
+      // ── re-check hub ──
+      const ARROW = { up: '⬆️', same: '➡️', down: '⬇️' };
+      function hub2() {
+        clock.textContent = '';
+        const cp = BreakPlan.checkupParts(stats), rp = BreakPlan.recheckParts(stats), g = BreakPlan.growth(stats);
+        const EM = { mathA: '🔢', mathB: '📐', vocab: '🔤' };
+        if (!cp.complete) { page.innerHTML = '<div class="card"><h1>Do the first check-up first</h1><p>The re-check compares with your first check-up.</p><div style="margin-top:14px;"><a class="btn" href="checkup.html">Go to the check-up →</a></div></div>'; return; }
+        let html = '<div class="card"><h1>🧭 Mid-break re-check</h1><p>You have been learning for a while. These are the same kinds of quizzes as your first check-up, with <b>new questions</b>. They do not teach and do not show answers, so just do your best. If you do not know one, tap "I don\'t know" instead of guessing. Then you will see how much you have grown.</p></div>'
+          + '<div class="card"><h2>' + rp.doneCount + ' of ' + rp.parts.length + ' parts done</h2><div class="prog"><div style="width:' + Math.round(100 * rp.doneCount / rp.parts.length) + '%"></div></div>'
+          + rp.parts.map(p => '<a class="part ' + (p.done ? 'done' : '') + '" href="' + p.href + '"><span class="em">' + EM[p.id] + '</span><span class="b"><div class="tt">' + esc(p.title) + '</div><div class="ss">' + esc(p.sub) + ' · about ' + p.minutes + ' min</div></span>'
+            + (p.done ? '<span class="chip done">✓ Done</span>' : '<span class="btn" style="padding:8px 16px;font-size:.9rem;">Start</span>') + '</a>').join('') + '</div>';
+        const rows = [];
+        MathCourse.UNITS.forEach(u => { const x = g.math.find(m => m.id === u.id); if (x) rows.push([u.emoji + ' Unit ' + u.n + ': ' + u.title, x]); });
+        SKILLS.forEach(k => { const x = g.vocab.find(m => m.id === k.id); if (x) rows.push([k.emoji + ' ' + k.title, x]); });
+        if (rows.length) {
+          html += '<div class="card"><h2>📈 How you have grown</h2><p>' + (g.pctBefore !== null ? 'First check-up: <b>' + g.pctBefore + '%</b> right. Re-check: <b>' + g.pctAfter + '%</b> right. ' : '') + '<b>' + g.up + '</b> got stronger, <b>' + g.same + '</b> stayed the same' + (g.down ? ', <b>' + g.down + '</b> need another look' : '') + '.</p>'
+            + rows.map(r => '<div class="row"><span>' + esc(r[0]) + '</span><span><span class="lvl ' + r[1].before.level + '">' + LEVEL[r[1].before.level] + '</span> ' + ARROW[r[1].change] + ' <span class="lvl ' + r[1].after.level + '">' + LEVEL[r[1].after.level] + '</span></span></div>').join('') + '</div>';
+        }
+        html += '<div style="text-align:center;margin-top:8px;"><a class="btn ' + (rp.complete ? '' : 'ghost') + '" href="plan.html">' + (rp.complete ? '🎉 Re-check done. Back to my plan →' : '← Back to my plan') + '</a></div>';
+        page.innerHTML = html;
+      }
+
       // ── running one part ──
       function questionsFor(part) {
         const out = [];
@@ -108,7 +133,7 @@
       function run(part) {
         const qs = questionsFor(part), score = {}, order = qs.map(q => q.key);
         let i = 0, secs = 0, last = Date.now();
-        document.getElementById('back').href = 'checkup.html'; document.getElementById('back').textContent = '← Stop';
+        document.getElementById('back').href = HUB; document.getElementById('back').textContent = '← Stop';
         const t = setInterval(() => { const n = Date.now(); if (document.visibilityState === 'visible') secs += Math.min(2, (n - last) / 1000); last = n; clock.textContent = Math.floor(secs / 60) + ':' + ('0' + Math.floor(secs % 60)).slice(-2); }, 1000);
         function show() {
           const q = qs[i];
@@ -125,19 +150,20 @@
         }
         function finish() {
           page.innerHTML = '<div class="card" style="text-align:center;"><h1>Saving…</h1></div>';
-          const rec = { checkup: { parts: { [part.id]: { d: today, secs: Math.round(secs) } } } };
-          rec.checkup[part.units ? 'math' : 'vocab'] = score;
+          const rec = { [ROOT]: { parts: { [part.id]: { d: today, secs: Math.round(secs) } } } };
+          if (ROUND2) rec.recheck.parts[part.id].at = Date.now();      // plan.html's re-check block counts a part only if it was done after the block started
+          rec[ROOT][part.units ? 'math' : 'vocab'] = score;
           rec.readerId = profile.readerId; rec.lastUpdated = firebase.firestore.FieldValue.serverTimestamp();
           db.collection('StudentStats').doc(profile.readerId).set(rec, { merge: true }).then(() => {
-            stats.checkup = stats.checkup || {}; stats.checkup.parts = Object.assign({}, stats.checkup.parts, { [part.id]: { d: today } });
-            stats.checkup[part.units ? 'math' : 'vocab'] = Object.assign({}, stats.checkup[part.units ? 'math' : 'vocab'], score);
-            const cp = BreakPlan.checkupParts(stats);
+            stats[ROOT] = stats[ROOT] || {}; stats[ROOT].parts = Object.assign({}, stats[ROOT].parts, { [part.id]: { d: today, at: Date.now() } });
+            stats[ROOT][part.units ? 'math' : 'vocab'] = Object.assign({}, stats[ROOT][part.units ? 'math' : 'vocab'], score);
+            const cp = ROUND2 ? BreakPlan.recheckParts(stats) : BreakPlan.checkupParts(stats);
             page.innerHTML = '<div class="card" style="text-align:center;"><div style="font-size:3rem;">🎉</div><h1>' + esc(part.title) + ' done!</h1><p>You took ' + Math.max(1, Math.round(secs / 60)) + ' minutes. Nice focus.</p>'
-              + '<div style="margin-top:16px;"><a class="btn" href="checkup.html">' + (cp.complete ? 'See my starting point →' : 'Next part →') + '</a></div></div>';
+              + '<div style="margin-top:16px;"><a class="btn" href="' + HUB + '">' + (cp.complete ? (ROUND2 ? 'See how I grew →' : 'See my starting point →') : 'Next part →') + '</a></div></div>';
             document.getElementById('back').textContent = '← Plan'; document.getElementById('back').href = 'plan.html';
-          }).catch(e => { page.innerHTML = '<div class="card"><h2>⚠️ Could not save</h2><p>Check the internet and ask a grown-up. Your answers were not saved.</p><div style="margin-top:12px;"><a class="btn" href="checkup.html">Back</a></div></div>'; console.error(e); });
+          }).catch(e => { page.innerHTML = '<div class="card"><h2>⚠️ Could not save</h2><p>Check the internet and ask a grown-up. Your answers were not saved.</p><div style="margin-top:12px;"><a class="btn" href="' + HUB + '">Back</a></div></div>'; console.error(e); });
         }
-        if (!qs.length) { page.innerHTML = '<div class="card"><h2>No questions found</h2><a class="btn" href="checkup.html">Back</a></div>'; return; }
+        if (!qs.length) { page.innerHTML = '<div class="card"><h2>No questions found</h2><a class="btn" href="' + HUB + '">Back</a></div>'; return; }
         show();
       }
 
@@ -145,11 +171,12 @@
         const id = new URLSearchParams(location.search).get('part');
         const part = BreakPlan.CHECKUP_PARTS.find(p => p.id === id && !p.testId);
         if (part) {
-          const done = BreakPlan.checkupParts(stats).parts.find(p => p.id === id).done;
+          const done = (ROUND2 ? BreakPlan.recheckParts(stats) : BreakPlan.checkupParts(stats)).parts.find(p => p.id === id).done;
           if (done && !new URLSearchParams(location.search).get('again')) {
-            page.innerHTML = '<div class="card"><h2>You already did this part</h2><p>Do you want to take it again? Your new answers will replace the old ones.</p><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="checkup.html?part=' + id + '&again=1">Take it again</a><a class="btn ghost" href="checkup.html">Back</a></div></div>';
+            const q = (ROUND2 ? 'round=2&' : '') + 'part=' + id + '&again=1';
+            page.innerHTML = '<div class="card"><h2>You already did this part</h2><p>Do you want to take it again? Your new answers will replace the old ones.</p><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="checkup.html?' + q + '">Take it again</a><a class="btn ghost" href="' + HUB + '">Back</a></div></div>';
           } else run(part);
-        } else hub();
+        } else if (ROUND2) hub2(); else hub();
       });
     }
   </script>

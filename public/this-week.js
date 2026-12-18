@@ -84,6 +84,11 @@
         var ow = BP.makeupOwed(S, stats.planLog || {}, today), owedN = ow.reading + ow.math;
         if (owedN > 0) notes.push({ tone: 'act', text: 'Break mode: ' + (o.name || profile.name || 'your child') + ' still owes ' + owedN + ' block' + (owedN === 1 ? '' : 's') + ' from missed sessions (' + ow.reading + ' reading, ' + ow.math + ' math). They come back as make-up blocks on the next plan days, and the app stays locked until each day is done.' });
       }
+      // rewards he earned but you have not handed over yet; and how the mid-break re-check went
+      var rw = BP.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, today).list.filter(function (r) { return r.earned && !r.given; });
+      if (rw.length) notes.push({ tone: 'act', text: (o.name || profile.name || 'Your child') + ' earned ' + (rw.length === 1 ? 'a reward' : rw.length + ' rewards') + ': ' + rw.slice(0, 3).map(function (r) { return r.title; }).join(', ') + '. Tap "Given" in the Parent page once you have handed ' + (rw.length === 1 ? 'it' : 'them') + ' over.' });
+      var gr = BP.growth(stats);
+      if (gr.up + gr.same + gr.down > 0 && BP.recheckParts(stats).complete) notes.push({ tone: 'good', text: 'Mid-break re-check: ' + (gr.pctBefore !== null ? gr.pctBefore + '% right at the start, ' + gr.pctAfter + '% now; ' : '') + gr.up + ' unit' + (gr.up === 1 ? '' : 's') + ' got stronger.' });
     }
 
     // practice notes, most useful first

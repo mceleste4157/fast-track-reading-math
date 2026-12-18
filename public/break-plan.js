@@ -42,6 +42,24 @@
   function addDays(s, n) { var d = parseIso(s); d.setDate(d.getDate() + n); return iso(d); }
   function isWeekend(s) { var g = parseIso(s).getDay(); return g === 0 || g === 6; }
 
+  // ── breaks, rewards and the mid-break re-check (settings) ─────────────────────
+  var REST_OPTIONS = [0, 3, 5, 10];            // minutes of break offered between the reading and math block of a session (0 = never offered)
+  function restMin(v) { if (v === undefined || v === null || v === '') return 5; var n = parseInt(v, 10); return REST_OPTIONS.indexOf(n) >= 0 ? n : 5; }
+  var REST_FRESH_MS = 30 * 60000;              // a break is only offered right after the first block of the session was finished
+  var RECHECK_MIN_DAYS = 6;                    // shorter breaks get no re-check
+  var REWARD_MAX = 4;
+  function rewardKey(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'reward'; }
+  // rewards the parent promises (no money): [{ t: 'Pizza night', d: 5 }] = after 5 FULL days (all 4 blocks finished). Progress never goes backwards.
+  function rewardList(raw) {
+    var out = [], seen = {};
+    (Array.isArray(raw) ? raw : []).forEach(function (r) {
+      if (!r || out.length >= REWARD_MAX) return;
+      var t = String(r.t || '').replace(/\s+/g, ' ').trim().slice(0, 40), d = parseInt(r.d, 10), k = rewardKey(t);
+      if (t && d >= 1 && d <= 60 && !seen[k]) { seen[k] = 1; out.push({ t: t, d: d, key: k }); }
+    });
+    return out.sort(function (a, b) { return a.d - b.d; });
+  }
+
   // raw = StudentProfiles.breakPlan -> normalised settings, or null when the plan is not set up
   function settings(raw) {
     raw = raw || {};
@@ -49,8 +67,12 @@
     if (!raw.on || !a || !b || a > b) return null;
     var min = parseInt(raw.blockMin, 10);
     var lockSince = parseIso(raw.lockSince) ? raw.lockSince : null, unlockedOn = parseIso(raw.unlockedOn) ? raw.unlockedOn : null;
-    return { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
-      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true }) };
+    var out = { start: raw.start, end: raw.end, weekends: raw.weekends === true, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
+      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true }),
+      rest: restMin(raw.rest), recheck: raw.recheck !== false, rewards: rewardList(raw.rewards), recheckDate: null };
+    var days = planDays(out);
+    if (out.recheck && days.length >= RECHECK_MIN_DAYS) out.recheckDate = days[Math.floor(days.length / 2)];   // the middle of the break
+    return out;
   }
   function planDays(s) {
     var out = [], d = s.start;
@@ -233,15 +255,69 @@
     return { parts: list, complete: list.every(function (p) { return p.done; }), doneCount: list.filter(function (p) { return p.done; }).length };
   }
   // -> { math: { u1: { c, t, pct, level } }, vocab: { skillId: {...} } }
+  // The mid-break re-check (StudentStats.recheck) is POOLED with the first check-up: 8 answers a unit instead of 4 is a steadier picture, and a unit he has fixed stops being queued.
   function placement(stats) {
-    var cu = (stats && stats.checkup) || {}, out = { math: {}, vocab: {} };
+    var cu = (stats && stats.checkup) || {}, rc = (stats && stats.recheck) || {}, out = { math: {}, vocab: {} };
     ['math', 'vocab'].forEach(function (k) {
-      Object.keys(cu[k] || {}).forEach(function (id) {
-        var v = cu[k][id], c = v.c || 0, t = v.t || 0;
+      var ids = Object.keys(cu[k] || {}); Object.keys(rc[k] || {}).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+      ids.forEach(function (id) {
+        var v = (cu[k] || {})[id] || {}, w = (rc[k] || {})[id] || {}, c = (v.c || 0) + (w.c || 0), t = (v.t || 0) + (w.t || 0);
         out[k][id] = { c: c, t: t, pct: t ? Math.round(100 * c / t) : null, level: levelOf(c, t) };
       });
     });
     return out;
+  }
+
+  // ── mid-break re-check ──────────────────────────────────────────────────────
+  // Halfway through the plan the afternoon math block becomes the re-check: the same math and word-skill parts as the check-up (new questions), on checkup.html?round=2.
+  // Saved in StudentStats.recheck = { parts: { mathA: { d, at, secs } }, math: { u1: { c, t } }, vocab: { skillId: { c, t } } }; `at` (ms) is how the block sees it was done since it started.
+  function recheckParts(stats) {
+    var done = ((stats && stats.recheck) || {}).parts || {};
+    var list = CHECKUP_PARTS.filter(function (p) { return !p.testId; }).map(function (p) {
+      var r = done[p.id];
+      return { id: p.id, title: p.title, sub: p.sub, minutes: p.minutes, done: !!r, at: r ? (r.at || 0) : 0, date: r ? (r.d || '') : '', href: 'checkup.html?round=2&part=' + p.id };
+    });
+    return { parts: list, complete: list.every(function (p) { return p.done; }), doneCount: list.filter(function (p) { return p.done; }).length };
+  }
+  // is the afternoon math block today the re-check? (the check-up must be done; once it is missed it stays due on every later plan day until it is taken)
+  function recheckDue(s, today, stats) {
+    if (!s || !s.recheckDate || today < s.recheckDate) return false;
+    return checkupParts(stats).complete && !recheckParts(stats).complete;
+  }
+  function recheckGoal(stats) {
+    var rp = recheckParts(stats);
+    return { type: 'recheck', parts: rp.parts.map(function (p) { return { id: p.id, label: p.title, minutes: p.minutes }; }),
+      title: 'Mid-break re-check: see how much you have grown', href: 'checkup.html?round=2' };
+  }
+  var RANK = { weak: 0, review: 1, strong: 2 };
+  // before (check-up) vs after (re-check) for every unit / skill that has both -> { math: [{ id, before, after, change }], vocab: [...], up, same, down, pctBefore, pctAfter }
+  function growth(stats) {
+    var cu = (stats && stats.checkup) || {}, rc = (stats && stats.recheck) || {}, out = { math: [], vocab: [], up: 0, same: 0, down: 0, pctBefore: null, pctAfter: null };
+    var cb = 0, tb = 0, ca = 0, ta = 0;
+    ['math', 'vocab'].forEach(function (k) {
+      Object.keys(rc[k] || {}).forEach(function (id) {
+        var a = (cu[k] || {})[id], b = rc[k][id];
+        if (!a || !a.t || !b || !b.t) return;
+        var la = levelOf(a.c, a.t), lb = levelOf(b.c, b.t), ch = RANK[lb] > RANK[la] ? 'up' : RANK[lb] < RANK[la] ? 'down' : 'same';
+        out[k].push({ id: id, before: { c: a.c, t: a.t, level: la }, after: { c: b.c, t: b.t, level: lb }, change: ch });
+        out[ch]++; cb += a.c; tb += a.t; ca += b.c; ta += b.t;
+      });
+    });
+    if (tb && ta) { out.pctBefore = Math.round(100 * cb / tb); out.pctAfter = Math.round(100 * ca / ta); }
+    return out;
+  }
+
+  // ── rewards (no money): earned after N full days ─────────────────────────────
+  // planLog = StudentStats.planLog (today's records included if you want today to count), given = StudentStats.rewardsGiven (array of reward keys the parent handed out)
+  function rewardStatus(s, planLog, given, today) {
+    if (!s || !s.rewards || !s.rewards.length) return { full: 0, list: [] };
+    var full = summarize(s, planLog || {}, today).daysFull, g = Array.isArray(given) ? given : [];
+    return { full: full, list: s.rewards.map(function (r) { return { key: r.key, title: r.t, need: r.d, have: Math.min(full, r.d), earned: full >= r.d, given: g.indexOf(r.key) >= 0 }; }) };
+  }
+  // should the plan offer a break before this block? (the math block of a session, soon after its reading block was finished, and not already taken/skipped)
+  function breakOffered(s, blockId, readingDoneAt, now, taken) {
+    if (!s || !s.rest || (blockId !== 'am-math' && blockId !== 'pm-math') || !readingDoneAt || taken) return false;
+    return now - readingDoneAt >= 0 && now - readingDoneAt <= REST_FRESH_MS + s.rest * 60000;
   }
 
   // ── math queue ───────────────────────────────────────────────────────────────
@@ -376,6 +452,11 @@
       return { met: good.length > 0 || helpedS, stuck: helpedS ? ['Story quizzes (first try)'] : [], parts: [{ label: 'New story + quiz', done: good.length > 0 || helpedS, helped: helpedS,
         detail: good.length ? 'Quiz ' + right1(good[0]) + '/' + good[0].total + ' right on the first try' : helpedS ? 'Needs a grown-up\'s help (3 stories under 80% on the first try)' : last ? 'Quiz ' + right1(last) + '/' + last.total + ' right on the first try, need 80%. Read another story and think before you answer.' : 'Not started', href: last && !good.length ? 'library.html' : goal.href }] };
     }
+    if (goal.type === 'recheck') {
+      var rcp = ((ev.recheck || {}).parts) || {};
+      var rparts = (goal.parts || []).map(function (p) { var r = rcp[p.id], ok3 = !!(r && (r.at || 0) >= from); return { label: p.label, done: ok3, detail: ok3 ? 'Done' : 'Not done yet · about ' + (p.minutes || 10) + ' min', href: 'checkup.html?round=2&part=' + p.id }; });
+      return { met: rparts.length > 0 && rparts.every(function (p) { return p.done; }), parts: rparts, stuck: [] };
+    }
     if (goal.type === 'test') {
       var taken = (ev.ptHistory || []).some(function (h) { return h.id === goal.testId && h.d === ev.date; });
       return { met: taken, stuck: [], parts: [{ label: goal.title, done: taken, detail: taken ? 'Taken' : 'Not taken yet', href: goal.href }] };
@@ -417,7 +498,9 @@
     levelOf: levelOf, checkupParts: checkupParts, placement: placement, mathQueue: mathQueue, readingGoals: readingGoals, mathGoal: mathGoal, mathGoals: mathGoals,
     evaluate: evaluate, blockState: blockState, summarize: summarize,
     PAY_DEFAULT: PAY_DEFAULT, deriveRates: deriveRates, payRates: payRates, payDocs: payDocs, blockPays: blockPays, wallet: wallet, money: money,
-    MAKEUP_MAX: MAKEUP_MAX, makeupOwed: makeupOwed, makeupSpecs: makeupSpecs, makeupGoals: makeupGoals, locked: locked
+    MAKEUP_MAX: MAKEUP_MAX, makeupOwed: makeupOwed, makeupSpecs: makeupSpecs, makeupGoals: makeupGoals, locked: locked,
+    REST_OPTIONS: REST_OPTIONS, REST_FRESH_MS: REST_FRESH_MS, RECHECK_MIN_DAYS: RECHECK_MIN_DAYS, REWARD_MAX: REWARD_MAX, rewardKey: rewardKey, rewardList: rewardList,
+    recheckParts: recheckParts, recheckDue: recheckDue, recheckGoal: recheckGoal, growth: growth, rewardStatus: rewardStatus, breakOffered: breakOffered
   };
   if (typeof window !== 'undefined') window.BreakPlan = api;
   if (typeof module !== 'undefined') module.exports = api;

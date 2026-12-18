@@ -1046,6 +1046,65 @@ try {
   if (/\bpay\b/.test(read(path.join(pub, 'setting-presets.js')).replace(/\/\/.*$/gm, ''))) fail('plan-money', 'quick setups must never switch the money on');
 } catch (e) { fail('plan-money', 'could not run the money checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 
+// 2t. Breaks, rewards and the mid-break re-check (break-plan.js restMin / rewardList / rewardStatus / breakOffered / recheck* / growth, plus the pages that use them).
+try {
+  const BP = require(path.join(pub, 'break-plan.js'));
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('plan-extras', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const base = { on: true, start: '2026-12-17', end: '2026-12-30' };            // 10 weekdays
+  const S = BP.settings(base);
+  // breaks
+  eq('a 5 minute break is offered by default', S.rest, 5);
+  eq('break options are validated', [BP.settings(Object.assign({ rest: 0 }, base)).rest, BP.settings(Object.assign({ rest: '10' }, base)).rest, BP.settings(Object.assign({ rest: 7 }, base)).rest], [0, 10, 5]);
+  const N = 1e6;
+  eq('break is offered right after the reading block', BP.breakOffered(S, 'am-math', N - 60000, N, false), true);
+  eq('...only before the math block', [BP.breakOffered(S, 'am-reading', N - 60000, N, false), BP.breakOffered(S, 'pm-math', N - 60000, N, false)], [false, true]);
+  eq('...not when it was already taken or skipped', BP.breakOffered(S, 'am-math', N - 60000, N, true), false);
+  eq('...not hours later', BP.breakOffered(S, 'pm-math', N - 4 * 3600000, N, false), false);
+  eq('...not when switched off or the reading block is unfinished', [BP.breakOffered(BP.settings(Object.assign({ rest: 0 }, base)), 'am-math', N - 1000, N, false), BP.breakOffered(S, 'am-math', 0, N, false)], [false, false]);
+  // rewards
+  eq('rewards are cleaned, capped at 4 and sorted by days', BP.settings(Object.assign({ rewards: [{ t: ' Pizza  night ', d: 5 }, { t: '', d: 2 }, { t: 'Movie', d: 3 }, { t: 'Movie', d: 9 }, { t: 'Zoo', d: 0 }, { t: 'Skate', d: 7 }, { t: 'Cake', d: 8 }, { t: 'Extra', d: 9 }] }, base)).rewards.map(r => [r.t, r.d]), [['Movie', 3], ['Pizza night', 5], ['Skate', 7], ['Cake', 8]]);
+  const R = BP.settings(Object.assign({ rewards: [{ t: 'Pizza night', d: 2 }, { t: 'Movie', d: 4 }] }, base));
+  const full = d => { const o = {}; BP.BLOCKS.forEach(b => { o[b.id] = { done: true, secs: 1400 }; }); return o; };
+  const log = { '2026-12-17': full(), '2026-12-18': Object.assign(full(), { 'pm-math': { secs: 100 } }), '2026-12-21': full() };
+  let rs = BP.rewardStatus(R, log, [], '2026-12-21');
+  eq('full days are counted (a day with 3 of 4 blocks is not full)', [rs.full, rs.list.map(r => [r.key, r.have, r.earned, r.given])], [2, [['pizza-night', 2, true, false], ['movie', 2, false, false]]]);
+  eq('given rewards are marked', BP.rewardStatus(R, log, ['pizza-night'], '2026-12-21').list[0].given, true);
+  const worse = Object.assign({}, log, { '2026-12-22': {} });
+  eq('a missed day never takes progress back', BP.rewardStatus(R, worse, [], '2026-12-23').full, 2);
+  eq('no rewards set means nothing to show', BP.rewardStatus(S, log, [], '2026-12-21'), { full: 0, list: [] });
+  // re-check
+  eq('the re-check is planned for the middle day', S.recheckDate, '2026-12-24');
+  eq('a short break gets no re-check, and it can be switched off', [BP.settings({ on: true, start: '2026-12-17', end: '2026-12-22' }).recheckDate, BP.settings(Object.assign({ recheck: false }, base)).recheckDate], [null, null]);
+  const doneCheckup = { checkup: { parts: { mathA: { d: 'x' }, mathB: { d: 'x' }, vocab: { d: 'x' } }, math: { u1: { c: 1, t: 4 }, u2: { c: 4, t: 4 }, u3: { c: 3, t: 4 } }, vocab: { 'context-clues': { c: 2, t: 4 } } }, ptHistory: [{ id: 'pt-2', d: '2026-12-17' }] };
+  eq('not due before the middle day', BP.recheckDue(S, '2026-12-23', doneCheckup), false);
+  eq('due on the middle day and stays due until taken', [BP.recheckDue(S, '2026-12-24', doneCheckup), BP.recheckDue(S, '2026-12-29', doneCheckup)], [true, true]);
+  eq('not due without the first check-up', BP.recheckDue(S, '2026-12-24', { checkup: { parts: {} } }), false);
+  const part = (id, at) => ({ [id]: { d: '2026-12-24', at, secs: 600 } });
+  const rc1 = Object.assign({}, doneCheckup, { recheck: { parts: Object.assign({}, part('mathA', 5), part('mathB', 6), part('vocab', 7)), math: { u1: { c: 3, t: 4 }, u2: { c: 4, t: 4 }, u3: { c: 1, t: 4 } }, vocab: { 'context-clues': { c: 4, t: 4 } } } });
+  eq('once all three parts are done it is not due any more', BP.recheckDue(S, '2026-12-24', rc1), false);
+  const goal = BP.recheckGoal(doneCheckup);
+  eq('the goal lists the three parts and is not a readTest', goal.parts.map(p => p.id), ['mathA', 'mathB', 'vocab']);
+  const ev = (ms, rc) => BP.evaluate(goal, { startedAt: ms, recheck: rc });
+  eq('parts done before the block started do not count', ev(1e9, rc1.recheck).met, false);
+  eq('parts done after the block started do count', [ev(1, rc1.recheck).met, ev(1, { parts: part('mathA', 5) }).parts.map(p => p.done)], [true, [true, false, false]]);
+  const g = BP.growth(rc1);
+  eq('growth compares each unit with its first check-up', g.math.map(m => [m.id, m.before.level, m.after.level, m.change]), [['u1', 'weak', 'review', 'up'], ['u2', 'strong', 'strong', 'same'], ['u3', 'review', 'weak', 'down']]);
+  eq('growth totals (3 math units + 1 word skill: u1 weak to review, u3 review to weak, the skill weak to strong)', [g.up, g.same, g.down, g.pctBefore, g.pctAfter], [2, 1, 1, Math.round(100 * 10 / 16), Math.round(100 * 12 / 16)]);
+  eq('growth is empty without a re-check', BP.growth(doneCheckup).up, 0);
+  eq('placement pools the first check-up and the re-check (8 answers a unit)', [BP.placement(rc1).math.u1, BP.placement(rc1).math.u3.level, BP.placement(doneCheckup).math.u1.level], [{ c: 4, t: 8, pct: 50, level: 'weak' }, 'weak', 'weak']);
+  // pages
+  const plan = read(path.join(pub, 'plan.html')), cu = read(path.join(pub, 'checkup.html')), sb = read(path.join(pub, 'session-bar.js')), portal = read(path.join(pub, 'parent-portal.html')), par = read(path.join(pub, 'parent.html')), tw = read(path.join(pub, 'this-week.js'));
+  if (!/recheckDue\(S, todayIso, stats\)/.test(plan) || !/recheckGoal\(stats\)/.test(plan) || !/recheck: stats\.recheck/.test(plan)) fail('plan-extras', 'plan.html must turn the afternoon math block into the re-check and pass the evidence to evaluate');
+  if (!/restFor\(b\)/.test(plan) || !/skipRest/.test(plan) || !/Skip the break/.test(plan)) fail('plan-extras', 'plan.html must offer a skippable break before the math block');
+  if (!/rewardCard\(/.test(plan) || !/growthCard\(\)/.test(plan)) fail('plan-extras', 'plan.html must show rewards and the re-check growth');
+  if (!/get\('round'\) === '2'/.test(cu) || !/ROOT = ROUND2 \? 'recheck'/.test(cu) || !/at = Date\.now\(\)/.test(cu) || !/session-bar\.js/.test(cu)) fail('plan-extras', 'checkup.html must run the re-check (round=2), save it under StudentStats.recheck with a timestamp and load the timer');
+  if (!/round=2/.test(sb)) fail('plan-extras', 'session-bar.js must run on checkup.html?round=2 so the re-check block counts his time');
+  ['f-bp-rest', 'f-bp-recheck', 'f-rw-1-t', 'f-rw-4-d'].forEach(id => { if (!new RegExp(`id="${id}"`).test(portal)) fail('plan-extras', `parent-portal.html is missing #${id}`); });
+  if ((portal.match(/rewards: \[1, 2, 3, 4\]/g) || []).length !== 1 || !/rest: parseInt\(document\.getElementById\('f-bp-rest'\)/.test(portal) || !/recheck: document\.getElementById\('f-bp-recheck'\)/.test(portal)) fail('plan-extras', 'parent-portal.html must save rest, recheck and rewards');
+  if (!/rewardsGiven/.test(par) || !/rewardStatus/.test(par) || !/growth\(sd\)/.test(par)) fail('plan-extras', 'parent.html must show rewards (with a Given button) and the re-check growth');
+  if (!/rewardStatus/.test(tw)) fail('plan-extras', 'this-week.js must tell the parent about earned rewards');
+} catch (e) { fail('plan-extras', 'could not run the breaks / rewards / re-check checks: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+
 // 2q. AI grading of typed answers (functions/grader.js + functions/index.js + daily-test.html): opt-in, only for answers the built-in grader cannot place,
 //     and a bad or missing AI reply can never mark an answer right.
 try {

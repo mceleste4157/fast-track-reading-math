@@ -6,7 +6,8 @@
   var profile = null;
   try { profile = JSON.parse(localStorage.getItem('readerProfile')); } catch (e) {}
   if (!profile || !profile.readerId) return;
-  if (/(^|\/)(plan|checkup|login)\.html$/.test(location.pathname)) return;     // the plan screen shows its own timer
+  if (/(^|\/)(plan|login)\.html$/.test(location.pathname)) return;     // the plan screen shows its own timer
+  if (/(^|\/)checkup\.html$/.test(location.pathname) && !/[?&]round=2(&|$)/.test(location.search)) return;   // the first check-up is not a plan block; the mid-break re-check (round=2) is
   var KEY = 'planActive_' + profile.readerId, IDLE_MS = 180000;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }

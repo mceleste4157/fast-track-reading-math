@@ -152,7 +152,8 @@
         const rg = BreakPlan.readingGoals({ course, RC: ReadingCourse, meta: STORIES_META, readIds, grade, skipStories: frozenStories });
         // morning math = what school is teaching now; afternoon math = gaps the check-up found (a block that already started keeps its goal)
         const mg = BreakPlan.mathGoals(queue, recs['am-math'].goal ? recs['am-math'].goal.items : null);
-        const amMath = recs['am-math'].goal || mg.am, pmMath = recs['pm-math'].goal || mg.pm;
+        const rcDue = BreakPlan.recheckDue(S, todayIso, stats);   // halfway through the break the afternoon math block is the re-check (same quizzes as the check-up, new questions)
+        const amMath = recs['am-math'].goal || mg.am, pmMath = recs['pm-math'].goal || (rcDue ? BreakPlan.recheckGoal(stats) : mg.pm);
         const goals = { 'am-reading': rg['am-reading'], 'am-math': amMath, 'pm-reading': rg['pm-reading'], 'pm-math': pmMath };
         { // make-up goals: stories and lessons that today's own blocks do not use
           const usedStories = [], usedSetIds = [], frozen = {};
@@ -169,7 +170,7 @@
           let result = null;
           if (rec.startedAt || rec.done) {
             const from = (rec.startedAt || 0) - 30000, prior = {}; progress.forEach(p => { if (p.ts < from) prior[p.storyId] = 1; });
-            result = BreakPlan.evaluate(goal, { startedAt: rec.startedAt || 0, date: todayIso, planStartMs: startMs, mathAll, progress, activity, ptHistory: stats.ptHistory || [], priorStoryIds: prior });
+            result = BreakPlan.evaluate(goal, { startedAt: rec.startedAt || 0, date: todayIso, planStartMs: startMs, mathAll, progress, activity, ptHistory: stats.ptHistory || [], recheck: stats.recheck, priorStoryIds: prior });
           }
           return { sp, rec, goal, result };
         });
@@ -216,7 +217,9 @@
         // break mode: the rest of the app opens when every block (make-up included) is done, or the parent opened today in the portal. Only this page writes the flag (plan-lock.js reads it).
         const allDone = blocks.every(b => b.state.state === 'done'), openToday = allDone || S.unlockedOn === todayIso;
         try { if (openToday) localStorage.setItem('planUnlocked_' + rid, todayIso); else localStorage.removeItem('planUnlocked_' + rid); } catch (e) {}
-        ctx.day = { S, W, blocks, recs, goals, queue, course, act, owed, muSpecs, allDone, openToday, wal };
+        const rlog = Object.assign({}, pastLog); rlog[todayIso] = recs;
+        const rewards = BreakPlan.rewardStatus(S, rlog, stats.rewardsGiven, todayIso);
+        ctx.day = { S, W, blocks, recs, goals, queue, course, act, owed, muSpecs, allDone, openToday, wal, rewards };
         if (changed || blocks.some(b => b.rec.startedAt)) persist(recs);
       }
 
@@ -224,13 +227,53 @@
       window.startBlock = function (id, extraHref) {
         const b = ctx.day.blocks.find(x => x.sp.id === id), rec = b.rec;
         if (!rec.startedAt) { rec.startedAt = Date.now(); rec.secs = 0; rec.goal = b.goal; }
-        lsSet(ACTKEY, { date: todayIso, blockId: id, label: b.sp.label, emoji: b.sp.emoji, minutes: b.sp.minutes, minSecs: b.sp.minSecs, secs: rec.secs || 0, goal: b.goal.title });
+        const rc = b.goal.type === 'recheck';
+        lsSet(ACTKEY, { date: todayIso, blockId: id, label: rc ? 'Mid-break re-check' : b.sp.label, emoji: rc ? '🧭' : b.sp.emoji, minutes: b.sp.minutes, minSecs: b.sp.minSecs, secs: rec.secs || 0, goal: b.goal.title });
         persist(ctx.day.recs).then(() => {
           const open = b.result && b.result.parts.find(p => !p.done);
           location.href = extraHref || (open && open.href) || b.goal.href;
         });
       };
       window.checkGoal = () => load();
+
+      // ── breaks (optional): between the reading block and the math block of a session. The block timer has not started yet, so a break never costs working time. ──
+      const BRKKEY = 'planBreak_' + rid;
+      let restTimer = null;
+      const brkGet = () => { const b = lsGet(BRKKEY); return b && b.date === todayIso && b.ids ? b : { date: todayIso, ids: {} }; };
+      function restState(id) {
+        const e = brkGet().ids[id];
+        if (!e) return 'none';
+        if (e.skip) return 'taken';
+        return e.start ? (Date.now() >= e.start + ctx.S.rest * 60000 ? 'taken' : 'running') : 'none';
+      }
+      window.startRest = id => { const b = brkGet(); b.ids[id] = { start: Date.now() }; lsSet(BRKKEY, b); render(); };
+      window.skipRest = id => { const b = brkGet(); b.ids[id] = { skip: 1 }; lsSet(BRKKEY, b); render(); };
+      // the break card (or '') for a math block that is ready to start
+      function restFor(b) {
+        const id = b.sp.id, rd = id === 'am-math' ? 'am-reading' : id === 'pm-math' ? 'pm-reading' : null, S = ctx.S;
+        if (!rd) return '';
+        const stt = restState(id), rec = ctx.day.recs[rd];
+        if (!BreakPlan.breakOffered(S, id, rec && rec.doneAt, Date.now(), stt === 'taken')) return '';
+        if (stt === 'running') {
+          const e = brkGet().ids[id];
+          return '<div class="msg blue" style="text-align:center;"><div style="font-size:1.6rem;">🧘</div><b>Break time.</b> Stand up, stretch, get a drink of water, look out a window. Your timer is paused.<div id="brk-t" data-end="' + (e.start + S.rest * 60000) + '" style="font-size:2rem;font-weight:800;margin:6px 0;">' + S.rest + ':00</div></div><button class="btn ghost" onclick="skipRest(\'' + id + '\')">I am ready, skip the rest of the break</button>';
+        }
+        return '<div class="msg blue"><b>☕ Want a ' + S.rest + '-minute break before math?</b> Your timer has not started yet, so a break costs you no working time. Stand up, stretch, get some water.</div>'
+          + '<div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn" onclick="startRest(\'' + id + '\')">☕ Start my break</button><button class="btn ghost" onclick="skipRest(\'' + id + '\')">Skip the break</button></div>';
+      }
+      function rewardCard(rs) {
+        if (!rs || !rs.list.length) return '';
+        return '<div class="card" style="border:2px solid #fbcfe8;background:#fdf2f8;"><h2>🎁 My rewards</h2><p>' + rs.full + ' full day' + (rs.full === 1 ? '' : 's') + ' so far. A full day means all four blocks are finished. Your progress never goes down.</p>'
+          + rs.list.map(r => '<div class="part" style="border-top:1px solid #fce7f3;"><span class="k">' + (r.given ? '🎉' : r.earned ? '🎁' : '⚪') + '</span><span style="flex:1;"><b>' + esc(r.title) + '</b><div class="d">' + (r.given ? 'You got it. Great job!' : r.earned ? 'You earned it! Ask a grown-up.' : r.have + ' of ' + r.need + ' full days') + '</div>'
+            + '<div class="bar" style="background:#fce7f3;margin-top:6px;"><div style="width:' + Math.round(100 * r.have / r.need) + '%;background:#db2777;"></div></div></span></div>').join('') + '</div>';
+      }
+      function growthCard() {
+        const st = ctx.stats, rp = BreakPlan.recheckParts(st);
+        if (!rp.complete) return '';
+        const g = BreakPlan.growth(st);
+        if (!g.math.length && !g.vocab.length) return '';
+        return '<div class="card" style="border:2px solid #bbf7d0;background:#f0fdf4;"><h2>📈 How you have grown</h2><p>' + (g.pctBefore !== null ? 'First check-up: <b>' + g.pctBefore + '%</b>. Re-check: <b>' + g.pctAfter + '%</b>. ' : '') + '<b>' + g.up + '</b> unit' + (g.up === 1 ? '' : 's') + ' got stronger.</p><a href="checkup.html?round=2" style="font-weight:700;color:#7c3aed;text-decoration:none;">See all the details →</a></div>';
+      }
 
       // ── screens ──
       function checkupCard() {
@@ -241,12 +284,12 @@
       }
 
       function blockCard(b) {
-        const st = b.state, sp = b.sp, g = b.goal, r = b.result;
+        const st = b.state, g = b.goal, r = b.result, sp = g.type === 'recheck' ? Object.assign({}, b.sp, { label: 'Mid-break re-check', emoji: '🧭' }) : b.sp;
         const chip = { done: '<span class="chip done">✓ Done</span>', locked: '<span class="chip">🔒 Locked</span>', ready: '<span class="chip cur">Ready</span>', running: '<span class="chip cur">▶ In progress</span>', goalmet: '<span class="chip warn">Goal met, keep practicing</span>', overtime: '<span class="chip warn">Goal not met yet</span>' }[st.state];
         const parts = (r ? r.parts : previewParts(b)).map(p => '<div class="part"><span class="k">' + (p.done ? '✅' : '⚪') + '</span><span style="flex:1;"><b>' + esc(p.label) + '</b><div class="d">' + esc(p.detail) + '</div></span>' + (!p.done && ['running', 'overtime', 'goalmet'].indexOf(st.state) >= 0 && p.href ? '<a href="' + p.href + '">Go →</a>' : '') + '</div>').join('');
         const picks = g.type === 'story' && g.picks.length && st.state !== 'done' && st.state !== 'locked' ? '<div class="sub" style="margin-top:8px;">Good picks for today:</div><div class="picks">' + g.picks.map(p => '<a href="read.html?story=' + p.id + '">' + p.emoji + ' ' + esc(p.title) + '</a>').join('') + '</div>' : '';
         let msg = '', btn = '';
-        if (st.state === 'ready') btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">▶ Start the ' + sp.minutes + '-minute timer</button>';
+        if (st.state === 'ready') btn = restFor(b) || '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">▶ Start the ' + sp.minutes + '-minute timer</button>';
         if (st.state === 'running') { btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">Keep going →</button>'; }
         if (st.state === 'overtime') { msg = '<div class="msg amber">⏰ The time is up, but this block is not finished. A block is only finished when you meet the goal, so keep going. Extra time still counts.</div>'; btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">Keep going →</button>'; }
         if (st.state === 'goalmet') { msg = '<div class="msg green">🎯 Goal met! Work about ' + Math.ceil(st.needLeft / 60) + ' more minute' + (st.needLeft > 60 ? 's' : '') + ' on extra practice to finish the block. The timer only counts while you are working.</div>'; btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\', \'' + (sp.subject === 'math' ? 'math-course.html' : 'skills.html') + '\')">Extra practice →</button>'; }
@@ -269,6 +312,7 @@
         const g = b.goal;
         if (g.type === 'math') return g.items.length ? g.items.map(i => ({ label: i.title + (i.review ? ' (review)' : ''), done: false, detail: 'At least ' + Math.round(i.pass * 100) + '% right on the first try' })) : [{ label: 'Math review', done: false, detail: 'You finished everything in the queue. Pick any lesson to review.' }];
         if (g.type === 'skillRound') return [{ label: 'Skill rounds', done: false, detail: 'Answer ' + g.need + ' questions, 70% right on the first try' }];
+        if (g.type === 'recheck') return g.parts.map(p => ({ label: p.label, done: false, detail: 'About ' + p.minutes + ' min · new questions, no answers shown' }));
         if (g.type === 'story') return [{ label: 'New story + quiz', done: false, detail: 'A story you have not read yet, at least 80% of the quiz right on the first try' }];
         return [{ label: g.title, done: false, detail: 'Take the test' }];
       }
@@ -281,10 +325,10 @@
         } else if (W.state === 'before') {
           html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Starts ' + esc(dateLabel(W.next)) + '</h1><p>' + W.total + ' school-free days, two sessions a day. Each session has a reading block and a math block of ' + S.blockMin + ' minutes. A block is finished when you meet the goal AND have worked enough of the time.</p></div>' + (cp.complete ? '<div class="card"><h2>✅ The check-up is done</h2><p>Your plan is ready. See you on ' + esc(dateLabel(W.next)) + '!</p><a class="btn ghost" href="checkup.html">See my check-up results</a></div>' : checkupCard());
         } else if (W.state === 'rest') {
-          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Rest day 🎉</h1><p>' + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '');
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Rest day 🎉</h1><p>' + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard();
         } else if (W.state === 'after') {
           const sm = BreakPlan.summarize(S, stats.planLog || {}, todayIso);
-          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '');
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard();
         } else {
           const d = ctx.day, total = d.blocks.length, done = d.blocks.filter(b => b.state.state === 'done').length, all = done === total, mu = d.blocks.filter(b => b.sp.session === 'makeup');
           const secsToday = d.blocks.reduce((a, b) => a + (b.rec.secs || 0), 0);
@@ -292,7 +336,7 @@
             : '<div class="msg amber" style="margin:0 0 14px;">🔒 The rest of the app opens when every block below is finished' + (mu.length ? ', including the make-up blocks' : '') + '. Work through them in order.' + (new URLSearchParams(location.search).get('locked') ? ' That page is locked until then.' : '') + '</div>';
           html = '<div class="hero"><div class="eb">Day ' + W.day + ' of ' + W.total + ' · ' + esc(dateLabel(todayIso)) + '</div><h1>' + (all ? 'All done today! 🎉' : 'Today: ' + done + ' of ' + total + ' blocks') + '</h1>'
             + '<p>' + (all ? 'You finished every session. Great work, see you next time.' : 'Two sessions, each with a reading block and a math block' + (mu.length ? ', plus make-up blocks for sessions you missed' : '') + '. A block is finished when you meet its goal and have worked all of its time.') + '</p>'
-            + '<div class="bar"><div style="width:' + Math.round(100 * done / total) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>' + lockMsg + (d.wal ? walletCard(d.wal) : '');
+            + '<div class="bar"><div style="width:' + Math.round(100 * done / total) + '%"></div></div><p style="margin-top:8px;font-size:.82rem;">' + Math.round(secsToday / 60) + ' minutes of focused work today</p></div>' + lockMsg + (d.wal ? walletCard(d.wal) : '') + rewardCard(d.rewards) + growthCard();
           if (!cp.complete) html += checkupCard();
           if (mu.length) {
             const lbl = id => (BreakPlan.BLOCKS.find(b => b.id === id) || {}).label || id;
@@ -304,6 +348,9 @@
           if (d.queue.stuck.length) html += '<div class="card"><h2>🤝 Ask a grown-up</h2><p>These lessons were hard even after 3 tries. A grown-up will help you with them: ' + d.queue.stuck.map(s => esc(s.title)).join(', ') + '.</p></div>';
         }
         page.innerHTML = html;
+        clearInterval(restTimer);
+        const brk = document.getElementById('brk-t');   // a break is running: tick it, and redraw the page when it ends
+        if (brk) { const end = +brk.dataset.end, tick = () => { const left = end - Date.now(); if (left <= 0) { clearInterval(restTimer); render(); return; } brk.textContent = mmss(left / 1000); }; tick(); restTimer = setInterval(tick, 500); }
       }
 
       load();
