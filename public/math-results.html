@@ -182,6 +182,7 @@
   <script src="division-engine.js"></script>
   <script src="math-practice.js"></script>
   <script src="math-grade4.js"></script>
+  <script src="math-fresh.js"></script>
   <script src="math-course.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
@@ -531,6 +532,8 @@
         setTopic:    result.setTopic || mathSet.topic,
         quizScore:   result.score,
         quizTotal:   result.total,
+        // questions answered right on the FIRST try (score counts every question, because a question is only finished once it is right). Used by the plan's money.
+        firstTry:    (result.answers || []).filter(a => a && a.correct && a.attempts === 1).length,
         starsEarned,
         xpEarned:    xp,
         completedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -616,5 +619,6 @@
 
     } // end valid-result guard
   </script>
+  <script src="session-bar.js"></script>
 </body>
 </html>

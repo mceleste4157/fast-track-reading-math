@@ -482,6 +482,7 @@
   <script src="division-engine.js"></script>
   <script src="math-practice.js"></script>
   <script src="math-grade4.js"></script>
+  <script src="math-fresh.js"></script>
   <script src="math-course.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
@@ -493,9 +494,12 @@
     if (!profile) { window.location.href = 'index.html'; }
     if (profile) {   // (everything below needs a signed-in child; without one we are already redirecting)
 
+    // During a Winter Break Plan math block the plan's own timer and goals are in charge, so the Math Zone unlock and the daily math limit do not apply
+    const IN_PLAN_MATH = (() => { try { const a = JSON.parse(localStorage.getItem('planActive_' + profile.readerId)); const d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return !!(a && a.date === t && /math/.test(a.blockId)); } catch (e) { return false; } })();
+
     // Math unlock guard
     const MATH_UNLOCK_KEY = 'mathUnlocked_' + profile.readerId;
-    if (localStorage.getItem(MATH_UNLOCK_KEY) !== 'true') {
+    if (!IN_PLAN_MATH && localStorage.getItem(MATH_UNLOCK_KEY) !== 'true') {
       window.location.href = 'math.html';
     }
 
@@ -508,7 +512,7 @@
     const questions = mathSet.questions;
 
     // ─── Daily math time limit (per-child setting, profile.dailyMathMinutes) ──
-    const MATH_LIMIT_MINS = profile.dailyMathMinutes ?? 10; // 0 = no limit
+    const MATH_LIMIT_MINS = IN_PLAN_MATH ? 0 : (profile.dailyMathMinutes ?? 10); // 0 = no limit
     const MATH_LIMIT_SECS = MATH_LIMIT_MINS === 0 ? Infinity : MATH_LIMIT_MINS * 60;
     const MATH_DATE_KEY   = 'mathTimeDate_' + profile.readerId;
     const MATH_SECS_KEY   = 'mathTimeSecs_' + profile.readerId;
@@ -1211,5 +1215,6 @@
     })();
     }  // end: if (profile)
   </script>
+  <script src="session-bar.js"></script>
 </body>
 </html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check-up – FAST Track Reading & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --purple:#7c3aed; --purple-soft:#ede9fe; --green:#10b981; --green-soft:#d1fae5; --amber-soft:#fef3c7; --blue:#2563eb; --blue-soft:#dbeafe;
+      --bg:linear-gradient(135deg,#f5f3ff 0%,#ecfeff 100%); --surface:#fff; --border:rgba(0,0,0,.08); --text:#1e1b4b; --muted:#6b7280; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .nav { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:10; }
+    .nav a { text-decoration:none; color:var(--purple); font-weight:700; font-size:.95rem; }
+    .nav .t { flex:1; text-align:center; font-weight:800; }
+    .nav .clock { min-width:64px; text-align:right; font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted); }
+    .page { max-width:680px; margin:0 auto; padding:22px 16px 70px; }
+    .card { background:var(--surface); border-radius:20px; padding:22px; box-shadow:0 2px 12px rgba(0,0,0,.07); margin-bottom:14px; }
+    h1 { font-size:1.4rem; margin-bottom:6px; } h2 { font-size:1.15rem; margin-bottom:6px; }
+    p, .sub { color:var(--muted); line-height:1.55; font-size:.93rem; }
+    .part { display:flex; align-items:center; gap:14px; padding:14px; border-radius:14px; border:2px solid #ede9fe; margin-top:10px; text-decoration:none; color:inherit; }
+    .part.done { background:#f0fdf4; border-color:#bbf7d0; }
+    .part .em { font-size:1.8rem; } .part .b { flex:1; } .part .tt { font-weight:800; } .part .ss { font-size:.82rem; color:var(--muted); line-height:1.4; }
+    .btn { display:inline-block; border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:1rem; padding:13px 22px; border-radius:12px; text-decoration:none; background:var(--purple); color:#fff; }
+    .btn.ghost { background:#fff; color:var(--purple); border:2px solid #c4b5fd; }
+    .chip { font-size:.76rem; font-weight:800; padding:4px 10px; border-radius:99px; background:#f3f4f6; color:var(--muted); white-space:nowrap; }
+    .chip.done { background:var(--green-soft); color:#065f46; }
+    .prog { height:8px; background:#e5e7eb; border-radius:99px; overflow:hidden; margin-bottom:16px; } .prog > div { height:100%; background:var(--purple); transition:width .3s; }
+    .qn { font-size:.78rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+    .passage { background:#f8fafc; border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:.95rem; line-height:1.55; }
+    .q { font-size:1.12rem; font-weight:700; line-height:1.45; margin-bottom:14px; white-space:pre-line; }
+    .opts { display:grid; gap:9px; }
+    .opt { text-align:left; font-family:inherit; font-size:1.02rem; line-height:1.4; padding:14px 16px; border-radius:12px; border:2px solid #e5e7eb; background:#fff; color:var(--text); cursor:pointer; }
+    .opt:hover { border-color:var(--purple); background:var(--purple-soft); } .opt.sel { border-color:var(--purple); background:var(--purple-soft); font-weight:700; }
+    .skip { margin-top:10px; background:none; border:none; color:var(--muted); font-family:inherit; font-weight:700; cursor:pointer; padding:8px 0; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-top:1px solid #f1f5f9; font-size:.93rem; }
+    .lvl { font-weight:800; font-size:.8rem; padding:3px 10px; border-radius:99px; } .lvl.strong { background:var(--green-soft); color:#065f46; } .lvl.review { background:var(--amber-soft); color:#92400e; } .lvl.weak { background:#fee2e2; color:#991b1b; }
+  </style>
+  <link rel="stylesheet" href="dark.css" />
+</head>
+<body>
+  <nav class="nav"><a href="plan.html" id="back">← Plan</a><div class="t">🧭 Check-up</div><div class="clock" id="clock"></div></nav>
+  <div class="page" id="page"><div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div></div>
+
+  <script src="math-data.js"></script>
+  <script src="division-engine.js"></script>
+  <script src="math-practice.js"></script>
+  <script src="math-grade4.js"></script>
+  <script src="math-fresh.js"></script>
+  <script src="math-course.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="skills-literary.js"></script>
+  <script src="skills-informational.js"></script>
+  <script src="skills-more.js"></script>
+  <script src="skills-poetry.js"></script>
+  <script src="skills-extra.js"></script>
+  <script src="skills-extra2.js"></script>
+  <script src="break-plan.js"></script>
+  <script src="session-bar.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="auth-guard.js"></script>
+  <script>
+    const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
+    if (!profile) { window.location.replace('login.html'); }
+    if (profile) {
+      const db = firebase.firestore();
+      const page = document.getElementById('page'), clock = document.getElementById('clock');
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const today = BreakPlan.iso(new Date());
+      const LEVEL = { strong: 'Already strong', review: 'Quick review', weak: 'New to learn' };
+      const ROUND2 = new URLSearchParams(location.search).get('round') === '2';      // the mid-break re-check (same quizzes, new questions, saved apart in StudentStats.recheck)
+      const HUB = ROUND2 ? 'checkup.html?round=2' : 'checkup.html', ROOT = ROUND2 ? 'recheck' : 'checkup';
+      let stats = {};
+
+      // ── hub ──
+      function hub() {
+        clock.textContent = '';
+        const cp = BreakPlan.checkupParts(stats), pl = BreakPlan.placement(stats);
+        const EM = { mathA: '🔢', mathB: '📐', vocab: '🔤', readTest: '📝' };
+        let html = '<div class="card"><h1>Let\'s find your starting point</h1><p>These are short mixed quizzes. They do <b>not</b> teach and they do <b>not</b> show answers, so just do your best. If you do not know one, tap "I don\'t know" instead of guessing. Your plan is built from the results, so it teaches what you need.</p>'
+          + '<p style="margin-top:8px;">Four parts, about <b>' + cp.parts.reduce((a, p) => a + p.minutes, 0) + ' minutes</b> in all. Do them in two or three sittings.</p></div>'
+          + '<div class="card"><h2>' + cp.doneCount + ' of ' + cp.parts.length + ' parts done</h2><div class="prog"><div style="width:' + Math.round(100 * cp.doneCount / cp.parts.length) + '%"></div></div>'
+          + cp.parts.map(p => '<a class="part ' + (p.done ? 'done' : '') + '" href="' + p.href + '"><span class="em">' + EM[p.id] + '</span><span class="b"><div class="tt">' + esc(p.title) + '</div><div class="ss">' + esc(p.sub) + ' · about ' + p.minutes + ' min</div></span>'
+            + (p.done ? '<span class="chip done">✓ Done</span>' : '<span class="btn" style="padding:8px 16px;font-size:.9rem;">Start</span>') + '</a>').join('') + '</div>';
+        if (Object.keys(pl.math).length) {
+          html += '<div class="card"><h2>Math so far</h2>' + MathCourse.UNITS.filter(u => pl.math[u.id]).map(u => '<div class="row"><span>' + u.emoji + ' Unit ' + u.n + ': ' + esc(u.title) + '</span><span class="lvl ' + pl.math[u.id].level + '">' + LEVEL[pl.math[u.id].level] + '</span></div>').join('') + '</div>';
+        }
+        if (Object.keys(pl.vocab).length) {
+          html += '<div class="card"><h2>Word skills so far</h2>' + SKILLS.filter(s => pl.vocab[s.id]).map(s => '<div class="row"><span>' + s.emoji + ' ' + esc(s.title) + '</span><span class="lvl ' + pl.vocab[s.id].level + '">' + LEVEL[pl.vocab[s.id].level] + '</span></div>').join('') + '</div>';
+        }
+        html += cp.complete ? '<div style="text-align:center;margin-top:8px;"><a class="btn" href="plan.html">🎉 Check-up done. See my plan →</a></div>' : '<div style="text-align:center;margin-top:8px;"><a class="btn ghost" href="plan.html">← Back to my plan</a></div>';
+        page.innerHTML = html;
+      }
+
+      // ── re-check hub ──
+      const ARROW = { up: '⬆️', same: '➡️', down: '⬇️' };
+      function hub2() {
+        clock.textContent = '';
+        const cp = BreakPlan.checkupParts(stats), rp = BreakPlan.recheckParts(stats), g = BreakPlan.growth(stats);
+        const EM = { mathA: '🔢', mathB: '📐', vocab: '🔤' };
+        if (!cp.complete) { page.innerHTML = '<div class="card"><h1>Do the first check-up first</h1><p>The re-check compares with your first check-up.</p><div style="margin-top:14px;"><a class="btn" href="checkup.html">Go to the check-up →</a></div></div>'; return; }
+        let html = '<div class="card"><h1>🧭 Mid-break re-check</h1><p>You have been learning for a while. These are the same kinds of quizzes as your first check-up, with <b>new questions</b>. They do not teach and do not show answers, so just do your best. If you do not know one, tap "I don\'t know" instead of guessing. Then you will see how much you have grown.</p></div>'
+          + '<div class="card"><h2>' + rp.doneCount + ' of ' + rp.parts.length + ' parts done</h2><div class="prog"><div style="width:' + Math.round(100 * rp.doneCount / rp.parts.length) + '%"></div></div>'
+          + rp.parts.map(p => '<a class="part ' + (p.done ? 'done' : '') + '" href="' + p.href + '"><span class="em">' + EM[p.id] + '</span><span class="b"><div class="tt">' + esc(p.title) + '</div><div class="ss">' + esc(p.sub) + ' · about ' + p.minutes + ' min</div></span>'
+            + (p.done ? '<span class="chip done">✓ Done</span>' : '<span class="btn" style="padding:8px 16px;font-size:.9rem;">Start</span>') + '</a>').join('') + '</div>';
+        const rows = [];
+        MathCourse.UNITS.forEach(u => { const x = g.math.find(m => m.id === u.id); if (x) rows.push([u.emoji + ' Unit ' + u.n + ': ' + u.title, x]); });
+        SKILLS.forEach(k => { const x = g.vocab.find(m => m.id === k.id); if (x) rows.push([k.emoji + ' ' + k.title, x]); });
+        if (rows.length) {
+          html += '<div class="card"><h2>📈 How you have grown</h2><p>' + (g.pctBefore !== null ? 'First check-up: <b>' + g.pctBefore + '%</b> right. Re-check: <b>' + g.pctAfter + '%</b> right. ' : '') + '<b>' + g.up + '</b> got stronger, <b>' + g.same + '</b> stayed the same' + (g.down ? ', <b>' + g.down + '</b> need another look' : '') + '.</p>'
+            + rows.map(r => '<div class="row"><span>' + esc(r[0]) + '</span><span><span class="lvl ' + r[1].before.level + '">' + LEVEL[r[1].before.level] + '</span> ' + ARROW[r[1].change] + ' <span class="lvl ' + r[1].after.level + '">' + LEVEL[r[1].after.level] + '</span></span></div>').join('') + '</div>';
+        }
+        html += '<div style="text-align:center;margin-top:8px;"><a class="btn ' + (rp.complete ? '' : 'ghost') + '" href="plan.html">' + (rp.complete ? '🎉 Re-check done. Back to my plan →' : '← Back to my plan') + '</a></div>';
+        page.innerHTML = html;
+      }
+
+      // ── running one part ──
+      function questionsFor(part) {
+        const out = [];
+        if (part.units) part.units.forEach(uid => { MathCourse.sample(uid, part.per).forEach(q => out.push({ kind: 'math', key: uid, q: q.question, options: q.options, answer: q.correctIndex })); });
+        if (part.skills) part.skills.forEach(sid => {
+          const bank = ((window.SKILL_ROUNDS || {})[sid] || [])[0];
+          shuffle(bank ? bank.bank : []).slice(0, part.per).forEach(b => out.push({ kind: 'vocab', key: sid, text: b.text, q: b.q, options: b.options, answer: b.answer }));
+        });
+        return out;
+      }
+      function run(part) {
+        const qs = questionsFor(part), score = {}, order = qs.map(q => q.key);
+        let i = 0, secs = 0, last = Date.now();
+        document.getElementById('back').href = HUB; document.getElementById('back').textContent = '← Stop';
+        const t = setInterval(() => { const n = Date.now(); if (document.visibilityState === 'visible') secs += Math.min(2, (n - last) / 1000); last = n; clock.textContent = Math.floor(secs / 60) + ':' + ('0' + Math.floor(secs % 60)).slice(-2); }, 1000);
+        function show() {
+          const q = qs[i];
+          page.innerHTML = '<div class="prog"><div style="width:' + Math.round(100 * i / qs.length) + '%"></div></div><div class="card"><div class="qn">Question ' + (i + 1) + ' of ' + qs.length + '</div>'
+            + (q.text ? '<div class="passage">' + bold(q.text) + '</div>' : '') + '<div class="q">' + (q.kind === 'vocab' ? bold(q.q) : esc(q.q)) + '</div>'
+            + '<div class="opts">' + q.options.map((o, k) => '<button class="opt" data-k="' + k + '">' + (q.kind === 'vocab' ? bold(o) : esc(o)) + '</button>').join('') + '</div>'
+            + '<button class="skip" data-k="-1">I don\'t know</button></div>';
+          page.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => answer(parseInt(b.dataset.k, 10))));
+        }
+        function answer(k) {
+          const q = qs[i], s = score[q.key] = score[q.key] || { c: 0, t: 0 };
+          s.t++; if (k === q.answer) s.c++;
+          i++; if (i < qs.length) show(); else { clearInterval(t); finish(); }
+        }
+        function finish() {
+          page.innerHTML = '<div class="card" style="text-align:center;"><h1>Saving…</h1></div>';
+          const rec = { [ROOT]: { parts: { [part.id]: { d: today, secs: Math.round(secs) } } } };
+          if (ROUND2) rec.recheck.parts[part.id].at = Date.now();      // plan.html's re-check block counts a part only if it was done after the block started
+          rec[ROOT][part.units ? 'math' : 'vocab'] = score;
+          rec.readerId = profile.readerId; rec.lastUpdated = firebase.firestore.FieldValue.serverTimestamp();
+          db.collection('StudentStats').doc(profile.readerId).set(rec, { merge: true }).then(() => {
+            stats[ROOT] = stats[ROOT] || {}; stats[ROOT].parts = Object.assign({}, stats[ROOT].parts, { [part.id]: { d: today, at: Date.now() } });
+            stats[ROOT][part.units ? 'math' : 'vocab'] = Object.assign({}, stats[ROOT][part.units ? 'math' : 'vocab'], score);
+            const cp = ROUND2 ? BreakPlan.recheckParts(stats) : BreakPlan.checkupParts(stats);
+            page.innerHTML = '<div class="card" style="text-align:center;"><div style="font-size:3rem;">🎉</div><h1>' + esc(part.title) + ' done!</h1><p>You took ' + Math.max(1, Math.round(secs / 60)) + ' minutes. Nice focus.</p>'
+              + '<div style="margin-top:16px;"><a class="btn" href="' + HUB + '">' + (cp.complete ? (ROUND2 ? 'See how I grew →' : 'See my starting point →') : 'Next part →') + '</a></div></div>';
+            document.getElementById('back').textContent = '← Plan'; document.getElementById('back').href = 'plan.html';
+          }).catch(e => { page.innerHTML = '<div class="card"><h2>⚠️ Could not save</h2><p>Check the internet and ask a grown-up. Your answers were not saved.</p><div style="margin-top:12px;"><a class="btn" href="' + HUB + '">Back</a></div></div>'; console.error(e); });
+        }
+        if (!qs.length) { page.innerHTML = '<div class="card"><h2>No questions found</h2><a class="btn" href="' + HUB + '">Back</a></div>'; return; }
+        show();
+      }
+
+      db.collection('StudentStats').doc(profile.readerId).get().then(s => { stats = s.exists ? s.data() : {}; }).catch(() => {}).then(() => {
+        const id = new URLSearchParams(location.search).get('part');
+        const part = BreakPlan.CHECKUP_PARTS.find(p => p.id === id && !p.testId);
+        if (part) {
+          const done = (ROUND2 ? BreakPlan.recheckParts(stats) : BreakPlan.checkupParts(stats)).parts.find(p => p.id === id).done;
+          if (done && !new URLSearchParams(location.search).get('again')) {
+            const q = (ROUND2 ? 'round=2&' : '') + 'part=' + id + '&again=1';
+            page.innerHTML = '<div class="card"><h2>You already did this part</h2><p>Do you want to take it again? Your new answers will replace the old ones.</p><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn" href="checkup.html?' + q + '">Take it again</a><a class="btn ghost" href="' + HUB + '">Back</a></div></div>';
+          } else run(part);
+        } else if (ROUND2) hub2(); else hub();
+      });
+    }
+  </script>
+</body>
+</html>

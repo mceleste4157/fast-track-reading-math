@@ -66,9 +66,16 @@
     .hist .bar { width: 34px; border-radius: 8px 8px 0 0; background: #c4b5fd; min-height: 4px; }
     .hist .col.now .bar { background: var(--purple); }
     .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+    .wk { border: 2px solid #c4b5fd; }
+    .tap-passage { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,0.07); padding: 18px 16px; font-size: 1.15rem; line-height: 2; text-align: left; margin-bottom: 14px; }
+    .tap-passage p { margin-bottom: 10px; }
+    .tap-passage .w { cursor: pointer; border-radius: 6px; padding: 2px 1px; }
+    .tap-passage .w.read { background: var(--green-soft); }
+    .tap-passage .w.last { background: var(--green); color: #fff; font-weight: 800; }
     .sum-line { background: var(--purple-soft); border-radius: 14px; padding: 12px 14px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 14px; text-align: left; }
   </style>
   <link rel="stylesheet" href="dark.css" />
+  <script src="break-plan.js"></script><script src="plan-lock.js"></script>
 </head>
 <body>
   <nav class="nav">
@@ -83,6 +90,7 @@
 
   <script src="app-errors.js"></script>
   <script src="stories.js?v=20260705"></script>
+  <script src="stories-meta.js"></script>
   <script src="fluency.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
@@ -95,17 +103,18 @@
     if (profile) {
 
     const db = firebase.firestore();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();   // local date: the weekly check runs Monday to Sunday
     const page = document.getElementById('page-content');
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const byId = {}; STORIES.forEach(s => { byId[s.id] = s; });
     const XP = 10, MIN_SECS = 15;
 
-    let stats = {}, log = [], story = null, startMs = 0, secs = 0, tick = null, errors = 0, rating = 0, words = 0;
+    let stats = {}, log = [], checks = [], mode = 'practice', checkStory = null, wordsAll = 0, lastIdx = -1, timedOut = false, story = null, startMs = 0, secs = 0, tick = null, errors = 0, rating = 0, words = 0;
 
     db.collection('StudentStats').doc(profile.readerId).get().catch(() => null).then(sdoc => {
       stats = sdoc && sdoc.exists ? sdoc.data() : {};
       log = stats.fluencyLog || [];
+      checks = stats.fluencyChecks || [];
       menu();
     });
 
@@ -113,8 +122,94 @@
     const paras = s => plain(s).split(/\n\n+/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
     const pickBtn = s => '<button class="pick" data-id="' + esc(s.id) + '"><span class="em">' + (s.coverEmoji || '📖') + '</span><span class="t">' + esc(s.title) + '</span><span class="w">' + s.wordCount + ' words</span></button>';
 
+    // ── Weekly one-minute check ──────────────────────────────────────────────────
+    const CHECK_XP = 15, rgById = {}; STORIES_META.forEach(m => { rgById[m.id] = m.rg; });
+    const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    function weeklyCard() {
+      const st = Fluency.checkStatus(checks, today), sum = Fluency.checkSummary(checks, today);
+      if (st.done) {
+        const e = st.thisWeek, bars = sum.recent, max = Math.max.apply(null, bars.map(x => x.c).concat([sum.target]));
+        const hist = bars.length > 1 ? '<div class="note">Your weekly checks:</div><div class="hist">' + bars.map((x, i) => '<div class="col' + (i === bars.length - 1 ? ' now' : '') + '"><span>' + x.c + '</span><div class="bar" style="height:' + Math.max(4, Math.round(x.c / max * 80)) + 'px"></div></div>').join('') + '</div>' : '';
+        return '<div class="card wk"><div class="big-emoji">✅</div><h2>This week\'s check is done</h2><div class="big">' + e.c + '</div><div class="big-sub">words correct per minute</div>'
+          + '<p>' + Fluency.accuracy(e.w, e.e) + '% accurate · the next check opens on Monday</p>' + hist
+          + '<div class="sum-line">' + esc(Fluency.checkComment(sum)) + '</div></div>';
+      }
+      return '<div class="card wk"><div class="big-emoji">⏱️</div><h2>Your weekly 1-minute check</h2>'
+        + '<p>Once a week you read a <b>new</b> passage out loud for one minute. It shows how much faster and smoother you are getting.' + (sum ? ' Last check: <b>' + sum.last + '</b> words per minute.' : '') + '</p>'
+        + '<div class="chip">⭐ +' + CHECK_XP + ' XP the first time each week</div>'
+        + '<div class="btn-row"><button class="btn go" id="check-go">▶ Start this week\'s check</button></div>'
+        + '<p class="note">Takes about 3 minutes. You need a grown-up to listen.</p></div>';
+    }
+    function checkIntro() {
+      checkStory = Fluency.pickCheck(STORIES, checks, stats.completedStoryIds || [], today, rgById);
+      if (!checkStory) { menu(); return; }
+      mode = 'check'; errors = 0; rating = 0; lastIdx = -1; timedOut = false;
+      wordsAll = plain(checkStory).split(/\s+/).filter(Boolean).length;
+      page.innerHTML = '<div class="card wk"><div class="big-emoji">⏱️</div><h2>Weekly 1-minute check</h2>'
+        + '<ol class="rules"><li>A grown-up listens and follows along.</li><li>Tap <b>Start</b>. Read <b>out loud</b> as smoothly as you can, like you are telling a friend.</li><li>After <b>1 minute</b> the timer says stop. Then you tap the last word you read.</li><li>The grown-up counts words you missed, skipped, or needed help with.</li></ol>'
+        + '<p class="note">No peeking first: this passage is new for you on purpose, so the check is fair every week. If something goes wrong, the grown-up can just start again.</p>'
+        + '<div class="btn-row"><button class="btn go" id="check-start">▶ Start</button><button class="btn secondary" id="back">← Back</button></div></div>';
+      document.getElementById('check-start').addEventListener('click', checkRead);
+      document.getElementById('back').addEventListener('click', () => { mode = 'practice'; menu(); });
+    }
+    function checkRead() {
+      startMs = Date.now(); const LIM = Fluency.CHECK_SECS;
+      page.innerHTML = '<div class="timer-bar"><span>⏱️ Read out loud</span><span class="time" id="clock">' + mmss(LIM) + '</span></div>'
+        + '<div class="passage"><h3>' + esc(checkStory.title) + '</h3>' + paras(checkStory) + '</div>'
+        + '<div class="btn-row"><button class="btn secondary" id="finished">I reached the end</button></div>';
+      const clock = document.getElementById('clock');
+      tick = setInterval(() => {
+        const left = LIM - Math.round((Date.now() - startMs) / 1000);
+        clock.textContent = mmss(Math.max(0, left));
+        if (left <= 0) { clearInterval(tick); timedOut = true; secs = LIM; checkTap(); }
+      }, 250);
+      document.getElementById('finished').addEventListener('click', () => {
+        clearInterval(tick); secs = Math.round((Date.now() - startMs) / 1000);
+        if (secs < MIN_SECS) { page.innerHTML = '<div class="card"><div class="big-emoji">🤔</div><h2>That was very quick</h2><p>' + wordsAll + ' words in ' + secs + ' seconds is faster than anyone can read out loud. Let\'s start the check again.</p><div class="btn-row"><button class="btn primary" id="retry">Start again</button></div></div>'; document.getElementById('retry').addEventListener('click', checkIntro); return; }
+        lastIdx = wordsAll - 1; words = wordsAll; scoring();
+      });
+      window.scrollTo(0, 0);
+    }
+    function checkTap() {
+      let n = 0;
+      const html = plain(checkStory).split(/\n\n+/).map(p => '<p>' + p.split(/\s+/).filter(Boolean).map(w => '<span class="w" data-i="' + (n++) + '">' + esc(w) + '</span>').join(' ') + '</p>').join('');
+      page.innerHTML = '<div class="card wk"><div class="big-emoji">🛑</div><h2>Time! You can stop reading.</h2><p>Tap the <b>last word you read</b>.</p></div>'
+        + '<div class="tap-passage">' + html + '</div><div class="btn-row"><button class="btn primary" id="go" disabled>Next: grown-up check</button></div>';
+      const go = document.getElementById('go'), ws = [].slice.call(page.querySelectorAll('.w'));
+      ws.forEach(w => w.addEventListener('click', () => {
+        lastIdx = +w.dataset.i; ws.forEach((x, i) => { x.classList.toggle('read', i < lastIdx); x.classList.toggle('last', i === lastIdx); }); go.disabled = false;
+      }));
+      go.addEventListener('click', () => { words = lastIdx + 1; scoring(); });
+      window.scrollTo(0, 0);
+    }
+    function finishCheck() {
+      const c = Fluency.wcpm(words, errors, secs);
+      const entry = { d: today, id: checkStory.id, w: words, s: secs, e: errors, c, r: rating };
+      const wk = Fluency.weekStart(today);
+      checks = Fluency.addCheck(checks, entry);
+      const sum = Fluency.checkSummary(checks, today);
+      const FV = firebase.firestore.FieldValue;
+      const xp = stats.fluencyCheckXpWeek === wk ? 0 : CHECK_XP;
+      const rec = { fluencyChecks: checks, lastUpdated: FV.serverTimestamp() };
+      if (xp) { rec.fluencyCheckXpWeek = wk; rec.skillsXp = FV.increment(xp); rec.totalXp = FV.increment(xp); stats.fluencyCheckXpWeek = wk; }
+      stats.fluencyChecks = checks;
+      const saved = db.collection('StudentStats').doc(profile.readerId).set(rec, { merge: true });
+      page.innerHTML = '<div class="card wk"><div class="big-emoji">' + (sum.trend === 'up' ? '🎉' : '👏') + '</div><h2>' + (sum.trend === 'up' ? 'Faster than your recent checks!' : 'Check complete!') + '</h2>'
+        + '<div class="big">' + c + '</div><div class="big-sub">words correct per minute</div>'
+        + '<p>' + words + ' words in ' + mmss(secs) + ' · ' + Fluency.accuracy(words, errors) + '% accurate</p>'
+        + (xp ? '<div class="chip">⭐ +' + xp + ' XP</div>' : '')
+        + '<div class="note">A typical 4th grader reads about ' + sum.target + ' in the ' + sum.season + '. This is one guide, not a grade.</div>'
+        + (sum.avgBefore !== null ? '<p>Your last few checks averaged <b>' + sum.avgBefore + '</b>.</p>' : '')
+        + '<div class="sum-line">' + esc(Fluency.checkComment(sum)) + '</div>'
+        + '<div class="btn-row"><button class="btn primary" id="done-check">Back to Fluency Practice</button></div><div class="note" id="note">Saving…</div></div>';
+      document.getElementById('done-check').addEventListener('click', () => { mode = 'practice'; menu(); });
+      saved.then(() => { const n = document.getElementById('note'); if (n) n.textContent = '✅ Saved'; })
+        .catch(err => { console.error('fluency check save failed:', err); const n = document.getElementById('note'); if (n) n.textContent = '⚠️ Could not save. Check your internet and ask a grown-up.'; });
+    }
+
     // ── Menu ───────────────────────────────────────────────────────────────────
     function menu() {
+      mode = 'practice';
       const S = Fluency.summary(log), B = Fluency.benchmark(today);
       const sg = Fluency.suggest(STORIES, stats.completedStoryIds || [], 6);
       let top;
@@ -126,15 +221,17 @@
         top = '<div class="card"><div class="big-emoji">🎙️</div><h2>Fluency Practice</h2><p>Fluent readers read smoothly, at a good speed, and with expression. That makes understanding easier, and it helps on the FAST test, which has a lot of reading.</p>'
           + '<ol class="rules"><li>Pick a passage and read it <b>out loud</b> to a grown-up.</li><li>Tap Start, read, and tap Done.</li><li>The grown-up counts words you missed or skipped.</li><li>Read the same passage again to beat your speed!</li></ol></div>';
       }
-      page.innerHTML = top
+      page.innerHTML = weeklyCard() + top
         + (sg.reread.length ? '<div class="pick-head">🔁 Read again (stories you finished)</div>' + sg.reread.map(pickBtn).join('') : '')
         + '<div class="pick-head">🆕 New passages</div>' + (sg.fresh.length ? sg.fresh.map(pickBtn).join('') : '<div class="note">You have read all the short passages. Pick one above to read again!</div>');
       page.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => choose(b.dataset.id)));
+      const cg = document.getElementById('check-go'); if (cg) cg.addEventListener('click', checkIntro);
     }
 
     // ── Passage ────────────────────────────────────────────────────────────────
     function choose(id) {
       story = byId[id]; if (!story) return;
+      mode = 'practice';
       words = plain(story).split(/\s+/).filter(Boolean).length;
       errors = 0; rating = 0; secs = 0;
       const prev = Fluency.forPassage(log, id);
@@ -190,7 +287,7 @@
       page.querySelectorAll('.rate').forEach(b => b.addEventListener('click', () => {
         rating = +b.dataset.r; page.querySelectorAll('.rate').forEach(x => x.classList.toggle('sel', x === b)); save.disabled = false;
       }));
-      save.addEventListener('click', finish);
+      save.addEventListener('click', mode === 'check' ? finishCheck : finish);
     }
 
     function finish() {
@@ -223,5 +320,6 @@
 
     }
   </script>
+  <script src="session-bar.js"></script>
 </body>
 </html>

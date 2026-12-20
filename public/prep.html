@@ -34,6 +34,7 @@
     .tile .go { color: var(--purple); font-weight: 800; }
   </style>
   <link rel="stylesheet" href="dark.css" />
+  <script src="break-plan.js"></script><script src="plan-lock.js"></script>
 </head>
 <body>
   <nav class="nav">
@@ -46,7 +47,7 @@
     <p class="sub">Three ways to practice what the test asks for: fixing past mistakes, reading smoothly out loud, and trying real-style tests.</p>
 
     <a class="tile" href="review.html"><span class="em">🔁</span><span class="body"><div class="t">Fix My Misses</div><div class="d">Try again the questions and words that were tricky. Two right in a row and they are fixed.</div></span><span class="badge" id="b-review">…</span></a>
-    <a class="tile" href="fluency.html"><span class="em">🎙️</span><span class="body"><div class="t">Fluency Practice</div><div class="d">Read a passage out loud to a grown-up and see how many words per minute. Read it again to get faster.</div></span><span class="badge good" id="b-fluency">Start</span></a>
+    <a class="tile" href="fluency.html"><span class="em">🎙️</span><span class="body"><div class="t">Fluency Practice</div><div class="d">Read a passage out loud to a grown-up and see how many words per minute. Read it again to get faster. Once a week: a 1-minute check.</div></span><span class="badge good" id="b-fluency">Start</span></a>
     <a class="tile" href="practice-test.html"><span class="em">📝</span><span class="body"><div class="t">FAST Practice Tests</div><div class="d">Two passages, 10 questions, including two-part and choose-two questions. Takes about 20 minutes.</div></span><span class="badge good" id="b-test">Start</span></a>
     <a class="tile" href="reading-course.html"><span class="em">🎓</span><span class="body"><div class="t">Reading Course</div><div class="d">A step-by-step plan: the 13 FAST skills in order, with a practice test after each phase.</div></span><span class="go">→</span></a>
     <a class="tile" href="skills.html"><span class="em">🧠</span><span class="body"><div class="t">Reading Skills</div><div class="d">Short practice rounds on each of the 13 FAST reading skills.</div></span><span class="go">→</span></a>
@@ -77,10 +78,13 @@
         }
         const F = Fluency.summary(sd.fluencyLog || []);
         if (F) document.getElementById('b-fluency').textContent = F.last + ' wpm';
+        const wkDate = new Date(), wkIso = wkDate.getFullYear() + '-' + String(wkDate.getMonth() + 1).padStart(2, '0') + '-' + String(wkDate.getDate()).padStart(2, '0');
+        if (!Fluency.checkStatus(sd.fluencyChecks || [], wkIso).done) { const fb = document.getElementById('b-fluency'); fb.textContent = 'Weekly check ready'; fb.className = 'badge'; }
         const t = (sd.ptHistory || []).slice(-1)[0];
         if (t) document.getElementById('b-test').textContent = 'Last ' + t.pct + '%';
       }).catch(() => { document.getElementById('b-review').textContent = 'Open'; });
     }
   </script>
+  <script src="session-bar.js"></script>
 </body>
 </html>

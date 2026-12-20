@@ -119,6 +119,32 @@
       display: flex; align-items: center; gap: 10px;
     }
 
+    /* ── This week ── */
+    .tw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .tw-card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .tw-top { display: flex; align-items: center; gap: 10px; }
+    .tw-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; font-weight: 800; flex: none; }
+    .tw-name { font-weight: 800; font-size: 1.02rem; }
+    .tw-pill { margin-left: auto; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+    .tw-good { background: var(--green-soft); color: #047857; } .tw-ok { background: var(--blue-soft); color: var(--blue); }
+    .tw-low { background: #fef3c7; color: #b45309; } .tw-quiet { background: var(--red-soft); color: #b91c1c; }
+    .tw-days { display: flex; gap: 6px; }
+    .tw-day { flex: 1; text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+    .tw-dot { height: 26px; border-radius: 8px; background: #f3f4f6; margin-bottom: 3px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: #fff; font-weight: 800; }
+    .tw-dot.on { background: var(--green); } .tw-day.today .tw-dot { box-shadow: 0 0 0 2px var(--purple); } .tw-day.today { color: var(--purple); }
+    .tw-stats { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tw-chip { background: #f3f4f6; border-radius: 10px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; color: var(--text); }
+    .tw-chip b { font-size: 0.95rem; }
+    .tw-plan { background: var(--purple-soft); border-radius: 12px; padding: 9px 12px; font-size: 0.82rem; line-height: 1.55; }
+    .tw-blocks { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
+    .tw-blk { width: 16px; height: 16px; border-radius: 5px; background: #fff; border: 2px solid #c4b5fd; display: inline-block; } .tw-blk.done { background: var(--green); border-color: var(--green); }
+    .tw-notes { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.83rem; line-height: 1.5; }
+    .tw-notes li { padding: 6px 10px; border-radius: 10px; background: #f9fafb; border-left: 4px solid #d1d5db; }
+    .tw-notes li.act { background: #fef3c7; border-left-color: #f59e0b; } .tw-notes li.good { background: #ecfdf5; border-left-color: var(--green); }
+    .tw-foot { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+    .tw-foot a { margin-left: auto; font-weight: 800; color: var(--purple); text-decoration: none; }
+    .tw-refresh { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-family: inherit; margin-left: auto; }
+
     /* ── Children grid ── */
     .children-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -317,6 +343,10 @@
 
   <div class="page">
 
+    <!-- This week: first thing after the PIN (filled by loadThisWeek) -->
+    <div class="section-heading" id="tw-heading" style="display:none;">📆 This week <span id="tw-updated" style="font-size:0.75rem;font-weight:600;color:var(--muted);"></span><button class="tw-refresh" id="tw-refresh" type="button">↻ Refresh</button></div>
+    <div class="tw-grid" id="this-week-area"></div>
+
     <!-- Children section -->
     <div class="section-heading">👦 Your Children</div>
     <div id="children-area">
@@ -328,6 +358,14 @@
     <div class="form-card" id="child-form-card">
       <h3 id="form-title">Add a New Child</h3>
       <div class="form-error" id="form-error"></div>
+
+      <!-- Quick setups: fill many settings at once (nothing is saved until Save) -->
+      <div class="form-group" style="background:#fffbeb;border:2px solid #fde68a;border-radius:14px;padding:14px;">
+        <div style="font-weight:800;margin-bottom:4px;">⚡ Quick setups</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.4;margin-bottom:10px;">Change many settings with one tap, instead of one by one. You can still adjust anything below, and nothing is saved until you press Save.</div>
+        <div id="preset-buttons" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="preset-summary" style="display:none;margin-top:10px;font-size:0.85rem;line-height:1.5;background:#fff;border-radius:10px;padding:10px 12px;"></div>
+      </div>
 
       <div class="form-row">
         <div class="form-group">
@@ -476,6 +514,14 @@
             </select>
           </div>
           <div class="form-group">
+            <label for="f-ai-grading">AI helper for typed answers</label>
+            <select id="f-ai-grading" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
+              <option value="off" selected>Off: only the app's built-in checker (recommended)</option>
+              <option value="on">On: ask an AI when the app can't tell what he meant</option>
+            </select>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;line-height:1.4;">Only used for typed Daily Check answers the built-in checker cannot place. That one question, its answer choices and what he typed are sent to Google's Gemini service through a small server function (no name or account details). It needs the server function to be set up first (see the project notes) and an internet connection; if it is not available the normal "Show choices" step is used.</div>
+          </div>
+          <div class="form-group">
             <label for="f-test-qs">Questions in the test</label>
             <select id="f-test-qs" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;font-weight:600;">
               <option value="5">5 questions</option>
@@ -531,6 +577,44 @@
               <option value="">Not entered</option><option value="below">Below the Standard</option><option value="near">At/Near the Standard</option><option value="above">Above the Standard</option>
             </select></div>
           <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;line-height:1.4;">Copy these from the score report. The Reading Course starts with the categories that are Below the Standard, and the Parent View points practice at them.</div>
+        </div>
+
+        <div class="form-group" style="background:#f5f3ff;border-radius:14px;padding:14px;">
+          <label style="font-size:1rem;">📅 Winter break plan (timed morning and afternoon sessions)</label>
+          <div style="font-size:0.78rem;color:var(--muted);margin:2px 0 10px;line-height:1.4;">Each day: a morning and an afternoon session, each with a reading block and a math block. A block is finished only when the goal is met AND all of its time has been worked (time on the screen with the page open and being used; idle time does not count), so the timer running out is not enough and a session can never be skipped through. 23 minutes per block means at least 45 minutes of real work per session. Your child does the check-up first; the plan then teaches what it finds.</div>
+          <label for="f-bp-on" style="font-size:0.85rem;">Plan</label>
+          <select id="f-bp-on" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">Off</option><option value="on">On</option></select>
+          <div style="display:flex;gap:10px;margin-top:8px;"><div style="flex:1;"><label for="f-bp-start" style="font-size:0.85rem;">First day</label><input type="date" id="f-bp-start" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;" /></div>
+            <div style="flex:1;"><label for="f-bp-end" style="font-size:0.85rem;">Last day</label><input type="date" id="f-bp-end" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;" /></div></div>
+          <div style="display:flex;gap:10px;margin-top:8px;"><div style="flex:1;"><label for="f-bp-weekends" style="font-size:0.85rem;">Weekends</label><select id="f-bp-weekends" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">Rest (weekdays only)</option><option value="on">Include weekends</option></select></div>
+            <div style="flex:1;"><label for="f-bp-min" style="font-size:0.85rem;">Learning time per session</label><select id="f-bp-min" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="15">30 min (15 per block)</option><option value="20">40 min (20 per block)</option><option value="23">45+ min (23 per block)</option><option value="25">50 min (25 per block)</option><option value="30">60 min (30 per block)</option></select></div></div>
+          <label for="f-bp-unit" style="font-size:0.85rem;margin-top:8px;display:block;">Math unit he is on at school right now</label>
+          <select id="f-bp-unit" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="u1">Unit 1: Place Value & Rounding</option><option value="u2">Unit 2: Multiplication</option><option value="u3">Unit 3: Division</option><option value="u4">Unit 4: Equations & Problem Solving</option><option value="u5">Unit 5: Factors, Multiples & Patterns (school Topic 7)</option><option value="u6">Unit 6: Fractions: Equal & Comparing (school Topic 8)</option><option value="u7">Unit 7: Fractions: Adding & Multiplying</option><option value="u8">Unit 8: Decimals & Money</option><option value="u9">Unit 9: Measurement & Time</option><option value="u10">Unit 10: Angles & Shapes</option><option value="u11">Unit 11: Area & Perimeter</option><option value="u12">Unit 12: Data & Graphs</option></select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">The math plan starts here, then fills any gaps the check-up finds, then moves forward.</div>
+          <label for="f-bp-lock" style="font-size:0.85rem;margin-top:10px;display:block;">Mode</label>
+          <select id="f-bp-lock" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">School mode: the app stays open, the plan is only a guide</option><option value="on">Break mode: the app is locked until the day's sessions are done</option></select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">Break mode only applies on plan days (between the first and last day above, and on weekends only if they are included). Until every block of the day is finished he can only open the plan, reading, quizzes and math lessons. A block he does not finish comes back the next plan day as a make-up block (up to 2 reading and 2 math make-up blocks a day). It counts from the day you turn Break mode on.</div>
+          <label for="f-pay-on" style="font-size:0.85rem;margin-top:12px;display:block;">💰 Money for the plan</label>
+          <select id="f-pay-on" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="off">Off</option><option value="on">On: he earns for questions right on the first try and loses money for first-try misses</option></select>
+          <label for="f-pay-budget" style="font-size:0.8rem;margin-top:8px;display:block;">The most you will pay out for the whole break</label>
+          <select id="f-pay-budget" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="1000">$10</option><option value="2000">$20</option><option value="3000">$30</option><option value="4000">$40</option><option value="5000">$50</option></select>
+          <div id="pay-hint" style="font-size:0.8rem;color:#065f46;background:#ecfdf5;border-radius:8px;padding:6px 10px;margin-top:6px;line-height:1.5;"></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">You set one number, the most you will pay for the whole break; the amounts per answer and per block are worked out from it and the number of plan days, and what he has saved can never go above it. Only work done inside plan blocks counts (reading quizzes, math sets, skill rounds). A question counts once however many tries it took, and a day's own total is floored at $0, so he never owes money. <b>A missed plan day halves everything he has saved</b> (a day is missed unless all 4 of its blocks are finished; days before you switch it on, and rest days, are never missed). The total is saved and you pay it out yourself at the end of the break (you see the daily ledger and a "paid out" button in his Parent page). It counts from the day you switch it on. Math sets saved before this update have no first-try detail and are not counted.</div>
+          <label for="f-bp-rest" style="font-size:0.85rem;margin-top:12px;display:block;">☕ Break between reading and math</label>
+          <select id="f-bp-rest" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="5">5 minutes (he can skip it)</option><option value="3">3 minutes (he can skip it)</option><option value="10">10 minutes (he can skip it)</option><option value="0">No breaks offered</option></select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">Right after he finishes the reading block of a session, the plan offers a stand-up break before math. The block timer has not started yet, so a break never costs working time, and he can always tap "Skip the break".</div>
+          <label for="f-bp-recheck" style="font-size:0.85rem;margin-top:12px;display:block;">🧭 Mid-break re-check</label>
+          <select id="f-bp-recheck" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="on">On: halfway through, the afternoon math block is a re-check</option><option value="off">Off</option></select>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">On the middle plan day (or the first plan day after it that he is back), the afternoon math block becomes the same math and word-skill check-up with new questions. He then sees which units got stronger, and the plan stops sending him to units he fixed. Needs a break of 6 or more plan days and the first check-up done.</div>
+          <div style="font-size:0.85rem;margin-top:12px;font-weight:600;">🎁 Rewards (no money)</div>
+          <div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="f-rw-1-t" maxlength="40" placeholder="Reward 1 (e.g. Pizza night)" style="flex:2;min-width:0;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;" /><select id="f-rw-1-d" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="">after...</option><option value="1">1 full day</option><option value="2">2 full days</option><option value="3">3 full days</option><option value="4">4 full days</option><option value="5">5 full days</option><option value="6">6 full days</option><option value="7">7 full days</option><option value="8">8 full days</option><option value="9">9 full days</option><option value="10">10 full days</option><option value="12">12 full days</option><option value="14">14 full days</option><option value="15">15 full days</option><option value="20">20 full days</option></select></div><div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="f-rw-2-t" maxlength="40" placeholder="Reward 2 (e.g. Pizza night)" style="flex:2;min-width:0;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;" /><select id="f-rw-2-d" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="">after...</option><option value="1">1 full day</option><option value="2">2 full days</option><option value="3">3 full days</option><option value="4">4 full days</option><option value="5">5 full days</option><option value="6">6 full days</option><option value="7">7 full days</option><option value="8">8 full days</option><option value="9">9 full days</option><option value="10">10 full days</option><option value="12">12 full days</option><option value="14">14 full days</option><option value="15">15 full days</option><option value="20">20 full days</option></select></div><div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="f-rw-3-t" maxlength="40" placeholder="Reward 3 (e.g. Pizza night)" style="flex:2;min-width:0;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;" /><select id="f-rw-3-d" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="">after...</option><option value="1">1 full day</option><option value="2">2 full days</option><option value="3">3 full days</option><option value="4">4 full days</option><option value="5">5 full days</option><option value="6">6 full days</option><option value="7">7 full days</option><option value="8">8 full days</option><option value="9">9 full days</option><option value="10">10 full days</option><option value="12">12 full days</option><option value="14">14 full days</option><option value="15">15 full days</option><option value="20">20 full days</option></select></div><div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="f-rw-4-t" maxlength="40" placeholder="Reward 4 (e.g. Pizza night)" style="flex:2;min-width:0;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;" /><select id="f-rw-4-d" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="">after...</option><option value="1">1 full day</option><option value="2">2 full days</option><option value="3">3 full days</option><option value="4">4 full days</option><option value="5">5 full days</option><option value="6">6 full days</option><option value="7">7 full days</option><option value="8">8 full days</option><option value="9">9 full days</option><option value="10">10 full days</option><option value="12">12 full days</option><option value="14">14 full days</option><option value="15">15 full days</option><option value="20">20 full days</option></select></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">Promise him up to four rewards, each earned after a number of <b>full days</b> (all 4 blocks finished). Progress only goes up, a missed day never takes a reward back. He sees a progress bar for each one; his Parent page shows what he has earned and you tap "Given" once you have handed it over.</div>
+          <label for="f-bp-ex-date" style="font-size:0.85rem;margin-top:12px;display:block;">🌴 Days off (excused)</label>
+          <div style="display:flex;gap:8px;"><input type="date" id="f-bp-ex-date" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;" /><button type="button" id="f-bp-ex-add" style="padding:10px 14px;border:none;border-radius:10px;background:#7c3aed;color:#fff;font-weight:800;cursor:pointer;">Excuse this day</button></div>
+          <div id="f-bp-ex-list" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.4;">For a sick day, a trip or an outing. An excused day is not a plan day: no sessions, the app is not locked, no make-up work is owed, nothing counts as missed for the money or the rewards, and the money per answer is worked out over the remaining days. Pick the date, tap the button, then Save. Tap a date below to remove it. You can excuse past days too (it forgives them) and future ones.</div>
+          <label for="f-bp-unlock-today" style="font-size:0.85rem;margin-top:10px;display:block;">Today only</label>
+          <select id="f-bp-unlock-today" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:600;"><option value="">Locked as usual</option><option value="today">Open the app for today only (sick day, outing...)</option></select>
         </div>
 
         <div class="form-group">
@@ -703,6 +787,11 @@
   </div>
 
   <script src="math-topics.js"></script>
+  <script src="weekly-summary.js"></script>
+  <script src="break-plan.js"></script>
+  <script src="fluency.js"></script>
+  <script src="this-week.js"></script>
+  <script src="setting-presets.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-auth-compat.js"></script>
   <script src="/__/firebase/10.0.0/firebase-firestore-compat.js"></script>
@@ -711,7 +800,25 @@
     // ── Release notes data — add new entries at the TOP of this array ──────────
     // Each entry: { date, label?, items: [{icon, title, text}], sections?: [{title, items}] }
     const RELEASE_NOTES = [
-      { date: 'December 6, 2026', label: 'Latest Update', items: [
+      { date: 'December 17, 2026', label: 'Latest Update', items: [
+        { icon: '🌴', title: 'Excuse a day', text: 'In the plan settings, "Days off (excused)": pick a date, tap Excuse this day, then Save. An excused day is not a plan day: no sessions, the app is not locked, no make-up work, nothing counts as missed for the money or the rewards, and the money per answer is spread over the remaining days. Works for past days too, which forgives them.' },
+        { icon: '📝', title: 'Final practice test on the last day', text: 'On the last plan day his afternoon reading block is a full FAST practice test he has not taken yet. His Parent page, the This week card and his plan then show the first practice test against the final one, with the skills side by side. Two different tests, so a few points either way is normal.' },
+        { icon: '🧭', title: 'Mid-break re-check', text: 'Halfway through the break (the middle plan day, or his first plan day after it) the afternoon math block becomes a re-check: the same math and word-skill check-up with new questions. He then sees which units got stronger, you see before and after in his Parent page and in This week, and the plan counts both check-ups together (8 answers a unit) so it stops sending him to units he has fixed. Switch it off in the plan settings if you do not want it.' },
+        { icon: '🎁', title: 'Rewards that are not money', text: 'In the plan settings you can promise up to four rewards (pizza night, a movie, a trip), each earned after a number of full days (all 4 blocks finished). He sees a progress bar for each one on his plan; progress never goes backwards. When one is earned, This week and his Parent page tell you, and you tap "Given" once you have handed it over.' },
+        { icon: '☕', title: 'Optional breaks between blocks', text: 'Right after he finishes the reading block of a session, the plan offers a 3, 5 or 10 minute break before math (set it in the plan settings, or turn it off). The block timer has not started yet, so a break never costs working time, and he can tap "Skip the break" any time.' },
+        { icon: '🎯', title: 'Plan blocks now need first-try accuracy', text: 'Before, a plan block counted a quiz as passed whenever he finished it, because a question only ends once it is answered right, so guessing could not fail it. Now the plan goals (math sets and math review 75%, a new story quiz 80%, skill rounds 70%) are measured on answers that were right on the FIRST try. If he tries a lesson three times, or three new stories, without reaching the mark, the plan marks it as needing you, moves on, and shows it on your This week card and his Parent page.' },
+        { icon: '💰', title: 'Plan money: earn for first-try answers, lose for guessing', text: 'In a child\'s Winter break plan settings you can switch on Money. Inside plan blocks, a question answered right on the first try earns money, a question wrong on the first try costs money, and a finished block earns a bonus. You set one number, the most you will pay out for the whole break (for example $30), and the app works out the amounts from it; his saved total can never go above it. A day can never go below $0, but a missed plan day (fewer than all 4 blocks finished) halves everything he has saved. He sees his balance on the plan screen; you see the daily ledger on his Parent page and press "paid out" yourself at the end of the break. It counts from the day you switch it on.' },
+        { icon: '🔒', title: 'Break mode: the app stays locked until the day\'s sessions are done', text: 'In a child\'s Winter break plan settings there is a new Mode: School mode (nothing changes) or Break mode. In Break mode, on every plan day the home screen and every other page send your child to the plan until all the blocks of the day are finished (only the plan, reading, quizzes, math lessons and skill practice stay open). A block that was not finished comes back the next plan day as a make-up block (up to 2 reading and 2 math make-ups a day, so a long absence is worked off over several days). "Open the app for today only" is your override for a sick day. The This week card tells you what is still owed. The Full catch-up program quick setup now turns Break mode on.' },
+        { icon: '⏱️', title: 'Winter Break Plan: at least 45 real minutes every session', text: 'A plan block is now finished only when its goal is met AND the whole block time has been worked (before, 60% was enough). The setting is now called "Learning time per session" and the new default and the Full catch-up program use 45+ minutes (23 minutes per block, reading plus math). Only time with the page open and in use counts. A plan you already saved with a shorter time keeps it until you change it.' },
+        { icon: '🤖', title: 'Optional AI helper for typed answers', text: 'In a child\'s Daily Goal settings there is now an "AI helper for typed answers" option. It is off by default and does nothing until the server part has been set up. When it is on, a typed Daily Check answer that the app\'s own checker cannot place is judged by Google\'s Gemini service, using only that question, its answer choices and what your child typed. If the helper is unavailable, the usual Show choices step is used. The full report shows how many answers the helper decided.' },
+        { icon: '⚡', title: 'Quick setups for a child\'s settings', text: 'At the top of a child\'s settings there are now three one-tap setups: Unlock everything (no gates or limits, good for testing), Full catch-up program (reading goal and typed Daily Check, math time, and the Winter Break Plan all switched on) and Recommended settings (back to the suggested values). Each one fills in the form and shows exactly what it changed. Nothing is saved until you press Save, so you can adjust anything first or close the form to cancel.' },
+        { icon: '⏱️', title: 'Weekly 1-minute reading check', text: 'Once a week, Fluency Practice (under Test Prep) now offers a one-minute check. Your child reads a new passage out loud for exactly one minute while you listen, taps the last word they reached, and you count the words they missed. It takes about 3 minutes and shows words correct per minute. The passage is new each week and is read cold, so the numbers can be compared week to week, and the Weekly check results are kept apart from regular practice (re-reading a passage makes it faster). You will see the latest result and the trend in the Test Prep section of the full report and as a line in the This week card.' },
+        { icon: '🔁', title: 'New questions when a story is read again', text: 'The 40 nonfiction stories at your child\'s reading level now have a second set of 5 questions. The first time a story is read, the quiz asks the original questions; reading it again on another day asks the new ones, so a good score shows real understanding and not a remembered answer. A retry on the same day repeats the same questions so a mistake can be learned from. The new questions focus on the same skills as the Reading Course: word meaning from context, headings and text features, evidence, the author\'s purpose, and the central idea. Saved scores, Fix My Misses and the FAST Skills Report all follow the questions that were actually asked, and the skills report still counts only the first time each story was read.' },
+        { icon: '🎲', title: 'New questions every time in 17 more math lessons', text: 'These Grade 4 course lessons used to show the same 8 questions on every visit, so a child could get a good score by remembering answers. Now each visit builds 8 brand-new questions with new numbers, and every question has a worked, step-by-step hint: Place Value & Rounding, Math Facts, Word Problems (both levels), Factors & Multiples, Number Patterns, Fractions on a Number Line, Comparing Fractions, Fractions & Equivalence, Decimals & Money, Time & Measurement, Elapsed Time, Lines Angles & Shapes, Angles, Perimeter, Area, and Area vs. Perimeter. Saved scores carry over, nothing moved on the map, and the unit Checkpoints now draw from the fresh questions too. Every answer is re-checked by an automatic test before it ships.' },
+      ] },
+      { date: 'December 6, 2026', label: 'Earlier', items: [
+        { icon: '📆', title: 'New: "This week" at the top of the Parent Portal', text: 'As soon as you enter your PIN, the first thing you see is a card for each child: the last 7 days as colored squares (today is outlined, and the number is how many things were finished that day), counts of stories, math sets, Reading Skills rounds and XP, and the Winter Break Plan (what day it is, how many of today\'s 4 blocks are done, how many minutes of focused work, check-up progress). Under that are short notes, with the things that need you first (for example a lesson he could not pass after 3 tries, a check-up that is not finished, or low quiz scores). Tap Full report for the detailed Parent View. The numbers are kept for 10 minutes on this device so the portal opens quickly; tap Refresh for the latest.' },
+        { icon: '📅', title: 'New: Winter Break Plan with a check-up and timed sessions', text: 'Step 1 is a check-up (about an hour, in 2 or 3 sittings, from Winter Break Plan on the home screen). It asks 4 questions per math unit, 4 on each word skill, and uses FAST Practice Test 2, so the plan can see what he already knows. Step 2 is the plan. In the Portal, edit your child and fill in "Winter break plan": turn it on, pick the first and last day, weekdays or weekends, minutes per block (default 20), and the math unit he is on at school (Unit 6, Fractions: Equal & Comparing, matches his textbook Topic 8). Each day has a morning session and an afternoon session, each with a reading block and a math block. Morning math follows what school is teaching; afternoon math fills the gaps the check-up found. A block is finished only when the goal is met (for example, pass 2 math sets at 75%, or answer 8 skill-round questions at 70%, or read a new story and score 80% on its quiz) AND at least 60% of the time was really worked. If the timer runs out but the goal is not met, the block stays open. If he meets the goal early, he keeps practicing until the time is in. Idle time, a hidden screen and leaving the page do not count. A lesson he tries 3 times without passing is flagged for you in the Parent View ("Needs you") and the plan moves on, so one hard lesson cannot trap him. The afternoon session unlocks after the morning one. The Parent View shows the check-up results, every day\'s blocks and the minutes of real work.' },
         { icon: '🎓', title: 'New: a structured Reading Course', text: 'Reading now has a step-by-step plan, like the Grade 4 Math Course. It walks through the 13 FAST reading skills in three phases (Words & Meaning, Nonfiction Power, Stories & Poems). For each skill your child does two steps: skill rounds (8 answers at 80% on the first try), then using the skill in real stories (3 story-quiz questions on it). After each phase there is a FAST-style practice test. The home screen, the Reading Skills page and the daily mission all follow it, so there is one clear "up next". In the Portal, edit your child and fill in "Latest FAST reading report" (copy the three categories from the score report). The course then starts with the categories marked Below the Standard, and the Parent View shows his progress, the report on file and the order. Nothing is locked, so he can always practice any skill from the Reading Skills page.' },
         { icon: '🎯', title: 'New: FAST Skills Report in the Parent View', text: 'The old "Reading Skills Practice" list is now a FAST Skills Report. It combines three things your child has already done: Reading Skills rounds, FAST practice tests, and the questions on every story quiz (the first time he takes each quiz, first try only). Each skill shows a percent, a Strong / Building / Needs practice label, and where the numbers came from. At the top you get the best places to practice next, with a tip you can try at home. Story-quiz questions are sorted into skills automatically from their wording, so those numbers are a guide rather than an exact score. The Reading Skills hub and the daily mission now use the same combined picture to choose the skill that needs the most help.' },
         { icon: '🔓', title: 'Unlock all units in the Grade 4 Math Course', text: 'In a child\'s settings there is a new choice, "Grade 4 course: unit locks". Set it to "Unlock all units" and every unit and lesson on the course map is open, so your child can jump to any topic. The Math Zone "Up next" lesson still follows the order, and the setting only affects the course map. Switch it back to "In order" any time.' },
@@ -1006,6 +1113,13 @@
 
     let currentUser = null;
     let editingDocId = null; // null = adding new
+    let excusedDraft = [];   // the days off being edited (saved with the form)
+    function renderExcused() {
+      const box = document.getElementById('f-bp-ex-list'); if (!box) return;
+      excusedDraft.sort(); box.innerHTML = excusedDraft.map(d => '<button type="button" class="ex-chip" data-d="' + d + '" title="Tap to remove" style="padding:5px 10px;border:none;border-radius:99px;background:#ede9fe;color:#5b21b6;font-weight:700;font-size:0.8rem;cursor:pointer;">' + d + ' ✕</button>').join('');
+      box.querySelectorAll('.ex-chip').forEach(b => b.onclick = () => { excusedDraft = excusedDraft.filter(x => x !== b.dataset.d); renderExcused(); });
+    }
+    let editBreakPlan = null; // the saved breakPlan of the child being edited (Break mode needs lockSince from it)
 
     // ── Auth + Portal PIN guard ────────────────────────────────────────────────
     // PIN verified by the Parent button on index.html (requireParentPin) carries over.
@@ -1226,6 +1340,7 @@
           const children = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           children.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
           renderChildren(children, area);
+          loadThisWeek(children, false);
         })
         .catch(err => {
           console.error(err);
@@ -1234,6 +1349,53 @@
             <p style="font-size:0.8rem;color:#9ca3af;margin-top:6px;">${err.message || String(err)}</p>
           </div>`;
         });
+    }
+
+    // ── This week: one card per child (this-week.js). The numbers come from the child's saved quizzes, math sets, skill rounds and plan log.
+    // Cards are cached for 10 minutes on this device so opening the portal repeatedly does not re-read every quiz result (Firestore read quota).
+    const TW_TTL = 10 * 60 * 1000;
+    function loadThisWeek(children, force) {
+      const wrap = document.getElementById('this-week-area'), head = document.getElementById('tw-heading');
+      if (!wrap || typeof ThisWeek === 'undefined' || typeof buildWeeklySummary !== 'function') return;
+      head.style.display = children.length ? 'flex' : 'none';
+      wrap.innerHTML = children.map(c => '<div class="tw-card" id="tw-' + escHtml(c.id) + '"><div class="tw-top"><div class="tw-av" style="background:' + escHtml(c.avatarColor || '#2563eb') + '">' + escHtml(c.avatarEmoji || (c.name || '?').charAt(0).toUpperCase()) + '</div><div class="tw-name">' + escHtml(c.name || '') + '</div></div><div style="color:var(--muted);font-size:0.85rem;">Loading this week…</div></div>').join('');
+      let oldest = Date.now();
+      Promise.all(children.map(c => twCard(c, force).then(r => { oldest = Math.min(oldest, r.t); twRender(c, r.card); }))).then(() => {
+        const u = document.getElementById('tw-updated'); if (u) u.textContent = '· updated ' + new Date(oldest).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      });
+      document.getElementById('tw-refresh').onclick = () => loadThisWeek(children, true);
+    }
+    function twCard(c, force) {
+      const rid = c.readerId || c.id, key = 'twCard_' + rid + '_' + ThisWeek.localIso(Date.now());
+      if (!force) { try { const hit = JSON.parse(sessionStorage.getItem(key)); if (hit && Date.now() - hit.t < TW_TTL && hit.v === 2) return Promise.resolve(hit); } catch (e) {} }
+      const q = name => db.collection(name).where('readerId', '==', rid).get().then(s => s.docs.map(d => d.data())).catch(() => []);
+      return Promise.all([q('Progress'), q('MathProgress'), q('StudentActivity'), db.collection('StudentStats').doc(rid).get().then(d => d.exists ? d.data() : {}).catch(() => ({}))]).then(([read, math, acts, stats]) => {
+        const week = buildWeeklySummary({ read, math, acts, stats, skills: [], mathSets: [], goal: c.weeklyGoalStories || 3, name: c.name || '',
+          goalOn: (c.dailyReadMinutes || 0) > 0 || (c.dailyTestMode && c.dailyTestMode !== 'off') });
+        const card = ThisWeek.build({ now: Date.now(), name: c.name, profile: c, read, math, acts, stats, week });
+        const out = { t: Date.now(), v: 2, card };
+        try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+        return out;
+      });
+    }
+    function twRender(c, k) {
+      const el = document.getElementById('tw-' + c.id); if (!el) return;
+      const rid = c.readerId || c.id, color = c.avatarColor || '#2563eb', emoji = c.avatarEmoji || (c.name || '?').charAt(0).toUpperCase();
+      const dots = '<div class="tw-days">' + k.dots.map(d => '<div class="tw-day' + (d.today ? ' today' : '') + '" title="' + escHtml(d.date) + '"><div class="tw-dot' + (d.active ? ' on' : '') + '">' + (d.active ? d.count : '') + '</div>' + d.label + '</div>').join('') + '</div>';
+      const s = k.stats;
+      const chips = '<div class="tw-stats"><span class="tw-chip">📖 <b>' + s.stories + '</b> stories</span><span class="tw-chip">🔢 <b>' + s.math + '</b> math sets</span><span class="tw-chip">🎯 <b>' + s.rounds + '</b> skill rounds</span><span class="tw-chip">⭐ <b>' + s.xp + '</b> XP</span>' + (s.streak > 1 ? '<span class="tw-chip">🔥 <b>' + s.streak + '</b> day streak</span>' : '') + '</div>';
+      let plan = '';
+      if (k.plan) {
+        const p = k.plan;
+        const line = p.state === 'active' ? 'Day <b>' + p.day + ' of ' + p.total + '</b> · today ' + p.todayDone + ' of 4 blocks <span class="tw-blocks">' + p.todayBlocks.map(b => '<span class="tw-blk' + (b.done ? ' done' : '') + '" title="' + escHtml(b.label) + '"></span>').join('') + '</span>'
+          : p.state === 'before' ? 'Starts soon' : p.state === 'rest' ? 'Rest day today' : 'The plan has ended';
+        plan = '<div class="tw-plan">📅 <b>Winter Break Plan</b> · ' + line + '<br>' + p.daysFull + ' full day' + (p.daysFull === 1 ? '' : 's') + ' · ' + p.blocksDone + ' blocks · ' + p.minutes + ' minutes of focused work' + (p.checkupComplete ? '' : ' · check-up ' + p.checkupDone + '/' + p.checkupTotal) + '</div>';
+      }
+      const notes = k.notes.length ? '<ul class="tw-notes">' + k.notes.map(n => '<li class="' + n.tone + '">' + escHtml(n.text) + '</li>').join('') + '</ul>' : '';
+      const seen = k.daysSince === null ? 'No activity yet' : k.daysSince === 0 ? 'Last active today' : 'Last active ' + k.daysSince + ' day' + (k.daysSince === 1 ? '' : 's') + ' ago';
+      el.innerHTML = '<div class="tw-top"><div class="tw-av" style="background:' + escHtml(color) + '">' + escHtml(emoji) + '</div><div class="tw-name">' + escHtml(c.name || '') + '</div><span class="tw-pill tw-' + k.headline.tone + '">' + escHtml(k.headline.text) + '</span></div>'
+        + dots + chips + plan + notes
+        + '<div class="tw-foot"><span>' + seen + '</span><a href="parent.html?student=' + encodeURIComponent(rid) + '">Full report →</a></div>';
     }
 
     function renderChildren(children, area) {
@@ -1385,6 +1547,7 @@
               mathFocus:         kid.mathFocus || '',
               courseUnlockAll:   kid.courseUnlockAll === true,
               fastResults:       kid.fastResults || null,
+              breakPlan:         kid.breakPlan || null,
               triviaMinStories:  kid.triviaMinStories  || '5',
               readAloudMode:     kid.readAloudMode || (kid.readAloudEnabled === false ? 'off' : 'on'),
               readingTimerMode:  kid.readingTimerMode  || 'full',
@@ -1470,8 +1633,38 @@
       openAddForm();
     });
 
+    // ── Quick setups: fill many settings at once; nothing is saved until Save ──
+    function clearPresetSummary() { const el = document.getElementById('preset-summary'); el.style.display = 'none'; el.innerHTML = ''; }
+    function localTodayIso() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function shownValue(el) { return el.tagName === 'SELECT' ? el.options[el.selectedIndex].text.replace(/\s*[—-]\s*Recommended.*$/, '').replace(/\s*⭐/g, '').replace(/\s*\(recommended\)/i, '') : (el.value || 'not set'); }
+    function applyPreset(id) {
+      const val = f => document.getElementById(f).value;
+      const vals = SettingPresets.fields(id, { today: localTodayIso(), bpStart: val('f-bp-start'), bpEnd: val('f-bp-end') });
+      const changes = [];
+      Object.keys(vals).forEach(fid => {
+        const el = document.getElementById(fid); if (!el || el.value === vals[fid]) return;
+        const before = shownValue(el); el.value = vals[fid];
+        if (el.value !== vals[fid]) return;   // not an option of this field: leave it
+        changes.push('<li><b>' + SettingPresets.LABELS[fid] + ':</b> ' + escHtml(before) + ' → ' + escHtml(shownValue(el)) + '</li>');
+      });
+      if (SettingPresets.allDays(id)) {
+        const boxes = [].slice.call(document.querySelectorAll('#days-chips input[name="day"]')), off = boxes.filter(cb => !cb.checked);
+        off.forEach(cb => { cb.checked = true; });
+        if (off.length) changes.push('<li><b>Days the app is available:</b> now all 7 days</li>');
+      }
+      const p = SettingPresets.PRESETS.filter(x => x.id === id)[0], el = document.getElementById('preset-summary');
+      el.innerHTML = '<b>' + p.emoji + ' ' + escHtml(p.title) + '</b>: ' + (changes.length ? changes.length + ' setting' + (changes.length === 1 ? '' : 's') + ' changed (scroll down to see them in the form).<ul style="margin:6px 0 6px 20px;">' + changes.join('') + '</ul>' : 'everything was already set this way.')
+        + '<div style="color:#92400e;font-weight:700;">Not saved yet. Press <b>' + escHtml(document.getElementById('form-submit-btn').textContent) + '</b> at the bottom to keep these, or close this form to cancel.</div>';
+      el.style.display = 'block';
+    }
+    document.getElementById('preset-buttons').innerHTML = SettingPresets.PRESETS.map(p =>
+      '<button type="button" class="preset-btn" data-preset="' + p.id + '" style="text-align:left;background:#fff;border:2px solid #fcd34d;border-radius:12px;padding:10px 12px;font-family:inherit;cursor:pointer;color:inherit;">'
+      + '<div style="font-weight:800;">' + p.emoji + ' ' + p.title + '</div><div style="font-size:0.78rem;color:var(--muted);line-height:1.4;margin-top:2px;">' + p.blurb + '</div></button>').join('');
+    document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+
     function openAddForm() {
       editingDocId = null;
+      clearPresetSummary();
       document.getElementById('form-title').textContent = 'Add a New Child';
       document.getElementById('form-submit-btn').textContent = 'Add Child';
       resetForm();
@@ -1482,6 +1675,7 @@
     function openEditForm(child) {
       editingDocId = child.id;
       document.getElementById('form-title').textContent = 'Edit ' + child.name;
+      clearPresetSummary();
       document.getElementById('form-submit-btn').textContent = 'Save Changes';
 
       document.getElementById('f-name').value  = child.name || '';
@@ -1495,12 +1689,17 @@
       document.getElementById('f-test-mode').value    = child.dailyTestMode || 'off';
       document.getElementById('f-test-pass').value    = child.dailyTestPass || 80;
       document.getElementById('f-test-qs').value      = child.dailyTestQuestions || 10;
+      document.getElementById('f-ai-grading').value   = child.aiGrading === true ? 'on' : 'off';
       document.getElementById('f-math-mins').value    = child.dailyMathMinutes ?? 10;
       document.getElementById('f-help-videos').value  = child.videosEnabled === false ? 'off' : 'on';
       document.getElementById('f-easy-stories').value = child.easierStories === true ? 'on' : 'off';
       document.getElementById('f-math-focus').value   = child.mathFocus || '';
       document.getElementById('f-course-unlock').value = child.courseUnlockAll === true ? 'on' : 'off';
       ['rgv', 'ri', 'rp'].forEach(k => { document.getElementById('f-fast-' + k).value = (child.fastResults && child.fastResults[k]) || ''; });
+      { const bp = child.breakPlan || {}; editBreakPlan = child.breakPlan || null; { const py = bp.pay || {}; document.getElementById('f-pay-on').value = py.on ? 'on' : 'off'; document.getElementById('f-pay-budget').value = String(py.budget || 3000); updatePayHint(); } document.getElementById('f-bp-lock').value = bp.lock ? 'on' : 'off'; document.getElementById('f-bp-unlock-today').value = bp.unlockedOn && bp.unlockedOn === localIsoToday() ? 'today' : ''; document.getElementById('f-bp-on').value = bp.on ? 'on' : 'off'; document.getElementById('f-bp-start').value = bp.start || ''; document.getElementById('f-bp-end').value = bp.end || '';
+        document.getElementById('f-bp-weekends').value = bp.weekends ? 'on' : 'off'; document.getElementById('f-bp-min').value = String(bp.blockMin || 23); document.getElementById('f-bp-unit').value = bp.schoolUnit || 'u6';
+        document.getElementById('f-bp-rest').value = String([0, 3, 5, 10].indexOf(parseInt(bp.rest, 10)) >= 0 ? parseInt(bp.rest, 10) : 5); document.getElementById('f-bp-recheck').value = bp.recheck === false ? 'off' : 'on'; excusedDraft = Array.isArray(bp.excused) ? bp.excused.slice() : []; renderExcused();
+        for (let i = 1; i <= 4; i++) { const r = (Array.isArray(bp.rewards) ? bp.rewards : [])[i - 1] || {}; document.getElementById('f-rw-' + i + '-t').value = r.t || ''; document.getElementById('f-rw-' + i + '-d').value = r.d ? String(r.d) : ''; } }
       document.getElementById('f-trivia-min').value     = child.triviaMinStories || '5';
       document.getElementById('f-read-aloud').value     = child.readAloudMode || (child.readAloudEnabled === false ? 'off' : 'on');
       document.getElementById('f-reading-timer').value = child.readingTimerMode || 'full';
@@ -1542,6 +1741,7 @@
       document.getElementById('f-math-unlock').value   = '0';
       document.getElementById('f-read-mins').value     = '0';
       document.getElementById('f-test-mode').value     = 'off';
+      document.getElementById('f-ai-grading').value    = 'off';
       document.getElementById('f-test-pass').value     = '80';
       document.getElementById('f-test-qs').value       = '10';
       document.getElementById('f-math-mins').value     = '10';
@@ -1550,6 +1750,9 @@
       document.getElementById('f-math-focus').value    = '';
       document.getElementById('f-course-unlock').value = 'off';
       ['rgv', 'ri', 'rp'].forEach(k => { document.getElementById('f-fast-' + k).value = ''; });
+      editBreakPlan = null; document.getElementById('f-pay-on').value = 'off'; document.getElementById('f-pay-budget').value = '3000'; document.getElementById('f-bp-lock').value = 'off'; document.getElementById('f-bp-unlock-today').value = '';
+      document.getElementById('f-bp-on').value = 'off'; document.getElementById('f-bp-start').value = ''; document.getElementById('f-bp-end').value = ''; document.getElementById('f-bp-weekends').value = 'off'; document.getElementById('f-bp-min').value = '23'; document.getElementById('f-bp-unit').value = 'u6';
+      document.getElementById('f-bp-rest').value = '5'; document.getElementById('f-bp-recheck').value = 'on'; excusedDraft = []; renderExcused(); for (let i = 1; i <= 4; i++) { document.getElementById('f-rw-' + i + '-t').value = ''; document.getElementById('f-rw-' + i + '-d').value = ''; }
       document.getElementById('f-screen-mins').value   = '60';
       document.getElementById('f-message').value       = '';
       document.querySelectorAll('#days-chips input[name="day"]').forEach(cb => { cb.checked = true; });
@@ -1575,6 +1778,30 @@
       });
     })();
 
+    // shows what the budget turns into (same maths as the child's plan screen: BreakPlan.payRates)
+    function updatePayHint() {
+      const box = document.getElementById('pay-hint'); if (!box) return;
+      const on = document.getElementById('f-bp-on').value === 'on' && document.getElementById('f-pay-on').value === 'on', start = document.getElementById('f-bp-start').value, end = document.getElementById('f-bp-end').value;
+      if (!on) { box.style.display = 'none'; return; }
+      box.style.display = '';
+      if (!start || !end || start > end) { box.textContent = 'Pick the first and last day above to see the amounts.'; return; }
+      const budget = parseInt(document.getElementById('f-pay-budget').value, 10) || 3000, today = localIsoToday();
+      const P = BreakPlan.settings({ on: true, start, end, weekends: document.getElementById('f-bp-weekends').value === 'on', excused: excusedDraft.slice(), pay: { on: true, budget, since: today > start ? today : start } });
+      if (!P) { box.textContent = ''; return; }
+      const m = BreakPlan.money, p = P.pay;
+      box.innerHTML = '<b>Cap: ' + m(budget) + ' in all.</b> Each right answer on the first try +' + m(p.right) + ', each first-try miss -' + m(p.wrong) + ', each finished block +' + m(p.block) + '. A perfect day is worth about ' + m(4 * p.block + 45 * p.right) + ', and what he has saved can never go above ' + m(budget) + '.';
+    }
+    document.getElementById('f-bp-ex-add').addEventListener('click', () => {
+      const el = document.getElementById('f-bp-ex-date'), d = el.value || localIsoToday(), a = document.getElementById('f-bp-start').value, b = document.getElementById('f-bp-end').value;
+      if (!a || !b) { alert('Fill in the first and last day of the plan first.'); return; }
+      if (d < a || d > b) { alert('That date is outside the plan (' + a + ' to ' + b + ').'); return; }
+      if (excusedDraft.indexOf(d) < 0) excusedDraft.push(d);
+      el.value = ''; renderExcused(); updatePayHint();
+    });
+    ['f-pay-on', 'f-pay-budget', 'f-bp-on', 'f-bp-start', 'f-bp-end', 'f-bp-weekends'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', updatePayHint); });
+
+    function localIsoToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
     function submitChildForm() {
       const name     = document.getElementById('f-name').value.trim();
       const grade    = parseInt(document.getElementById('f-grade').value);
@@ -1587,6 +1814,7 @@
       const dailyTestMode     = document.getElementById('f-test-mode').value;
       const dailyTestPass     = parseInt(document.getElementById('f-test-pass').value) || 80;
       const dailyTestQuestions = parseInt(document.getElementById('f-test-qs').value) || 10;
+      const aiGrading = document.getElementById('f-ai-grading').value === 'on';
       const dailyMathMinutes  = parseInt(document.getElementById('f-math-mins').value);
       const videosEnabled     = document.getElementById('f-help-videos').value !== 'off';
       const easierStories     = document.getElementById('f-easy-stories').value === 'on';
@@ -1594,6 +1822,16 @@
       const courseUnlockAll   = document.getElementById('f-course-unlock').value === 'on';
       const fastResults = {}; ['rgv', 'ri', 'rp'].forEach(k => { const v = document.getElementById('f-fast-' + k).value; if (v) fastResults[k] = v; });
       const fastResultsOrNull = Object.keys(fastResults).length ? fastResults : null;
+      const bpStart = document.getElementById('f-bp-start').value, bpEnd = document.getElementById('f-bp-end').value, bpOn = document.getElementById('f-bp-on').value === 'on';
+      if (bpOn && (!bpStart || !bpEnd || bpStart > bpEnd)) { alert('Winter break plan: pick a first day and a last day (the last day cannot be before the first).'); return; }
+      const bpLock = bpOn && document.getElementById('f-bp-lock').value === 'on', bpPay = bpOn && document.getElementById('f-pay-on').value === 'on', bpToday = localIsoToday();
+      const breakPlan = (bpOn || bpStart || bpEnd) ? { on: bpOn, start: bpStart, end: bpEnd, weekends: document.getElementById('f-bp-weekends').value === 'on', blockMin: parseInt(document.getElementById('f-bp-min').value, 10) || 23, schoolUnit: document.getElementById('f-bp-unit').value,
+        excused: excusedDraft.slice(), rest: parseInt(document.getElementById('f-bp-rest').value, 10), recheck: document.getElementById('f-bp-recheck').value !== 'off',
+        rewards: [1, 2, 3, 4].map(i => ({ t: document.getElementById('f-rw-' + i + '-t').value.trim(), d: parseInt(document.getElementById('f-rw-' + i + '-d').value, 10) })).filter(r => r.t && r.d >= 1),
+        lock: bpLock, lockSince: bpLock ? ((editBreakPlan && editBreakPlan.lock && editBreakPlan.lockSince) || (bpToday > bpStart ? bpToday : bpStart)) : null,
+        unlockedOn: bpLock && document.getElementById('f-bp-unlock-today').value === 'today' ? bpToday : null,
+        pay: bpPay ? { on: true, budget: parseInt(document.getElementById('f-pay-budget').value, 10) || 3000,
+          since: (editBreakPlan && editBreakPlan.pay && editBreakPlan.pay.on && editBreakPlan.pay.since) || (bpToday > bpStart ? bpToday : bpStart) } : { on: false } } : null;
       const triviaMinStories = document.getElementById('f-trivia-min').value;
       const readAloudMode    = document.getElementById('f-read-aloud').value;
       const readingTimerMode = document.getElementById('f-reading-timer').value;
@@ -1621,12 +1859,14 @@
           dailyTestMode:     dailyTestMode,
           dailyTestPass:     dailyTestPass,
           dailyTestQuestions: dailyTestQuestions,
+          aiGrading:         aiGrading,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,
           mathFocus:         mathFocus,
           courseUnlockAll:   courseUnlockAll,
           fastResults:       fastResultsOrNull,
+          breakPlan:         breakPlan,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
           readingTimerMode:  readingTimerMode,
@@ -1660,12 +1900,14 @@
           dailyTestMode:     dailyTestMode,
           dailyTestPass:     dailyTestPass,
           dailyTestQuestions: dailyTestQuestions,
+          aiGrading:         aiGrading,
           dailyMathMinutes:  dailyMathMinutes,
           videosEnabled:     videosEnabled,
           easierStories:     easierStories,
           mathFocus:         mathFocus,
           courseUnlockAll:   courseUnlockAll,
           fastResults:       fastResultsOrNull,
+          breakPlan:         breakPlan,
           triviaMinStories:  triviaMinStories,
           readAloudMode:     readAloudMode,
           readingTimerMode:  readingTimerMode,

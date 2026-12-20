@@ -303,6 +303,13 @@
         </div>
       </div>
 
+      <!-- Winter break plan -->
+      <div class="section">
+        <div class="section-title">Winter Break Plan</div>
+        <div class="section-sub">The timed morning and afternoon sessions, the check-up that places your child, and what needs your help. Turn it on in the Portal (edit child, "Winter break plan").</div>
+        <div id="plan-box"><div class="loading">Loading…</div></div>
+      </div>
+
       <!-- Reading Course -->
       <div class="section">
         <div class="section-title">Reading Course</div>
@@ -424,10 +431,12 @@
   <script src="division-engine.js"></script>
   <script src="math-practice.js"></script>
   <script src="math-grade4.js"></script>
+  <script src="math-fresh.js"></script>
   <script src="math-course.js"></script>
   <script src="skills-data.js"></script>
   <script src="skill-report.js"></script>
   <script src="reading-course.js"></script>
+  <script src="break-plan.js"></script>
   <script src="word-tracker.js"></script>
   <script src="miss-tracker.js"></script>
   <script src="fluency.js"></script>
@@ -700,7 +709,7 @@
           const T = typeof DailyGoal !== 'undefined' ? DailyGoal.typedSummary(sd) : null;
           if (T && T.tries) {
             el.innerHTML += '<div style="font-size:0.85rem;font-weight:800;margin:16px 0 6px;">Typed answers in the Daily Check</div>'
-              + '<div style="font-size:0.88rem;line-height:1.6;">' + T.tries + ' typed tries so far. The app couldn\'t tell what was meant <b>' + T.unclear + '</b> times (' + T.unclearPct + '%), and your child tapped "Show choices" ' + T.fallback + ' times.</div>'
+              + '<div style="font-size:0.88rem;line-height:1.6;">' + T.tries + ' typed tries so far. The app couldn\'t tell what was meant <b>' + T.unclear + '</b> times (' + T.unclearPct + '%), and your child tapped "Show choices" ' + T.fallback + ' times.' + (T.ai ? ' The AI helper judged <b>' + T.ai + '</b> of the answers the app could not place.' : '') + '</div>'
               + (T.samples.length ? '<details style="margin-top:6px;font-size:0.85rem;"><summary style="cursor:pointer;font-weight:700;color:#7c3aed;">See the last ' + T.samples.length + ' answers it couldn\'t place</summary><ul style="margin:6px 0 0 20px;line-height:1.5;">'
                 + T.samples.slice().reverse().map(x => '<li>' + String(x.q).replace(/[<>&]/g, '') + ' <b>→ "' + String(x.a).replace(/[<>&]/g, '') + '"</b></li>').join('') + '</ul></details>' : '');
           }
@@ -745,6 +754,17 @@
               + '<ul style="margin:6px 0 0 20px;">' + recent + '</ul>'
               + (F.last < B.target * 0.8 ? '<div style="margin-top:6px;color:#92400e;">Speed is well below typical. If reading out loud is slow or full of stumbles, it is worth sharing these numbers with his teacher and asking about a reading check.</div>' : ''));
           } else html += row('🎙️', 'Fluency Practice', 'No readings yet. Your child reads a passage out loud while you listen and count missed words.');
+          // Weekly 1-minute check (cold read, same format every week, so the numbers can be compared)
+          const nowD = new Date(), localIso = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0') + '-' + String(nowD.getDate()).padStart(2, '0');
+          const CK = sd.fluencyChecks || [], CS = Fluency.checkSummary(CK, localIso), CT = Fluency.checkStatus(CK, localIso);
+          if (CS) {
+            const wkList = CS.recent.slice().reverse().map(e => '<li>' + e.d + ': <b>' + e.c + '</b> wpm, ' + Fluency.accuracy(e.w, e.e) + '% accurate' + (storyMap[e.id] ? ' (' + esc(storyMap[e.id].title.slice(0, 40)) + ')' : '') + '</li>').join('');
+            html += row('⏱️', 'Weekly 1-minute check', 'Latest: <b>' + CS.last + '</b> words correct per minute (' + CS.pctOfTarget + '% of the typical ' + CS.target + ' for the ' + CS.season + ')'
+              + (CS.avgBefore !== null ? '; the checks before it averaged ' + CS.avgBefore + (CS.trend === 'up' ? ', so he is getting faster' : CS.trend === 'down' ? ', so this one was slower' : ', so he is steady') : '')
+              + '. ' + (CT.done ? 'This week\'s check is done.' : 'This week\'s check is <b>not done yet</b>: it takes about 3 minutes and needs you to listen (Test Prep → Fluency Practice).')
+              + '<ul style="margin:6px 0 0 20px;">' + wkList + '</ul>'
+              + '<div style="margin-top:6px;font-size:0.85rem;color:#6b7280;">Each check is a new passage read cold for one minute, so the numbers are comparable week to week (re-reading a passage in practice makes it faster).</div>');
+          } else html += row('⏱️', 'Weekly 1-minute check', 'Not started yet. Once a week your child reads a new passage out loud for one minute while you listen. It takes about 3 minutes (Test Prep → Fluency Practice) and shows whether reading speed is really improving.');
           // Practice tests
           const H = sd.ptHistory || [];
           if (H.length) {
@@ -770,6 +790,88 @@
             + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
               + '<summary style="cursor:pointer;font-weight:800;font-size:0.92rem;">' + (st.coverEmoji || '📖') + ' ' + esc(st.title) + '</summary>'
               + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
+        })();
+
+        // ── Winter Break Plan (break-plan.js) ──
+        (function () {
+          const box = document.getElementById('plan-box');
+          if (!box || typeof BreakPlan === 'undefined' || typeof MathCourse === 'undefined') return;
+          const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const today = BreakPlan.iso(new Date()), S = BreakPlan.settings(profileData.breakPlan);
+          const cp = BreakPlan.checkupParts(sd), pl = BreakPlan.placement(sd);
+          const LVL = { strong: ['Already strong', '#10b981'], review: ['Quick review', '#f59e0b'], weak: ['Needs teaching', '#ef4444'] };
+          const card = inner => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
+          let html = '';
+          if (!S) html += '<div style="background:#f1f5f9;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;">The plan is <b>off</b>. In the Portal, edit your child and fill in <b>Winter break plan</b> (first day, last day, minutes per block, and the math unit he is on at school).</div>';
+          else {
+            const W = BreakPlan.where(S, today), days = BreakPlan.planDays(S);
+            html += '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.6;"><b>' + esc(S.start) + ' to ' + esc(S.end) + '</b> · ' + days.length + ' days' + (S.weekends ? ' (weekends included)' : ' (weekdays only)') + ' · 4 blocks a day of ' + S.blockMin + ' minutes (morning: reading + math, afternoon: reading + math) · at least ' + Math.round(S.blockMin * BreakPlan.MIN_SHARE) + ' minutes of real work per block<br>'
+              + (W.state === 'active' ? 'Today is <b>day ' + W.day + ' of ' + W.total + '</b>.' : W.state === 'before' ? 'Starts in ' + Math.max(0, Math.round((BreakPlan.parseIso(S.start) - BreakPlan.parseIso(today)) / 864e5)) + ' day(s).' : W.state === 'rest' ? 'Today is a rest day.' : 'The break plan has ended.') + '</div>';
+          }
+          // check-up
+          html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:6px;">🧭 Check-up: ' + cp.doneCount + ' of ' + cp.parts.length + ' parts done</div><div style="font-size:0.85rem;line-height:1.7;">'
+            + cp.parts.map(p => (p.done ? '✅' : '⚪') + ' ' + esc(p.title) + (p.done && p.date ? ' <span style="color:#9ca3af;">(' + esc(p.date) + ')</span>' : '')).join('<br>') + '</div>'
+            + (cp.complete ? '' : '<div style="font-size:0.8rem;color:#6b7280;margin-top:6px;">Your child opens <b>Winter Break Plan → Start the check-up</b> on the home screen. It takes about ' + cp.parts.reduce((a, p) => a + p.minutes, 0) + ' minutes in 2 or 3 sittings, and the plan will not start the daily blocks until it is done.</div>'));
+          if (Object.keys(pl.math).length) html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:6px;">🔢 Math placement (4 questions per unit; 8 once the re-check is done)</div>' + MathCourse.UNITS.filter(u => pl.math[u.id]).map(u => { const x = pl.math[u.id], L = LVL[x.level]; return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:3px 0;"><span>' + u.emoji + ' ' + u.n + '. ' + esc(u.title) + '</span><span style="color:' + L[1] + ';font-weight:700;white-space:nowrap;">' + x.c + '/' + x.t + ' · ' + L[0] + '</span></div>'; }).join('')
+            + '<div style="font-size:0.76rem;color:#9ca3af;margin-top:6px;">Only 4 questions per unit, so this is a first look, not a grade. Units marked strong are skipped; the rest are taught in order, starting with the unit he is on at school.</div>');
+          if (Object.keys(pl.vocab).length) html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:6px;">🔤 Word skills</div>' + SKILLS.filter(s => pl.vocab[s.id]).map(s => { const x = pl.vocab[s.id], L = LVL[x.level]; return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:3px 0;"><span>' + s.emoji + ' ' + esc(s.title) + '</span><span style="color:' + L[1] + ';font-weight:700;white-space:nowrap;">' + x.c + '/' + x.t + ' · ' + L[0] + '</span></div>'; }).join(''));
+          const pt2 = (sd.ptHistory || []).filter(h => h.id === 'pt-2').slice(-1)[0];
+          if (pt2) html += card('<div style="font-weight:800;font-size:0.92rem;">📝 FAST Practice Test 2: ' + pt2.pct + '% (' + pt2.c + '/' + pt2.n + ')</div>');
+          // sessions
+          if (S) {
+            const sm = BreakPlan.summarize(S, sd.planLog || {}, today);
+            if (sm.rows.length) {
+              const dot = b => b.done ? '✅' : b.secs ? '🟡' : '⚪';
+              html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">📅 Sessions so far: ' + sm.daysFull + ' full day' + (sm.daysFull === 1 ? '' : 's') + ', ' + sm.blocksDone + ' blocks, ' + Math.round(sm.secs / 60) + ' minutes of focused work</div>'
+                + '<div style="font-size:0.74rem;color:#9ca3af;margin-bottom:6px;">✅ finished (goal met and time worked) · 🟡 started, not finished · ⚪ not started. Order: morning reading, morning math, afternoon reading, afternoon math.</div>'
+                + sm.rows.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span>' + r.blocks.map(dot).join(' ') + '</span><span style="color:#6b7280;white-space:nowrap;">' + Math.round(r.secs / 60) + ' min</span></div>').join(''));
+            }
+            // money (only when it was switched on): first-try right answers earn, first-try wrong ones cost, each day floors at $0, paid out by you at the end of the break
+            const wal = BreakPlan.wallet(S, sd.planLog || {}, sd.moneyPaid || 0, today), mny = BreakPlan.money;
+            if (S.pay.on || wal.days.length) {
+              html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">💰 Money: ' + mny(wal.balance) + ' saved' + (wal.paid ? ' <span style="font-weight:600;color:#6b7280;">(' + mny(wal.paid) + ' already paid out)</span>' : '') + '</div>'
+                + '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:6px;line-height:1.5;">' + (S.pay.on ? (S.pay.budget ? 'Cap ' + mny(S.pay.budget) + ' for the whole break · ' : '') + 'Right on the first try ' + mny(S.pay.right) + ' · wrong on the first try -' + mny(S.pay.wrong) + ' · finished block +' + mny(S.pay.block) : 'Money is off now; days already counted are kept') + '. A day never goes below $0, but a <b>missed day halves everything saved</b> (a day is missed unless all 4 of its blocks were finished)' + (wal.lost ? ' (' + mny(wal.lost) + ' lost so far)' : '') + '. Nothing is paid out until you press the button at the end of the break.</div>'
+                + (wal.days.length ? wal.days.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span style="color:#6b7280;">' + r.r + ' right first try, ' + r.w + ' not</span><span style="font-weight:700;">' + (r.missed ? '<span style="color:#b91c1c;">missed: -' + mny(r.lost) + '</span> ' : '') + (r.net < 0 ? mny(0) + ' <span style="font-weight:500;color:#9ca3af;">(' + mny(r.net) + ')</span>' : mny(r.cents)) + '</span></div>').join('') : '<div style="font-size:0.85rem;color:#9ca3af;">Nothing counted yet.</div>')
+                + (wal.balance > 0 ? '<button id="pay-out-btn" style="margin-top:10px;padding:10px 16px;border:none;border-radius:10px;background:#10b981;color:#fff;font-weight:800;cursor:pointer;">Mark ' + mny(wal.balance) + ' as paid out</button>' : ''));
+              setTimeout(() => { const b = document.getElementById('pay-out-btn'); if (b) b.onclick = () => {
+                if (!confirm('Mark ' + mny(wal.balance) + ' as paid out? Do this only after you have handed him the money. It cannot be undone here.')) return;
+                b.disabled = true;
+                db.collection('StudentStats').doc(STUDENT_ID).set({ readerId: STUDENT_ID, moneyPaid: firebase.firestore.FieldValue.increment(wal.balance), moneyPaidLog: firebase.firestore.FieldValue.arrayUnion({ d: today, c: wal.balance }), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+                  .then(() => location.reload()).catch(e => { b.disabled = false; alert('Could not save: ' + (e && e.message)); });
+              }; }, 0);
+            }
+            // mid-break re-check: how he moved since the first check-up
+            { const rp = BreakPlan.recheckParts(sd), g = BreakPlan.growth(sd), L2 = { strong: 'Strong', review: 'Review', weak: 'Weak' };
+              if (S.recheckDate || rp.doneCount) {
+                const rows = MathCourse.UNITS.filter(u => g.math.some(m => m.id === u.id)).map(u => [u.emoji + ' Unit ' + u.n + ': ' + u.title, g.math.find(m => m.id === u.id)])
+                  .concat(SKILLS.filter(k => g.vocab.some(m => m.id === k.id)).map(k => [k.emoji + ' ' + k.title, g.vocab.find(m => m.id === k.id)]));
+                html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">🧭 Mid-break re-check: ' + (rp.complete ? 'done' : S.recheckDate ? 'planned for ' + esc(S.recheckDate) + (rp.doneCount ? ' (' + rp.doneCount + ' of ' + rp.parts.length + ' parts done)' : '') : rp.doneCount + ' of ' + rp.parts.length + ' parts done') + '</div>'
+                  + (rows.length ? '<div style="font-size:0.82rem;color:#6b7280;margin-bottom:6px;line-height:1.5;">' + (g.pctBefore !== null ? 'First check-up ' + g.pctBefore + '% right, re-check ' + g.pctAfter + '%. ' : '') + g.up + ' up, ' + g.same + ' same, ' + g.down + ' down. Only 4 new questions per unit each time, so a single unit can swing by luck.</div>'
+                    + rows.map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r[0]) + '</span><span style="white-space:nowrap;">' + L2[r[1].before.level] + ' (' + r[1].before.c + '/' + r[1].before.t + ') ' + { up: '⬆️', same: '➡️', down: '⬇️' }[r[1].change] + ' ' + L2[r[1].after.level] + ' (' + r[1].after.c + '/' + r[1].after.t + ')</span></div>').join('')
+                    : '<div style="font-size:0.82rem;color:#6b7280;line-height:1.5;">On that day his afternoon math block becomes the same check-up with new questions. If he misses it, it comes on his next plan day.</div>')); } }
+            // final FAST practice test (last plan day) against the first one
+            { const f = BreakPlan.finalReport(sd);
+              if (f) html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">📝 FAST practice test: ' + f.before.pct + '% at the start, ' + f.after.pct + '% at the end (' + (f.change >= 0 ? '+' : '') + f.change + ' points)</div>'
+                + '<div style="font-size:0.78rem;color:#6b7280;line-height:1.5;">Two different practice tests (' + f.before.c + '/' + f.before.n + ' then ' + f.after.c + '/' + f.after.n + '), so a few points either way is normal. The real FAST test is the number that counts.</div>'
+                + (f.skills.length ? f.skills.map(x => { const k = SKILLS.find(z => z.id === x.id); return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(k ? k.emoji + ' ' + k.title : x.id) + '</span><span>' + x.before + '% → ' + x.after + '%</span></div>'; }).join('') : '')); }
+            // rewards (no money): earned after N full days; you tap Given once you have handed it over
+            { const rs = BreakPlan.rewardStatus(S, sd.planLog || {}, sd.rewardsGiven, today);
+              if (rs.list.length) {
+                html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">🎁 Rewards: ' + rs.full + ' full day' + (rs.full === 1 ? '' : 's') + ' so far</div>'
+                  + rs.list.map(r => '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.85rem;padding:5px 0;border-top:1px solid #f1f5f9;"><span>' + (r.given ? '🎉' : r.earned ? '🎁' : '⚪') + ' <b>' + esc(r.title) + '</b> <span style="color:#6b7280;">(' + r.have + ' of ' + r.need + ' full days)</span></span>'
+                    + (r.given ? '<span style="color:#6b7280;">Given</span>' : r.earned ? '<button class="rw-given" data-k="' + esc(r.key) + '" style="padding:6px 12px;border:none;border-radius:8px;background:#db2777;color:#fff;font-weight:800;cursor:pointer;">Earned: tap when given</button>' : '') + '</div>').join(''));
+                setTimeout(() => document.querySelectorAll('.rw-given').forEach(b => b.onclick = () => {
+                  b.disabled = true;
+                  db.collection('StudentStats').doc(STUDENT_ID).set({ readerId: STUDENT_ID, rewardsGiven: firebase.firestore.FieldValue.arrayUnion(b.dataset.k), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+                    .then(() => location.reload()).catch(e => { b.disabled = false; alert('Could not save: ' + (e && e.message)); });
+                }), 0);
+              } }
+            if (sm.stuck.length) {
+              const title = id => { const s = MATH_SETS.find(x => x.id === id); return s ? s.title : id; };
+              html += '<div style="background:#fef3c7;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:0.85rem;line-height:1.6;"><b>🤝 Needs you:</b> he tried these 3 times without passing, so the plan moved on. Sit with him on: ' + sm.stuck.map(x => esc(title(x))).join(', ') + '.</div>';
+            }
+          }
+          box.innerHTML = html;
         })();
 
         // ── Reading Course (reading-course.js) ──

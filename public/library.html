@@ -388,6 +388,7 @@
   </div>
 
   <script src="stories-meta.js"></script>
+  <script src="story-variants.js"></script>
   <script src="books.js"></script>
   <script>const STORIES = STORIES_META; // summary data only (no story text) — see scripts/build-data.js</script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
@@ -473,6 +474,8 @@
       'the-storm-and-the-seed-gr3','the-map-in-the-attic-gr4','marie-curie-science-barrier-gr6',
       'thurgood-marshall-equal-justice-gr7','florida-space-coast-gr7',
       'cesar-chavez-farmworkers-gr8','the-internet-arpanet-to-everything-gr8',
+      'recess-longer-opinion','bike-helmet-smart-choice','manatees-need-warm-water','hurricane-step-by-step','long-road-to-the-light-bulb','coral-reefs-in-trouble',
+      'solar-or-wind-power','school-garden-letter','florida-panther-comeback','how-recycling-works','walk-to-school-two-views','printing-press-changed-reading',
     ]);
 
     // ─── Topic filter ──────────────────────────────────────────────────────────
@@ -520,6 +523,7 @@
       'history':        '📜 History',
       'fiction':        '📖 Fiction',
       'poetry':         '🎭 Poetry',
+      'community':      '🏘️ Community',
     };
 
     // Section definitions — ordered as they appear on page
@@ -798,9 +802,17 @@
       .then(snap => {
         clearTimeout(_libLoadingTimeout);
         let bestReadScore = 0;
+        const runsFromDocs = {};   // how many times each story was finished (and the last day) so quizzes can alternate their question sets
         // Collect all docs, build best-per-story map
         snap.forEach(d => {
           const data = d.data();
+          if (data.storyId) {
+            const r = runsFromDocs[data.storyId] = runsFromDocs[data.storyId] || { n: 0, d: '' };
+            r.n++;
+            const t = data.completedAt && data.completedAt.toDate ? data.completedAt.toDate() : null;
+            const day = t ? t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0') : '';
+            if (day > r.d) r.d = day;
+          }
           if ((data.quizScore || 0) > bestReadScore) bestReadScore = data.quizScore;
           // Keep highest-scoring attempt per story
           if (!progressMap[data.storyId] ||
@@ -808,6 +820,10 @@
             progressMap[data.storyId] = data;
           }
         });
+        try {
+          const RK = 'storyRuns_' + profile.readerId;
+          localStorage.setItem(RK, JSON.stringify(StoryVariants.merge(JSON.parse(localStorage.getItem(RK) || '{}'), runsFromDocs)));
+        } catch (e) { /* storage blocked */ }
         // Stars = sum of best scores per story
         totalStars = Object.values(progressMap).reduce((s, d) => s + (d.starsEarned || 0), 0);
         document.getElementById('nav-stars').textContent = '⭐ ' + totalStars;
@@ -1022,5 +1038,6 @@
       });
     }
   </script>
+  <script src="session-bar.js"></script>
 </body>
 </html>

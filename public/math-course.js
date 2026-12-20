@@ -147,8 +147,9 @@
   // Questions that belong to older grades or later units never go into a Checkpoint.
   var OFF_GRADE = /least common multiple|\bLCM\b|common denominator|\bMEAN\b|\baverage\b|unlike denominators/i;
 
-  function buildCheckpoint(unit) {
-    var n = unit.lessons.length, base = Math.floor(CP_QUESTIONS / n), extra = CP_QUESTIONS - base * n, out = [], seen = {};
+  function buildCheckpoint(unit, total) {
+    var T = total || CP_QUESTIONS;
+    var n = unit.lessons.length, base = Math.floor(T / n), extra = T - base * n, out = [], seen = {};
     unit.lessons.forEach(function (id, i) {
       var want = base + (i < extra ? 1 : 0), set = setById(id), pool = shuffle((set ? set.questions : []).filter(function (q) { return !OFF_GRADE.test(q.question + ' ' + (q.explanation || '')); }));
       for (var k = 0; k < pool.length && want > 0; k++) {
@@ -186,7 +187,7 @@
       var lessons = u.lessons.map(function (id) {
         var r = ratioOf(progress, id), set = setById(id);
         var p = progress[id], tot = p ? (p.quizTotal || 8) : 8, got = p ? ((p.quizScore !== undefined ? p.quizScore : p.starsEarned) || 0) : 0;
-        return { id: id, title: set ? set.title : id, emoji: set ? set.coverEmoji : '📘', dynamic: !!(set && set.dynamic),
+        return { id: id, title: set ? set.title : id, emoji: set ? set.coverEmoji : '📘', dynamic: !!(set && (set.dynamic || set.fresh)),
           ratio: r, score: r === null ? null : Math.round(r * 100), done: r !== null && r >= DONE_AT, tried: r !== null, benchmarks: benchmarksOfSet(id), total: tot, got: got };
       });
       var doneCount = lessons.filter(function (l) { return l.done; }).length;
@@ -234,6 +235,8 @@
   window.MathCourse = {
     GRADE: GRADE, DONE_AT: DONE_AT, PASS_AT: PASS_AT, CP_QUESTIONS: CP_QUESTIONS,
     STRANDS: STRANDS, BENCHMARKS: BENCHMARKS, UNITS: UNITS, EXISTING_BM: EXISTING_BM,
+    // A few questions from across one unit's lessons (lessons picked at random when there are more lessons than questions). Used by the placement check-up.
+    sample: function (unitId, n) { for (var i = 0; i < UNITS.length; i++) if (UNITS[i].id === unitId) return buildCheckpoint({ lessons: shuffle(UNITS[i].lessons) }, n); return []; },
     appliesTo: function (grade) { return Number(grade) === GRADE; },
     benchmarksOfSet: benchmarksOfSet, status: status, isCheckpoint: function (id) { var s = setById(id); return !!(s && s.checkpoint); },
     unitOfSet: function (id) { for (var i = 0; i < UNITS.length; i++) if (UNITS[i].lessons.indexOf(id) !== -1 || UNITS[i].checkpointId === id) return UNITS[i]; return null; },

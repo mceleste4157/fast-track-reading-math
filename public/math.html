@@ -168,6 +168,7 @@
     .total-xp-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
   </style>
   <link rel="stylesheet" href="dark.css" />
+  <script src="break-plan.js"></script><script src="plan-lock.js"></script>
 </head>
 <body>
   <nav class="nav">
@@ -185,6 +186,7 @@
   <script src="division-engine.js"></script>
   <script src="math-practice.js"></script>
   <script src="math-grade4.js"></script>
+  <script src="math-fresh.js"></script>
   <script src="math-course.js"></script>
   <script src="daily-goal.js"></script>
   <script src="/__/firebase/10.0.0/firebase-app-compat.js"></script>
@@ -483,7 +485,7 @@
                   <div class="topic-body">
                     <span class="topic-label">${set.topic.replace('-', ' ')}</span>
                     <div class="topic-title">${set.title}</div>
-                    <div class="topic-meta">${set.dynamic ? '🎲 New questions every time' : set.freshExtra ? set.questions.length + ' questions · ' + set.freshExtra + ' new each time' : set.questions.length + ' questions'}</div>
+                    <div class="topic-meta">${set.dynamic || set.fresh ? '🎲 New questions every time' : set.freshExtra ? set.questions.length + ' questions · ' + set.freshExtra + ' new each time' : set.questions.length + ' questions'}</div>
                     ${prog ? `<div class="topic-stars">${starsHtml} ${scoreOf(set)}/${totalOf(set)}</div>` : ''}
                     <button class="btn-start ${prog ? 'btn-done' : ''}" onclick="event.preventDefault(); window.location='math-quiz.html?set=${set.id}'">
                       ${prog ? '⭐ Practice Again' : 'Start →'}
@@ -604,5 +606,6 @@
     renderPage(unlocked, {}, 0);  // reading gate check uses localStorage, no Firestore needed
     }  // end: if (profile)
   </script>
+  <script src="session-bar.js"></script>
 </body>
 </html>
