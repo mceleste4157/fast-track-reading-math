@@ -1389,7 +1389,7 @@
         const p = k.plan;
         const line = p.state === 'active' ? 'Day <b>' + p.day + ' of ' + p.total + '</b> · today ' + p.todayDone + ' of 4 blocks <span class="tw-blocks">' + p.todayBlocks.map(b => '<span class="tw-blk' + (b.done ? ' done' : '') + '" title="' + escHtml(b.label) + '"></span>').join('') + '</span>'
           : p.state === 'before' ? 'Starts soon' : p.state === 'rest' ? 'Rest day today' : 'The plan has ended';
-        plan = '<div class="tw-plan">📅 <b>Winter Break Plan</b> · ' + line + '<br>' + p.daysFull + ' full day' + (p.daysFull === 1 ? '' : 's') + ' · ' + p.blocksDone + ' blocks · ' + p.minutes + ' minutes of focused work' + (p.checkupComplete ? '' : ' · check-up ' + p.checkupDone + '/' + p.checkupTotal) + '</div>';
+        plan = '<div class="tw-plan">📅 <b>Winter Break Plan</b> · ' + line + '<br>' + p.daysFull + ' full day' + (p.daysFull === 1 ? '' : 's') + ' · ' + p.blocksDone + ' blocks · ' + p.minutes + ' minutes of focused work' + (p.checkupComplete ? '' : ' · check-up ' + p.checkupDone + '/' + p.checkupTotal) + '<br><a href="parent.html?student=' + encodeURIComponent(rid) + '&view=break" style="display:inline-block;margin-top:6px;padding:7px 12px;border-radius:9px;background:#7c3aed;color:#fff;font-weight:800;text-decoration:none;">🎄 Open Winter Break details →</a></div>';
       }
       const notes = k.notes.length ? '<ul class="tw-notes">' + k.notes.map(n => '<li class="' + n.tone + '">' + escHtml(n.text) + '</li>').join('') + '</ul>' : '';
       const seen = k.daysSince === null ? 'No activity yet' : k.daysSince === 0 ? 'Last active today' : 'Last active ' + k.daysSince + ' day' + (k.daysSince === 1 ? '' : 's') + ' ago';
