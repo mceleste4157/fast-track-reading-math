@@ -777,7 +777,7 @@
     function renderLadder(totalXp) {
       const ladderEl = document.getElementById('level-ladder-rows');
       if (!ladderEl) return;
-      const { nextLevel } = getLevel(totalXp);
+      const nextLevel = getLevel(totalXp).nextLevel;
       ladderEl.innerHTML = LEVELS.map((lvl, i) => {
         const reached   = totalXp >= lvl.minXp;
         const isCurrent = reached && (i === LEVELS.length - 1 || totalXp < LEVELS[i + 1].minXp);
@@ -1238,7 +1238,7 @@
       }
 
       // Level progress is permanent once earned.
-      const { level, nextLevel } = getLevel(effectiveXp);
+      const lvInfo = getLevel(effectiveXp), level = lvInfo.level, nextLevel = lvInfo.nextLevel;   // no destructuring: Safari 15 choked on it
       document.getElementById('hero-level').textContent = level.emoji + ' ' + level.name;
       if (nextLevel) {
         const pct = Math.min(100, Math.max(0, ((effectiveXp - level.minXp) / (nextLevel.minXp - level.minXp)) * 100));
@@ -1255,7 +1255,7 @@
       // ── Level-up celebration ──────────────────────────────────────────────────
       (function() {
         const lvlKey = 'lastLevelIdx_' + profile.readerId;
-        const { levelIdx } = getLevel(effectiveXp);
+        const levelIdx = getLevel(effectiveXp).levelIdx;
         const lastIdx = parseInt(localStorage.getItem(lvlKey) ?? '-1');
         localStorage.setItem(lvlKey, levelIdx);
         if (lastIdx < 0 || levelIdx <= lastIdx) return;
@@ -1488,7 +1488,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v63'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v64'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {

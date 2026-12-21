@@ -432,7 +432,7 @@
       document.getElementById('s-math').textContent    = mathCount + '/' + MATH_SETS.length;
 
       // ── Level bar ─────────────────────────────────────────────────────────
-      const { level, nextLevel } = getLevel(totalXp);
+      const lvInfo = getLevel(totalXp), level = lvInfo.level, nextLevel = lvInfo.nextLevel;
       document.getElementById('hero-level').textContent = level.emoji + ' ' + level.name;
       if (nextLevel) {
         const pct = Math.min(100, ((totalXp - level.minXp) / (nextLevel.minXp - level.minXp)) * 100);
