@@ -511,7 +511,7 @@
       // on the browser completing the queued redirect anyway despite the crash — flaky on
       // some devices. Bail out cleanly before any of the code below can touch result/story.
       window.location.href = profile ? 'library.html' : 'index.html';
-    } else {
+    } else (function () {   // function scope, not a block: Safari 15 mishandles block-level functions
 
     const { stars, xp } = calcRewards(result.score, result.total, result.earnedXP);
     document.getElementById('try-again-btn').href = 'quiz.html?story=' + result.storyId;
@@ -1209,7 +1209,7 @@
       });
     }, true);
 
-    } // end valid-result guard
+    })(); // end valid-result guard
   </script>
   <script src="session-bar.js"></script>
 </body>
