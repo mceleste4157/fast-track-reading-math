@@ -29,7 +29,7 @@
       + '#plan-bar .pb-bar{height:5px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:5px;overflow:hidden}#plan-bar .pb-bar>i{display:block;height:100%;background:#a78bfa;width:0}'
       + '#plan-bar a{background:#fff;color:#4c1d95;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;white-space:nowrap}'
       + '#plan-bar.ok .pb-bar>i{background:#34d399}#plan-bar.late{background:#78350f}#plan-bar.late .pb-bar>i{background:#fbbf24}#plan-bar.idle{background:#374151}'
-      + 'body{padding-bottom:72px !important}';
+      + 'body{padding-bottom:130px !important}html{scroll-padding-bottom:130px}';
     document.head.appendChild(css);
     el = document.createElement('div'); el.id = 'plan-bar';
     el.innerHTML = '<div class="pb-t" id="pb-t">--:--</div><div class="pb-m"><div class="pb-l" id="pb-l"></div><div class="pb-g" id="pb-g"></div><div class="pb-bar"><i id="pb-i"></i></div></div><a href="plan.html">📋 My plan</a>';
