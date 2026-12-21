@@ -476,6 +476,14 @@
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
     if (!profile) { window.location.replace('login.html'); }
 
+    // If a script error or a stuck database call leaves the stats line on "Loading…", say what went wrong instead of sitting there.
+    (function () {
+      function say(msg) { var el = document.getElementById('xp-label'); if (el && /^Loading/.test(el.textContent)) el.textContent = '⚠️ ' + msg + ' · reload to retry'; }
+      window.addEventListener('error', function (e) { say((e.message || 'Error') + ' (' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '?') + ')'); });
+      window.addEventListener('unhandledrejection', function (e) { say('Error: ' + ((e.reason && e.reason.message) || e.reason || 'unknown')); });
+      setTimeout(function () { say('Stats are slow to load'); }, 8000);
+    })();
+
     function isRecommendedForGrade(story, grade) {
       const label = String(story.gradeLevel || '');
       if (label.includes('-')) {
@@ -1480,7 +1488,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v62'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v63'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {
