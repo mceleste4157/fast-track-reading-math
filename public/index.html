@@ -513,7 +513,7 @@
     }
 
     // ─── Switch user button ───────────────────────────────────────────────────
-    if (profile) {
+    // (page code runs at top level: Safari 15 lost block-level consts/functions; a missing profile already redirects to login)
     // ─── Story of the Day ─────────────────────────────────────────────────────────
     (function() {
       const grade = parseInt(profile.gradeLevel) || 4;
@@ -1488,7 +1488,7 @@
       status.textContent = '';
 
       let done = 0, failed = 0;
-      const cache = await caches.open('fast-track-v64'); // must match sw.js CACHE name — sw.js only serves from its own cache
+      const cache = await caches.open('fast-track-v65'); // must match sw.js CACHE name — sw.js only serves from its own cache
 
       for (const url of ASSETS) {
         try {
@@ -1514,7 +1514,7 @@
         status.textContent = failed + ' file(s) failed. Try again.';
       }
     }
-    }
+
   </script>
   <script src="session-bar.js"></script>
 </body>
