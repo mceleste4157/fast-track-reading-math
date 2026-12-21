@@ -1,6 +1,6 @@
 // session-bar.js — the timer that floats at the bottom of every activity page while a Winter Break Plan block is running.
 // plan.html starts a block by writing localStorage `planActive_<readerId>` = { date, blockId, label, emoji, minutes, minSecs, secs, goal }.
-// This script only ADDS ACTIVE SECONDS to that record: time counts while the page is visible AND the child has tapped or typed in the last 90 seconds on math pages (3 minutes elsewhere; scrolling counts only on reading pages, mouse movement never does).
+// This script only ADDS ACTIVE SECONDS to that record: time counts while the page is visible AND the child has tapped or typed in the last 90 seconds (scrolling also counts on story/practice-test/library pages; mouse movement never does).
 // It never decides that a block is finished. plan.html does that, from his saved results (see break-plan.js).
 (function () {
   var profile = null;
@@ -9,9 +9,9 @@
   if (/(^|\/)(plan|login)\.html$/.test(location.pathname)) return;     // the plan screen shows its own timer
   if (/(^|\/)checkup\.html$/.test(location.pathname) && !/[?&]round=2(&|$)/.test(location.search)) return;   // the first check-up is not a plan block; the mid-break re-check (round=2) is
   var KEY = 'planActive_' + profile.readerId;
-  // Anti-idling: on math pages only a real tap/click/keypress counts (not mouse movement or scrolling) and the clock pauses after 90 seconds without one,
-  // so he cannot just sit and let the timer run. Reading/skills pages allow 3 minutes (reading a passage) and scrolling counts there, but mouse movement never does.
-  var MATHPAGE = /(^|\/)(math|math-quiz|math-course|math-results)\.html$/.test(location.pathname), IDLE_MS = MATHPAGE ? 90000 : 180000;
+  // Anti-idling (math AND reading): the clock pauses after 90 seconds without a real tap, click or keypress, so he cannot sit and let the timer run.
+  // Mouse movement never counts. Scrolling counts only on the pages where he really reads a long passage (story, practice test, library), not on question pages.
+  var SCROLLPAGE = /(^|\/)(read|practice-test|library)\.html$/.test(location.pathname), IDLE_MS = 90000;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function localIso() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -21,7 +21,7 @@
   if (act.date !== localIso()) { try { localStorage.removeItem(KEY); } catch (e) {} return; }   // yesterday's block: never carry it over
 
   var lastInput = Date.now(), lastTick = Date.now(), el = null, esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  (MATHPAGE ? ['pointerdown', 'keydown', 'touchstart'] : ['pointerdown', 'keydown', 'scroll', 'touchstart']).forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
+  (SCROLLPAGE ? ['pointerdown', 'keydown', 'scroll', 'touchstart'] : ['pointerdown', 'keydown', 'touchstart']).forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
 
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
 
@@ -45,7 +45,7 @@
     document.getElementById('pb-t').textContent = over ? '+' + mmss(act.secs - total) : mmss(left);
     document.getElementById('pb-i').style.width = Math.min(100, Math.round(100 * act.secs / total)) + '%';
     var l, g;
-    if (idle) { l = '⏸ Paused. Tap an answer or type to keep the timer going'; g = act.emoji + ' ' + act.label; }
+    if (idle) { l = '⏸ Paused. Tap or type to keep the timer going'; g = act.emoji + ' ' + act.label; }
     else if (over) { l = '⏰ Time is up, but your goal is not met yet'; g = 'Keep going. This block stays open until you meet it: ' + act.goal; }
     else if (enough) { l = act.emoji + ' ' + act.label + ': you can finish once your goal is met'; g = 'Goal: ' + act.goal; }
     else { l = act.emoji + ' ' + act.label; g = 'Goal: ' + act.goal; }
