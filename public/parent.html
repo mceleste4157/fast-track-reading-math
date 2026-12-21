@@ -438,7 +438,7 @@
     function showPinUnavailable() {
       const el = document.createElement('div');
       el.style.cssText = 'position:fixed;inset:0;background:#f5f3ff;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9999;';
-      el.innerHTML = '<div style="background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;font-family:inherit;">'
+      el.innerHTML = '<div style="background:var(--surface);border-radius:20px;padding:32px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.18);text-align:center;font-family:inherit;">'
         + '<div style="font-size:2rem;margin-bottom:10px;">&#128274;</div>'
         + '<h2 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">Couldn\'t verify your PIN</h2>'
         + '<p style="font-size:0.88rem;color:#6b7280;margin-bottom:20px;">Check your internet connection and try again.</p>'
@@ -528,7 +528,7 @@
       const screen = document.createElement('div');
       screen.style.cssText = 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;';
       screen.innerHTML = `
-        <div style="background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(124,58,237,0.12);padding:36px 32px;width:100%;max-width:340px;text-align:center;">
+        <div style="background:var(--surface);border-radius:18px;box-shadow:0 4px 24px rgba(124,58,237,0.12);padding:36px 32px;width:100%;max-width:340px;text-align:center;">
           <div style="font-size:2.4rem;margin-bottom:10px;">🔒</div>
           <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;">${noPin ? 'Set a Parent PIN' : 'Parent View'}</h2>
           <p style="font-size:0.88rem;color:#6b7280;margin-bottom:20px;">${noPin ? 'Choose a 4-digit PIN to protect parent settings' : 'Enter your 4-digit Parent Portal PIN'}</p>
@@ -620,19 +620,19 @@
           const streakEmoji = currentStreak >= 14 ? '🌙🔥' : currentStreak >= 7 ? '⚡🔥' : currentStreak >= 3 ? '🔥' : '📅';
           weeklySummaryEl.innerHTML = `
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:16px;">
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#7c3aed;">${storiesThisWeek}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Stories This Week</div>
               </div>
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#2563eb;">${mathThisWeek}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Math Quizzes</div>
               </div>
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#10b981;">${streakEmoji} ${currentStreak}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Day Streak</div>
               </div>
-              <div style="background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
                 <div style="font-size:1.8rem;font-weight:800;color:#f59e0b;">🏅 ${badges.length}</div>
                 <div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-top:2px;">Badges Earned</div>
               </div>
@@ -647,7 +647,7 @@
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span style="font-size:0.78rem;color:#6b7280;flex:1;">${storiesThisWeek >= weeklyGoal ? '🎉 Goal reached this week!' : (weeklyGoal - storiesThisWeek) + ' more stor' + (weeklyGoal - storiesThisWeek === 1 ? 'y' : 'ies') + ' to reach the goal'}</span>
-                ${profileDocId ? `<button onclick="setGoal('${profileDocId}', ${weeklyGoal})" style="font-size:0.75rem;font-weight:700;padding:4px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;cursor:pointer;color:#6b7280;">Change Goal</button>` : ''}
+                ${profileDocId ? `<button onclick="setGoal('${profileDocId}', ${weeklyGoal})" style="font-size:0.75rem;font-weight:700;padding:4px 10px;border:1px solid #d1d5db;border-radius:8px;background:var(--surface);cursor:pointer;color:#6b7280;">Change Goal</button>` : ''}
               </div>
             </div>`;
           weeklySummaryEl.style.display = 'block';
@@ -671,7 +671,7 @@
             goalOn: (profileData.dailyReadMinutes || 0) > 0 || (profileData.dailyTestMode && profileData.dailyTestMode !== 'off')
           });
           const arrow = (n, p) => n > p ? '<span style="color:#10b981;">▲ ' + (n - p) + '</span>' : n < p ? '<span style="color:#ef4444;">▼ ' + (p - n) + '</span>' : '<span style="color:#9ca3af;">–</span>';
-          const tile = (label, big, sub) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,0.05);text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:#7c3aed;">' + big + '</div><div style="font-size:0.78rem;font-weight:700;margin-top:2px;">' + label + '</div><div style="font-size:0.75rem;color:#6b7280;margin-top:2px;">' + sub + '</div></div>';
+          const tile = (label, big, sub) => '<div style="background:var(--surface);border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,0.05);text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:#7c3aed;">' + big + '</div><div style="font-size:0.78rem;font-weight:700;margin-top:2px;">' + label + '</div><div style="font-size:0.75rem;color:#6b7280;margin-top:2px;">' + sub + '</div></div>';
           const p = v => v === null ? '—' : v + '%';
           el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0;">'
             + tile('Active days', W.days + '/7', 'streak ' + W.streak)
@@ -708,7 +708,7 @@
           const todo = Object.keys(ws).filter(w => WordTracker.onList(ws[w])).sort((a, b) => ws[b].m - ws[a].m);
           const done = Object.keys(ws).filter(w => ws[w].m > 0 && ws[w].s >= WordTracker.MASTER_STREAK).length;
           if (!todo.length) { el.innerHTML = '<div style="color:#9ca3af;font-size:0.9rem;padding:8px 0;">' + (done ? 'No words to work on. ' + done + ' learned so far! 🎉' : 'No missed words yet. They show up here as your child misses vocabulary words.') + '</div>'; return; }
-          el.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
+          el.innerHTML = '<div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' +
             todo.slice(0, 30).map(w => '<span style="display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:99px;background:#fdf2f8;color:#831843;font-weight:700;font-size:0.9rem;">' + w.replace(/[<>&"]/g, '') + ' <span style="font-weight:600;opacity:0.7;">×' + ws[w].m + '</span></span>').join('') +
             '</div><div style="font-size:0.8rem;color:#6b7280;margin-top:8px;">' + todo.length + ' to learn' + (done ? ' · ' + done + ' learned' : '') + '. Your child practices these in Spelling → My Spelling List.</div>';
         })();
@@ -718,7 +718,7 @@
           const el = document.getElementById('prep-box');
           if (!el) return;
           const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-          const row = (emoji, title, body) => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);"><div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">' + emoji + ' ' + title + '</div><div style="font-size:0.88rem;line-height:1.55;color:#374151;">' + body + '</div></div>';
+          const row = (emoji, title, body) => '<div style="background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);"><div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">' + emoji + ' ' + title + '</div><div style="font-size:0.88rem;line-height:1.55;color:var(--text);">' + body + '</div></div>';
           const todayIso = new Date().toISOString().slice(0, 10);
           let html = '';
           // Fix My Misses
@@ -767,7 +767,7 @@
             .forEach(p => { if (!seen[p.storyId] && storyMap[p.storyId] && recent.length < 4) { seen[p.storyId] = 1; recent.push(storyMap[p.storyId]); } });
           if (!recent.length) { el.innerHTML = '<div style="color:#9ca3af;font-size:0.9rem;padding:8px 0;">Questions appear here after your child finishes a story.</div>'; return; }
           el.innerHTML = '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;font-size:0.85rem;font-weight:700;color:#5b21b6;margin-bottom:10px;">Tip: ' + esc(Discussion.TIP) + '</div>'
-            + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
+            + recent.map((st, i) => '<details' + (i === 0 ? ' open' : '') + ' style="background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
               + '<summary style="cursor:pointer;font-weight:800;font-size:0.92rem;">' + (st.coverEmoji || '📖') + ' ' + esc(st.title) + '</summary>'
               + '<ol style="margin:8px 0 0 20px;font-size:0.9rem;line-height:1.6;">' + Discussion.forStory(st).map(q => '<li style="margin-bottom:4px;">' + esc(q) + '</li>').join('') + '</ol></details>').join('');
         })();
@@ -780,7 +780,7 @@
           const today = BreakPlan.iso(new Date()), S = BreakPlan.settings(profileData.breakPlan);
           const cp = BreakPlan.checkupParts(sd), pl = BreakPlan.placement(sd);
           const LVL = { strong: ['Already strong', '#10b981'], review: ['Quick review', '#f59e0b'], weak: ['Needs teaching', '#ef4444'] };
-          const card = inner => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
+          const card = inner => '<div style="background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
           let html = '';
           if (!S) html += '<div style="background:#f1f5f9;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;line-height:1.5;">The plan is <b>off</b>. In the Portal, edit your child and fill in <b>Winter break plan</b> (first day, last day, minutes per block, and the math unit he is on at school).</div>';
           else {
@@ -874,7 +874,7 @@
             const n = st.next;
             html += '<div style="background:#ede9fe;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.9rem;"><b>Up next:</b> ' + n.emoji + ' ' + esc(n.title) + (n.kind === 'unit' ? ' (' + (n.action === 'rounds' ? 'skill rounds' : 'story practice') + ')' : '') + '</div>';
           } else html += '<div style="background:#d1fae5;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;color:#065f46;">Course finished! 🎉</div>';
-          html += st.phases.map(x => '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
+          html += st.phases.map(x => '<div style="background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">'
             + '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:0.92rem;"><span>' + x.phase.emoji + ' Phase ' + (x.index + 1) + ': ' + esc(x.phase.title) + '</span><span style="color:' + (x.done ? '#10b981' : x.state === 'current' ? '#7c3aed' : '#9ca3af') + ';">' + (x.done ? 'Complete' : x.state === 'current' ? 'In progress' : 'Up later') + '</span></div>'
             + '<div style="font-size:0.85rem;line-height:1.7;margin-top:6px;">' + x.units.map(u => (u.done ? '✅' : u.rounds.t || u.stories.t ? '🟡' : '⚪') + ' ' + esc(u.title) + ' <span style="color:#9ca3af;font-size:0.76rem;">(rounds ' + u.rounds.t + '/' + ReadingCourse.ROUNDS_MIN + (u.rounds.pct != null ? ' · ' + u.rounds.pct + '%' : '') + (u.stories.applicable ? '; stories ' + Math.min(u.stories.t, u.stories.need) + '/' + u.stories.need : '') + ')</span>').join('<br>')
             + '<br>' + (x.check.taken ? '✅' : '⚪') + ' Phase check (practice test)' + (x.check.taken ? ': ' + x.check.best + '%' : '') + '</div></div>').join('');
@@ -890,7 +890,7 @@
           const COLOR = { strong: '#10b981', building: '#f59e0b', focus: '#ef4444', few: '#9ca3af', none: '#d1d5db' };
           const LABEL = { strong: 'Strong', building: 'Building', focus: 'Needs practice', few: 'Not enough yet', none: 'No data yet' };
           const part = (name, p) => p.t ? name + ' ' + Math.round(100 * p.c / p.t) + '% (' + p.t + ')' : '';
-          const card = (inner) => '<div style="background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
+          const card = (inner) => '<div style="background:var(--surface);border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">' + inner + '</div>';
 
           let html = '<div style="font-size:0.85rem;color:#6b7280;margin-bottom:10px;">Based on <b>' + R.total + '</b> answered questions: skill rounds, FAST practice tests and story quizzes (first try only).</div>';
           if (R.focus.length) {
@@ -933,7 +933,7 @@
             let starsStr = '';
             for (let i = 0; i < Math.min(stars, 8); i++) starsStr += '⭐';
             if (a.type === 'skills') starsStr = stars + '/' + (a.quizTotal || '?') + ' right first try';
-            return `<div style="background:#fff;border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
+            return `<div style="background:var(--surface);border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
               <div style="font-size:1.6rem;flex-shrink:0;">${icon}</div>
               <div style="flex:1;min-width:0;">
                 <div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title || a.storyId || a.setId || 'Activity'}</div>
@@ -1284,8 +1284,8 @@
             const docs = wSnap.docs.map(d => d.data())
               .sort((a, b) => (b.timestamp?.toMillis?.() || 0) - (a.timestamp?.toMillis?.() || 0));
             document.getElementById('writing-list').innerHTML = docs.map(w =>
-              `<div style="background:#f9fafb;border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--purple);">
-                <div style="font-size:0.78rem;font-weight:700;color:#6b7280;margin-bottom:4px;">${w.storyTitle || w.storyId} · ${formatDate(w.timestamp)}</div>
+              `<div style="background:var(--surface);border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--purple);">
+                <div style="font-size:0.78rem;font-weight:700;color:#6b7280;margin-bottom:4px;">${escHtml(w.storyTitle || w.storyId || '')} · ${formatDate(w.timestamp)}</div>
                 <div style="font-size:0.82rem;color:#6b7280;font-style:italic;margin-bottom:6px;">${escHtml(w.prompt || '')}</div>
                 <div style="font-size:0.93rem;line-height:1.5;">${escHtml(w.response || '')}</div>
               </div>`
