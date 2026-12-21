@@ -116,6 +116,8 @@
       // math.html shows the right "come back later" message, so just send the child there.
       (function gate() {
         const id = profile.readerId;
+        // inside a Winter Break Plan math block the plan decides what he may do, so these gates do not apply (same rule as math-quiz.html)
+        try { const act = JSON.parse(localStorage.getItem('planActive_' + id)), d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); if (act && act.date === t && /math/.test(act.blockId)) return; } catch (e) {}
         const unlocked = (profile.mathUnlockScore ?? 3) === 0 || localStorage.getItem('mathUnlocked_' + id) === 'true';
         const readMins = profile.dailyReadMinutes ?? 30, mathMins = profile.dailyMathMinutes ?? 10;
         const readSecs = localStorage.getItem('readTimeDate_' + id) === todayStr ? parseInt(localStorage.getItem('readTimeSecs_' + id) || '0') : 0;
