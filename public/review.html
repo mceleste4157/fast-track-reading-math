@@ -87,7 +87,7 @@
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
     if (!profile) { window.location.replace('login.html'); }
-    if (profile) {
+    /* page code runs at top level (Safari 15 mishandles block-scoped page code) */ 
 
     const db = firebase.firestore();
     const today = new Date().toISOString().slice(0, 10);
@@ -260,7 +260,7 @@
       }
     }
 
-    }
+    
   </script>
   <script src="session-bar.js"></script>
 </body>

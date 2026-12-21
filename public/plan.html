@@ -64,7 +64,7 @@
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
     if (!profile) { window.location.replace('login.html'); }
-    if (profile) {
+    /* page code runs at top level (Safari 15 mishandles block-scoped page code) */ 
       const av = document.getElementById('nav-avatar');
       av.style.background = profile.avatarColor || '#7c3aed';
       av.textContent = profile.avatarEmoji || (profile.name || '?').trim().charAt(0).toUpperCase();
@@ -360,7 +360,7 @@
 
       load();
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx && ctx.day) load(); });
-    }
+    
   </script>
 </body>
 </html>
