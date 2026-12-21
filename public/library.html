@@ -233,6 +233,13 @@
       vertical-align: middle; margin-left: 4px; letter-spacing: 0.03em;
     }
     #fav-empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.95rem; display: none; }
+    #topic-empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.95rem; display: none; }
+    #topic-empty button {
+      margin-top: 12px; padding: 8px 18px; border: 1px solid #0ea5e9; border-radius: 10px;
+      background: transparent; color: #0ea5e9; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; font-family: inherit;
+    }
+    #topic-empty button:hover { background: #0ea5e9; color: #fff; }
   </style>
   <link rel="stylesheet" href="dark.css" />
 </head>
@@ -385,6 +392,8 @@
       <button class="section-toggle" id="toggle-advanced" style="display:none;" onclick="toggleSection('advanced')">Hide Done ✓</button>
     </div>
     <div class="story-grid" id="grid-advanced"></div>
+
+    <div id="topic-empty">No stories match this topic for your grade yet.<br><button type="button" onclick="clearTopicFilter()">Show All Topics</button></div>
   </div>
 
   <script src="stories-meta.js"></script>
@@ -497,6 +506,13 @@
       renderGrids();
       renderFavorites();
     });
+
+    function clearTopicFilter() {
+      activeTopicFilter = 'all';
+      document.querySelectorAll('.topic-pill').forEach(p => p.classList.toggle('active', p.dataset.topic === 'all'));
+      renderGrids();
+      renderFavorites();
+    }
 
     // Auto-select pill if arriving from a challenge link
     if (activeTopicFilter !== 'all') {
@@ -669,6 +685,8 @@
       const grade = parseInt(profile.gradeLevel) || 4;
       renderBooks();
 
+      let totalShown = document.getElementById('books-wrap').style.display !== 'none' ? 1 : 0;
+
       SECTIONS.forEach(sec => {
         const header = document.getElementById('section-header-' + sec.key);
         const grid   = document.getElementById('grid-' + sec.key);
@@ -695,10 +713,17 @@
           return;
         }
 
+        totalShown += stories.length;
         header.style.display = '';
         grid.style.display   = '';
         grid.innerHTML = stories.map(s => buildCard(s, sec.btnClass)).join('');
       });
+
+      // If a topic filter leaves nothing to read, say so instead of showing a blank page
+      const topicEmpty = document.getElementById('topic-empty');
+      const showTopicEmpty = totalShown === 0 && activeTopicFilter !== 'all'
+        && document.getElementById('tab-all').classList.contains('active');
+      if (topicEmpty) topicEmpty.style.display = showTopicEmpty ? 'block' : 'none';
 
       // Prevent link clicks from bubbling to card onclick
       document.querySelectorAll('.btn-card').forEach(btn => {
@@ -985,6 +1010,7 @@
       document.getElementById('grid-favorites').style.display = showFav ? '' : 'none';
       document.getElementById('books-wrap').style.display = showFav ? 'none' : (document.getElementById('book-grid').innerHTML ? '' : 'none');
       const empty = document.getElementById('fav-empty');
+      const topicEmpty = document.getElementById('topic-empty');
       ALL_SECTIONS.forEach(sec => {
         const h = document.getElementById('section-header-' + sec);
         const g = document.getElementById('grid-' + sec);
@@ -992,10 +1018,12 @@
         if (g) g.style.display = showFav ? 'none' : '';
       });
       if (showFav) {
+        if (topicEmpty) topicEmpty.style.display = 'none';
         renderFavorites();
         empty.style.display = favIds.length === 0 ? 'block' : 'none';
       } else {
         empty.style.display = 'none';
+        renderGrids();
       }
     }
 
@@ -1025,6 +1053,7 @@
     window.surpriseMe = surpriseMe;
     window.toggleSection = toggleSection;
     window.filterLibrary = filterLibrary;
+    window.clearTopicFilter = clearTopicFilter;
     }
   </script>
 <script>

@@ -2,7 +2,7 @@
 // HTML: network-first (always fresh after deploys)
 // JS/CSS/other assets: cache-first (fast loads)
 // Offline: core pages + stories/math data + Firebase SDK pre-cached
-const CACHE = 'fast-track-v66';
+const CACHE = 'fast-track-v67';
 const STATIC_ASSETS = [
   // Core data
   '/stories-meta.js',
@@ -85,6 +85,7 @@ const STATIC_ASSETS = [
   '/memory-match.html',
   '/vocab-bank.html',
   '/parent-portal.html',
+  '/parent.html',
 ];
 
 self.addEventListener('install', e => {
