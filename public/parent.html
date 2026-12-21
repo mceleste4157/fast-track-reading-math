@@ -20,6 +20,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
+    /* Winter Break view (?view=break): only the break plan section */
+    body.break-view .page > .section:not(#plan-section) { display: none; }
+    .break-only { display: none; }
+    body.break-view .break-only { display: inline-block; }
+    body.break-view .full-only { display: none; }
+
     @media print {
       .no-print, .nav, .pin-screen { display: none !important; }
       body { background: #fff; }
@@ -208,6 +214,8 @@
   <div class="dashboard" id="dashboard" style="display:none;">
     <nav class="nav">
       <a href="parent-portal.html" class="nav-back">← Portal</a>
+      <a href="#" id="full-link" class="nav-back break-only" style="margin-left:6px;">All progress →</a>
+      <a href="#" id="break-link" class="nav-back full-only" style="margin-left:6px;">🎄 Winter Break →</a>
       <div class="nav-title" id="nav-title">👨‍👩‍👧 Parent View</div>
       <button class="btn-sm no-print" onclick="window.print()" style="margin-left:auto;">🖨️ Print Report</button>
     </nav>
@@ -304,8 +312,8 @@
       </div>
 
       <!-- Winter break plan -->
-      <div class="section">
-        <div class="section-title">Winter Break Plan</div>
+      <div class="section" id="plan-section">
+        <div class="section-title">🎄 Winter Break Plan</div>
         <div class="section-sub">The timed morning and afternoon sessions, the check-up that places your child, and what needs your help. Turn it on in the Portal (edit child, "Winter break plan").</div>
         <div id="plan-box"><div class="loading">Loading…</div></div>
       </div>
@@ -434,6 +442,13 @@
     // ─── URL param support + auth guard ───────────────────────────────────────
     const params = new URLSearchParams(location.search);
     const STUDENT_ID = params.get('student') || 'leo-school-2024-fixed';
+    const BREAK_VIEW = params.get('view') === 'break';
+    if (BREAK_VIEW) document.body.classList.add('break-view');
+    (function () {
+      const base = 'parent.html?student=' + encodeURIComponent(STUDENT_ID);
+      const f = document.getElementById('full-link'), b = document.getElementById('break-link');
+      if (f) f.href = base; if (b) b.href = base + '&view=break';
+    })();
 
     function showPinUnavailable() {
       const el = document.createElement('div');
@@ -465,7 +480,7 @@
         .collection('StudentProfiles').where('readerId', '==', STUDENT_ID).where('parentUid', '==', user.uid).limit(1).get()
         .then(snap => {
           const studentName = snap.empty ? STUDENT_ID : snap.docs[0].data().name;
-          document.getElementById('nav-title').textContent = '👨‍👩‍👧 ' + studentName + '\'s Progress — Parent View';
+          document.getElementById('nav-title').textContent = BREAK_VIEW ? '🎄 ' + studentName + '\'s Winter Break' : '👨‍👩‍👧 ' + studentName + '\'s Progress — Parent View';
           document.getElementById('quality-sub').textContent =
             'How often ' + studentName + ' gets questions right on the first try vs second try vs missed';
         }).catch(() => {});

@@ -1517,6 +1517,7 @@
             ${totalStories > 0 ? `<div style="margin-top:8px;font-size:0.78rem;color:#6b7280;font-weight:600;padding:0 2px;">📚 ${totalStories} ${totalStories === 1 ? 'story' : 'stories'} completed${avgStars ? ' · avg ' + avgStars + '⭐' : ''}</div>` : ''}
             <div class="child-actions" style="margin-top:10px;">
               <a href="parent.html?student=${encodeURIComponent(child.readerId)}" class="btn-action btn-view">📊 Progress</a>
+              <a href="parent.html?student=${encodeURIComponent(child.readerId)}&view=break" class="btn-action btn-view">🎄 Winter Break</a>
               <button class="btn-action btn-login" data-id="${escHtml(child.id)}">🚀 Log in as ${escHtml(child.name)}</button>
             </div>
             <div class="child-actions">
