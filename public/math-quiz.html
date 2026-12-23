@@ -699,7 +699,7 @@
         `<div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1&autoplay=1"
            title="${v.title} (Khan Academy)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
            referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-         <div class="vid-note">If a video doesn’t start, ask a grown-up to check the internet connection.</div>`;
+         <div class="vid-note">If a video doesn’t start, ask a grown-up to check the internet connection, or <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" style="font-weight:800;">open it on YouTube</a> (a new tab; an older browser may need that).</div>`;
     }
     document.getElementById('video-btn').addEventListener('click', openVideoPanel);
     document.getElementById('vid-done').addEventListener('click', closeVideoPanel);
@@ -841,7 +841,7 @@
     function videoFailed(q) {
       stopRequiredVideo(); setVideoLock(false); pinHint(q);
       const el = document.getElementById('req-video'); el.classList.add('show');
-      el.innerHTML = '<div class="rv-text">📶 The video couldn’t load, so here’s a hint instead. Ask a grown-up to check the internet connection.</div>';
+      el.innerHTML = '<div class="rv-text">📶 The video couldn’t load here, so here’s a hint instead. A grown-up can check the internet connection or open it in a newer browser.</div>';
     }
     function startRequiredVideo(q) {
       videoShownThisQ = true; videoAtWrongs = wrongsThisQuestion; setVideoLock(true);
