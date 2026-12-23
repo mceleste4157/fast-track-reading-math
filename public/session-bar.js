@@ -25,32 +25,35 @@
 
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
 
+  // A small pill in the corner (not a full-width bar) so it never covers the page's buttons. Tap the time to move it to the other corner.
   function build() {
     var css = document.createElement('style');
-    css.textContent = '#plan-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;font-family:Inter,system-ui,sans-serif;background:#1e1b4b;color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;font-size:.86rem;line-height:1.3}'
-      + '#plan-bar .pb-t{font-weight:800;font-size:1.15rem;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}#plan-bar .pb-m{flex:1;min-width:0}#plan-bar .pb-l{font-weight:800}#plan-bar .pb-g{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-      + '#plan-bar .pb-bar{height:5px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:5px;overflow:hidden}#plan-bar .pb-bar>i{display:block;height:100%;background:#a78bfa;width:0}'
-      + '#plan-bar a{background:#fff;color:#4c1d95;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;white-space:nowrap}'
-      + '#plan-bar.ok .pb-bar>i{background:#34d399}#plan-bar.late{background:#78350f}#plan-bar.late .pb-bar>i{background:#fbbf24}#plan-bar.idle{background:#374151}'
-      + 'body{padding-bottom:130px !important}html{scroll-padding-bottom:130px}';
+    css.textContent = '#plan-bar{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;font-family:Inter,system-ui,sans-serif;background:#1e1b4b;color:#fff;border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 3px 14px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px;font-size:.78rem;line-height:1.2;opacity:.94}'
+      + '#plan-bar.left{right:auto;left:10px}'
+      + '#plan-bar .pb-t{font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}'
+      + '#plan-bar .pb-s{font-size:.72rem;opacity:.85;white-space:nowrap}'
+      + '#plan-bar a{background:#fff;color:#4c1d95;text-decoration:none;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}'
+      + '#plan-bar.ok{background:#047857}#plan-bar.late{background:#78350f}#plan-bar.idle{background:#374151}'
+      + 'body{padding-bottom:64px !important}html{scroll-padding-bottom:64px}';
     document.head.appendChild(css);
     el = document.createElement('div'); el.id = 'plan-bar';
-    el.innerHTML = '<div class="pb-t" id="pb-t">--:--</div><div class="pb-m"><div class="pb-l" id="pb-l"></div><div class="pb-g" id="pb-g"></div><div class="pb-bar"><i id="pb-i"></i></div></div><a href="plan.html">📋 My plan</a>';
+    try { if (localStorage.getItem('planBarSide') === 'left') el.className = 'left'; } catch (e) {}
+    el.innerHTML = '<span class="pb-t" id="pb-t" title="Tap to move this timer to the other corner">--:--</span><span class="pb-s" id="pb-s"></span><a href="plan.html" title="My plan">📋</a>';
     document.body.appendChild(el);
+    document.getElementById('pb-t').addEventListener('click', function () {
+      var left = el.classList.toggle('left'); try { localStorage.setItem('planBarSide', left ? 'left' : 'right'); } catch (e) {}
+    });
   }
 
   function paint(idle) {
     if (!el) return;
     var total = act.minutes * 60, left = total - act.secs, enough = act.secs >= act.minSecs, over = act.secs >= total;
-    document.getElementById('pb-t').textContent = over ? '+' + mmss(act.secs - total) : mmss(left);
-    document.getElementById('pb-i').style.width = Math.min(100, Math.round(100 * act.secs / total)) + '%';
-    var l, g;
-    if (idle) { l = '⏸ Paused. Tap or type to keep the timer going'; g = act.emoji + ' ' + act.label; }
-    else if (over) { l = '⏰ Time is up, but your goal is not met yet'; g = 'Keep going. This block stays open until you meet it: ' + act.goal; }
-    else if (enough) { l = act.emoji + ' ' + act.label + ': you can finish once your goal is met'; g = 'Goal: ' + act.goal; }
-    else { l = act.emoji + ' ' + act.label; g = 'Goal: ' + act.goal; }
-    document.getElementById('pb-l').textContent = l; document.getElementById('pb-g').textContent = g;
-    el.className = idle ? 'idle' : over ? 'late' : enough ? 'ok' : '';
+    document.getElementById('pb-t').textContent = (idle ? '⏸ ' : '⏱ ') + (over ? '+' + mmss(act.secs - total) : mmss(left));
+    var st = idle ? 'Paused: tap or type' : over ? 'Goal not met yet' : enough ? 'Finish the goal' : act.emoji + ' ' + act.label;
+    document.getElementById('pb-s').textContent = st;
+    el.title = act.label + ' · Goal: ' + act.goal;
+    var cls = idle ? 'idle' : over ? 'late' : enough ? 'ok' : '';
+    el.className = (cls + (el.classList.contains('left') ? ' left' : '')).trim();
   }
 
   function tick() {
