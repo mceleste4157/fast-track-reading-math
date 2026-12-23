@@ -194,7 +194,7 @@
             changed = true;
           }
         });
-        // money (optional): first-try right answers earn, first-try wrong ones cost; a day never goes below $0 (see payDocs / blockPays / wallet in break-plan.js)
+        // money (optional): first-try right answers earn, first-try wrong ones cost; a block never goes below $0 (see payDocs / blockPays / wallet in break-plan.js)
         let wal = null;
         if (S.pay.on) {
           const docs = BreakPlan.payDocs({ mathAll, progressDocs, activity }), perDate = {};
@@ -309,25 +309,27 @@
       }
       function walletCard(w) {
         const S = ctx.S, P = S.pay, m = BreakPlan.money, t = (w.days || []).filter(d => d.date === todayIso)[0];
-        const today = t ? (t.net < 0 ? m(0) + ' (guesses cost more than you earned)' : m(t.cents)) : m(0);
+        const today = t ? m(t.cents) : m(0);
         const lostDays = (w.days || []).filter(d => d.missed).slice(-2);
-        // a plain-words breakdown of today, block by block, so he can see exactly why the total is what it is
+        // a plain-words breakdown of today, block by block, so he can see exactly why the total is what it is. A block that lost money counts as $0.00; it never takes money from another block.
         let how = '';
         try {
           const bl = (ctx.day && ctx.day.blocks || []).filter(x => x.rec && x.rec.pay && (x.rec.pay.r || x.rec.pay.w || x.rec.done));
           if (bl.length) {
-            const net = bl.reduce((a2, x) => a2 + (x.rec.pay.c || 0), 0), rows = bl.map(x => {
-              const pc = x.rec.pay.c || 0;
-              return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px solid #fde68a;"><span>' + esc(x.sp.label) + ' <span style="color:#6b7280;">(' + x.rec.pay.r + ' right first try, ' + x.rec.pay.w + ' not' + (x.rec.done ? ', block finished' : '') + ')</span></span><b style="color:' + (pc < 0 ? '#b91c1c' : '#15803d') + ';white-space:nowrap;">' + (pc < 0 ? '-' : '+') + m(Math.abs(pc)) + '</b></div>';
+            let total = 0, anyBad = false;
+            const rows = bl.map(x => {
+              const pc = x.rec.pay.c || 0, got = Math.max(0, pc); total += got; if (pc < 0) anyBad = true;
+              return '<div style="padding:3px 0;border-top:1px solid #fde68a;"><div style="display:flex;justify-content:space-between;gap:8px;"><span>' + esc(x.sp.label) + ' <span style="color:#6b7280;">(' + x.rec.pay.r + ' right first try, ' + x.rec.pay.w + ' not' + (x.rec.done ? ', block finished' : '') + ')</span></span>'
+                + '<b style="color:' + (pc < 0 ? '#6b7280' : '#15803d') + ';white-space:nowrap;">' + (pc < 0 ? m(0) : '+' + m(got)) + '</b></div>'
+                + (pc < 0 ? '<div style="font-size:.76rem;color:#92400e;">Guesses cost ' + m(-pc) + ' more than this block earned, so it counts as ' + m(0) + '.</div>' : '') + '</div>';
             }).join('');
             how = '<div style="font-size:.84rem;margin-top:8px;"><b>How today adds up</b>' + rows
-              + '<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:2px solid #fbbf24;"><span><b>All blocks together</b></span><b style="color:' + (net < 0 ? '#b91c1c' : '#15803d') + ';">' + (net < 0 ? '-' : '+') + m(Math.abs(net)) + '</b></div>'
-              + (net < 0 ? '<div class="msg amber" style="margin-top:6px;">Money can not go below ' + m(0) + ', so today counts as <b>' + m(0) + '</b>. The wrong guesses cost more than the right answers and finished blocks earned. Tip: slow down, read the question, and ask a grown-up for help on a lesson instead of guessing. A right answer on the first try is worth more than a lucky guess.</div>'
-                : '<div style="color:#6b7280;margin-top:4px;">Today you earned ' + m(Math.max(0, net)) + '.</div>') + '</div>';
+              + '<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:2px solid #fbbf24;"><span><b>Today you earned</b></span><b style="color:#15803d;">' + m(total) + '</b></div>'
+              + (anyBad ? '<div class="msg amber" style="margin-top:6px;">A block can not go below ' + m(0) + ', and it never takes away money you earned in another block or on another day. Tip: slow down, read the question, and ask a grown-up for help on a lesson instead of guessing.</div>' : '') + '</div>';
           }
         } catch (e) {}
         return '<div class="card" style="border:2px solid #fde68a;background:#fffbeb;"><h2>💰 My money: ' + m(w.balance) + '</h2>' + how + lostDays.map(d => '<div class="msg amber" style="margin:6px 0;">😬 ' + esc(dateLabel(d.date)) + ' was missed, so half of your money (' + m(d.lost) + ') disappeared.</div>').join('') + '<p>Today so far: <b>' + today + '</b>. It stays saved and is paid out at the end of winter break.</p>'
-          + '<p style="font-size:.8rem;margin-top:6px;">A question you get right on the <b>first try</b> earns ' + m(P.right) + '. A question you get wrong on the first try costs ' + m(P.wrong) + ', so guessing loses money. Finishing a block earns ' + m(P.block) + '. ' + (P.budget ? 'You can save up to ' + m(P.budget) + ' in all. ' : '') + 'A day can never go below ' + m(0) + '. <b>If you miss a day, half of your saved money disappears</b> (a day counts as missed unless you finish all four of its blocks).</p></div>';
+          + '<p style="font-size:.8rem;margin-top:6px;">A question you get right on the <b>first try</b> earns ' + m(P.right) + '. A question you get wrong on the first try costs ' + m(P.wrong) + ', so guessing loses money. Finishing a block earns ' + m(P.block) + '. ' + (P.budget ? 'You can save up to ' + m(P.budget) + ' in all. ' : '') + 'A block can never go below ' + m(0) + ', and a bad block never takes away money from another block or another day. <b>If you miss a day, half of your saved money disappears</b> (a day counts as missed unless you finish all four of its blocks).</p></div>';
       }
       function previewParts(b) {
         const g = b.goal;

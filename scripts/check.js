@@ -1014,6 +1014,7 @@ try {
   eq('Friday missed halves, the weekend off does not', BP.wallet(SW, log, 0, '2026-12-28').balance, 25);
   eq('odd totals round down', BP.wallet(SW, { '2026-12-22': four({ r: 1, w: 0, c: 7 }) }, 0, '2026-12-24').balance, 3);
   eq('a bad day floors at 0 and does not touch earlier days', [BP.wallet(SW, { '2026-12-21': four({ r: 50, w: 0, c: 100 }), '2026-12-22': four({ r: 2, w: 10, c: -46 }) }, 0, '2026-12-23').balance], [100]);
+  eq('a bad block never cancels a good block the same day', [BP.wallet(SW, { '2026-12-22': { 'am-reading': { done: true, pay: { r: 6, w: 2, c: 40 } }, 'am-math': { done: true, pay: { r: 9, w: 39, c: -247 } }, 'pm-reading': { done: true }, 'pm-math': { done: true } } }, 0, '2026-12-23').days[0].cents], [40]);
   eq('paid out is subtracted and never goes negative', [BP.wallet(SW, log, 20, '2026-12-25').balance, BP.wallet(SW, log, 500, '2026-12-25').balance], [30, 0]);
   eq('money switched on later: earlier days are not missed', BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', pay: { on: true, since: '2026-12-23' } }), {}, 0, '2026-12-24').lost, 0);
   eq('money off: no ledger and nothing lost', [BP.wallet(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08' }), {}, 0, '2026-12-30').days.length], [0]);

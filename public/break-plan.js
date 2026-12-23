@@ -104,7 +104,7 @@
   }
 
   // ── money (optional): the child earns for questions right on the FIRST try and loses for questions wrong on the first try ─────────────
-  //   rates are whole cents. A block also pays a bonus when it is finished. Each plan DAY is floored at $0 (he can never owe money and a bad day never eats an earlier day),
+  //   rates are whole cents. A block also pays a bonus when it is finished. Each BLOCK is floored at $0 (he can never owe money, a bad block never cancels a good one, and a bad day never eats an earlier day),
   //   and the saved total is paid out by the parent at the end of the break. A question counts once however many tries it took.
   var PAY_DEFAULT = { right: 2, wrong: 5, block: 25 };
   function cents(v, d) { var n = parseInt(v, 10); return n >= 0 && n <= 500 ? n : d; }
@@ -160,7 +160,7 @@
     return out;
   }
   // planLog (every block rec may carry `pay` = { r, w, c, f }) -> the wallet, folded day by day:
-  //   a day adds max(0, its net)  (a bad day never goes below $0), and a MISSED plan day then HALVES everything saved so far (rounded down).
+  //   a day adds the sum of its blocks, each floored at $0 (a bad block or day never goes below $0), and a MISSED plan day then HALVES everything saved so far (rounded down).
   //   A plan day is missed when fewer than all 4 regular blocks were finished by the end of it. Only days after the day the money was switched on (pay.since) can be missed,
   //   today is never missed yet, rest days and weekends that are off are not plan days. paid = cents the parent already paid out (the plan expects one payout at the end).
   function wallet(S, planLog, paid, today) {
@@ -169,14 +169,14 @@
     if (S) planDays(S).forEach(function (d) { planSet[d] = 1; if (since && d > since && d < today) dates[d] = 1; });
     Object.keys(planLog).forEach(function (d) { dates[d] = 1; });
     Object.keys(dates).sort().forEach(function (date) {
-      var day = planLog[date] || {}, r = 0, w = 0, c = 0, any = false, done = 0;
+      var day = planLog[date] || {}, r = 0, w = 0, c = 0, raw = 0, any = false, done = 0;
       BLOCKS.forEach(function (b) { if ((day[b.id] || {}).done) done++; });
-      Object.keys(day).forEach(function (id) { var p = (day[id] || {}).pay; if (p) { r += p.r || 0; w += p.w || 0; c += p.c || 0; any = true; } });
-      var cs = Math.max(0, c), missed = !!(S && since && planSet[date] && date > since && date < today && done < BLOCKS.length), lost = 0;
+      Object.keys(day).forEach(function (id) { var p = (day[id] || {}).pay; if (p) { r += p.r || 0; w += p.w || 0; raw += p.c || 0; c += Math.max(0, p.c || 0); any = true; } });   // each BLOCK is floored at $0: a bad block earns nothing but never cancels a good one
+      var cs = c, missed = !!(S && since && planSet[date] && date > since && date < today && done < BLOCKS.length), lost = 0;
       bal += cs; earned += cs;
       if (cap && bal > cap) bal = cap;                       // never more than the budget
       if (missed) { lost = bal - Math.floor(bal / 2); bal -= lost; lostTotal += lost; }
-      if (any || missed) days.push({ date: date, r: r, w: w, net: c, cents: cs, missed: missed, lost: lost, saved: bal });
+      if (any || missed) days.push({ date: date, r: r, w: w, net: raw, cents: cs, missed: missed, lost: lost, saved: bal });
     });
     paid = paid || 0;
     return { days: days, earned: earned, lost: lostTotal, paid: paid, balance: Math.max(0, bal - paid) };
