@@ -1523,6 +1523,7 @@
             <div class="child-actions">
               <button class="btn-action btn-edit"   data-id="${escHtml(child.id)}">✏️ Edit</button>
               <button class="btn-action btn-msg"    data-id="${escHtml(child.id)}" data-name="${escHtml(child.name)}" data-msg="${escHtml(child.parentMessage || '')}">💬 Message</button>
+              ${(child.breakPlan && child.breakPlan.on && child.breakPlan.lock) ? `<button class="btn-action btn-forgive" style="background:#fef3c7;color:#92400e;" data-id="${escHtml(child.id)}">🧹 Clear make-up work</button>` : ''}
               <button class="btn-action btn-delete" data-id="${escHtml(child.id)}" data-name="${escHtml(child.name)}">🗑️ Delete</button>
             </div>
           `;
@@ -1571,6 +1572,17 @@
 
           // Message button
           card.querySelector('.btn-msg').addEventListener('click', () => openMessageModal(child.id, child.name, child.parentMessage || ''));
+
+          // Clear make-up work: restarts the missed-blocks count from today (same as switching Break mode off and on), so he only does today's four blocks
+          const fg = card.querySelector('.btn-forgive');
+          if (fg) fg.addEventListener('click', () => {
+            if (!confirm('Clear the make-up work for ' + child.name + '? He will only do today\'s 4 blocks. Missed blocks from earlier days are forgiven (money rules and the plan dates stay the same).')) return;
+            const d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+            fg.disabled = true;
+            db.collection('StudentProfiles').doc(child.id).update({ 'breakPlan.lockSince': today })
+              .then(() => { alert('Done. Make-up work is cleared. Have ' + child.name + ' reload the Winter Break Plan page.'); location.reload(); })
+              .catch(e => { fg.disabled = false; alert('Could not save: ' + (e && e.message)); });
+          });
 
           // Delete button
           card.querySelector('.btn-delete').addEventListener('click', () => confirmDelete(child.id, child.name));
