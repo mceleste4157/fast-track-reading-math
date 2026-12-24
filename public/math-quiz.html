@@ -579,6 +579,25 @@
     let wrongsThisQuestion = 0;   // resets per question (for XP)
     const answers          = [];
 
+    // ─── Resume after an accidental reload ───────────────────────────────────
+    // "New every time" sets make a different set of questions each time the page loads, so a reload used to send him back to question 1 with new questions.
+    // After each question we keep the set's questions, his position, answers and mistakes for up to 45 minutes and pick up from there.
+    const RESUME_KEY = 'mqState_' + profile.readerId + '_' + mathSet.id;
+    let resumeIdx = 0;
+    (function restoreProgress() {
+      try {
+        const st = JSON.parse(localStorage.getItem(RESUME_KEY));
+        if (!st || Date.now() - st.t > 45 * 60 * 1000 || !Array.isArray(st.qs) || st.qs.length !== questions.length || !(st.idx > 0) || st.idx >= st.qs.length) return;
+        questions.splice(0, questions.length, ...st.qs);
+        (st.answers || []).forEach(a => answers.push(a));
+        totalWrongs = st.totalWrongs || 0;
+        resumeIdx = st.idx;
+      } catch (e) {}
+    })();
+    function saveProgress(idx) {
+      try { localStorage.setItem(RESUME_KEY, JSON.stringify({ t: Date.now(), idx, qs: questions, answers, totalWrongs })); } catch (e) {}
+    }
+
     // ─── Shuffle helper ───────────────────────────────────────────────────────
     function shuffle(arr) {
       const a = [...arr];
@@ -891,6 +910,7 @@
     // ─── Show a question ──────────────────────────────────────────────────────
     function showQuestion(idx) {
       const q = questions[idx];
+      saveProgress(idx);
       thinkLocked          = true;
       wrongsThisQuestion   = 0;
 
@@ -1049,6 +1069,7 @@
 
     // ─── Finish quiz ──────────────────────────────────────────────────────────
     function finishQuiz() {
+      try { localStorage.removeItem(RESUME_KEY); } catch (e) {}
       const score           = answers.filter(a => a.correct).length;
       const perfectFirstTry = answers.every(a => a.correct && a.attempts === 1);
       let earnedXP          = answers.reduce((sum, a) => sum + a.earnedXP, 0);
@@ -1070,7 +1091,9 @@
       window.location.href = 'math-results.html';
     }
 
-    showQuestion(0);
+    currentQ = resumeIdx;
+    if (resumeIdx > 0) { try { updateMistakeCount(); } catch (e) {} }
+    showQuestion(resumeIdx);
 
     // ═══════════════════════════════════════════════════════════════════════════
     // SCRATCH PAD
