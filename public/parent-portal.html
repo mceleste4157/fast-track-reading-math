@@ -403,6 +403,11 @@
         </div>
       </div>
 
+      <div id="simple-settings" style="margin:6px 0 14px;background:#f5f3ff;border-radius:14px;padding:14px;">
+        <div style="font-weight:800;margin-bottom:2px;">✅ Everyday settings</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.4;margin-bottom:10px;">The five that matter most. For the break, use the <b>🎄 Winter Break setup</b> button on the child's card. Not sure? Tap a Quick setup above and Save.</div>
+        <div id="simple-slot"></div>
+      </div>
       <details id="more-settings" style="margin:6px 0 14px;"><summary style="cursor:pointer;font-weight:800;padding:12px 14px;background:#f3f4f6;border-radius:12px;">⚙️ More settings (reading, math, screen time, Winter Break details…). Most people never need these.</summary>
       <!-- Weekly goal -->
       <div class="form-group">
@@ -2025,6 +2030,15 @@
           .catch(e => { $('wb-save').disabled = false; $('wb-save').textContent = 'Save'; $('wb-err').textContent = 'Could not save: ' + (e && e.message); });
       };
     }
+
+    // Bring the five everyday settings up to the top of the form (they keep their ids, so saving works exactly as before)
+    (function moveEveryday() {
+      const slot = document.getElementById('simple-slot'); if (!slot) return;
+      ['f-read-mins', 'f-test-mode', 'f-math-mins', 'f-screen-mins', 'f-help-videos'].forEach(id => {
+        const el = document.getElementById(id), g = el && el.closest('.form-group');
+        if (g) slot.appendChild(g);
+      });
+    })();
 
     function openMessageModal(docId, childName, currentMsg) {
       const overlay = document.createElement('div');
