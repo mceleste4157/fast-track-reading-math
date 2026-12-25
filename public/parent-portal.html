@@ -403,6 +403,7 @@
         </div>
       </div>
 
+      <details id="more-settings" style="margin:6px 0 14px;"><summary style="cursor:pointer;font-weight:800;padding:12px 14px;background:#f3f4f6;border-radius:12px;">⚙️ More settings (reading, math, screen time, Winter Break details…). Most people never need these.</summary>
       <!-- Weekly goal -->
       <div class="form-group">
         <label for="f-goal">Weekly Reading Goal <span style="color:#6b7280;font-weight:500;">(stories per week)</span></label>
@@ -665,6 +666,7 @@
         </div>
       </div>
 
+      </details>
       <!-- Advanced (legacy ID) -->
       <button type="button" class="advanced-toggle" id="advanced-toggle" style="display:none">
         <span id="advanced-arrow">▶</span> Advanced options
@@ -1523,6 +1525,7 @@
             <div class="child-actions">
               <button class="btn-action btn-edit"   data-id="${escHtml(child.id)}">✏️ Edit</button>
               <button class="btn-action btn-msg"    data-id="${escHtml(child.id)}" data-name="${escHtml(child.name)}" data-msg="${escHtml(child.parentMessage || '')}">💬 Message</button>
+              <button class="btn-action btn-wb" style="background:#ede9fe;color:#5b21b6;" data-id="${escHtml(child.id)}">🎄 Winter Break setup</button>
               <button class="btn-action btn-delete" data-id="${escHtml(child.id)}" data-name="${escHtml(child.name)}">🗑️ Delete</button>
             </div>
           `;
@@ -1582,6 +1585,8 @@
               .then(() => { alert('Done. Make-up work is cleared. Have ' + child.name + ' reload the Winter Break Plan page.'); location.reload(); })
               .catch(e => { fg.disabled = false; alert('Could not save: ' + (e && e.message)); });
           });
+
+          card.querySelector('.btn-wb').addEventListener('click', () => openWinterBreakSetup(child));
 
           // Delete button
           card.querySelector('.btn-delete').addEventListener('click', () => confirmDelete(child.id, child.name));
@@ -1975,6 +1980,52 @@
     let pendingDeleteName = null;
 
     // ── Message to child modal ─────────────────────────────────────────────────
+    // ─── Simple Winter Break setup: five questions, everything else keeps its current value or a sensible default ───
+    function openWinterBreakSetup(child) {
+      const bp = child.breakPlan || {}, today = localIsoToday(), plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      const inp = 'width:100%;padding:11px;border:2px solid #e5e7eb;border-radius:10px;font-family:inherit;font-size:1rem;font-weight:600;margin-bottom:12px;';
+      const lbl = 'font-weight:800;font-size:0.9rem;display:block;margin-bottom:4px;';
+      const hint = 'font-weight:500;font-size:0.78rem;color:#6b7280;display:block;margin-bottom:4px;';
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;';
+      const money = bp.pay && bp.pay.on ? String(Math.round((bp.pay.budget || 3000) / 100)) : (bp.on ? '0' : '30');
+      overlay.innerHTML = `<div style="background:#fff;border-radius:20px;padding:26px 22px;width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,0.2);">
+        <div style="font-size:1.6rem;">🎄</div>
+        <div style="font-size:1.15rem;font-weight:800;margin-bottom:14px;">Winter Break for ${escHtml(child.name)}</div>
+        <label style="${lbl}">Winter Break plan</label>
+        <select id="wb-on" style="${inp}"><option value="on">On</option><option value="off">Off</option></select>
+        <label style="${lbl}">First day</label><input type="date" id="wb-start" style="${inp}" value="${escHtml(bp.start || today)}">
+        <label style="${lbl}">Last day</label><input type="date" id="wb-end" style="${inp}" value="${escHtml(bp.end || plus(13))}">
+        <label style="${lbl}">Weekends</label>
+        <select id="wb-weekends" style="${inp}"><option value="off">Rest on weekends</option><option value="on">Work on weekends too</option></select>
+        <label style="${lbl}">Lock the app until the day is done?<span style="${hint}">On: he can only do the plan, reading and math until all 4 blocks are finished.</span></label>
+        <select id="wb-lock" style="${inp}"><option value="on">Yes, lock it</option><option value="off">No, the plan is only a guide</option></select>
+        <label style="${lbl}">Money he can earn<span style="${hint}">The most you will pay for the whole break. He earns for right answers on the first try and loses for guessing.</span></label>
+        <select id="wb-money" style="${inp}"><option value="0">No money</option><option value="10">$10</option><option value="20">$20</option><option value="30">$30</option><option value="40">$40</option><option value="50">$50</option></select>
+        <div id="wb-err" style="color:#dc2626;font-size:0.85rem;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:10px;"><button id="wb-cancel" style="flex:1;padding:13px;border:2px solid #e5e7eb;background:#fff;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;">Cancel</button>
+        <button id="wb-save" style="flex:2;padding:13px;border:none;background:#7c3aed;color:#fff;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;">Save</button></div>
+        <div style="font-size:0.75rem;color:#6b7280;margin-top:10px;line-height:1.4;">Everything else (45-minute sessions, breaks, rewards, re-check) keeps its current setting.</div>
+      </div>`;
+      document.body.appendChild(overlay);
+      const $ = id => overlay.querySelector('#' + id);
+      $('wb-on').value = bp.on === false ? 'off' : 'on'; $('wb-weekends').value = bp.weekends ? 'on' : 'off'; $('wb-lock').value = (bp.on && !bp.lock) ? 'off' : 'on'; $('wb-money').value = money;
+      $('wb-cancel').onclick = () => overlay.remove();
+      $('wb-save').onclick = () => {
+        const on = $('wb-on').value === 'on', start = $('wb-start').value, end = $('wb-end').value, lock = on && $('wb-lock').value === 'on', cents = parseInt($('wb-money').value, 10) * 100;
+        if (on && (!start || !end || start > end)) { $('wb-err').textContent = 'Pick a first day and a last day (the last day cannot be before the first).'; return; }
+        const since = start > today ? start : today;
+        const next = Object.assign({ blockMin: 23, schoolUnit: 'u1', excused: [], rest: 5, recheck: true, rewards: [] }, bp, {
+          on, start, end, weekends: $('wb-weekends').value === 'on', lock,
+          lockSince: lock ? ((bp.lock && bp.lockSince) || since) : null, unlockedOn: lock ? (bp.unlockedOn || null) : null,
+          pay: (on && cents > 0) ? { on: true, budget: cents, since: (bp.pay && bp.pay.on && bp.pay.since) || since } : { on: false } });
+        $('wb-save').disabled = true; $('wb-save').textContent = 'Saving…';
+        db.collection('StudentProfiles').doc(child.id).update({ breakPlan: next })
+          .then(() => { overlay.remove(); alert('Saved. ' + child.name + ' will see the change next time the app opens (or reload it).'); location.reload(); })
+          .catch(e => { $('wb-save').disabled = false; $('wb-save').textContent = 'Save'; $('wb-err').textContent = 'Could not save: ' + (e && e.message); });
+      };
+    }
+
     function openMessageModal(docId, childName, currentMsg) {
       const overlay = document.createElement('div');
       overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;';
