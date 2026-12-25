@@ -78,7 +78,7 @@
     var ex = cleanDates(raw.excused, raw.start, raw.end);
     if (!planDays({ start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: [] }).filter(function (d) { return ex.indexOf(d) < 0; }).length) ex = [];   // never excuse every day
     var out = { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
-      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex }),
+      lock: raw.lock === true, makeup: raw.makeup === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex }),
       rest: restMin(raw.rest), recheck: raw.recheck !== false, rewards: rewardList(raw.rewards), recheckDate: null };
     var days = planDays(out);
     if (out.recheck && days.length >= RECHECK_MIN_DAYS) out.recheckDate = days[Math.floor(days.length / 2)];   // the middle of the break
@@ -192,7 +192,7 @@
   function makeupOwed(s, planLog, today) {
     planLog = planLog || {};
     var out = { reading: 0, math: 0, slots: { reading: 0, math: 0 }, days: [] };
-    if (!s || !s.lock || !s.lockSince) return out;
+    if (!s || !s.lock || !s.lockSince || !s.makeup) return out;   // make-up work is OFF unless breakPlan.makeup === true (switched off for now)
     var missed = { reading: 0, math: 0 }, paid = { reading: 0, math: 0 };
     planDays(s).forEach(function (d) {
       if (d >= today || d < s.lockSince) return;

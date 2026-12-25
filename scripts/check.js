@@ -902,9 +902,10 @@ try {
 try {
   const BP = require(path.join(pub, 'break-plan.js')), PL = require(path.join(pub, 'plan-lock.js'));
   const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail('break-mode', `${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
-  const base = { on: true, start: '2026-12-21', end: '2027-01-08', blockMin: 23 };
+  const base = { on: true, start: '2026-12-21', end: '2027-01-08', blockMin: 23, makeup: true };   // make-up work is opt-in (off by default), the tests switch it on
   const S = BP.settings(Object.assign({ lock: true, lockSince: '2026-12-21' }, base)), S0 = BP.settings(base);
   eq('settings keep the lock fields', [S.lock, S.lockSince, S0.lock, S0.lockSince, S0.unlockedOn], [true, '2026-12-21', false, null, null]);
+  eq('make-up is off unless switched on', [BP.makeupOwed(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', lock: true, lockSince: '2026-12-21' }), {}, '2026-12-23').slots], [{ reading: 0, math: 0 }]);
   eq('a bad lockSince is dropped', BP.settings(Object.assign({ lock: true, lockSince: 'soon' }, base)).lockSince, null);
   const ids = ['am-reading', 'am-math', 'pm-reading', 'pm-math'], full = {}; ids.forEach(i => { full[i] = { done: true }; });
   // nothing owed when every block was done, or when the lock is off, or on the first day
@@ -1099,7 +1100,7 @@ try {
   eq('an excused day is not a plan day (and a weekend one changes nothing)', [BP.planDays(EX).length, BP.planDays(EX).indexOf('2026-12-21'), BP.where(EX, '2026-12-21').state, BP.where(EX, '2026-12-21').next], [9, -1, 'rest', '2026-12-22']);
   eq('the app is not locked on an excused day', [BP.locked(EX, '2026-12-21', null), BP.locked(EX, '2026-12-22', null)], [false, true]);
   const okDay = { 'am-reading': { done: true }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } };
-  eq('an excused day owes no make-up, a normal missed day does', [BP.makeupOwed(EX, { '2026-12-17': okDay, '2026-12-18': okDay }, '2026-12-22').reading, BP.makeupOwed(BP.settings(Object.assign({ lock: true, lockSince: '2026-12-17' }, base)), { '2026-12-17': okDay, '2026-12-18': okDay }, '2026-12-22').reading], [0, 2]);
+  eq('an excused day owes no make-up, a normal missed day does', [BP.makeupOwed(EX, { '2026-12-17': okDay, '2026-12-18': okDay }, '2026-12-22').reading, BP.makeupOwed(BP.settings(Object.assign({ lock: true, makeup: true, lockSince: '2026-12-17' }, base)), { '2026-12-17': okDay, '2026-12-18': okDay }, '2026-12-22').reading], [0, 2]);
   const pd = c => ({ 'am-reading': { done: true, pay: { r: 10, w: 0, c } }, 'am-math': { done: true }, 'pm-reading': { done: true }, 'pm-math': { done: true } });
   const wlog = { '2026-12-17': pd(400), '2026-12-18': pd(400) };
   eq('an excused day halves nothing; the same empty day not excused does', [BP.wallet(EX, wlog, 0, '2026-12-22').balance, BP.wallet(BP.settings(Object.assign({ pay: { on: true, budget: 3000, since: '2026-12-17' } }, base)), wlog, 0, '2026-12-22').balance], [800, 400]);

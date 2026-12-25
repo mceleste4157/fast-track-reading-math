@@ -1523,7 +1523,6 @@
             <div class="child-actions">
               <button class="btn-action btn-edit"   data-id="${escHtml(child.id)}">✏️ Edit</button>
               <button class="btn-action btn-msg"    data-id="${escHtml(child.id)}" data-name="${escHtml(child.name)}" data-msg="${escHtml(child.parentMessage || '')}">💬 Message</button>
-              ${(child.breakPlan && child.breakPlan.on && child.breakPlan.lock) ? `<button class="btn-action btn-forgive" style="background:#fef3c7;color:#92400e;" data-id="${escHtml(child.id)}">🧹 Clear make-up work</button>` : ''}
               <button class="btn-action btn-delete" data-id="${escHtml(child.id)}" data-name="${escHtml(child.name)}">🗑️ Delete</button>
             </div>
           `;
