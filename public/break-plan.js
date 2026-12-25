@@ -524,9 +524,10 @@
     planLog = planLog || {};
     var days = planDays(s).filter(function (d) { return d <= today; });
     var rows = days.map(function (d) {
-      var day = planLog[d] || {}, done = 0, secs = 0;
+      var day = planLog[d] || {}, done = 0, secs = 0, mu = 0, muDone = 0;
       BLOCKS.forEach(function (b) { var r = day[b.id] || {}; if (r.done) done++; secs += r.secs || 0; });
-      return { date: d, done: done, secs: secs, blocks: BLOCKS.map(function (b) { var r = day[b.id] || {}; return { id: b.id, label: b.label, done: !!r.done, secs: r.secs || 0, stuck: r.stuck || [] }; }) };
+      Object.keys(day).forEach(function (id) { if (/^mu\d+-(reading|math)$/.test(id)) { var r = day[id] || {}; mu += r.secs || 0; if (r.done) muDone++; secs += r.secs || 0; } });   // make-up blocks count as work too
+      return { date: d, done: done, secs: secs, muSecs: mu, muDone: muDone, blocks: BLOCKS.map(function (b) { var r = day[b.id] || {}; return { id: b.id, label: b.label, done: !!r.done, secs: r.secs || 0, stuck: r.stuck || [] }; }) };
     });
     var stuck = {}; rows.forEach(function (r) { r.blocks.forEach(function (b) { (b.stuck || []).forEach(function (x) { stuck[x] = 1; }); }); });
     return { rows: rows, daysFull: rows.filter(function (r) { return r.done === 4; }).length, blocksDone: rows.reduce(function (a, r) { return a + r.done; }, 0), secs: rows.reduce(function (a, r) { return a + r.secs; }, 0), stuck: Object.keys(stuck) };
