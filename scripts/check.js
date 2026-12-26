@@ -906,7 +906,7 @@ try {
   const S = BP.settings(Object.assign({ lock: true, lockSince: '2026-12-21' }, base)), S0 = BP.settings(base);
   eq('settings keep the lock fields', [S.lock, S.lockSince, S0.lock, S0.lockSince, S0.unlockedOn], [true, '2026-12-21', false, null, null]);
   eq('make-up is off unless switched on', [BP.makeupOwed(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', lock: true, lockSince: '2026-12-21' }), {}, '2026-12-23').slots], [{ reading: 0, math: 0 }]);
-  eq('rest days offer make-up as optional work even when it is off', [BP.makeupOwed(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', lock: true, lockSince: '2026-12-21' }), {}, '2026-12-26', true).slots.reading > 0], [true]);
+  eq('rest days offer make-up as optional work even when it is off', [BP.makeupOwed(BP.settings({ on: true, start: '2026-12-21', end: '2027-01-08', lock: false }), {}, '2026-12-26', true).slots.reading > 0], [true]);
   eq('a bad lockSince is dropped', BP.settings(Object.assign({ lock: true, lockSince: 'soon' }, base)).lockSince, null);
   const ids = ['am-reading', 'am-math', 'pm-reading', 'pm-math'], full = {}; ids.forEach(i => { full[i] = { done: true }; });
   // nothing owed when every block was done, or when the lock is off, or on the first day

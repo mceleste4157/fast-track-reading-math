@@ -192,10 +192,11 @@
   function makeupOwed(s, planLog, today, voluntary) {
     planLog = planLog || {};
     var out = { reading: 0, math: 0, slots: { reading: 0, math: 0 }, days: [] };
-    if (!s || !s.lock || !s.lockSince || (!s.makeup && !voluntary)) return out;   // make-up work is OFF on plan days unless breakPlan.makeup === true; on rest days (weekends, days off) `voluntary` offers it as optional extra work
+    if (!s || (!voluntary && (!s.lock || !s.lockSince || !s.makeup))) return out;
+    var since = voluntary ? s.start : s.lockSince;   // optional rest-day make-up counts every missed plan day since the break began (not only since Break mode was switched on)   // make-up work is OFF on plan days unless breakPlan.makeup === true; on rest days (weekends, days off) `voluntary` offers it as optional extra work
     var missed = { reading: 0, math: 0 }, paid = { reading: 0, math: 0 };
     planDays(s).forEach(function (d) {
-      if (d >= today || d < s.lockSince) return;
+      if (d >= today || d < since) return;
       var day = planLog[d] || {}, miss = [];
       BLOCKS.forEach(function (b) { if (!(day[b.id] || {}).done) { miss.push(b.id); missed[b.subject]++; } });
       if (miss.length) out.days.push({ date: d, missed: miss });
