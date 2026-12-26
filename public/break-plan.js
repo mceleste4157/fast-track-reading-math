@@ -189,10 +189,10 @@
   // At most MAKEUP_MAX make-up blocks per subject on one day, so a long absence is worked off over several days instead of in one sitting.
   var MAKEUP_MAX = 2;
   // -> { reading, math (blocks still owed), slots: { reading, math } (make-up blocks for today), days: [{ date, missed: [blockId] }] }
-  function makeupOwed(s, planLog, today) {
+  function makeupOwed(s, planLog, today, voluntary) {
     planLog = planLog || {};
     var out = { reading: 0, math: 0, slots: { reading: 0, math: 0 }, days: [] };
-    if (!s || !s.lock || !s.lockSince || !s.makeup) return out;   // make-up work is OFF unless breakPlan.makeup === true (switched off for now)
+    if (!s || !s.lock || !s.lockSince || (!s.makeup && !voluntary)) return out;   // make-up work is OFF on plan days unless breakPlan.makeup === true; on rest days (weekends, days off) `voluntary` offers it as optional extra work
     var missed = { reading: 0, math: 0 }, paid = { reading: 0, math: 0 };
     planDays(s).forEach(function (d) {
       if (d >= today || d < s.lockSince) return;
