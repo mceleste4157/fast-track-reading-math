@@ -20,6 +20,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
+    /* Winter Break view (?view=break): only the break plan section */
+    body.break-view .page > .section:not(#plan-section) { display: none; }
+    .break-only { display: none; }
+    body.break-view .break-only { display: inline-block; }
+    body.break-view .full-only { display: none; }
+
     @media print {
       .no-print, .nav, .pin-screen { display: none !important; }
       body { background: #fff; }
@@ -208,6 +214,8 @@
   <div class="dashboard" id="dashboard" style="display:none;">
     <nav class="nav">
       <a href="parent-portal.html" class="nav-back">← Portal</a>
+      <a href="#" id="full-link" class="nav-back break-only" style="margin-left:6px;">All progress →</a>
+      <a href="#" id="break-link" class="nav-back full-only" style="margin-left:6px;">🎄 Winter Break →</a>
       <div class="nav-title" id="nav-title">👨‍👩‍👧 Parent View</div>
       <button class="btn-sm no-print" onclick="window.print()" style="margin-left:auto;">🖨️ Print Report</button>
     </nav>
@@ -304,8 +312,8 @@
       </div>
 
       <!-- Winter break plan -->
-      <div class="section">
-        <div class="section-title">Winter Break Plan</div>
+      <div class="section" id="plan-section">
+        <div class="section-title">🎄 Winter Break Plan</div>
         <div class="section-sub">The timed morning and afternoon sessions, the check-up that places your child, and what needs your help. Turn it on in the Portal (edit child, "Winter break plan").</div>
         <div id="plan-box"><div class="loading">Loading…</div></div>
       </div>
@@ -454,6 +462,13 @@
     // ─── URL param support + auth guard ───────────────────────────────────────
     const params = new URLSearchParams(location.search);
     const STUDENT_ID = params.get('student') || 'leo-school-2024-fixed';
+    const BREAK_VIEW = params.get('view') === 'break';
+    if (BREAK_VIEW) document.body.classList.add('break-view');
+    (function () {
+      const base = 'parent.html?student=' + encodeURIComponent(STUDENT_ID);
+      const f = document.getElementById('full-link'), b = document.getElementById('break-link');
+      if (f) f.href = base; if (b) b.href = base + '&view=break';
+    })();
 
     function showPinUnavailable() {
       const el = document.createElement('div');
@@ -485,7 +500,7 @@
         .collection('StudentProfiles').where('readerId', '==', STUDENT_ID).where('parentUid', '==', user.uid).limit(1).get()
         .then(snap => {
           const studentName = snap.empty ? STUDENT_ID : snap.docs[0].data().name;
-          document.getElementById('nav-title').textContent = '👨‍👩‍👧 ' + studentName + '\'s Progress — Parent View';
+          document.getElementById('nav-title').textContent = BREAK_VIEW ? '🎄 ' + studentName + '\'s Winter Break' : '👨‍👩‍👧 ' + studentName + '\'s Progress — Parent View';
           document.getElementById('quality-sub').textContent =
             'How often ' + studentName + ' gets questions right on the first try vs second try vs missed';
         }).catch(() => {});
@@ -824,14 +839,44 @@
               const dot = b => b.done ? '✅' : b.secs ? '🟡' : '⚪';
               html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">📅 Sessions so far: ' + sm.daysFull + ' full day' + (sm.daysFull === 1 ? '' : 's') + ', ' + sm.blocksDone + ' blocks, ' + Math.round(sm.secs / 60) + ' minutes of focused work</div>'
                 + '<div style="font-size:0.74rem;color:#9ca3af;margin-bottom:6px;">✅ finished (goal met and time worked) · 🟡 started, not finished · ⚪ not started. Order: morning reading, morning math, afternoon reading, afternoon math.</div>'
-                + sm.rows.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span>' + r.blocks.map(dot).join(' ') + '</span><span style="color:#6b7280;white-space:nowrap;">' + Math.round(r.secs / 60) + ' min</span></div>').join(''));
+                + sm.rows.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span>' + r.blocks.map(dot).join(' ') + (r.muSecs ? ' <span style="color:#6b7280;font-size:0.76rem;">+ make-up ' + Math.round(r.muSecs / 60) + ' min' + (r.muDone ? ' (' + r.muDone + ' done)' : '') + '</span>' : '') + '</span><span style="color:#6b7280;white-space:nowrap;">' + Math.round(r.secs / 60) + ' min</span></div>').join(''));
+              // parent tool: add minutes the timer missed (only to a block that was started; the goal must still be met for the block to finish)
+              const adjRows = sm.rows.slice().reverse().slice(0, 7);
+              const startedOf = (d, id) => { const rec = ((sd.planLog || {})[d] || {})[id] || {}; return rec.startedAt ? rec : null; };
+              html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">⏱ Add missing minutes</div>'
+                + '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:8px;line-height:1.5;">If the timer missed time he really worked, add it here. It works only on a block he started. A block still finishes only when its goal is met too, and the change is recorded.</div>'
+                + '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><select id="adj-day" style="padding:8px;border-radius:8px;border:1px solid #d1d5db;">' + adjRows.map(r => '<option value="' + esc(r.date) + '">' + esc(r.date) + '</option>').join('') + '</select>'
+                + '<select id="adj-block" style="padding:8px;border-radius:8px;border:1px solid #d1d5db;"></select>'
+                + '<input id="adj-min" type="number" min="1" max="60" value="10" style="width:70px;padding:8px;border-radius:8px;border:1px solid #d1d5db;"> <span style="font-size:0.85rem;">minutes</span>'
+                + '<button id="adj-btn" style="padding:9px 14px;border:none;border-radius:9px;background:#7c3aed;color:#fff;font-weight:800;cursor:pointer;">Add</button></div><div id="adj-msg" style="font-size:0.8rem;margin-top:6px;color:#6b7280;"></div>');
+              setTimeout(() => {
+                const dayEl = document.getElementById('adj-day'), blkEl = document.getElementById('adj-block'), minEl = document.getElementById('adj-min'), btn = document.getElementById('adj-btn'), msg = document.getElementById('adj-msg');
+                if (!dayEl) return;
+                function fill() {
+                  blkEl.innerHTML = BreakPlan.BLOCKS.concat(Object.keys(((sd.planLog || {})[dayEl.value]) || {}).filter(k => /^mu\d+-(reading|math)$/.test(k)).map(k => ({ id: k, label: 'Make-up ' + k.split('-')[1] }))).map(b => { const rec = startedOf(dayEl.value, b.id); return '<option value="' + b.id + '"' + (rec ? '' : ' disabled') + '>' + esc(b.label) + (rec ? ' (' + Math.round((rec.secs || 0) / 60) + ' min so far)' : ' (not started)') + '</option>'; }).join('');
+                  const first = Array.from(blkEl.options).find(o => !o.disabled); if (first) blkEl.value = first.value;
+                  btn.disabled = !first;
+                }
+                dayEl.onchange = fill; fill();
+                btn.onclick = () => {
+                  const date = dayEl.value, id = blkEl.value, add = Math.round(parseFloat(minEl.value) * 60), rec = startedOf(date, id);
+                  if (!rec || !(add > 0) || add > 3600) { msg.textContent = 'Pick a started block and 1 to 60 minutes.'; return; }
+                  if (!confirm('Add ' + Math.round(add / 60) + ' minutes to ' + id + ' on ' + date + '?')) return;
+                  const secs = (rec.secs || 0) + add;
+                  btn.disabled = true; msg.textContent = 'Saving…';
+                  db.collection('StudentStats').doc(STUDENT_ID).set({ readerId: STUDENT_ID, planLog: { [date]: { [id]: { secs } } },
+                    planAdjustLog: firebase.firestore.FieldValue.arrayUnion({ d: date, b: id, m: Math.round(add / 60), at: Date.now() }), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+                    .then(() => { msg.textContent = 'Added. Have him open the Winter Break Plan page to refresh.'; setTimeout(() => location.reload(), 900); })
+                    .catch(e => { btn.disabled = false; msg.textContent = 'Could not save: ' + (e && e.message); });
+                };
+              }, 0);
             }
-            // money (only when it was switched on): first-try right answers earn, first-try wrong ones cost, each day floors at $0, paid out by you at the end of the break
+            // money (only when it was switched on): first-try right answers earn, first-try wrong ones cost, each block floors at $0, paid out by you at the end of the break
             const wal = BreakPlan.wallet(S, sd.planLog || {}, sd.moneyPaid || 0, today), mny = BreakPlan.money;
             if (S.pay.on || wal.days.length) {
               html += card('<div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">💰 Money: ' + mny(wal.balance) + ' saved' + (wal.paid ? ' <span style="font-weight:600;color:#6b7280;">(' + mny(wal.paid) + ' already paid out)</span>' : '') + '</div>'
-                + '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:6px;line-height:1.5;">' + (S.pay.on ? (S.pay.budget ? 'Cap ' + mny(S.pay.budget) + ' for the whole break · ' : '') + 'Right on the first try ' + mny(S.pay.right) + ' · wrong on the first try -' + mny(S.pay.wrong) + ' · finished block +' + mny(S.pay.block) : 'Money is off now; days already counted are kept') + '. A day never goes below $0, but a <b>missed day halves everything saved</b> (a day is missed unless all 4 of its blocks were finished)' + (wal.lost ? ' (' + mny(wal.lost) + ' lost so far)' : '') + '. Nothing is paid out until you press the button at the end of the break.</div>'
-                + (wal.days.length ? wal.days.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span style="color:#6b7280;">' + r.r + ' right first try, ' + r.w + ' not</span><span style="font-weight:700;">' + (r.missed ? '<span style="color:#b91c1c;">missed: -' + mny(r.lost) + '</span> ' : '') + (r.net < 0 ? mny(0) + ' <span style="font-weight:500;color:#9ca3af;">(' + mny(r.net) + ')</span>' : mny(r.cents)) + '</span></div>').join('') : '<div style="font-size:0.85rem;color:#9ca3af;">Nothing counted yet.</div>')
+                + '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:6px;line-height:1.5;">' + (S.pay.on ? (S.pay.budget ? 'Cap ' + mny(S.pay.budget) + ' for the whole break · ' : '') + 'Right on the first try ' + mny(S.pay.right) + ' · wrong on the first try -' + mny(S.pay.wrong) + ' · finished block +' + mny(S.pay.block) : 'Money is off now; days already counted are kept') + '. A block never goes below $0 (a bad block never cancels a good one), but a <b>missed day halves everything saved</b> (a day is missed unless all 4 of its blocks were finished)' + (wal.lost ? ' (' + mny(wal.lost) + ' lost so far)' : '') + '. Nothing is paid out until you press the button at the end of the break.</div>'
+                + (wal.days.length ? wal.days.slice().reverse().map(r => '<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.85rem;padding:4px 0;border-top:1px solid #f1f5f9;"><span>' + esc(r.date) + '</span><span style="color:#6b7280;">' + r.r + ' right first try, ' + r.w + ' not</span><span style="font-weight:700;">' + (r.missed ? '<span style="color:#b91c1c;">missed: -' + mny(r.lost) + '</span> ' : '') + (r.net < r.cents ? mny(r.cents) + ' <span style="font-weight:500;color:#9ca3af;">(guesses cost ' + mny(r.cents - r.net) + ' more in some blocks)</span>' : mny(r.cents)) + '</span></div>').join('') : '<div style="font-size:0.85rem;color:#9ca3af;">Nothing counted yet.</div>')
                 + (wal.balance > 0 ? '<button id="pay-out-btn" style="margin-top:10px;padding:10px 16px;border:none;border-radius:10px;background:#10b981;color:#fff;font-weight:800;cursor:pointer;">Mark ' + mny(wal.balance) + ' as paid out</button>' : ''));
               setTimeout(() => { const b = document.getElementById('pay-out-btn'); if (b) b.onclick = () => {
                 if (!confirm('Mark ' + mny(wal.balance) + ' as paid out? Do this only after you have handed him the money. It cannot be undone here.')) return;

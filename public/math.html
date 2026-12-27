@@ -197,7 +197,7 @@
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch(e) { return null; } })();
     if (!profile) { window.location.replace('login.html'); }
-    if (profile) {   // (everything below needs a signed-in child; without one we are already redirecting)
+    /* page code runs at top level (Safari 15 mishandles block-scoped page code) */    // (everything below needs a signed-in child; without one we are already redirecting)
 
     const av = document.getElementById('nav-avatar');
     av.style.background = profile.avatarColor || '#2563eb';
@@ -604,7 +604,7 @@
 
     // Show initial state fast (before Firestore loads)
     renderPage(unlocked, {}, 0);  // reading gate check uses localStorage, no Firestore needed
-    }  // end: if (profile)
+      // end: if (profile)
   </script>
   <script src="session-bar.js"></script>
 </body>

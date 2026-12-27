@@ -1,6 +1,6 @@
 // session-bar.js — the timer that floats at the bottom of every activity page while a Winter Break Plan block is running.
 // plan.html starts a block by writing localStorage `planActive_<readerId>` = { date, blockId, label, emoji, minutes, minSecs, secs, goal }.
-// This script only ADDS ACTIVE SECONDS to that record: time counts while the page is visible AND the child has touched, typed or scrolled in the last 3 minutes.
+// This script only ADDS ACTIVE SECONDS to that record: time counts while the page is visible AND the child has tapped or typed in the last 90 seconds (scrolling also counts on story/practice-test/library pages; mouse movement never does).
 // It never decides that a block is finished. plan.html does that, from his saved results (see break-plan.js).
 (function () {
   var profile = null;
@@ -8,7 +8,10 @@
   if (!profile || !profile.readerId) return;
   if (/(^|\/)(plan|login)\.html$/.test(location.pathname)) return;     // the plan screen shows its own timer
   if (/(^|\/)checkup\.html$/.test(location.pathname) && !/[?&]round=2(&|$)/.test(location.search)) return;   // the first check-up is not a plan block; the mid-break re-check (round=2) is
-  var KEY = 'planActive_' + profile.readerId, IDLE_MS = 180000;
+  var KEY = 'planActive_' + profile.readerId;
+  // Anti-idling (math AND reading): the clock pauses after 90 seconds without a real tap, click or keypress, so he cannot sit and let the timer run.
+  // Mouse movement never counts. Scrolling counts only on the pages where he really reads a long passage (story, practice test, library), not on question pages.
+  var SCROLLPAGE = /(^|\/)(read|practice-test|library)\.html$/.test(location.pathname), IDLE_MS = 90000;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function localIso() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -18,36 +21,39 @@
   if (act.date !== localIso()) { try { localStorage.removeItem(KEY); } catch (e) {} return; }   // yesterday's block: never carry it over
 
   var lastInput = Date.now(), lastTick = Date.now(), el = null, esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
+  (SCROLLPAGE ? ['pointerdown', 'keydown', 'scroll', 'touchstart'] : ['pointerdown', 'keydown', 'touchstart']).forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
 
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
 
+  // A small pill in the corner (not a full-width bar) so it never covers the page's buttons. Tap the time to move it to the other corner.
   function build() {
     var css = document.createElement('style');
-    css.textContent = '#plan-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;font-family:Inter,system-ui,sans-serif;background:#1e1b4b;color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;font-size:.86rem;line-height:1.3}'
-      + '#plan-bar .pb-t{font-weight:800;font-size:1.15rem;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}#plan-bar .pb-m{flex:1;min-width:0}#plan-bar .pb-l{font-weight:800}#plan-bar .pb-g{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-      + '#plan-bar .pb-bar{height:5px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:5px;overflow:hidden}#plan-bar .pb-bar>i{display:block;height:100%;background:#a78bfa;width:0}'
-      + '#plan-bar a{background:#fff;color:#4c1d95;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;white-space:nowrap}'
-      + '#plan-bar.ok .pb-bar>i{background:#34d399}#plan-bar.late{background:#78350f}#plan-bar.late .pb-bar>i{background:#fbbf24}#plan-bar.idle{background:#374151}'
-      + 'body{padding-bottom:72px !important}';
+    css.textContent = '#plan-bar{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;font-family:Inter,system-ui,sans-serif;background:#1e1b4b;color:#fff;border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 3px 14px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px;font-size:.78rem;line-height:1.2;opacity:.94}'
+      + '#plan-bar.left{right:auto;left:10px}'
+      + '#plan-bar .pb-t{font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}'
+      + '#plan-bar .pb-s{font-size:.72rem;opacity:.85;white-space:nowrap}'
+      + '#plan-bar a{background:#fff;color:#4c1d95;text-decoration:none;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}'
+      + '#plan-bar.ok{background:#047857}#plan-bar.late{background:#78350f}#plan-bar.idle{background:#374151}'
+      + 'body{padding-bottom:64px !important}html{scroll-padding-bottom:64px}';
     document.head.appendChild(css);
     el = document.createElement('div'); el.id = 'plan-bar';
-    el.innerHTML = '<div class="pb-t" id="pb-t">--:--</div><div class="pb-m"><div class="pb-l" id="pb-l"></div><div class="pb-g" id="pb-g"></div><div class="pb-bar"><i id="pb-i"></i></div></div><a href="plan.html">📋 My plan</a>';
+    try { if (localStorage.getItem('planBarSide') === 'left') el.className = 'left'; } catch (e) {}
+    el.innerHTML = '<span class="pb-t" id="pb-t" title="Tap to move this timer to the other corner">--:--</span><span class="pb-s" id="pb-s"></span><a href="plan.html" title="My plan">📋</a>';
     document.body.appendChild(el);
+    document.getElementById('pb-t').addEventListener('click', function () {
+      var left = el.classList.toggle('left'); try { localStorage.setItem('planBarSide', left ? 'left' : 'right'); } catch (e) {}
+    });
   }
 
   function paint(idle) {
     if (!el) return;
     var total = act.minutes * 60, left = total - act.secs, enough = act.secs >= act.minSecs, over = act.secs >= total;
-    document.getElementById('pb-t').textContent = over ? '+' + mmss(act.secs - total) : mmss(left);
-    document.getElementById('pb-i').style.width = Math.min(100, Math.round(100 * act.secs / total)) + '%';
-    var l, g;
-    if (idle) { l = '⏸ Paused. Tap or scroll to keep the timer going'; g = act.emoji + ' ' + act.label; }
-    else if (over) { l = '⏰ Time is up, but your goal is not met yet'; g = 'Keep going. This block stays open until you meet it: ' + act.goal; }
-    else if (enough) { l = act.emoji + ' ' + act.label + ': you can finish once your goal is met'; g = 'Goal: ' + act.goal; }
-    else { l = act.emoji + ' ' + act.label; g = 'Goal: ' + act.goal; }
-    document.getElementById('pb-l').textContent = l; document.getElementById('pb-g').textContent = g;
-    el.className = idle ? 'idle' : over ? 'late' : enough ? 'ok' : '';
+    document.getElementById('pb-t').textContent = (idle ? '⏸ ' : '⏱ ') + (over ? '+' + mmss(act.secs - total) : mmss(left));
+    var st = idle ? 'Paused: tap or type' : over ? 'Goal not met yet' : enough ? 'Finish the goal' : act.emoji + ' ' + act.label;
+    document.getElementById('pb-s').textContent = st;
+    el.title = act.label + ' · Goal: ' + act.goal;
+    var cls = idle ? 'idle' : over ? 'late' : enough ? 'ok' : '';
+    el.className = (cls + (el.classList.contains('left') ? ' left' : '')).trim();
   }
 
   function tick() {

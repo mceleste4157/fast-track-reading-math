@@ -66,7 +66,7 @@
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
     if (!profile) { window.location.replace('login.html'); }
-    if (profile) {
+    /* page code runs at top level (Safari 15 mishandles block-scoped page code) */ 
       const db = firebase.firestore();
       const page = document.getElementById('page'), clock = document.getElementById('clock');
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -178,7 +178,7 @@
           } else run(part);
         } else if (ROUND2) hub2(); else hub();
       });
-    }
+    
   </script>
 </body>
 </html>

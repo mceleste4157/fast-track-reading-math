@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="dark.css" />
 </head>
 <body>
-  <nav class="nav"><a href="index.html">← Home</a><div class="t">📅 Winter Break Plan</div><div class="nav-avatar" id="nav-avatar"></div></nav>
+  <nav class="nav"><a href="index.html">← Home</a><div class="t">📅 Winter Break Plan</div><a href="parent-portal.html" style="margin-left:auto;margin-right:10px;font-size:.8rem;font-weight:700;color:var(--purple);text-decoration:none;">👨‍👩‍👧 Parent</a><div class="nav-avatar" id="nav-avatar"></div></nav>
   <div class="page" id="page"><div style="text-align:center;padding:60px;color:var(--muted);">Loading…</div></div>
 
   <script src="math-data.js"></script>
@@ -64,7 +64,7 @@
   <script>
     const profile = (() => { try { return JSON.parse(localStorage.getItem('readerProfile')); } catch (e) { return null; } })();
     if (!profile) { window.location.replace('login.html'); }
-    if (profile) {
+    /* page code runs at top level (Safari 15 mishandles block-scoped page code) */ 
       const av = document.getElementById('nav-avatar');
       av.style.background = profile.avatarColor || '#7c3aed';
       av.textContent = profile.avatarEmoji || (profile.name || '?').trim().charAt(0).toUpperCase();
@@ -125,7 +125,7 @@
           const S = BreakPlan.settings(profile.breakPlan), W = S ? BreakPlan.where(S, todayIso) : null;
           const cp = BreakPlan.checkupParts(stats), place = BreakPlan.placement(stats);
           ctx = { stats, S, W, cp, place, mathAll, progress, progressRaw, progressDocs, activity, best };
-          if (S && W.state === 'active') computeDay();
+          if (S && (W.state === 'active' || W.state === 'rest')) computeDay();
           render();
         });
       }
@@ -143,7 +143,7 @@
         BreakPlan.BLOCKS.forEach(b => { recs[b.id] = mergeRec(remote[b.id], local[b.id]); });
         // break mode: blocks missed on earlier days come back as make-up blocks (see makeupOwed in break-plan.js)
         const pastLog = {}; [stats.planLog || {}, lsGet(LOGKEY) || {}].forEach((src, k) => Object.keys(src).forEach(d => { pastLog[d] = pastLog[d] || {}; Object.keys(src[d] || {}).forEach(id => { pastLog[d][id] = k ? mergeRec(pastLog[d][id], src[d][id]) : mergeRec(src[d][id], null); }); }));
-        const owed = BreakPlan.makeupOwed(S, pastLog, todayIso), muSpecs = BreakPlan.makeupSpecs(S, owed.slots);
+        const restDay = W.state === 'rest', owed = BreakPlan.makeupOwed(S, pastLog, todayIso, restDay), muSpecs = BreakPlan.makeupSpecs(S, owed.slots);
         muSpecs.forEach(sp => { recs[sp.id] = mergeRec(remote[sp.id], local[sp.id]); });
         const act = lsGet(ACTKEY);
         if (act && act.date === todayIso && recs[act.blockId]) recs[act.blockId].secs = Math.max(recs[act.blockId].secs || 0, act.secs || 0);
@@ -162,7 +162,7 @@
           muSpecs.forEach(sp => { if (recs[sp.id].goal) frozen[sp.id] = recs[sp.id].goal; });
           Object.assign(goals, BreakPlan.makeupGoals({ course, RC: ReadingCourse, meta: STORIES_META, readIds, grade, queue, usedStories, usedSetIds, frozen }, muSpecs));
         }
-        const specs = BreakPlan.blockSpecs(S).concat(muSpecs);
+        const specs = (restDay ? [] : BreakPlan.blockSpecs(S)).concat(muSpecs);   // rest day: only the optional make-up blocks
         const morningDone = ['am-reading', 'am-math'];
         let changed = false;
         const blocks = specs.map(sp => {
@@ -194,7 +194,7 @@
             changed = true;
           }
         });
-        // money (optional): first-try right answers earn, first-try wrong ones cost; a day never goes below $0 (see payDocs / blockPays / wallet in break-plan.js)
+        // money (optional): first-try right answers earn, first-try wrong ones cost; a block never goes below $0 (see payDocs / blockPays / wallet in break-plan.js)
         let wal = null;
         if (S.pay.on) {
           const docs = BreakPlan.payDocs({ mathAll, progressDocs, activity }), perDate = {};
@@ -297,7 +297,8 @@
         if (st.state === 'ready') btn = restFor(b) || '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">▶ Start the ' + sp.minutes + '-minute timer</button>';
         if (st.state === 'running') { btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">Keep going →</button>'; }
         if (st.state === 'overtime') { msg = '<div class="msg amber">⏰ The time is up, but this block is not finished. A block is only finished when you meet the goal, so keep going. Extra time still counts.</div>'; btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\')">Keep going →</button>'; }
-        if (st.state === 'goalmet') { msg = '<div class="msg green">🎯 Goal met! Work about ' + Math.ceil(st.needLeft / 60) + ' more minute' + (st.needLeft > 60 ? 's' : '') + ' on extra practice to finish the block. The timer only counts while you are working.</div>'; btn = '<button class="btn" onclick="startBlock(\'' + sp.id + '\', \'' + (sp.subject === 'math' ? 'math-course.html' : 'skills.html') + '\')">Extra practice →</button>'; }
+        if (st.state === 'goalmet') { msg = '<div class="msg green">🎯 Goal met! Work about ' + Math.ceil(st.needLeft / 60) + ' more minute' + (st.needLeft > 60 ? 's' : '') + ' on extra practice to finish the block. The timer only counts while you are working.</div>'; btn = sp.subject === 'math' ? '<button class="btn" onclick="startBlock(\'' + sp.id + '\', \'math-course.html\')">Extra practice →</button>'
+            : '<button class="btn" onclick="startBlock(\'' + sp.id + '\', \'library.html\')">📖 Read a story →</button> <button class="btn" style="background:#0891b2;" onclick="startBlock(\'' + sp.id + '\', \'skills.html\')">🎯 Skill practice →</button>'; }
         if (st.state === 'locked') msg = '<div class="msg blue">' + (!ctx.cp.complete ? 'Finish the check-up first.' : 'Finish the morning session first.') + '</div>';
         if (st.state === 'done') msg = '<div class="msg green">✅ Finished. ' + Math.round((b.rec.secs || 0) / 60) + ' minutes of focused work.</div>' + (b.rec.stuck && b.rec.stuck.length ? '<div class="msg amber">🤝 A grown-up should look at the lesson he found hard.</div>' : '');
         const P = ctx.S && ctx.S.pay, pay = P && P.on && b.rec.pay && (b.rec.pay.r || b.rec.pay.w || st.state === 'done')
@@ -308,10 +309,27 @@
       }
       function walletCard(w) {
         const S = ctx.S, P = S.pay, m = BreakPlan.money, t = (w.days || []).filter(d => d.date === todayIso)[0];
-        const today = t ? (t.net < 0 ? m(0) + ' (guesses cost more than you earned)' : m(t.cents)) : m(0);
+        const today = t ? m(t.cents) : m(0);
         const lostDays = (w.days || []).filter(d => d.missed).slice(-2);
-        return '<div class="card" style="border:2px solid #fde68a;background:#fffbeb;"><h2>💰 My money: ' + m(w.balance) + '</h2>' + lostDays.map(d => '<div class="msg amber" style="margin:6px 0;">😬 ' + esc(dateLabel(d.date)) + ' was missed, so half of your money (' + m(d.lost) + ') disappeared.</div>').join('') + '<p>Today so far: <b>' + today + '</b>. It stays saved and is paid out at the end of winter break.</p>'
-          + '<p style="font-size:.8rem;margin-top:6px;">A question you get right on the <b>first try</b> earns ' + m(P.right) + '. A question you get wrong on the first try costs ' + m(P.wrong) + ', so guessing loses money. Finishing a block earns ' + m(P.block) + '. ' + (P.budget ? 'You can save up to ' + m(P.budget) + ' in all. ' : '') + 'A day can never go below ' + m(0) + '. <b>If you miss a day, half of your saved money disappears</b> (a day counts as missed unless you finish all four of its blocks).</p></div>';
+        // a plain-words breakdown of today, block by block, so he can see exactly why the total is what it is. A block that lost money counts as $0.00; it never takes money from another block.
+        let how = '';
+        try {
+          const bl = (ctx.day && ctx.day.blocks || []).filter(x => x.rec && x.rec.pay && (x.rec.pay.r || x.rec.pay.w || x.rec.done));
+          if (bl.length) {
+            let total = 0, anyBad = false;
+            const rows = bl.map(x => {
+              const pc = x.rec.pay.c || 0, got = Math.max(0, pc); total += got; if (pc < 0) anyBad = true;
+              return '<div style="padding:3px 0;border-top:1px solid #fde68a;"><div style="display:flex;justify-content:space-between;gap:8px;"><span>' + esc(x.sp.label) + ' <span style="color:#6b7280;">(' + x.rec.pay.r + ' right first try, ' + x.rec.pay.w + ' not' + (x.rec.done ? ', block finished' : '') + ')</span></span>'
+                + '<b style="color:' + (pc < 0 ? '#6b7280' : '#15803d') + ';white-space:nowrap;">' + (pc < 0 ? m(0) : '+' + m(got)) + '</b></div>'
+                + (pc < 0 ? '<div style="font-size:.76rem;color:#92400e;">Guesses cost ' + m(-pc) + ' more than this block earned, so it counts as ' + m(0) + '.</div>' : '') + '</div>';
+            }).join('');
+            how = '<div style="font-size:.84rem;margin-top:8px;"><b>How today adds up</b>' + rows
+              + '<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:2px solid #fbbf24;"><span><b>Today you earned</b></span><b style="color:#15803d;">' + m(total) + '</b></div>'
+              + (anyBad ? '<div class="msg amber" style="margin-top:6px;">A block can not go below ' + m(0) + ', and it never takes away money you earned in another block or on another day. Tip: slow down, read the question, and ask a grown-up for help on a lesson instead of guessing.</div>' : '') + '</div>';
+          }
+        } catch (e) {}
+        return '<div class="card" style="border:2px solid #fde68a;background:#fffbeb;"><h2>💰 My money: ' + m(w.balance) + '</h2>' + how + lostDays.map(d => '<div class="msg amber" style="margin:6px 0;">😬 ' + esc(dateLabel(d.date)) + ' was missed, so half of your money (' + m(d.lost) + ') disappeared.</div>').join('') + '<p>Today so far: <b>' + today + '</b>. It stays saved and is paid out at the end of winter break.</p>'
+          + '<p style="font-size:.8rem;margin-top:6px;">A question you get right on the <b>first try</b> earns ' + m(P.right) + '. A question you get wrong on the first try costs ' + m(P.wrong) + ', so guessing loses money. Finishing a block earns ' + m(P.block) + '. ' + (P.budget ? 'You can save up to ' + m(P.budget) + ' in all. ' : '') + 'A block can never go below ' + m(0) + ', and a bad block never takes away money from another block or another day. <b>If you miss a day, half of your saved money disappears</b> (a day counts as missed unless you finish all four of its blocks).</p></div>';
       }
       function previewParts(b) {
         const g = b.goal;
@@ -330,7 +348,7 @@
         } else if (W.state === 'before') {
           html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>Starts ' + esc(dateLabel(W.next)) + '</h1><p>' + W.total + ' school-free days, two sessions a day. Each session has a reading block and a math block of ' + S.blockMin + ' minutes. A block is finished when you meet the goal AND have worked enough of the time.</p></div>' + (cp.complete ? '<div class="card"><h2>✅ The check-up is done</h2><p>Your plan is ready. See you on ' + esc(dateLabel(W.next)) + '!</p><a class="btn ghost" href="checkup.html">See my check-up results</a></div>' : checkupCard());
         } else if (W.state === 'rest') {
-          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>' + (S.excused.indexOf(todayIso) >= 0 ? 'Day off 🌴' : 'Rest day 🎉') + '</h1><p>' + (S.excused.indexOf(todayIso) >= 0 ? 'A grown-up gave you today off, so nothing is owed and nothing is lost. ' : '') + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard() + finalCard();
+          html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>' + (S.excused.indexOf(todayIso) >= 0 ? 'Day off 🌴' : 'Rest day 🎉') + '</h1><p>' + (S.excused.indexOf(todayIso) >= 0 ? 'A grown-up gave you today off, so nothing is owed and nothing is lost. ' : '') + (W.next ? 'Next session: ' + esc(dateLabel(W.next)) + '.' : 'That was the last day.') + '</p></div>' + (ctx.day && ctx.day.blocks.length ? '<div class="sess">🔁 Optional make-up (your choice)</div><div class="msg blue" style="margin:0 0 12px;">You did not finish some blocks on earlier days. Nothing is locked today. If you want to catch up, you can do these now. It is totally up to you.</div>' + ctx.day.blocks.map(blockCard).join('') : '') + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard() + finalCard();
         } else if (W.state === 'after') {
           const sm = BreakPlan.summarize(S, stats.planLog || {}, todayIso);
           html = '<div class="hero"><div class="eb">Winter Break Plan</div><h1>You finished the break plan 🎓</h1><p>' + sm.daysFull + ' full days, ' + sm.blocksDone + ' blocks finished, ' + Math.round(sm.secs / 60) + ' minutes of focused work.</p></div>' + (S.pay.on ? walletCard(BreakPlan.wallet(S, stats.planLog || {}, stats.moneyPaid || 0, todayIso)) : '') + rewardCard(BreakPlan.rewardStatus(S, stats.planLog || {}, stats.rewardsGiven, todayIso)) + growthCard() + finalCard();
@@ -360,7 +378,7 @@
 
       load();
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx && ctx.day) load(); });
-    }
+    
   </script>
 </body>
 </html>

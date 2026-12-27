@@ -78,7 +78,7 @@
     var ex = cleanDates(raw.excused, raw.start, raw.end);
     if (!planDays({ start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: [] }).filter(function (d) { return ex.indexOf(d) < 0; }).length) ex = [];   // never excuse every day
     var out = { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex, blockMin: (min >= 10 && min <= 40) ? min : 23, schoolUnit: /^u([1-9]|1[0-2])$/.test(raw.schoolUnit) ? raw.schoolUnit : 'u6',
-      lock: raw.lock === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex }),
+      lock: raw.lock === true, makeup: raw.makeup === true, lockSince: lockSince, unlockedOn: unlockedOn, pay: payRates(raw.pay, { start: raw.start, end: raw.end, weekends: raw.weekends === true, excused: ex }),
       rest: restMin(raw.rest), recheck: raw.recheck !== false, rewards: rewardList(raw.rewards), recheckDate: null };
     var days = planDays(out);
     if (out.recheck && days.length >= RECHECK_MIN_DAYS) out.recheckDate = days[Math.floor(days.length / 2)];   // the middle of the break
@@ -104,7 +104,7 @@
   }
 
   // ── money (optional): the child earns for questions right on the FIRST try and loses for questions wrong on the first try ─────────────
-  //   rates are whole cents. A block also pays a bonus when it is finished. Each plan DAY is floored at $0 (he can never owe money and a bad day never eats an earlier day),
+  //   rates are whole cents. A block also pays a bonus when it is finished. Each BLOCK is floored at $0 (he can never owe money, a bad block never cancels a good one, and a bad day never eats an earlier day),
   //   and the saved total is paid out by the parent at the end of the break. A question counts once however many tries it took.
   var PAY_DEFAULT = { right: 2, wrong: 5, block: 25 };
   function cents(v, d) { var n = parseInt(v, 10); return n >= 0 && n <= 500 ? n : d; }
@@ -160,7 +160,7 @@
     return out;
   }
   // planLog (every block rec may carry `pay` = { r, w, c, f }) -> the wallet, folded day by day:
-  //   a day adds max(0, its net)  (a bad day never goes below $0), and a MISSED plan day then HALVES everything saved so far (rounded down).
+  //   a day adds the sum of its blocks, each floored at $0 (a bad block or day never goes below $0), and a MISSED plan day then HALVES everything saved so far (rounded down).
   //   A plan day is missed when fewer than all 4 regular blocks were finished by the end of it. Only days after the day the money was switched on (pay.since) can be missed,
   //   today is never missed yet, rest days and weekends that are off are not plan days. paid = cents the parent already paid out (the plan expects one payout at the end).
   function wallet(S, planLog, paid, today) {
@@ -169,14 +169,14 @@
     if (S) planDays(S).forEach(function (d) { planSet[d] = 1; if (since && d > since && d < today) dates[d] = 1; });
     Object.keys(planLog).forEach(function (d) { dates[d] = 1; });
     Object.keys(dates).sort().forEach(function (date) {
-      var day = planLog[date] || {}, r = 0, w = 0, c = 0, any = false, done = 0;
+      var day = planLog[date] || {}, r = 0, w = 0, c = 0, raw = 0, any = false, done = 0;
       BLOCKS.forEach(function (b) { if ((day[b.id] || {}).done) done++; });
-      Object.keys(day).forEach(function (id) { var p = (day[id] || {}).pay; if (p) { r += p.r || 0; w += p.w || 0; c += p.c || 0; any = true; } });
-      var cs = Math.max(0, c), missed = !!(S && since && planSet[date] && date > since && date < today && done < BLOCKS.length), lost = 0;
+      Object.keys(day).forEach(function (id) { var p = (day[id] || {}).pay; if (p) { r += p.r || 0; w += p.w || 0; raw += p.c || 0; c += Math.max(0, p.c || 0); any = true; } });   // each BLOCK is floored at $0: a bad block earns nothing but never cancels a good one
+      var cs = c, missed = !!(S && since && planSet[date] && date > since && date < today && done < BLOCKS.length), lost = 0;
       bal += cs; earned += cs;
       if (cap && bal > cap) bal = cap;                       // never more than the budget
       if (missed) { lost = bal - Math.floor(bal / 2); bal -= lost; lostTotal += lost; }
-      if (any || missed) days.push({ date: date, r: r, w: w, net: c, cents: cs, missed: missed, lost: lost, saved: bal });
+      if (any || missed) days.push({ date: date, r: r, w: w, net: raw, cents: cs, missed: missed, lost: lost, saved: bal });
     });
     paid = paid || 0;
     return { days: days, earned: earned, lost: lostTotal, paid: paid, balance: Math.max(0, bal - paid) };
@@ -189,13 +189,14 @@
   // At most MAKEUP_MAX make-up blocks per subject on one day, so a long absence is worked off over several days instead of in one sitting.
   var MAKEUP_MAX = 2;
   // -> { reading, math (blocks still owed), slots: { reading, math } (make-up blocks for today), days: [{ date, missed: [blockId] }] }
-  function makeupOwed(s, planLog, today) {
+  function makeupOwed(s, planLog, today, voluntary) {
     planLog = planLog || {};
     var out = { reading: 0, math: 0, slots: { reading: 0, math: 0 }, days: [] };
-    if (!s || !s.lock || !s.lockSince) return out;
+    if (!s || (!voluntary && (!s.lock || !s.lockSince || !s.makeup))) return out;
+    var since = voluntary ? s.start : s.lockSince;   // optional rest-day make-up counts every missed plan day since the break began (not only since Break mode was switched on)   // make-up work is OFF on plan days unless breakPlan.makeup === true; on rest days (weekends, days off) `voluntary` offers it as optional extra work
     var missed = { reading: 0, math: 0 }, paid = { reading: 0, math: 0 };
     planDays(s).forEach(function (d) {
-      if (d >= today || d < s.lockSince) return;
+      if (d >= today || d < since) return;
       var day = planLog[d] || {}, miss = [];
       BLOCKS.forEach(function (b) { if (!(day[b.id] || {}).done) { miss.push(b.id); missed[b.subject]++; } });
       if (miss.length) out.days.push({ date: d, missed: miss });
@@ -524,9 +525,10 @@
     planLog = planLog || {};
     var days = planDays(s).filter(function (d) { return d <= today; });
     var rows = days.map(function (d) {
-      var day = planLog[d] || {}, done = 0, secs = 0;
+      var day = planLog[d] || {}, done = 0, secs = 0, mu = 0, muDone = 0;
       BLOCKS.forEach(function (b) { var r = day[b.id] || {}; if (r.done) done++; secs += r.secs || 0; });
-      return { date: d, done: done, secs: secs, blocks: BLOCKS.map(function (b) { var r = day[b.id] || {}; return { id: b.id, label: b.label, done: !!r.done, secs: r.secs || 0, stuck: r.stuck || [] }; }) };
+      Object.keys(day).forEach(function (id) { if (/^mu\d+-(reading|math)$/.test(id)) { var r = day[id] || {}; mu += r.secs || 0; if (r.done) muDone++; secs += r.secs || 0; } });   // make-up blocks count as work too
+      return { date: d, done: done, secs: secs, muSecs: mu, muDone: muDone, blocks: BLOCKS.map(function (b) { var r = day[b.id] || {}; return { id: b.id, label: b.label, done: !!r.done, secs: r.secs || 0, stuck: r.stuck || [] }; }) };
     });
     var stuck = {}; rows.forEach(function (r) { r.blocks.forEach(function (b) { (b.stuck || []).forEach(function (x) { stuck[x] = 1; }); }); });
     return { rows: rows, daysFull: rows.filter(function (r) { return r.done === 4; }).length, blocksDone: rows.reduce(function (a, r) { return a + r.done; }, 0), secs: rows.reduce(function (a, r) { return a + r.secs; }, 0), stuck: Object.keys(stuck) };
