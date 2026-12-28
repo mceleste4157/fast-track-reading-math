@@ -210,8 +210,16 @@
       document.getElementById('result-title').textContent=title;
       document.getElementById('result-sub').textContent=correctCount+' of '+total+' correct';
       if(bonusXp>0){const p=document.getElementById('xp-pill');p.textContent='⚡ +'+bonusXp+' XP!';p.style.display='';}
-      if(bonusXp>0) firebase.firestore().collection('StudentStats').doc(profile.readerId)
-        .set({challengeXp:firebase.firestore.FieldValue.increment(bonusXp),lastUpdated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(reportSaveError('unscramble xp'));
+      if(bonusXp>0){
+        firebase.firestore().collection('StudentStats').doc(profile.readerId)
+          .set({challengeXp:firebase.firestore.FieldValue.increment(bonusXp),totalXp:firebase.firestore.FieldValue.increment(bonusXp),lastUpdated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(reportSaveError('unscramble xp'));
+        firebase.firestore().collection('StudentActivity').add({
+          readerId: profile.readerId, readerName: profile.name,
+          type: 'minigame', title: 'Unscramble (' + correctCount + '/' + total + ')',
+          xpEarned: bonusXp, date: new Date().toISOString().slice(0, 10),
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(reportSaveError('unscramble activity log'));
+      }
     }
 
     startQuiz();

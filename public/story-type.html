@@ -534,6 +534,9 @@
       completedAt: firebase.firestore.FieldValue.serverTimestamp(),
       timestamp:   firebase.firestore.FieldValue.serverTimestamp()
     }).catch(reportSaveError('story typing progress'));
+    db.collection('StudentStats').doc(profile.readerId)
+      .set({ otherXp: firebase.firestore.FieldValue.increment(xp), totalXp: firebase.firestore.FieldValue.increment(xp), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+      .catch(reportSaveError('story typing xp'));
   }
 
   // ── Result buttons ─────────────────────────────────────────────────────────

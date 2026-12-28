@@ -291,6 +291,24 @@
         xpEarned,
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
       }).catch(reportSaveError('vocab game score'));
+      db.collection('StudentStats').doc(profile.readerId)
+        .set({ otherXp: firebase.firestore.FieldValue.increment(xpEarned), totalXp: firebase.firestore.FieldValue.increment(xpEarned), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch(reportSaveError('vocab game xp'));
+
+      // Daily challenge: c_vocab ("Play the Vocabulary Game") — index.html links here for it but nothing
+      // ever marked it done, so a child could never complete that challenge slot.
+      (function () {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const lsKey = 'dc_' + profile.readerId + '_' + todayStr;
+        const state = JSON.parse(localStorage.getItem(lsKey) || '{"completed":[]}');
+        if (!state.completed.includes('c_vocab')) {
+          state.completed.push('c_vocab');
+          localStorage.setItem(lsKey, JSON.stringify(state));
+          db.collection('StudentStats').doc(profile.readerId)
+            .set({ challengeXp: firebase.firestore.FieldValue.increment(20), totalXp: firebase.firestore.FieldValue.increment(20), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+            .catch(reportSaveError('vocab bonus xp'));
+        }
+      })();
       // Show XP toast
       const toast = document.createElement('div');
       toast.textContent = '+' + xpEarned + ' XP earned!';

@@ -413,10 +413,12 @@
         priorMathXp += (data.xpEarned || 0);
         uniqueMath.add(data.setId);
       });
-      // Reading Skills practice XP lives in StudentStats.skillsXp (it has no Progress/MathProgress doc), so add it here
-      // or this recompute would wipe it out of totalXp.
+      // Reading Skills, challenge/bonus and typing/trivia XP live only on StudentStats (no Progress/MathProgress
+      // doc), so add them here or this recompute would wipe them out of totalXp.
       const priorSkillsXp = statsSnap.exists ? (statsSnap.data().skillsXp || 0) : 0;
-      const priorXp    = priorReadXp + priorMathXp + priorSkillsXp;
+      const priorChallengeXp = statsSnap.exists ? (statsSnap.data().challengeXp || 0) : 0;
+      const priorOtherXp = statsSnap.exists ? (statsSnap.data().otherXp || 0) : 0;
+      const priorXp    = priorReadXp + priorMathXp + priorSkillsXp + priorChallengeXp + priorOtherXp;
       const totalXp    = Math.max(0, priorXp + xp);
       const oldLvlData = getLevel(Math.max(0, priorXp));
       const newLvlData = getLevel(totalXp);
@@ -554,7 +556,7 @@
           state.completed.push('c_math');
           localStorage.setItem(lsKey, JSON.stringify(state));
           firebase.firestore().collection('StudentStats').doc(profile.readerId)
-            .set({ challengeXp: firebase.firestore.FieldValue.increment(20), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+            .set({ challengeXp: firebase.firestore.FieldValue.increment(20), totalXp: firebase.firestore.FieldValue.increment(20), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
             .catch(reportSaveError('math bonus xp'));
         }
       })();
