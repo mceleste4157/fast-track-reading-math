@@ -366,7 +366,7 @@
     ]).then(([readSnap, mathSnap, typingSnap, triviaSnap, statsSnap]) => {
 
       // ── Reading aggregates ────────────────────────────────────────────────
-      let readXp = 0, bestReadScore = 0;
+      let bestReadScore = 0;
       const uniqueStories = new Set();
       const topicsSeen    = new Set();
       const readDocs      = [];
@@ -374,7 +374,6 @@
 
       readSnap.forEach(d => {
         const data = d.data();
-        readXp += (data.xpEarned || 0);
         if ((data.quizScore || 0) > bestReadScore) bestReadScore = data.quizScore;
         uniqueStories.add(data.storyId);
         if (data.storyTopic) topicsSeen.add(data.storyTopic);
@@ -390,36 +389,27 @@
       const perfectScores = bestReadArr.filter(d => (d.quizScore || 0) >= (d.quizTotal || 5)).length;
 
       // ── Math aggregates ───────────────────────────────────────────────────
-      let mathXp = 0;
       const uniqueMath   = new Set();
       const mathPerfects = new Set();
       const mathDocs     = [];
 
       mathSnap.forEach(d => {
         const data = d.data();
-        mathXp += (data.xpEarned || 0);
         if (!/^practice-/.test(data.setId)) uniqueMath.add(data.setId);   // random practice sets aren't "topics"
         if (data.perfectFirstTry && data.quizScore === data.quizTotal) mathPerfects.add(data.setId);
         mathDocs.push(data);
       });
 
-      let typingXp = 0;
       const typingDocs = [];
-      typingSnap.forEach(d => {
-        const data = d.data();
-        typingXp += (data.xpEarned || 0);
-        typingDocs.push(data);
-      });
+      typingSnap.forEach(d => { typingDocs.push(d.data()); });
 
-      let triviaXp = 0;
       const triviaDocs = [];
-      triviaSnap.forEach(d => {
-        const data = d.data();
-        triviaXp += (data.xpEarned || 0);
-        triviaDocs.push(data);
-      });
+      triviaSnap.forEach(d => { triviaDocs.push(d.data()); });
 
-      const totalXp      = readXp + mathXp + typingXp + triviaXp;
+      // Use the same StudentStats.totalXp everything else (home screen, avatar shop,
+      // badges) reads — not a local sum, which missed Skills Coach/Fix My Misses/Fluency/
+      // Practice Test/Daily Goal XP entirely and went stale the moment those shipped.
+      const totalXp      = statsSnap.exists ? (statsSnap.data().totalXp || 0) : 0;
       const storiesCount = uniqueStories.size;
       const mathCount    = uniqueMath.size;
       const mathUnlocked = bestReadScore >= 3 || localStorage.getItem('mathUnlocked_' + profile.readerId) === 'true';

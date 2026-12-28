@@ -174,7 +174,13 @@
       const pill = document.getElementById('xp-pill');
       pill.textContent = '⚡ +' + xp + ' XP earned!'; pill.style.display = '';
       firebase.firestore().collection('StudentStats').doc(profile.readerId)
-        .set({challengeXp:firebase.firestore.FieldValue.increment(xp),lastUpdated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(reportSaveError('flashcards xp'));
+        .set({challengeXp:firebase.firestore.FieldValue.increment(xp),totalXp:firebase.firestore.FieldValue.increment(xp),lastUpdated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(reportSaveError('flashcards xp'));
+      firebase.firestore().collection('StudentActivity').add({
+        readerId: profile.readerId, readerName: profile.name,
+        type: 'minigame', title: 'Flashcards (' + total + ' words)',
+        xpEarned: xp, date: new Date().toISOString().slice(0, 10),
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(reportSaveError('flashcards activity log'));
     }
 
     restart();

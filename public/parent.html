@@ -972,7 +972,7 @@
               return tb - ta;
             }).slice(0, 15);
           activityFeedEl.innerHTML = acts.map(a => {
-            const icon = a.type === 'story' ? '📖' : a.type === 'skills' ? '🧠' : '📐';
+            const icon = a.type === 'story' ? '📖' : a.type === 'skills' ? '🧠' : a.type === 'minigame' ? '🎮' : '📐';
             const date = a.timestamp?.toDate ? a.timestamp.toDate().toLocaleDateString('en-US', { month:'short', day:'numeric' }) : a.date || '';
             const stars = a.starsEarned || 0;
             let starsStr = '';
@@ -1068,7 +1068,9 @@
           return tb - ta;
         });
 
-        const totalXp = readXp + mathXp + (sd.skillsXp || 0);   // skills practice XP is kept on StudentStats
+        // StudentStats.totalXp is the same running total the home screen and progress.html read — reading it
+        // directly (instead of re-deriving it from parts) means a future XP source can't silently fall out of this total again.
+        const totalXp = sd.totalXp || 0;
         const level   = getLevel(totalXp);
         const totalQ  = q1st + q2nd + qMiss;
         const firstTryRate = totalQ > 0 ? Math.round((q1st / totalQ) * 100) : null;

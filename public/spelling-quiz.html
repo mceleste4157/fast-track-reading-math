@@ -288,6 +288,7 @@
         firebase.firestore().collection('StudentStats').doc(profile.readerId)
           .set({
             challengeXp: firebase.firestore.FieldValue.increment(bonusXp),
+            totalXp: firebase.firestore.FieldValue.increment(bonusXp),
             lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true }).catch(reportSaveError('spelling xp'));
         firebase.firestore().collection('SpellingProgress').add({

@@ -468,6 +468,11 @@
         completedAt: firebase.firestore.FieldValue.serverTimestamp(),
         timestamp:   firebase.firestore.FieldValue.serverTimestamp()
       }).catch(reportSaveError('typing progress'));
+      // otherXp mirrors typing/trivia XP that has no Progress/MathProgress doc, so results.html and
+      // math-results.html can add it back in when they recompute totalXp (same reason as skillsXp/challengeXp).
+      db.collection('StudentStats').doc(profile.readerId)
+        .set({ otherXp: firebase.firestore.FieldValue.increment(xp), totalXp: firebase.firestore.FieldValue.increment(xp), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch(reportSaveError('typing lesson xp'));
 
       // Check for typing badges
       db.collection('TypingProgress').where('readerId', '==', profile.readerId).get()
@@ -520,7 +525,7 @@
           state.completed.push('c_typing');
           localStorage.setItem(lsKey, JSON.stringify(state));
           firebase.firestore().collection('StudentStats').doc(profile.readerId)
-            .set({ challengeXp: firebase.firestore.FieldValue.increment(20), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+            .set({ challengeXp: firebase.firestore.FieldValue.increment(20), totalXp: firebase.firestore.FieldValue.increment(20), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
             .catch(reportSaveError('typing bonus xp'));
         }
       })();

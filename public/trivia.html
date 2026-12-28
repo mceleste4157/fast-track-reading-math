@@ -783,6 +783,9 @@
         xpEarned,
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
       }).catch(reportSaveError('trivia score'));
+      db.collection('StudentStats').doc(profile.readerId)
+        .set({ otherXp: firebase.firestore.FieldValue.increment(xpEarned), totalXp: firebase.firestore.FieldValue.increment(xpEarned), lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch(reportSaveError('trivia xp'));
 
       // Show XP toast
       const toast = document.createElement('div');
